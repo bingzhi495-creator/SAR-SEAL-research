@@ -11,6 +11,8 @@
 
 [文献综述与试验设计](research_round_20260925_global/sar_rd_20261130/REVIEW_AND_DESIGN_ZH.md) · [来源矩阵](research_round_20260925_global/sar_rd_20261130/SOURCES_ZH.md)。已核查同源复数物理桥、少标注 RD 迁移和独立海面 RD 的适用范围。公布简化谱域数值核验，现阶段无真实 RD 模型效用结论。
 
+[SAR–RD 小窗首轮实测（2026-12-01）](research_round_20260925_global/sar_rd_pilot_20261130/ACTUAL_ZH.md)。公开 Maya4 同源复数数据和 STREAM 独立海事雷达回波已生成 RD。完成粗位置、时间窗与坐标核验。船舶逐实例配准和跨域训练待验证。
+
 <!-- U57_U60_ACTUAL_20261021_01 -->
 
 
