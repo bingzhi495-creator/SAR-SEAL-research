@@ -7,6 +7,10 @@
 
 
 
+## SAR 成像–RD 共享表征（2026-11-30）
+
+[文献综述与试验设计](research_round_20260925_global/sar_rd_20261130/REVIEW_AND_DESIGN_ZH.md) · [来源矩阵](research_round_20260925_global/sar_rd_20261130/SOURCES_ZH.md)。已核查同源复数物理桥、少标注 RD 迁移和独立海面 RD 的适用范围。公布简化谱域数值核验，现阶段无真实 RD 模型效用结论。
+
 <!-- U57_U60_ACTUAL_20261021_01 -->
 
 
