@@ -22,25 +22,13 @@
 - [实测、训练方法与范围](research_round_20260925_global/sar_rd_cv_training_20261201/ACTUAL_ZH.md) · [逐种子分数](research_round_20260925_global/sar_rd_cv_training_20261201/results.json)。Faster R-CNN / RetinaNet 各完成 3 次成像 SAR 短训，按锁定阈值的平均召回率为 75.6% / 73.8%。Maya4 和 OpenSAR 实测 RD 完成两项遮挡恢复实验，保留频率统计对照。真实 RD 船舶监督训练和精度未出。
 
 <!-- SAR_RD_GOAL_20261201 -->
-## 海事 SAR 与同链 RD 船舶检测
+## 民用海事 SAR 与同链 RD 检测
 
-[锁定目标](research_round_20260925_global/sar_rd_goal_20261201/GOAL_ZH.md) · [工程指标和原始文献](research_round_20260925_global/sar_rd_goal_20261201/ENGINEERING_ZH.md) · [验证海域和参考](research_round_20260925_global/sar_rd_goal_20261201/OPEN_SAR_REFERENCE_ZH.md) · [模型对照与进度](research_round_20260925_global/sar_rd_goal_20261201/STATUS_ZH.md) · [独立匹配核查](research_round_20260925_global/sar_rd_goal_20261201/scoring_audit/ACTUAL_ZH.md)。查准率 ≥90%、召回率 ≥80%、每千平方公里至多 1 个误报需在同一工作点实现。两个开发航过仍未达标，三个最终确认航过未评分。
+[续作总览与结果图](research_round_20260925_global/sar_rd_goal_20261201/CONTINUATION_RESULTS_ZH.md) · [验收目标](research_round_20260925_global/sar_rd_goal_20261201/GOAL_ZH.md) · [工程文献及指标来源](research_round_20260925_global/sar_rd_goal_20261201/ENGINEERING_ZH.md) · [可读数据与独立复核范围](research_round_20260925_global/sar_rd_goal_20261201/validation_reference_intake/README_ZH.md)。同一阈值需查准率 ≥90%、召回率 ≥80%、每 1,000 km² 至多 1 个误报。目标在进行中，最终三个确认航过未评分。
 
-[纯功率 RD 与宽带对照](research_round_20260925_global/sar_rd_goal_20261201/power_rd_projection/RESULT_ZH.md) · [明确非船的类别监督](research_round_20260925_global/sar_rd_goal_20261201/explicit_nonship_training/RESULT_ZH.md) · [重复告警与邻船](research_round_20260925_global/sar_rd_goal_20261201/duplicate_control/ACTUAL_ZH.md) · [可匿名读取的实测样例](research_round_20260925_global/sar_rd_goal_20261201/anonymous_sample_audit/README_ZH.md)。单极化纯功率输入找回 70/87 艘参考船，伴随 267 次基准误报；单独按宽带功率平均最多找回 26/87。
+[局部 RD 功率与聚焦图的对应](research_round_20260925_global/sar_rd_goal_20261201/power_rd_projection/RESULT_ZH.md) · [对象级核查](research_round_20260925_global/sar_rd_goal_20261201/object_contrast/RESULT_ZH.md) · [两个原开发航过的双极化和历史信息对照](research_round_20260925_global/sar_rd_goal_20261201/power_rd_dual/RESULT_ZH.md) · [时空重叠审计](research_round_20260925_global/sar_rd_goal_20261201/power_rd_audit/RESULT_ZH.md)。原两次开发航过等召回下，双极化功率为 70/87、200 个基准误报，加入以往非船记录降至 121 个。
 
-[船与非船附近的跨域信号核查](research_round_20260925_global/sar_rd_goal_20261201/object_contrast/RESULT_ZH.md) · [真实背景训练对照](research_round_20260925_global/sar_rd_goal_20261201/native_background/ACTUAL_ZH.md) · [第二极化检测框对照](research_round_20260925_global/sar_rd_goal_20261201/polarization_agreement/RESULT_ZH.md)。同一处的对比度能跨域保留，但两次航过中船与非船亮度的相对次序相反。
-
-[当前验收与续作总览](research_round_20260925_global/sar_rd_goal_20261201/CONTINUATION_RESULTS_ZH.md) · [双极化功率实测](research_round_20260925_global/sar_rd_goal_20261201/power_rd_dual/RESULT_ZH.md)。在同一主海域找回 70/87 艘时，只用当次双极化功率有 200 个基准误报，加入以往非船记录后有 121 个。后一模型的严格阈值命中 12/87、误报 1 个。仍未达到三项联合目标。
-
-[时间与海域分开后重新训练](research_round_20260925_global/sar_rd_goal_20261201/early_disjoint/RESULT_ZH.md) · [采集及地理覆盖核查](research_round_20260925_global/sar_rd_goal_20261201/power_rd_audit/RESULT_ZH.md) · [冻结阈值的十折敏感性](research_round_20260925_global/sar_rd_goal_20261201/power_rd_sensitivity/ACTUAL_ZH.md) · [其他影像可复核的海面范围](research_round_20260925_global/sar_rd_goal_20261201/validation_reference_intake/README_ZH.md)。仅用 94 张更早且空间分开的本地 SAR 图重新学习后，单极化主域检出 70/87 艘，基准误报 256。
-
-[冻结第三航过的评估规则](research_round_20260925_global/sar_rd_goal_20261201/development_transfer/PROTOCOL_ZH.md) · [早期且空间隔离的物理定标](research_round_20260925_global/sar_rd_goal_20261201/early_disjoint/calibrate/README_ZH.md)。已按采集时间和地理范围选中额外开发航过，使用早期 94 图模型预先选定的两个阈值检验跨采集表现。
-
-[按同一空间规则预先纳入的全部四次后续开发航过](research_round_20260925_global/sar_rd_goal_20261201/development_transfer/ALL_ELIGIBLE_ZH.md)，合计 991 张，分别登记按原阈值的精确率、召回率与面积误报密度。
-
-[四个地理隔离开发航过的固定阈值实测](research_round_20260925_global/sar_rd_goal_20261201/development_transfer/RESULT_ZH.md)。单极化早期 94 图模型覆盖 5,898.30 km²、351 艘，原严格阈值报出 17 艘参考船与 5 个基准误报；原高召回阈值为 238 艘、975 个基准误报。
-
-[按船长与参考来源分层](research_round_20260925_global/sar_rd_goal_20261201/development_transfer/reference_strata.json) · [早期双极化比较的两个固定阈值](research_round_20260925_global/sar_rd_goal_20261201/early_dual_transfer/locked_thresholds.json)。在37张早期图上拟合新评分参数，仅用原两次开发航过选阈值。
+[更早、不重叠的 SAR 训练](research_round_20260925_global/sar_rd_goal_20261201/early_disjoint/RESULT_ZH.md) · [四航过几何与真值](research_round_20260925_global/sar_rd_goal_20261201/third_development_footprint/RESULT_ZH.md) · [单极化固定阈值](research_round_20260925_global/sar_rd_goal_20261201/development_transfer/RESULT_ZH.md) · [双极化固定阈值](research_round_20260925_global/sar_rd_goal_20261201/early_dual_transfer/RESULT_ZH.md) · [全部阶段与负对照](research_round_20260925_global/sar_rd_goal_20261201/STATUS_ZH.md)。四次额外开发航过覆盖 5,898.30 km²、351 艘参考船。早期双极化评分的低阈值为 243 艘、1,053 个基准误报，严格阈值为 24 艘、5 个。两档均未达标。
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->
