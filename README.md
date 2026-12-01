@@ -33,6 +33,8 @@
 [两个 RD 检测器的跨日融合检验](research_round_20260925_global/sar_rd_goal_20261201/combined_rd_models/RESULT_ZH.md) · [岸基实测距离–多普勒谱](research_round_20260925_global/sar_rd_goal_20261201/shore_rd_intake/RESULT_ZH.md) · [丹麦其余十段的预定核验](research_round_20260925_global/sar_rd_goal_20261201/denmark_iw3_repeat/PROTOCOL_ZH.md)。
 
 [同批候选的聚焦与 RD 监督训练](research_round_20260925_global/sar_rd_goal_20261201/paired_candidate_training/RESULT_ZH.md) · [历史影像重复亮点及其漏船代价](research_round_20260925_global/sar_rd_goal_20261201/archive_background/RESULT_ZH.md)。
+
+[跨日历史亮度软评分](research_round_20260925_global/sar_rd_goal_20261201/archive_background_soft/RESULT_ZH.md) · [公开雷达和船级参考核验](research_round_20260925_global/sar_rd_goal_20261201/shore_ship_reference/RESULT_ZH.md) · [WaterScenes 跨日稀疏点分类](research_round_20260925_global/sar_rd_goal_20261201/water_sparse_classification/RESULT_ZH.md) · [额外聚焦 SAR 对象训练预案](research_round_20260925_global/sar_rd_goal_20261201/external_focused_objects/PROTOCOL_ZH.md)。
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->
