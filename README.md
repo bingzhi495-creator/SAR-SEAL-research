@@ -28,6 +28,8 @@
 
 固定七月高召回阈值，八、九月实测 3,207.90 km²、165 艘。单通道找到 139 艘、基准多报 1,224 次；同位置双通道找到 136 艘、多报 631 次，面积预算为 3 次。逐日等召回对照方向相反，工程目标尚未达到。[两种工作点的图解](research_round_20260925_global/sar_rd_goal_20261201/paired_rd_figure/README_ZH.md) · [双通道训练](research_round_20260925_global/sar_rd_goal_20261201/dense_polar_channels/RESULT_ZH.md) · [船长与缺失参考](research_round_20260925_global/sar_rd_goal_20261201/length_recall_audit/RESULT_ZH.md)。
 
+同位置双极化采用相同模型和训练窗，正确聚焦船中心、随机初值在两个后日合计找到 132 艘时多报 370、380 次；单个日期未重现这 10 次差异。[正确、错置与随机源起点](research_round_20260925_global/sar_rd_goal_20261201/dual_source_control/RESULT_ZH.md)。
+
 加入第二次早日 RD 过境、匹配每批船中心数量后，后两日实际海域累计 3,207.90 km²。随机初值模型按事后共同阈值检出 132/165 时多报 361 次；使用早日冻结高召回阈值时为 140/165，多报 1,151 次。联合目标仍未达到，正式确认集未评分。[双日期训练与独立地理子域](research_round_20260925_global/sar_rd_goal_20261201/multidate_dense_control/RESULT_ZH.md) · [三月原始父数据的入场状态](research_round_20260925_global/sar_rd_goal_20261201/march_raw_intake/README.md)。
 
 <details><summary>历次实测、数据与专题核验</summary>
