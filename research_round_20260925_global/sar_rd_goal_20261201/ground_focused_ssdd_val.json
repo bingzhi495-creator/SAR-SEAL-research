@@ -1,0 +1,88 @@
+{
+  "split": "validation",
+  "model": "focused_ssdd",
+  "input": "focused",
+  "exposure": "val_searchable_water.geojson",
+  "association_m": 200,
+  "cross_patch_dedup_m": 75,
+  "area_km2": 2636.1919840062437,
+  "acquisitions": {
+    "S1A_IW_SLC__1SDV_20200503T051344_20200503T051413_032396_03C03F_CD9E": {
+      "truth": {
+        "nonship": 25,
+        "ship": 26,
+        "uncertain": 4
+      },
+      "area_km2": 556.8461211917354,
+      "merges": 0,
+      "best_budget": {
+        "threshold": 0.9965687990188599,
+        "tp": 0,
+        "fp": 0,
+        "fn": 26,
+        "precision": null,
+        "recall": 0.0,
+        "fp_per_1000_km2": 0.0,
+        "breakdown": {}
+      }
+    },
+    "S1A_IW_SLC__1SDV_20201121T175319_20201121T175346_035350_04214D_710B": {
+      "truth": {
+        "nonship": 124,
+        "uncertain": 29,
+        "ship": 61
+      },
+      "area_km2": 2079.345862814508,
+      "merges": 0,
+      "best_budget": {
+        "threshold": 0.9965687990188599,
+        "tp": 1,
+        "fp": 0,
+        "fn": 60,
+        "precision": 1.0,
+        "recall": 0.01639344262295082,
+        "fp_per_1000_km2": 0.0,
+        "breakdown": {
+          "tp": 1
+        }
+      }
+    }
+  },
+  "reference_roles": {
+    "nonship": 149,
+    "ship": 87,
+    "uncertain": 33
+  },
+  "best_budget": {
+    "threshold": 0.9965687990188599,
+    "tp": 1,
+    "fp": 0,
+    "fn": 86,
+    "precision": 1.0,
+    "recall": 0.011494252873563218,
+    "fp_per_1000_km2": 0.0,
+    "breakdown": {
+      "tp": 1
+    }
+  },
+  "first80": null,
+  "lowest_emitted_threshold": {
+    "threshold": 0.00508686201646924,
+    "tp": 61,
+    "fp": 338,
+    "fn": 26,
+    "precision": 0.15288220551378445,
+    "recall": 0.7011494252873564,
+    "fp_per_1000_km2": 128.21524458409834,
+    "breakdown": {
+      "tp": 61,
+      "explicit_nonship": 180,
+      "unmatched": 92,
+      "ignored": 18,
+      "duplicate": 66
+    }
+  },
+  "benchmark_pass": false,
+  "independent_test_status": "unscored",
+  "operational_false_alert_density": null
+}

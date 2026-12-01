@@ -1,0 +1,701 @@
+{
+  "steps": 768,
+  "batch": 16,
+  "seed": 17,
+  "train_chips": 2671,
+  "val_chips": 311,
+  "train_chips_per_acquisition": {
+    "S1A_IW_SLC__1SDV_20200407T052956_20200407T053026_032017_03B2E2_18FA": 334,
+    "S1A_IW_SLC__1SDV_20200421T050338_20200421T050406_032221_03BA14_7DD2": 152,
+    "S1A_IW_SLC__1SDV_20200630T053000_20200630T053030_033242_03D9F7_9D63": 327,
+    "S1A_IW_SLC__1SDV_20200706T074222_20200706T074242_033331_03DC92_2526": 68,
+    "S1A_IW_SLC__1SDV_20200724T053002_20200724T053032_033592_03E4A8_F5D5": 379,
+    "S1A_IW_SLC__1SDV_20200824T052155_20200824T052225_034044_03F3B6_EA99": 187,
+    "S1A_IW_SLC__1SDV_20200910T053004_20200910T053034_034292_03FC65_1F7A": 301,
+    "S1B_IW_SLC__1SDV_20200511T062006_20200511T062033_021530_028E04_7727": 204,
+    "S1B_IW_SLC__1SDV_20200514T051033_20200514T051100_021573_028F48_FFD5": 355,
+    "S1B_IW_SLC__1SDV_20200719T055553_20200719T055620_022536_02AC5E_ABAE": 364
+  },
+  "train_chips_without_valid_center": 1894,
+  "train_cells_positive": 1343,
+  "train_cells_excluded": 7785676,
+  "train_cells_high_weight_nonship": 132820,
+  "val_source_true_high_medium_box_status": {
+    "uncensored": 121,
+    "censored": 5,
+    "absent": 1
+  },
+  "val_all_source_true_high_medium_center_outside_valid_support": 1,
+  "engineering_full_search_precision_fp_density": null,
+  "models": {
+    "rd_coco_r50": {
+      "training": {
+        "loss_first64": 3.4475854355841875,
+        "loss_last64": 2.416801368817687,
+        "draws_by_scene": {
+          "S1A_IW_SLC__1SDV_20200630T053000_20200630T053030_033242_03D9F7_9D63": 1505,
+          "S1A_IW_SLC__1SDV_20200407T052956_20200407T053026_032017_03B2E2_18FA": 1532,
+          "S1B_IW_SLC__1SDV_20200511T062006_20200511T062033_021530_028E04_7727": 939,
+          "S1A_IW_SLC__1SDV_20200910T053004_20200910T053034_034292_03FC65_1F7A": 1376,
+          "S1A_IW_SLC__1SDV_20200824T052155_20200824T052225_034044_03F3B6_EA99": 857,
+          "S1B_IW_SLC__1SDV_20200719T055553_20200719T055620_022536_02AC5E_ABAE": 1681,
+          "S1B_IW_SLC__1SDV_20200514T051033_20200514T051100_021573_028F48_FFD5": 1633,
+          "S1A_IW_SLC__1SDV_20200421T050338_20200421T050406_032221_03BA14_7DD2": 699,
+          "S1A_IW_SLC__1SDV_20200724T053002_20200724T053032_033592_03E4A8_F5D5": 1758,
+          "S1A_IW_SLC__1SDV_20200706T074222_20200706T074242_033331_03DC92_2526": 308
+        },
+        "draws_without_locatable_high_medium_center": 8715
+      },
+      "high_medium": {
+        "all": {
+          "unique_gt": 127,
+          "events_with_missing_box_occurrence": 2,
+          "curve": {
+            "first_at_80_recall": {
+              "threshold": 0.03248124197125435,
+              "outputs": 4239,
+              "hit": 102,
+              "known_nonship": 152,
+              "ambiguous": 74,
+              "unadjudicated": 3848,
+              "duplicate": 63,
+              "unique_hits": 102,
+              "unique_recall": 0.8031496062992126,
+              "unique_hit_fraction_all_outputs": 0.024062278839348902,
+              "unique_known_nonship": 106,
+              "unique_known_nonship_shore": {
+                "outside_2km_censored_above_10km": 48,
+                "outside_2km": 52,
+                "within_2km": 6
+              },
+              "unique_hit_shore": {
+                "outside_2km": 20,
+                "outside_2km_censored_above_10km": 48,
+                "within_2km": 33,
+                "missing": 1
+              }
+            },
+            "best_recall_at_90_hit_fraction": {
+              "threshold": 0.40273144841194153,
+              "outputs": 3,
+              "hit": 3,
+              "unique_hits": 3,
+              "unique_recall": 0.023622047244094488,
+              "unique_hit_fraction_all_outputs": 1.0,
+              "unique_known_nonship": 0,
+              "unique_known_nonship_shore": {},
+              "unique_hit_shore": {
+                "outside_2km_censored_above_10km": 3
+              }
+            },
+            "at_max32": {
+              "threshold": 0.016523627564311028,
+              "outputs": 9952,
+              "hit": 108,
+              "known_nonship": 190,
+              "ambiguous": 91,
+              "unadjudicated": 9473,
+              "duplicate": 90,
+              "unique_hits": 108,
+              "unique_recall": 0.8503937007874016,
+              "unique_hit_fraction_all_outputs": 0.010852090032154342,
+              "unique_known_nonship": 118,
+              "unique_known_nonship_shore": {
+                "outside_2km_censored_above_10km": 55,
+                "outside_2km": 57,
+                "within_2km": 6
+              },
+              "unique_hit_shore": {
+                "outside_2km": 22,
+                "outside_2km_censored_above_10km": 52,
+                "within_2km": 33,
+                "missing": 1
+              }
+            }
+          }
+        },
+        "S1A_IW_SLC__1SDV_20200503T051344_20200503T051413_032396_03C03F_CD9E": {
+          "unique_gt": 49,
+          "events_with_missing_box_occurrence": 0,
+          "curve": {
+            "first_at_80_recall": null,
+            "best_recall_at_90_hit_fraction": null,
+            "at_max32": {
+              "threshold": 0.016681334003806114,
+              "outputs": 3488,
+              "ambiguous": 16,
+              "known_nonship": 38,
+              "hit": 36,
+              "unadjudicated": 3375,
+              "duplicate": 23,
+              "unique_hits": 36,
+              "unique_recall": 0.7346938775510204,
+              "unique_hit_fraction_all_outputs": 0.010321100917431193,
+              "unique_known_nonship": 23,
+              "unique_known_nonship_shore": {
+                "outside_2km": 4,
+                "outside_2km_censored_above_10km": 18,
+                "within_2km": 1
+              },
+              "unique_hit_shore": {
+                "within_2km": 13,
+                "outside_2km_censored_above_10km": 11,
+                "outside_2km": 12
+              }
+            }
+          }
+        },
+        "S1A_IW_SLC__1SDV_20201121T175319_20201121T175346_035350_04214D_710B": {
+          "unique_gt": 78,
+          "events_with_missing_box_occurrence": 2,
+          "curve": {
+            "first_at_80_recall": {
+              "threshold": 0.054009534418582916,
+              "outputs": 930,
+              "hit": 63,
+              "known_nonship": 69,
+              "ambiguous": 38,
+              "unadjudicated": 752,
+              "duplicate": 8,
+              "unique_hits": 63,
+              "unique_recall": 0.8076923076923077,
+              "unique_hit_fraction_all_outputs": 0.06774193548387097,
+              "unique_known_nonship": 62,
+              "unique_known_nonship_shore": {
+                "within_2km": 4,
+                "outside_2km_censored_above_10km": 26,
+                "outside_2km": 32
+              },
+              "unique_hit_shore": {
+                "outside_2km": 9,
+                "within_2km": 16,
+                "outside_2km_censored_above_10km": 37,
+                "missing": 1
+              }
+            },
+            "best_recall_at_90_hit_fraction": {
+              "threshold": 0.40273144841194153,
+              "outputs": 3,
+              "hit": 3,
+              "unique_hits": 3,
+              "unique_recall": 0.038461538461538464,
+              "unique_hit_fraction_all_outputs": 1.0,
+              "unique_known_nonship": 0,
+              "unique_known_nonship_shore": {},
+              "unique_hit_shore": {
+                "outside_2km_censored_above_10km": 3
+              }
+            },
+            "at_max32": {
+              "threshold": 0.016523627564311028,
+              "outputs": 6464,
+              "hit": 72,
+              "known_nonship": 152,
+              "ambiguous": 75,
+              "unadjudicated": 6098,
+              "duplicate": 67,
+              "unique_hits": 72,
+              "unique_recall": 0.9230769230769231,
+              "unique_hit_fraction_all_outputs": 0.011138613861386138,
+              "unique_known_nonship": 95,
+              "unique_known_nonship_shore": {
+                "outside_2km_censored_above_10km": 37,
+                "outside_2km": 53,
+                "within_2km": 5
+              },
+              "unique_hit_shore": {
+                "outside_2km": 10,
+                "within_2km": 20,
+                "outside_2km_censored_above_10km": 41,
+                "missing": 1
+              }
+            }
+          }
+        }
+      },
+      "high": {
+        "all": {
+          "unique_gt": 42,
+          "events_with_missing_box_occurrence": 0,
+          "curve": {
+            "first_at_80_recall": {
+              "threshold": 0.1306452751159668,
+              "outputs": 201,
+              "hit": 34,
+              "ambiguous": 45,
+              "known_nonship": 47,
+              "unadjudicated": 75,
+              "unique_hits": 34,
+              "unique_recall": 0.8095238095238095,
+              "unique_hit_fraction_all_outputs": 0.1691542288557214,
+              "unique_known_nonship": 47,
+              "unique_known_nonship_shore": {
+                "within_2km": 2,
+                "outside_2km_censored_above_10km": 27,
+                "outside_2km": 18
+              },
+              "unique_hit_shore": {
+                "outside_2km": 7,
+                "outside_2km_censored_above_10km": 27
+              }
+            },
+            "best_recall_at_90_hit_fraction": {
+              "threshold": 0.4209772050380707,
+              "outputs": 2,
+              "hit": 2,
+              "unique_hits": 2,
+              "unique_recall": 0.047619047619047616,
+              "unique_hit_fraction_all_outputs": 1.0,
+              "unique_known_nonship": 0,
+              "unique_known_nonship_shore": {},
+              "unique_hit_shore": {
+                "outside_2km_censored_above_10km": 2
+              }
+            },
+            "at_max32": {
+              "threshold": 0.016523627564311028,
+              "outputs": 9952,
+              "hit": 40,
+              "ambiguous": 205,
+              "known_nonship": 190,
+              "unadjudicated": 9473,
+              "duplicate": 44,
+              "unique_hits": 40,
+              "unique_recall": 0.9523809523809523,
+              "unique_hit_fraction_all_outputs": 0.0040192926045016075,
+              "unique_known_nonship": 118,
+              "unique_known_nonship_shore": {
+                "outside_2km_censored_above_10km": 55,
+                "outside_2km": 57,
+                "within_2km": 6
+              },
+              "unique_hit_shore": {
+                "outside_2km": 10,
+                "outside_2km_censored_above_10km": 30
+              }
+            }
+          }
+        },
+        "S1A_IW_SLC__1SDV_20200503T051344_20200503T051413_032396_03C03F_CD9E": {
+          "unique_gt": 1,
+          "events_with_missing_box_occurrence": 0,
+          "curve": {
+            "first_at_80_recall": {
+              "threshold": 0.2781326174736023,
+              "outputs": 7,
+              "ambiguous": 2,
+              "known_nonship": 4,
+              "hit": 1,
+              "unique_hits": 1,
+              "unique_recall": 1.0,
+              "unique_hit_fraction_all_outputs": 0.14285714285714285,
+              "unique_known_nonship": 4,
+              "unique_known_nonship_shore": {
+                "outside_2km_censored_above_10km": 3,
+                "outside_2km": 1
+              },
+              "unique_hit_shore": {
+                "outside_2km": 1
+              }
+            },
+            "best_recall_at_90_hit_fraction": null,
+            "at_max32": {
+              "threshold": 0.016681334003806114,
+              "outputs": 3488,
+              "ambiguous": 73,
+              "known_nonship": 38,
+              "hit": 1,
+              "unadjudicated": 3375,
+              "duplicate": 1,
+              "unique_hits": 1,
+              "unique_recall": 1.0,
+              "unique_hit_fraction_all_outputs": 0.00028669724770642203,
+              "unique_known_nonship": 23,
+              "unique_known_nonship_shore": {
+                "outside_2km": 4,
+                "outside_2km_censored_above_10km": 18,
+                "within_2km": 1
+              },
+              "unique_hit_shore": {
+                "outside_2km": 1
+              }
+            }
+          }
+        },
+        "S1A_IW_SLC__1SDV_20201121T175319_20201121T175346_035350_04214D_710B": {
+          "unique_gt": 41,
+          "events_with_missing_box_occurrence": 0,
+          "curve": {
+            "first_at_80_recall": {
+              "threshold": 0.1306452751159668,
+              "outputs": 143,
+              "hit": 33,
+              "ambiguous": 34,
+              "known_nonship": 28,
+              "unadjudicated": 48,
+              "unique_hits": 33,
+              "unique_recall": 0.8048780487804879,
+              "unique_hit_fraction_all_outputs": 0.23076923076923078,
+              "unique_known_nonship": 28,
+              "unique_known_nonship_shore": {
+                "within_2km": 1,
+                "outside_2km_censored_above_10km": 12,
+                "outside_2km": 15
+              },
+              "unique_hit_shore": {
+                "outside_2km": 6,
+                "outside_2km_censored_above_10km": 27
+              }
+            },
+            "best_recall_at_90_hit_fraction": {
+              "threshold": 0.4209772050380707,
+              "outputs": 2,
+              "hit": 2,
+              "unique_hits": 2,
+              "unique_recall": 0.04878048780487805,
+              "unique_hit_fraction_all_outputs": 1.0,
+              "unique_known_nonship": 0,
+              "unique_known_nonship_shore": {},
+              "unique_hit_shore": {
+                "outside_2km_censored_above_10km": 2
+              }
+            },
+            "at_max32": {
+              "threshold": 0.016523627564311028,
+              "outputs": 6464,
+              "hit": 39,
+              "ambiguous": 132,
+              "known_nonship": 152,
+              "unadjudicated": 6098,
+              "duplicate": 43,
+              "unique_hits": 39,
+              "unique_recall": 0.9512195121951219,
+              "unique_hit_fraction_all_outputs": 0.006033415841584159,
+              "unique_known_nonship": 95,
+              "unique_known_nonship_shore": {
+                "outside_2km_censored_above_10km": 37,
+                "outside_2km": 53,
+                "within_2km": 5
+              },
+              "unique_hit_shore": {
+                "outside_2km": 9,
+                "outside_2km_censored_above_10km": 30
+              }
+            }
+          }
+        }
+      }
+    },
+    "rd_ssdd_r50": {
+      "training": {
+        "loss_first64": 3.460496585816145,
+        "loss_last64": 2.5047915130853653,
+        "draws_by_scene": {
+          "S1A_IW_SLC__1SDV_20200630T053000_20200630T053030_033242_03D9F7_9D63": 1505,
+          "S1A_IW_SLC__1SDV_20200407T052956_20200407T053026_032017_03B2E2_18FA": 1532,
+          "S1B_IW_SLC__1SDV_20200511T062006_20200511T062033_021530_028E04_7727": 939,
+          "S1A_IW_SLC__1SDV_20200910T053004_20200910T053034_034292_03FC65_1F7A": 1376,
+          "S1A_IW_SLC__1SDV_20200824T052155_20200824T052225_034044_03F3B6_EA99": 857,
+          "S1B_IW_SLC__1SDV_20200719T055553_20200719T055620_022536_02AC5E_ABAE": 1681,
+          "S1B_IW_SLC__1SDV_20200514T051033_20200514T051100_021573_028F48_FFD5": 1633,
+          "S1A_IW_SLC__1SDV_20200421T050338_20200421T050406_032221_03BA14_7DD2": 699,
+          "S1A_IW_SLC__1SDV_20200724T053002_20200724T053032_033592_03E4A8_F5D5": 1758,
+          "S1A_IW_SLC__1SDV_20200706T074222_20200706T074242_033331_03DC92_2526": 308
+        },
+        "draws_without_locatable_high_medium_center": 8715
+      },
+      "high_medium": {
+        "all": {
+          "unique_gt": 127,
+          "events_with_missing_box_occurrence": 2,
+          "curve": {
+            "first_at_80_recall": null,
+            "best_recall_at_90_hit_fraction": {
+              "threshold": 0.39017680287361145,
+              "outputs": 3,
+              "hit": 3,
+              "unique_hits": 3,
+              "unique_recall": 0.023622047244094488,
+              "unique_hit_fraction_all_outputs": 1.0,
+              "unique_known_nonship": 0,
+              "unique_known_nonship_shore": {},
+              "unique_hit_shore": {
+                "outside_2km_censored_above_10km": 3
+              }
+            },
+            "at_max32": {
+              "threshold": 0.01673843152821064,
+              "outputs": 9952,
+              "hit": 101,
+              "ambiguous": 104,
+              "known_nonship": 183,
+              "unadjudicated": 9478,
+              "duplicate": 86,
+              "unique_hits": 101,
+              "unique_recall": 0.7952755905511811,
+              "unique_hit_fraction_all_outputs": 0.010148713826366559,
+              "unique_known_nonship": 115,
+              "unique_known_nonship_shore": {
+                "outside_2km_censored_above_10km": 53,
+                "outside_2km": 57,
+                "within_2km": 5
+              },
+              "unique_hit_shore": {
+                "outside_2km_censored_above_10km": 52,
+                "missing": 1,
+                "outside_2km": 20,
+                "within_2km": 28
+              }
+            }
+          }
+        },
+        "S1A_IW_SLC__1SDV_20200503T051344_20200503T051413_032396_03C03F_CD9E": {
+          "unique_gt": 49,
+          "events_with_missing_box_occurrence": 0,
+          "curve": {
+            "first_at_80_recall": null,
+            "best_recall_at_90_hit_fraction": null,
+            "at_max32": {
+              "threshold": 0.018024520948529243,
+              "outputs": 3488,
+              "ambiguous": 25,
+              "known_nonship": 30,
+              "hit": 33,
+              "unadjudicated": 3378,
+              "duplicate": 22,
+              "unique_hits": 33,
+              "unique_recall": 0.673469387755102,
+              "unique_hit_fraction_all_outputs": 0.009461009174311927,
+              "unique_known_nonship": 21,
+              "unique_known_nonship_shore": {
+                "outside_2km_censored_above_10km": 17,
+                "outside_2km": 3,
+                "within_2km": 1
+              },
+              "unique_hit_shore": {
+                "within_2km": 10,
+                "outside_2km_censored_above_10km": 11,
+                "outside_2km": 12
+              }
+            }
+          }
+        },
+        "S1A_IW_SLC__1SDV_20201121T175319_20201121T175346_035350_04214D_710B": {
+          "unique_gt": 78,
+          "events_with_missing_box_occurrence": 2,
+          "curve": {
+            "first_at_80_recall": {
+              "threshold": 0.03656347468495369,
+              "outputs": 2271,
+              "hit": 63,
+              "known_nonship": 100,
+              "unadjudicated": 2030,
+              "ambiguous": 57,
+              "duplicate": 21,
+              "unique_hits": 63,
+              "unique_recall": 0.8076923076923077,
+              "unique_hit_fraction_all_outputs": 0.02774108322324967,
+              "unique_known_nonship": 80,
+              "unique_known_nonship_shore": {
+                "outside_2km_censored_above_10km": 30,
+                "outside_2km": 46,
+                "within_2km": 4
+              },
+              "unique_hit_shore": {
+                "outside_2km": 8,
+                "within_2km": 16,
+                "outside_2km_censored_above_10km": 38,
+                "missing": 1
+              }
+            },
+            "best_recall_at_90_hit_fraction": {
+              "threshold": 0.3276614248752594,
+              "outputs": 6,
+              "hit": 6,
+              "unique_hits": 6,
+              "unique_recall": 0.07692307692307693,
+              "unique_hit_fraction_all_outputs": 1.0,
+              "unique_known_nonship": 0,
+              "unique_known_nonship_shore": {},
+              "unique_hit_shore": {
+                "outside_2km_censored_above_10km": 5,
+                "within_2km": 1
+              }
+            },
+            "at_max32": {
+              "threshold": 0.01673843152821064,
+              "outputs": 6464,
+              "hit": 68,
+              "known_nonship": 153,
+              "unadjudicated": 6100,
+              "ambiguous": 79,
+              "duplicate": 64,
+              "unique_hits": 68,
+              "unique_recall": 0.8717948717948718,
+              "unique_hit_fraction_all_outputs": 0.01051980198019802,
+              "unique_known_nonship": 94,
+              "unique_known_nonship_shore": {
+                "outside_2km_censored_above_10km": 36,
+                "outside_2km": 54,
+                "within_2km": 4
+              },
+              "unique_hit_shore": {
+                "outside_2km": 8,
+                "within_2km": 18,
+                "outside_2km_censored_above_10km": 41,
+                "missing": 1
+              }
+            }
+          }
+        }
+      },
+      "high": {
+        "all": {
+          "unique_gt": 42,
+          "events_with_missing_box_occurrence": 0,
+          "curve": {
+            "first_at_80_recall": {
+              "threshold": 0.07389159500598907,
+              "outputs": 650,
+              "ambiguous": 88,
+              "hit": 34,
+              "known_nonship": 74,
+              "unadjudicated": 454,
+              "unique_hits": 34,
+              "unique_recall": 0.8095238095238095,
+              "unique_hit_fraction_all_outputs": 0.052307692307692305,
+              "unique_known_nonship": 72,
+              "unique_known_nonship_shore": {
+                "outside_2km_censored_above_10km": 38,
+                "within_2km": 3,
+                "outside_2km": 31
+              },
+              "unique_hit_shore": {
+                "outside_2km": 6,
+                "outside_2km_censored_above_10km": 28
+              }
+            },
+            "best_recall_at_90_hit_fraction": null,
+            "at_max32": {
+              "threshold": 0.01673843152821064,
+              "outputs": 9952,
+              "ambiguous": 217,
+              "hit": 37,
+              "known_nonship": 183,
+              "unadjudicated": 9478,
+              "duplicate": 37,
+              "unique_hits": 37,
+              "unique_recall": 0.8809523809523809,
+              "unique_hit_fraction_all_outputs": 0.0037178456591639873,
+              "unique_known_nonship": 115,
+              "unique_known_nonship_shore": {
+                "outside_2km_censored_above_10km": 53,
+                "outside_2km": 57,
+                "within_2km": 5
+              },
+              "unique_hit_shore": {
+                "outside_2km": 8,
+                "outside_2km_censored_above_10km": 29
+              }
+            }
+          }
+        },
+        "S1A_IW_SLC__1SDV_20200503T051344_20200503T051413_032396_03C03F_CD9E": {
+          "unique_gt": 1,
+          "events_with_missing_box_occurrence": 0,
+          "curve": {
+            "first_at_80_recall": {
+              "threshold": 0.3044278919696808,
+              "outputs": 3,
+              "ambiguous": 1,
+              "known_nonship": 1,
+              "hit": 1,
+              "unique_hits": 1,
+              "unique_recall": 1.0,
+              "unique_hit_fraction_all_outputs": 0.3333333333333333,
+              "unique_known_nonship": 1,
+              "unique_known_nonship_shore": {
+                "outside_2km_censored_above_10km": 1
+              },
+              "unique_hit_shore": {
+                "outside_2km": 1
+              }
+            },
+            "best_recall_at_90_hit_fraction": null,
+            "at_max32": {
+              "threshold": 0.018024520948529243,
+              "outputs": 3488,
+              "ambiguous": 78,
+              "known_nonship": 30,
+              "hit": 1,
+              "unadjudicated": 3378,
+              "duplicate": 1,
+              "unique_hits": 1,
+              "unique_recall": 1.0,
+              "unique_hit_fraction_all_outputs": 0.00028669724770642203,
+              "unique_known_nonship": 21,
+              "unique_known_nonship_shore": {
+                "outside_2km_censored_above_10km": 17,
+                "outside_2km": 3,
+                "within_2km": 1
+              },
+              "unique_hit_shore": {
+                "outside_2km": 1
+              }
+            }
+          }
+        },
+        "S1A_IW_SLC__1SDV_20201121T175319_20201121T175346_035350_04214D_710B": {
+          "unique_gt": 41,
+          "events_with_missing_box_occurrence": 0,
+          "curve": {
+            "first_at_80_recall": {
+              "threshold": 0.07389159500598907,
+              "outputs": 454,
+              "ambiguous": 59,
+              "hit": 33,
+              "known_nonship": 55,
+              "unadjudicated": 307,
+              "unique_hits": 33,
+              "unique_recall": 0.8048780487804879,
+              "unique_hit_fraction_all_outputs": 0.07268722466960352,
+              "unique_known_nonship": 54,
+              "unique_known_nonship_shore": {
+                "outside_2km_censored_above_10km": 24,
+                "within_2km": 2,
+                "outside_2km": 28
+              },
+              "unique_hit_shore": {
+                "outside_2km": 5,
+                "outside_2km_censored_above_10km": 28
+              }
+            },
+            "best_recall_at_90_hit_fraction": null,
+            "at_max32": {
+              "threshold": 0.01673843152821064,
+              "outputs": 6464,
+              "ambiguous": 139,
+              "hit": 36,
+              "known_nonship": 153,
+              "unadjudicated": 6100,
+              "duplicate": 36,
+              "unique_hits": 36,
+              "unique_recall": 0.8780487804878049,
+              "unique_hit_fraction_all_outputs": 0.005569306930693069,
+              "unique_known_nonship": 94,
+              "unique_known_nonship_shore": {
+                "outside_2km_censored_above_10km": 36,
+                "outside_2km": 54,
+                "within_2km": 4
+              },
+              "unique_hit_shore": {
+                "outside_2km": 7,
+                "outside_2km_censored_above_10km": 29
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

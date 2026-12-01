@@ -36,3 +36,7 @@
 ## 复现顺序
 
 需要同版本公开归档、先前的 SSDD 教师与 COCO 原权重、独立训练/验证事件参考表。具体输入的数据入场和大区间缓存方法见本实验上级目录。先运行 `test_weak_rank.py` 与 `test_full_scan.py`。使用 `weak_rank.py` 的 `--cohort result_val.json` 指定首轮发布 ID，`--checkpoint-dir` 指定新的本地输出目录。然后运行 `hard_negative.py`。使用 `unpack_validation.py` 从已完成本地缓存核验并提取全部 311 对验证输入。最后运行 `full_scan.py`，提供原始参考关联表及 `--include-hard`。训练和验证的输入 ID、种子、功率标度、训练状态均在上述 JSON 中。输入、权重和逐裁片提议留本机。 [排序代码](weak_rank.py) · [训练修正](hard_negative.py) · [盲扫代码](full_scan.py)
+# 坐标范围补记
+
+本页六种候选扫描与弱排序的坐标均沿用公开 XML 的名义 RC 起点。随后在 311 张验证裁片中查明，141 张的实际数组起点因脉冲边界裁切而改变。表中的匹配分数是名义弱框诊断。`full_scan_corrected_val.json` 的修正项目是上游对象真伪和置信度核对。新的全图检测比较已采用实际裁片原点、聚焦标注中心和 SAFE 有效采样区。
+
