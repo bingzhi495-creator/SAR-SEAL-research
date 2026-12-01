@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+四日期实验可分三步复算。先用同裁片距压输入核对两个接收通道，再生成早日和后日相同的支持格，记录实际海面面积。随后用七月训练区和校准区建立阈值，最后在八、九月输出整片海面的告警并与完整参考表关联。两模型表现的差异可用相同事件的交集以及每种多报的计数核对。逐海域输出和权重保存在许可范围内的普通本机缓存，公开包提供代码、分组汇总、固定阈值与工作点复核。[复数通道实测](complex_pol_support/RESULT_ZH.md) · [整域双极化](dense_polar_channels/RESULT_ZH.md) · [源标签对照](dual_source_control/RESULT_ZH.md) · [逐船交叉复核](paired_polar_hits/RESULT_ZH.md) · [长度缺失的独立复算](length_recall_audit/RESULT_ZH.md)
+
 可复算第二个训练日期的空间准入及后续试验：训练迭代数、初始化和每批实际可用的船中心数有独立记录；后日完整区域和距两个早日海域超过 2.1 km 的实际子域分别计分。另保留 3 月 21 日两份处理清单与真实原始回波访问状态的普通核验入口。[双日期控制实验](multidate_dense_control/RESULT_ZH.md) · [原始父源核验](march_raw_intake/README.md)
 
 8 月和 9 月两次后续过境的通用重放程序会从注册的 488 张裁片成图、复用七月锁定的参数，再对全部可搜索水面积分。另有同一设置的已知非船惩罚／等形随机海面惩罚对照，及按不同参考位置重计的七月高召回错误下界。[后续日期复算](dense_later_replay/RESULT_ZH.md) · [同预算训练](dense_hard_background/RESULT_ZH.md) · [误报下界](dense_error_floor/RESULT_ZH.md)

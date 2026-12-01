@@ -26,13 +26,17 @@
 
 [通俗图解与数据入口](research_round_20260925_global/sar_rd_goal_20261201/PLAIN_GUIDE_ZH.md) · [文献与实测对照](research_round_20260925_global/sar_rd_goal_20261201/RESEARCH_AND_EVIDENCE_ZH.md) · [工程指标](research_round_20260925_global/sar_rd_goal_20261201/ENGINEERING_ZH.md) · [状态与结果索引](research_round_20260925_global/sar_rd_goal_20261201/STATUS_ZH.md) · [复现入口](research_round_20260925_global/sar_rd_goal_20261201/REPRODUCIBILITY_ZH.md)。
 
+[本轮简报与数据入口](research_round_20260925_global/sar_rd_goal_20261201/PAIRED_RD_BRIEF_ZH.md) · [大规模 SAR 预训练的受控对照](research_round_20260925_global/sar_rd_goal_20261201/dense_ssl_probe/RESULT_ZH.md) · [独立地理子域整片搜索](research_round_20260925_global/sar_rd_goal_20261201/paired_rd_external_water/RESULT_ZH.md)。
+
+实测两次后续过境共 165 艘、3,207.90 km²。同位置双极化小模型在七月冻结的高召回阈值下找到 136 艘，多报 631 次，其中 210 次关联明确非船。大规模 SAR 预训练早层在事后找到同样 132 艘的比较中，相对固定随机早层把多报从 752 降至 476 次，覆盖全部阈值的平均精度则从 0.384 降至 0.301。与训练地理隔离的 410.92 km² 子域中，冻结高召回阈值的双极化小模型检出 27/32、多报 59 次。三个正式确认过境仍未评分，工程目标尚未达到。
+
+<details><summary>历次实测、数据与专题核验</summary>
+
 固定七月高召回阈值，八、九月实测 3,207.90 km²、165 艘。单通道找到 139 艘、基准多报 1,224 次；同位置双通道找到 136 艘、多报 631 次，面积预算为 3 次。逐日等召回对照方向相反，工程目标尚未达到。[两种工作点的图解](research_round_20260925_global/sar_rd_goal_20261201/paired_rd_figure/README_ZH.md) · [双通道训练](research_round_20260925_global/sar_rd_goal_20261201/dense_polar_channels/RESULT_ZH.md) · [船长与缺失参考](research_round_20260925_global/sar_rd_goal_20261201/length_recall_audit/RESULT_ZH.md)。
 
 同位置双极化采用相同模型和训练窗，正确聚焦船中心、随机初值在两个后日合计找到 132 艘时多报 370、380 次；单个日期未重现这 10 次差异。[正确、错置与随机源起点](research_round_20260925_global/sar_rd_goal_20261201/dual_source_control/RESULT_ZH.md)。
 
 加入第二次早日 RD 过境、匹配每批船中心数量后，后两日实际海域累计 3,207.90 km²。随机初值模型按事后共同阈值检出 132/165 时多报 361 次；使用早日冻结高召回阈值时为 140/165，多报 1,151 次。联合目标仍未达到，正式确认集未评分。[双日期训练与独立地理子域](research_round_20260925_global/sar_rd_goal_20261201/multidate_dense_control/RESULT_ZH.md) · [三月原始父数据的入场状态](research_round_20260925_global/sar_rd_goal_20261201/march_raw_intake/README.md)。
-
-<details><summary>历次实测、数据与专题核验</summary>
 
 工程目标要求在同一个工作点查准率≥90%、召回率≥80%、每 1,000 km² 实搜海面至多一次虚假报警。开发三次过境 324 艘、6,706.78 km²，严格点用早期非船筛查后为 39 艘、4 个基准误报；宽松学生为 305 艘、5,704 个基准误报。三次原定最终确认采集仍未评分。[严格点](research_round_20260925_global/sar_rd_goal_20261201/historical_revisit/RESULT_ZH.md) · [宽松点](research_round_20260925_global/sar_rd_goal_20261201/unlabelled_cutoff/RESULT_ZH.md) · [完整公开配对数据的入场条件](research_round_20260925_global/sar_rd_goal_20261201/public_pair_extension/RESULT_ZH.md)。
 
