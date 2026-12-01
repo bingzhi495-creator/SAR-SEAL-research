@@ -1,0 +1,194 @@
+{
+  "date": "20200719",
+  "registered_charts": 364,
+  "area_km2": 1553.6301446310088,
+  "recurrence_threshold_dB": 8.0,
+  "reference": {
+    "nonship": {
+      "total": 152,
+      "supported": 143,
+      "historically_bright": 116,
+      "fraction_among_supported": 0.8111888111888111
+    },
+    "ship": {
+      "total": 146,
+      "supported": 134,
+      "historically_bright": 65,
+      "fraction_among_supported": 0.48507462686567165
+    },
+    "uncertain": {
+      "total": 33,
+      "supported": 31,
+      "historically_bright": 21,
+      "fraction_among_supported": 0.6774193548387096
+    }
+  },
+  "original_sea_calls": 8468,
+  "valid_history_calls": 7646,
+  "flagged_candidates": 4151,
+  "ground_lattice_1000m_cells": 1588,
+  "ground_lattice_supported": 1462,
+  "estimate_fraction_supported_within_sea": 0.9206549118387909,
+  "models": {
+    "box": {
+      "posthoc_first_80": null,
+      "posthoc_strict": {
+        "threshold": 0.9393425583839417,
+        "tp": 16,
+        "fp": 1,
+        "fn": 130,
+        "precision": 0.9411764705882353,
+        "recall": 0.1095890410958904,
+        "fp_per_1000_km2": 0.6436538345086646,
+        "breakdown": {
+          "tp": 16,
+          "unmatched": 1
+        }
+      },
+      "AP": 0.3441081795205065,
+      "all_candidates": {
+        "threshold": 0.00028819183353334665,
+        "tp": 116,
+        "fp": 8221,
+        "fn": 30,
+        "precision": 0.01391387789372676,
+        "recall": 0.7945205479452054,
+        "fp_per_1000_km2": 5291.478173495732,
+        "breakdown": {
+          "tp": 116,
+          "unmatched": 7655,
+          "ignored": 103,
+          "explicit_nonship": 65,
+          "duplicate": 501
+        }
+      },
+      "cross_chart_merged_before_association": 28,
+      "locked_working_points": {
+        "box_80": null,
+        "box_strict": {
+          "threshold": 0.9393425583839417,
+          "tp": 16,
+          "fp": 1,
+          "fn": 130,
+          "precision": 0.9411764705882353,
+          "recall": 0.1095890410958904,
+          "fp_per_1000_km2": 0.6436538345086646,
+          "breakdown": {
+            "tp": 16,
+            "unmatched": 1
+          }
+        },
+        "historical_suppression_80": null,
+        "historical_suppression_strict": {
+          "threshold": 0.8952389359474182,
+          "tp": 28,
+          "fp": 7,
+          "fn": 118,
+          "precision": 0.8,
+          "recall": 0.1917808219178082,
+          "fp_per_1000_km2": 4.505576841560653,
+          "breakdown": {
+            "tp": 28,
+            "unmatched": 7,
+            "ignored": 1
+          }
+        }
+      }
+    },
+    "historical_suppression": {
+      "posthoc_first_80": null,
+      "posthoc_strict": {
+        "threshold": 0.8952389359474182,
+        "tp": 27,
+        "fp": 1,
+        "fn": 119,
+        "precision": 0.9642857142857143,
+        "recall": 0.18493150684931506,
+        "fp_per_1000_km2": 0.6436538345086646,
+        "breakdown": {
+          "tp": 27,
+          "unmatched": 1
+        }
+      },
+      "AP": 0.3022298519617521,
+      "all_candidates": {
+        "threshold": 0.00028819183353334665,
+        "tp": 66,
+        "fp": 4203,
+        "fn": 80,
+        "precision": 0.015460295151089248,
+        "recall": 0.4520547945205479,
+        "fp_per_1000_km2": 2705.2770664399172,
+        "breakdown": {
+          "tp": 66,
+          "unmatched": 3890,
+          "ignored": 48,
+          "duplicate": 305,
+          "explicit_nonship": 8
+        }
+      },
+      "cross_chart_merged_before_association": 0,
+      "locked_working_points": {
+        "box_80": null,
+        "box_strict": {
+          "threshold": 0.9393425583839417,
+          "tp": 15,
+          "fp": 0,
+          "fn": 131,
+          "precision": 1.0,
+          "recall": 0.10273972602739725,
+          "fp_per_1000_km2": 0.0,
+          "breakdown": {
+            "tp": 15
+          }
+        },
+        "historical_suppression_80": null,
+        "historical_suppression_strict": {
+          "threshold": 0.8952389359474182,
+          "tp": 27,
+          "fp": 1,
+          "fn": 119,
+          "precision": 0.9642857142857143,
+          "recall": 0.18493150684931506,
+          "fp_per_1000_km2": 0.6436538345086646,
+          "breakdown": {
+            "tp": 27,
+            "unmatched": 1
+          }
+        }
+      }
+    }
+  },
+  "reference_nonship_vs_ship_rank_AUC": 0.6716417910447762,
+  "recurrence_dB_quantiles": {
+    "nonship": {
+      "p10": 6.975492095947265,
+      "median": 9.641483306884766,
+      "p90": 19.168799209594724
+    },
+    "ship": {
+      "p10": 2.642905426025391,
+      "median": 7.755208969116211,
+      "p90": 17.56712188720703
+    },
+    "uncertain": {
+      "p10": 4.683906555175781,
+      "median": 9.973159790039062,
+      "p90": 14.357254028320312
+    }
+  },
+  "same_threshold_matched_ship_id_aggregate": {
+    "box_strict": {
+      "originally_found": 16,
+      "still_found": 15,
+      "lost_matching_after_filter": 1,
+      "new_matching_after_filter": 0
+    },
+    "historical_suppression_strict": {
+      "originally_found": 28,
+      "still_found": 27,
+      "lost_matching_after_filter": 1,
+      "new_matching_after_filter": 0
+    }
+  }
+}
