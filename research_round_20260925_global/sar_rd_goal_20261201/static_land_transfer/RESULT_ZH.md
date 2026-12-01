@@ -4,6 +4,8 @@
 
 ## 来源及处理
 
+上游选取前一完整 IW3 时已知其名义足迹有 1 个同期 AIS 候选。本次第二组只按接收顺序选取，选组时未查看其船位或候选数。
+
 直接读取发布方 `echo` 原始复回波，共 1,410 条连续脉冲、每行 19,688 个快时采样。按同样的完整副本互相关得到 17,184 个有效距列，距压和直接复数内积的最大差占峰值 (2.75\times10^{-8})。目标突发跨越两幅 GRD 的地理边界，每一片单独读取真实 VH 幅度、地理格网、子波束合并边界与高程；评分时保留片界。复原使用公开精密轨道及实测脉冲时序，通过双程传播相位聚焦静止地物，各 96 脉冲子孔径的强度再平均。每格的四个子点都必须落在记录的观测范围与陆地上。研究区域和参数的选择均未使用 AIS。[原始基线](https://huggingface.co/buckets/ESA-philab/RFInject-v1-L0) · [GRD 归档](https://registry.opendata.aws/sentinel-1/) · [精密轨道归档](https://registry.opendata.aws/s1-orbits/) · [公开陆地面](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/)
 
 ## 实测对应
