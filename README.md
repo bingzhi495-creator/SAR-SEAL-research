@@ -26,6 +26,10 @@
 
 [通俗图解与数据入口](research_round_20260925_global/sar_rd_goal_20261201/PLAIN_GUIDE_ZH.md) · [文献与实测对照](research_round_20260925_global/sar_rd_goal_20261201/RESEARCH_AND_EVIDENCE_ZH.md) · [工程指标](research_round_20260925_global/sar_rd_goal_20261201/ENGINEERING_ZH.md) · [状态与结果索引](research_round_20260925_global/sar_rd_goal_20261201/STATUS_ZH.md) · [复现入口](research_round_20260925_global/sar_rd_goal_20261201/REPRODUCIBILITY_ZH.md)。
 
+**[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)**　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
+
+<details><summary>本阶段各项数据、模型和对照实验</summary>
+
 同一聚焦模型不改阈值，在新 133 张多对象原生 RD 图中只检出 57/88 张有船图；174 张经两套岸线确认的全海无登记窗中有 170 张报船。整图分类分数加入地面候选后，80% 召回处额外报警从 370 增到 996；无标签亮度分布对齐也没有减少未登记海面的图级报警。[裁片构成外推试验](research_round_20260925_global/sar_rd_goal_20261201/historical_site_replay/CHIP_MIX_ZH.md) · [两级整海面验证](research_round_20260925_global/sar_rd_goal_20261201/native_rd_chart_rerank/RESULT_ZH.md) · [两域分位映射](research_round_20260925_global/sar_rd_goal_20261201/native_rd_marginal_transfer/RESULT_ZH.md)。
 
 只用聚焦 SAR 训练的模型在 154 张已选的原生 RD 单对象裁片中，结合公开图幅历史检出 90/102 艘，错判 10/52 个非船；只看像素错判 41 个，只查图幅也能取得 89.5% 查准率。该结果是有地理辅助的裁片分类。四段慢时间 18 次训练、真实海区与岸距对照均已完成。[裁片对照、推理和逐日结果](research_round_20260925_global/sar_rd_goal_20261201/historical_site_replay/CROP_RESULT_ZH.md) · [四段原生 RD](research_round_20260925_global/sar_rd_goal_20261201/native_rd_time_views/RESULT_ZH.md) · [岸距](research_round_20260925_global/sar_rd_goal_20261201/coastal_working_point/RESULT_ZH.md) · [实际海域](research_round_20260925_global/sar_rd_goal_20261201/historical_chart_validity/RESULT_ZH.md)。
@@ -91,6 +95,8 @@
 7 月 24 日的七条路线各自达到八成召回时，至少 82 处作者 HIGH 非船被全部报出。改变早日非船训练惩罚的同预算重训未稳定解决该差距。[实体误报下界](research_round_20260925_global/sar_rd_goal_20261201/dense_error_floor/RESULT_ZH.md) · [匹配海面对照](research_round_20260925_global/sar_rd_goal_20261201/dense_hard_background/RESULT_ZH.md) · [参考来源核验](research_round_20260925_global/sar_rd_goal_20261201/reference_provenance_audit/README.md)。
 
 对八月和九月 488 张注册裁片回放七月模型，实搜 3,207.90 km²。三条主路线在同一阈值合计找到 132/165 个参考船观测时，最少多报 383 次，其中 208 次关联明确非船，累计预算为 3 次。[两个后续日期的结果及复算图](research_round_20260925_global/sar_rd_goal_20261201/dense_later_replay/RESULT_ZH.md)。
+
+</details>
 
 </details>
 <!-- END_SAR_RD_GOAL_20261201 -->

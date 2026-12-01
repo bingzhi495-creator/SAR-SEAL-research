@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+普通聚焦海面作为弱背景的三种子训练、同槽重复非船对照、补零程度与曝光次数的对照，以及整幅分数在地面候选的准入和回放可分别复算。三种子概率先平均再由七月聚焦图定裁片门槛；整海面门槛另由七月空间校准集确定。[弱背景训练](native_rd_empty_training/RESULT_ZH.md) · [信号有效范围对照](native_rd_empty_support/RESULT_ZH.md) · [地面候选验收](weak_background_chart_rerank/RESULT_ZH.md)
+
 裁片外推由两个互不重叠的新增输入层复验：133 张多对象和 174 张两岸线全海、同波束有其他参考的图内未登记窗。汇总程序从匿名结果读出每一类分母，每个方法分别回放；整图迁移及两级海域候选另外校准。四日期实际 1,231 张 VH 图与作者完整档案逐元素核对。[三类图幅汇总](historical_site_replay/CHIP_MIX_ZH.md) · [完整地面搜索](native_rd_chart_rerank/RESULT_ZH.md) · [亮度分布映射](native_rd_marginal_transfer/RESULT_ZH.md)
 
 带公开图幅的聚焦源模型可从一份复数距压或原生 RD 功率输入运行。154 个后日分数全部重新生成，另用去除当期参考字段的元数据和 6 份公开复数输入核对。四段原生 RD、岸距加减分、IHO 海域与设施目录各有分开的信号和范围复核。[裁片工作点与推理](historical_site_replay/CROP_RESULT_ZH.md) · [四段原生谱](native_rd_time_views/RESULT_ZH.md) · [岸距工作点](coastal_working_point/RESULT_ZH.md) · [设施时空资料](historical_chart_validity/RESULT_ZH.md)
