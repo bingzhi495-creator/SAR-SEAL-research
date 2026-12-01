@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+裁片外推由两个互不重叠的新增输入层复验：133 张多对象和 174 张两岸线全海、同波束有其他参考的图内未登记窗。汇总程序从匿名结果读出每一类分母，每个方法分别回放；整图迁移及两级海域候选另外校准。四日期实际 1,231 张 VH 图与作者完整档案逐元素核对。[三类图幅汇总](historical_site_replay/CHIP_MIX_ZH.md) · [完整地面搜索](native_rd_chart_rerank/RESULT_ZH.md) · [亮度分布映射](native_rd_marginal_transfer/RESULT_ZH.md)
+
 带公开图幅的聚焦源模型可从一份复数距压或原生 RD 功率输入运行。154 个后日分数全部重新生成，另用去除当期参考字段的元数据和 6 份公开复数输入核对。四段原生 RD、岸距加减分、IHO 海域与设施目录各有分开的信号和范围复核。[裁片工作点与推理](historical_site_replay/CROP_RESULT_ZH.md) · [四段原生谱](native_rd_time_views/RESULT_ZH.md) · [岸距工作点](coastal_working_point/RESULT_ZH.md) · [设施时空资料](historical_chart_validity/RESULT_ZH.md)
 
 五日历史名录和原高召回模型可在四个积分区域上独立重算。对两个后日，另以直接距离矩阵核对全部盲候选的历史标记、命中船的得失、200 m 规则的理论界限，以及与历史影像亮峰的交集。历史影像有独立像元复读。原生 RD 地点加权训练保留三种子、普通/真实权重/乱权重对照和只含汇总的阈值、报告。[历史名录与命令](historical_site_replay/REPRO_ZH.md) · [历史影像入口](historical_image_repeat/PROTOCOL_ZH.md) · [训练与复核](geo_balanced_native/RESULT_ZH.md)
