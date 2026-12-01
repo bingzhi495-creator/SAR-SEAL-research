@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+从作者原始 XML、上游参考、复数距压与 SLC 成对取整窗，独立逐日复核原生二维 RD 的 531 例准入分母、实测谱轴、能量与傅里叶移位性质。分别复算聚焦训练后直接读 RD、正确/错配蒸馏、原生标签监督、多普勒/斜距带汇总、无图子波束先验、同日期同子波束排序、所有阈值与 2.1 km 距离分组。[信号与单一身份分母](native_rd_crop_classification/RESULT_ZH.md) · [SAR 迁移](native_rd_focus_transfer/RESULT_ZH.md) · [频带与斜距带](native_rd_range_pool/RESULT_ZH.md) · [门槛上限](native_rd_operating_points/RESULT_ZH.md) · [原生移位对照](native_rd_shift_audit/RESULT_ZH.md)
+
 用相同查询重现像元秩、不同池化尺度、三个网络种子及同类命中变化；双路裁片逐格重现后再检查训练中心与评估海域的地理间隔。中央保留、外围取不同供体另按自然窗和整海面检验。小检测器的逐实例反向传播覆盖、等权损失以及公开源模型的训练名单和独立标签来源可各自复查。[无训练检索](raw_pair_retrieval/RESULT_ZH.md) · [来源位置与海格](paired_embedding_geography/RESULT_ZH.md) · [独立外围供体](foreground_pair_training/RESULT_ZH.md) · [全覆盖身份训练](covered_identity_detector/RESULT_ZH.md) · [新来源核验](semantic_source_intake/README_ZH.md)
 
 复现同一物体的跨视图检索时应保留同日同类换配、整窗与中央/外围遮挡、以及同一批候选的海面重排。阈值先在七月校准，逐事件核对后来两日的船命中集合和完整窗/缺窗的报警变化。另以公开对应观测量出三波段的亮核细长程度、径向功率份额及缺失覆盖。[配对表示与整片评分顺序](paired_semantic_space/RESULT_ZH.md) · [亮核配对和旋转、反射与增益复核](reference_appearance_pairs/RESULT_ZH.md)

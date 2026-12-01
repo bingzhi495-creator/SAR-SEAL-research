@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+已在 531 对单一明确参考的真实聚焦 SAR／原生二维 RD 裁片上开展实验。五日 298 个对象用于训练，七月两日 79 个对象校准，后续三日 154 个对象评价。只用聚焦图训练、门槛直接迁移，检出 60/102 艘船，多判 18/52 个明确非船。直接用 RD 标签训练的普通卷积模型为 57/102、多判 13。多普勒频带加权为 84/102、多判 30，保持至少九成查准时最多检出 46/102。数据构成影响合并排序，另报同日、同子波束内的 672 个可比对。实测 30 幅回波也核实整孔径矩形功率对循环脉冲移位不变；固定窗函数和带时刻的局部谱具有不同的移位性质。[原生 RD 分类](native_rd_crop_classification/RESULT_ZH.md) · [SAR 类别迁移](native_rd_focus_transfer/RESULT_ZH.md) · [沿两轴读取的对照](native_rd_range_pool/RESULT_ZH.md) · [全部门槛](native_rd_operating_points/RESULT_ZH.md) · [移位核验与标签分母](native_rd_shift_audit/RESULT_ZH.md)
+
 无需训练的逐像元对照在 8 月同类检索为 77.0%，9 月仅 9.2%；共享卷积表示为 61.3% 和 49.3%。同时避开七月训练海域和五个配对训练日的中心 2.1 km 后，仍有 403.44 km² 和 31 个船参考，真配对冻结点检出 26 个、额外报警 56 次，原模型为 26 个、59 次。不同外围训练或完整覆盖 317 个真实身份标签，都没有稳定消除明确非船。核验了现有外部冠军模型的采集重合，也实读另一个独立冰山混淆源。[像素基准](raw_pair_retrieval/RESULT_ZH.md) · [同时隔离各训练来源](paired_embedding_geography/RESULT_ZH.md) · [控制两视图外围](foreground_pair_training/RESULT_ZH.md) · [全部身份标签监督](covered_identity_detector/RESULT_ZH.md) · [外部模型与数据资格](semantic_source_intake/README_ZH.md)
 
 在五个早期日期的实测聚焦 SAR 与 RD 方窗上训练共享表示。真配对、聚焦标签和两种换配都在相同架构和更新预算下训练三个种子。真配对将后来两日的同类首选检索从随机约 1%–2% 提到 47%–63%，但多数对应信息在遮去中央后仍保留。冻结门槛下命中与原模型相同的 136/165 个船参考，额外报警从 631 降至 608 次；事后同检 132 个参考时为 377 对 370 次。两日预算为 3 次。逐个对齐物体的补充测量中，两路共同报警的 23 对真船与明确非船里，三个波段的亮核细长度均未呈稳定类别方向。这 23 对均在非隔离区域。[共同空间、门槛与缺窗变化](paired_semantic_space/RESULT_ZH.md) · [同尺度、同强度的亮核形状比较](reference_appearance_pairs/RESULT_ZH.md)
