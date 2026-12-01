@@ -1,5 +1,9 @@
 # 两条 SAR–RD 路线的复现入口
 
+对于外部九日聚焦源模型，先复现 203 个源留出对象的概率，再从四日同链 RD 的有效 VH 像元按统一米制方向读取 640 m 方窗。有窗者可重新排序，缺窗者沿用原分。分别保存要求双表示共覆盖及仅要求实际输入通道有效两套量测，再核对七月锁定值与八、九月全部候选的回放结果。图横跨已知物体的 AUROC 及整海面定召回比较，两边的分母直接读自计分表。[输入与源码](focused_identity_full_sea/RESULT_ZH.md) · [可编辑图与出图依据](identity_transfer_figure/README_ZH.md)
+
+改变训练特征的位置前，在七月训练内区独立提候选，用 200 m 内唯一关联找到中心与检测峰都可测量的 190 个事件。中心和峰两路使用同样本、权重与候选。在七月校准并冻结后，复核八、九月完整海面和地理隔离子域，独立复算全部 182,944 行分数与四组回归。另有稀疏读取三份公共归档的程序，从设施图块、浮冰人工实例与实测强度剖面验证可用标签和实际分母。[候选与对照](peak_aligned_identity/RESULT_ZH.md) · [公开资料校验](external_nonship_sources/RESULT_ZH.md)
+
 身份监督的作用用三份材料交叉复核。先重放实际抽到的训练窗，数出船和非船各有多少个不同实例，再训练真身份、分层乱标及仅中心三路等容量模型。在按原范围整片搜索之外，沿用上一代双极化模型的候选位置，逐点重算身份分数并在七月另行锁阈值，即可分辨收益来自提候选还是排候选。[曝光计数](identity_exposure_audit/RESULT_ZH.md) · [双头训练](dense_identity_heads/RESULT_ZH.md) · [逐候选与 CPU 比对](fixed_candidates_identity/RESULT_ZH.md)
 
 四日期实验可分三步复算。先用同裁片距压输入核对两个接收通道，再生成早日和后日相同的支持格，记录实际海面面积。随后用七月训练区和校准区建立阈值，最后在八、九月输出整片海面的告警并与完整参考表关联。两模型表现的差异可用相同事件的交集以及每种多报的计数核对。逐海域输出和权重保存在许可范围内的普通本机缓存，公开包提供代码、分组汇总、固定阈值与工作点复核。[复数通道实测](complex_pol_support/RESULT_ZH.md) · [整域双极化](dense_polar_channels/RESULT_ZH.md) · [源标签对照](dual_source_control/RESULT_ZH.md) · [逐船交叉复核](paired_polar_hits/RESULT_ZH.md) · [长度缺失的独立复算](length_recall_audit/RESULT_ZH.md)

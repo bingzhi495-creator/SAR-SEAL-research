@@ -28,13 +28,15 @@
 
 [本轮简报与数据入口](research_round_20260925_global/sar_rd_goal_20261201/PAIRED_RD_BRIEF_ZH.md) · [大规模 SAR 预训练的受控对照](research_round_20260925_global/sar_rd_goal_20261201/dense_ssl_probe/RESULT_ZH.md) · [独立地理子域整片搜索](research_round_20260925_global/sar_rd_goal_20261201/paired_rd_external_water/RESULT_ZH.md) · [成像前复相干与身份的配对观察](research_round_20260925_global/sar_rd_goal_20261201/matched_complex_observations/RESULT_ZH.md)。
 
+九日聚焦 SAR 学到的船舶身份特征直接用于同链 RD，在完整窗内 82 个船和 120 个明确非船报警上的 AUROC 为 0.662，同景打乱训练标签后为 0.521。搜索全部 3,207.90 km²、同样找回 132/165 艘时，原检测器多报 370 次，加入真实源身份分后多报 471 次。另一组在实际报警位置训练的功率模型按七月冻结阈值找到 133 艘、多报 570 次，工程面积预算为 3 次。三个正式确认过境仍未评分。[分类和搜索对照图](research_round_20260925_global/sar_rd_goal_20261201/identity_transfer_figure/README_ZH.md) · [整海面迁移](research_round_20260925_global/sar_rd_goal_20261201/focused_identity_full_sea/RESULT_ZH.md) · [训练位置对照](research_round_20260925_global/sar_rd_goal_20261201/peak_aligned_identity/RESULT_ZH.md) · [三种公开非船监督](research_round_20260925_global/sar_rd_goal_20261201/external_nonship_sources/RESULT_ZH.md)。
+
+<details><summary>历次实测、数据与专题核验</summary>
+
 实测两次后续过境共 165 艘、3,207.90 km²。同位置双极化小模型在七月冻结的高召回阈值下找到 136 艘，多报 631 次，其中 210 次关联明确非船。大规模 SAR 预训练早层在事后找到同样 132 艘的比较中，相对固定随机早层把多报从 752 降至 476 次，覆盖全部阈值的平均精度则从 0.384 降至 0.301。与训练地理隔离的 410.92 km² 子域中，冻结高召回阈值的双极化小模型检出 27/32、多报 59 次。三个正式确认过境仍未评分，工程目标尚未达到。
 
 同样找到 132/165 艘时，真实与打乱身份监督分别有 204、203 次报警匹配到明确非船。固定原候选只改身份排序，两种监督均为 204 次。原两日 164 个可用非船训练事件中，两种子合计实际见过 87 个。[双头训练](research_round_20260925_global/sar_rd_goal_20261201/dense_identity_heads/RESULT_ZH.md) · [固定候选](research_round_20260925_global/sar_rd_goal_20261201/fixed_candidates_identity/RESULT_ZH.md) · [训练曝光](research_round_20260925_global/sar_rd_goal_20261201/identity_exposure_audit/RESULT_ZH.md)。
 
 让单独分类器覆盖七月全部 317 个已知船和非船后，后两日在等召回处多报 369 次，原检测器 370 次。对同样 124 个船和 195 个非船，功率身份分在标注中心与实际检测峰的 AUROC 分别为 0.679、0.582。[全参考标签训练](research_round_20260925_global/sar_rd_goal_20261201/all_reference_identity/RESULT_ZH.md) · [同物体两种读取位置](research_round_20260925_global/sar_rd_goal_20261201/identity_center_peak/RESULT_ZH.md)。
-
-<details><summary>历次实测、数据与专题核验</summary>
 
 固定七月高召回阈值，八、九月实测 3,207.90 km²、165 艘。单通道找到 139 艘、基准多报 1,224 次；同位置双通道找到 136 艘、多报 631 次，面积预算为 3 次。逐日等召回对照方向相反，工程目标尚未达到。[两种工作点的图解](research_round_20260925_global/sar_rd_goal_20261201/paired_rd_figure/README_ZH.md) · [双通道训练](research_round_20260925_global/sar_rd_goal_20261201/dense_polar_channels/RESULT_ZH.md) · [船长与缺失参考](research_round_20260925_global/sar_rd_goal_20261201/length_recall_audit/RESULT_ZH.md)。
 

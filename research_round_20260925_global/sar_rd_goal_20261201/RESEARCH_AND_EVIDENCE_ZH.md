@@ -1,5 +1,7 @@
 # 聚焦 SAR 与成像前 RD 的研究进展及本项目实测
 
+公开的海上非船标签覆盖了不同观测方式。Global Fishing Watch 的 30,305 条油气和风电训练记录来自六个月双极化合成图；同一设施可能多次出现。中山大学 DSI-Net 归档的 1,206 张图对应人工浮冰实例与冰水语义图。DLR 的 DeepOWT 将单次聚焦 SAR 汇聚为一维强度剖面，可按观测日期、轨向与设施登记单元关联人工事件。已有 xView3、SARFish 与 OpenSAR 在标签来源上有继承关系，训练资料的份数因此不等于独立判读的次数。[三份归档的实读与使用范围](external_nonship_sources/RESULT_ZH.md) · [GFW 原论文](https://pmc.ncbi.nlm.nih.gov/articles/PMC10764273/) · [DSI-Net 作者发布](https://zenodo.org/records/20233826) · [DeepOWT 作者发布](https://zenodo.org/records/18735421)
+
 在 2020 年两次后续过境上，用 SSL4EO-S12 的双极化 SAR 自监督 ResNet-50 早层提取特征，和同结构固定随机早层使用相同训练窗与检测头，直接搜索海面。跨日共同阈值事后找到同样 132/165 艘时，预训练与随机早层分别多报 476、752 次；覆盖全部阈值的合计 AP 则为 0.3011、0.3839。固定七月高召回阈值后，预训练早层找回 150 艘、多报 8,887 次。大量聚焦 SAR 的早层表征能改变这一段排序；适用范围是这一预处理、所取网络层与短预算训练。原研究的自监督目标与本研究的低误报整片海面检测任务各自有独立的评估标准。[SSL4EO-S12 原论文](https://arxiv.org/abs/2211.07044) · [固定随机骨干对照](dense_ssl_probe/RESULT_ZH.md)
 
 OpenSAR Insight 的 15 个 Sentinel-1 场景同时提供原始、距离压缩、聚焦复数与地距强度裁片，适合检验同一观测的跨域迁移。作者提到 VH 通常有利于船海对比，VV 也携带海面特征。实际检验中，固定七月阈值，八九月同位置加入 VV 后总的多报下降 593 次；两路都对明确非船报了 210 次。真实配对有一定信息增量，其类别意义还依赖场景。控制 VH 对比度与作者框尺寸后，在地理隔离区以外的海面，船的 VV 更亮者为 23/45 对，中位差仅 +0.04 dB。[作者数据说明](https://huggingface.co/datasets/opensar-insight/vessel-detection-dataset) · [受控双极化训练](dense_polar_channels/RESULT_ZH.md) · [逐船计数](paired_polar_hits/RESULT_ZH.md) · [匹配亮度、尺度的对照](polar_matched_reference/RESULT_ZH.md)
