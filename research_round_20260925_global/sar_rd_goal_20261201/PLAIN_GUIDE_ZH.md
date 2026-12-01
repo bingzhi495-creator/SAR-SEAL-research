@@ -34,6 +34,8 @@
 
 ### 哪些公开资料真的能生成 RD
 
+**卫星路线用 OpenSAR Insight；想直接看另一部海面雷达的船回波，用 KuRALS-PD 的 SeaBoat 子集。** 前者的同次聚焦图和复数距压裁片可以配对，并沿慢时间生成 RD；后者直接给经过处理的 RD 栅格与标签。实读后者的两个小船序列共有 203 帧，均为同一天，抽查的六帧谱都是 64 × 800，密集船标签仅 15 格。它适合检验谱上的小片回波；船的真实外轮廓、独立采集泛化和整片水域的虚警另有真值要求。[OpenSAR 数据](https://huggingface.co/datasets/opensar-insight/vessel-detection-dataset) · [KuRALS 数据与核验](marine_public_rd/RESULT_ZH.md)
+
 如果手头的是岸基雷达，含义会变。它固定在岸上，同一个距离门能收到几个方向的回波；海浪本身会产生很强的多普勒峰。维戈大学公开的五份真实频谱中，四份都看到了接近理论位置的两侧海浪峰。附表里的速度描述海流。要训练“这里有船”的模型，需要同一观测的逐船标注；这五份频谱还缺这项信息。[岸基数据和五份实测](shore_rd_intake/RESULT_ZH.md) · [作者的频谱样例](https://github.com/GOFUVI/SeaSondeR/tree/51278c94c77b6b55dc56e603a6c740b6ad6eb9f3/inst/css_data)
 
 还有一个现在就能训练的公开近例。WaterScenes 在内河移动平台上记录了雷达已经提取的返回点，逐点提供距离、径向速度、功率及类别。用公开样例前六个日期训练、两个日期定阈值，再测最后四天，18,767 个点上得到 52.9% 查准率和 15.2% 召回率。其可评价对象是已保留的返回点。要给**每艘船画边界**，还须明确边界画在地面图、稀疏点云还是原始 RD 谱上，并有同一坐标下的实例标注。现有卫星实验测了地面船位和候选类别，岸站谱仅核验海面响应，尚无卫星到岸基的船舶实例分割成绩。[跨日点级分类](water_sparse_classification/RESULT_ZH.md) · [WaterScenes 作者数据](https://github.com/WaterScenes/WaterScenes)

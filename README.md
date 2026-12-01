@@ -34,7 +34,9 @@
 
 [同批候选的聚焦与 RD 监督训练](research_round_20260925_global/sar_rd_goal_20261201/paired_candidate_training/RESULT_ZH.md) · [历史影像重复亮点及其漏船代价](research_round_20260925_global/sar_rd_goal_20261201/archive_background/RESULT_ZH.md)。
 
-[跨日历史亮度软评分](research_round_20260925_global/sar_rd_goal_20261201/archive_background_soft/RESULT_ZH.md) · [公开雷达和船级参考核验](research_round_20260925_global/sar_rd_goal_20261201/shore_ship_reference/RESULT_ZH.md) · [WaterScenes 跨日稀疏点分类](research_round_20260925_global/sar_rd_goal_20261201/water_sparse_classification/RESULT_ZH.md) · [额外聚焦 SAR 对象训练预案](research_round_20260925_global/sar_rd_goal_20261201/external_focused_objects/PROTOCOL_ZH.md)。
+[跨日历史亮度软评分](research_round_20260925_global/sar_rd_goal_20261201/archive_background_soft/RESULT_ZH.md) · [公开雷达和船级参考核验](research_round_20260925_global/sar_rd_goal_20261201/shore_ship_reference/RESULT_ZH.md) · [WaterScenes 跨日稀疏点分类](research_round_20260925_global/sar_rd_goal_20261201/water_sparse_classification/RESULT_ZH.md) · [13 景额外聚焦 SAR 的真实迁移](research_round_20260925_global/sar_rd_goal_20261201/external_focused_objects/RESULT_ZH.md)。
+
+[可实读的两段船舶 RD 与标注](research_round_20260925_global/sar_rd_goal_20261201/marine_public_rd/RESULT_ZH.md) · [额外聚焦源端的地理与岸线复核](research_round_20260925_global/sar_rd_goal_20261201/external_focused_objects/SOURCE_AUDIT_ZH.md) · [独立历史整海面盲搜索方案](research_round_20260925_global/sar_rd_goal_20261201/denmark_rd_blind_search/PROTOCOL_ZH.md)。
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->
