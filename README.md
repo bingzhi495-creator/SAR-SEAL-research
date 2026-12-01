@@ -39,6 +39,8 @@
 [按同一空间规则预先纳入的全部四次后续开发航过](research_round_20260925_global/sar_rd_goal_20261201/development_transfer/ALL_ELIGIBLE_ZH.md)，合计 991 张，分别登记按原阈值的精确率、召回率与面积误报密度。
 
 [四个地理隔离开发航过的固定阈值实测](research_round_20260925_global/sar_rd_goal_20261201/development_transfer/RESULT_ZH.md)。单极化早期 94 图模型覆盖 5,898.30 km²、351 艘，原严格阈值报出 17 艘参考船与 5 个基准误报；原高召回阈值为 238 艘、975 个基准误报。
+
+[按船长与参考来源分层](research_round_20260925_global/sar_rd_goal_20261201/development_transfer/reference_strata.json) · [早期双极化比较的两个固定阈值](research_round_20260925_global/sar_rd_goal_20261201/early_dual_transfer/locked_thresholds.json)。在37张早期图上拟合新评分参数，仅用原两次开发航过选阈值。
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->
