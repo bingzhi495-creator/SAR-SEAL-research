@@ -45,6 +45,8 @@
 三幅公开成对尾迹裁片（合计 43.48 km²）有真实接收与距离采样支持，尾迹约 1.71 km²。实测 RD 的尾迹中心区域并非在三幅图中一致偏暗。[采样核实](research_round_20260925_global/sar_rd_goal_20261201/ueikap_signal_coverage/README.md) · [尾迹可见性](research_round_20260925_global/sar_rd_goal_20261201/ueikap_wake_visibility/RESULT_ZH.md)。
 
 7 月 24 日的七条路线各自达到八成召回时，至少 82 处作者 HIGH 非船被全部报出。改变早日非船训练惩罚的同预算重训未稳定解决该差距。[实体误报下界](research_round_20260925_global/sar_rd_goal_20261201/dense_error_floor/RESULT_ZH.md) · [匹配海面对照](research_round_20260925_global/sar_rd_goal_20261201/dense_hard_background/RESULT_ZH.md) · [参考来源核验](research_round_20260925_global/sar_rd_goal_20261201/reference_provenance_audit/README.md)。
+
+对八月和九月 488 张注册裁片回放七月模型，实搜 3,207.90 km²。三条主路线在同一阈值合计找到 132/165 个参考船观测时，最少多报 383 次，其中 208 次关联明确非船，累计预算为 3 次。[两个后续日期的结果及复算图](research_round_20260925_global/sar_rd_goal_20261201/dense_later_replay/RESULT_ZH.md)。
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->
