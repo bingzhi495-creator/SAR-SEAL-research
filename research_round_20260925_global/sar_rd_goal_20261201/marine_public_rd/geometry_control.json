@@ -1,0 +1,145 @@
+{
+  "dataset": "KuRALS-PD two same-day maritime sequences",
+  "radar_observations_read_by_this_control": 0,
+  "box_annotation_bytes": 12586,
+  "reference_shape": [
+    64,
+    800
+  ],
+  "box_shape": [
+    3,
+    5
+  ],
+  "geometry_order": "Doppler row, range column; inclusive corners",
+  "protocol": "Choose the 3 by 5 constant rectangle maximizing source foreground overlap; row-major tie break. Secondary source majority at >=0.5. An additional template follows the source frames at the same fractional progress, rounded half-up. No target position fitting.",
+  "split": {
+    "early": {
+      "frames": 92,
+      "boat_references_per_frame": {
+        "1": 92
+      },
+      "distinct_rectangle_centres": 91,
+      "most_frequent_count": 2,
+      "consecutive_pairs": 91,
+      "consecutive_equal": 1,
+      "previous_frame_reference_vs_next": {
+        "frames": 91,
+        "predicted_pixels_per_frame": 15,
+        "mean_weak_box_iou": 0.3276183523436271,
+        "frames_iou_at_least_0p5": 8,
+        "frames_any_overlap": 91,
+        "truth_center_in_predicted_mask": 46,
+        "exact_whole_box_matches": 1
+      },
+      "frame_fraction_outside_first_instance_of_each_geometry": 0.010869565217391304
+    },
+    "late": {
+      "frames": 111,
+      "boat_references_per_frame": {
+        "1": 111
+      },
+      "distinct_rectangle_centres": 91,
+      "most_frequent_count": 3,
+      "consecutive_pairs": 110,
+      "consecutive_equal": 6,
+      "previous_frame_reference_vs_next": {
+        "frames": 110,
+        "predicted_pixels_per_frame": 15,
+        "mean_weak_box_iou": 0.3898101898101897,
+        "frames_iou_at_least_0p5": 36,
+        "frames_any_overlap": 90,
+        "truth_center_in_predicted_mask": 63,
+        "exact_whole_box_matches": 6
+      },
+      "frame_fraction_outside_first_instance_of_each_geometry": 0.18018018018018017
+    }
+  },
+  "released_weak_label_checks": {
+    "sampled": 6,
+    "dense_equals_inclusive_json_rectangle": 6,
+    "dense_disagreement_pixels_sum": 0,
+    "sparse_foreground_contained_in_box": 6,
+    "sparse_contains_json_box_center": 6,
+    "foreground_pixels_dense": [
+      15
+    ],
+    "foreground_pixels_sparse": [
+      3
+    ]
+  },
+  "cross_sequence_box_results": {
+    "early_to_late": {
+      "frozen_source_only_location_score": {
+        "frames": 111,
+        "predicted_pixels_per_frame": 15,
+        "mean_weak_box_iou": 0.0,
+        "frames_iou_at_least_0p5": 0,
+        "frames_any_overlap": 0,
+        "truth_center_in_predicted_mask": 0,
+        "exact_whole_box_matches": 0
+      },
+      "tied_source_only_maximizing_locations": 1,
+      "source_fixed_mask_at_least_half_of_frames": {
+        "frames": 111,
+        "predicted_pixels_per_frame": 0,
+        "mean_weak_box_iou": 0.0,
+        "frames_iou_at_least_0p5": 0,
+        "frames_any_overlap": 0,
+        "truth_center_in_predicted_mask": 0,
+        "exact_whole_box_matches": 0
+      },
+      "nearest_source_frame_by_normalized_frame_index": {
+        "frames": 111,
+        "predicted_pixels_per_frame": 15,
+        "mean_weak_box_iou": 0.0,
+        "frames_iou_at_least_0p5": 0,
+        "frames_any_overlap": 0,
+        "truth_center_in_predicted_mask": 0,
+        "exact_whole_box_matches": 0
+      },
+      "geometry_reuse_diagnostic": {
+        "target_boxes_identical_to_any_source": 0,
+        "target_boxes_overlapping_any_source": 13
+      }
+    },
+    "late_to_early": {
+      "frozen_source_only_location_score": {
+        "frames": 92,
+        "predicted_pixels_per_frame": 15,
+        "mean_weak_box_iou": 0.0,
+        "frames_iou_at_least_0p5": 0,
+        "frames_any_overlap": 0,
+        "truth_center_in_predicted_mask": 0,
+        "exact_whole_box_matches": 0
+      },
+      "tied_source_only_maximizing_locations": 1,
+      "source_fixed_mask_at_least_half_of_frames": {
+        "frames": 92,
+        "predicted_pixels_per_frame": 0,
+        "mean_weak_box_iou": 0.0,
+        "frames_iou_at_least_0p5": 0,
+        "frames_any_overlap": 0,
+        "truth_center_in_predicted_mask": 0,
+        "exact_whole_box_matches": 0
+      },
+      "nearest_source_frame_by_normalized_frame_index": {
+        "frames": 92,
+        "predicted_pixels_per_frame": 15,
+        "mean_weak_box_iou": 0.0,
+        "frames_iou_at_least_0p5": 0,
+        "frames_any_overlap": 0,
+        "truth_center_in_predicted_mask": 0,
+        "exact_whole_box_matches": 0
+      },
+      "geometry_reuse_diagnostic": {
+        "target_boxes_identical_to_any_source": 0,
+        "target_boxes_overlapping_any_source": 8
+      }
+    }
+  },
+  "comparison_to_publication": "All 203 released SeaBoat JSON rectangles and get_box() in the authors' fixed code have 3 Doppler rows by 5 range columns. Section 3.4 of the paper describes half-lengths of 5 Doppler and 3 range bins for PD. This check uses the released labels.",
+  "scope": "Sparse and dense foreground counted in Boat channel. Interpretable only as agreement with author weak-reference bins. Independent vessel counts, segmentation outlines and complete-background error are unavailable.",
+  "source_code": "https://github.com/lihua199710/KuRALS/blob/abc63a685402178568c29031a3e65c8a95e98109/kurals/dataset_process/kuralspd_processing.py",
+  "source_split": "https://github.com/lihua199710/KuRALS/blob/abc63a685402178568c29031a3e65c8a95e98109/kurals/loaders/dataset.py",
+  "paper": "https://doi.org/10.3390/rs18010173"
+}

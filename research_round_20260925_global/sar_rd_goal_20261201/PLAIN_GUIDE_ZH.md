@@ -4,6 +4,8 @@
 
 **先看你手里的数据是哪一种。** 卫星边飞边成像时，可以把一串带时刻的 RD 谱按轨道和距离折回同一张地面网格，再用 SAR 上训练的网络找船。岸站或船载雷达给出的距离和径向速度是相对雷达测的量；同一距离上、径向速度相近的两个物体可能来自不同方向。跨这两类传感器，先检验“这个回波像不像船”，有方位、时间和配准依据后才谈地面位置。[卫星两域的图解](rd_time_index/time_and_ground.svg) · [岸基谱与导航点的实测区别](shore_ship_reference/RESULT_ZH.md)
 
+直接做实验时，OpenSAR Insight 的复数距压裁片可生成**与聚焦 SAR 配对**的 RD；KuRALS 的小船序列可直接取得**另一台雷达测到**的 RD 和谱区标注。两边的数据已经实际读出。[卫星配对数据](https://huggingface.co/datasets/opensar-insight/vessel-detection-dataset) · [海面雷达 RD](marine_public_rd/RESULT_ZH.md) · [研究先例与实验依据](RESEARCH_AND_EVIDENCE_ZH.md)
+
 最直接的试验是拿一个只在聚焦 SAR 图上训练过的公开网络，权重和报警阈值都固定，只替换它看到的输入。2020 年 7 月 24 日，同一片海有 154 艘参考船，评价面积为 3,256.20 km²。三行使用相同的地面位置、有效范围和扫描方式。[公开模型直接跨域的完整对照](teacher_direct_rd/RESULT_ZH.md)
 
 | 网络看到什么 | 找到的船 | 基准误报 |

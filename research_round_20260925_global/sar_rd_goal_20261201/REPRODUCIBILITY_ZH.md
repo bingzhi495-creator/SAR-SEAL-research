@@ -1,0 +1,13 @@
+# 两条 SAR–RD 路线的复现入口
+
+所有计数按历史采集记录。卫星路线按海面内一对一的船舶事件计分；独立雷达的标记点、谱格和船舶事件各有自己的分母。复算下载采用作者公开的普通数据副本。这里的实验与 NORA 聚焦成像域论文分别记录。
+
+| 复现问题 | 数据、执行顺序与核对项 |
+|---|---|
+| 一次卫星观测如何得到两种图 | 从 OpenSAR Insight 的同次 SLC、复数距离压缩裁片和地理注记开始。先生成带时刻的局部 RD，再将其实测响应投回地面；同一片海跑固定模型。检查 7/24 的 379 个图块、3,256.20 km²，以及 154 艘参考中心是否都具有双极化支持。[官方发布](https://huggingface.co/datasets/opensar-insight/vessel-detection-dataset) · [RD 生成](local_rd_input/README_ZH.md) · [冻结网络对照](teacher_direct_rd/RESULT_ZH.md) |
+| 同样预算下，喂聚焦图、RD 或配对教师有什么不同 | 先按事件唯一邻域生成裁窗。五个早期日期的 377 个事件用于 96＋96 次更新，三个种子为 11、29、47。运行本模块的 `fit.py`，再运行 `verify.py`。独立计数核对 50 个排序指标和两套阈值。7/19 和后三个日期保留逐日结果。[裁窗入场与源数据](gfw_candidate_transfer/RESULT_ZH.md) · [学习配方](paired_candidate_training/PROTOCOL_ZH.md) · [结果](paired_candidate_training/RESULT_ZH.md) |
+| 更多外部聚焦图能否替代 RD 标注 | 按 SARFish 的产品对应表与原作者目标表选择另外 13 件官方 GRD；每第四个日期作源端留出。依次运行该模块的 `acquire_objects.py`、`train_objects.py`、`check_overlap.py`，三个入口的 `--cache` 指向同一普通数据目录。另用 `source_audit.py` 核对原生像元取样和地理复用。实际为 503 个训练对象、203 个源留出对象。[聚焦来源与标签](external_focused_objects/PROTOCOL_ZH.md) · [独立取样与源端审计](external_focused_objects/SOURCE_AUDIT_ZH.md) |
+| 独立卫星历史回波是否能映到地面 | 按来源记录取得 ESA Φ-lab 已测未注入的基线回波、同次官方平地成像参考、精密轨道、标定注记及丹麦历史民船广播。原始回波生成距压复数、每 64 脉冲以 16 脉冲步进生成局部功率，再依各段自身快时采样数投影。扩展十段先完成 `denmark_iw3_repeat/prepare.py` 的无广播海面图，然后 `assess.py` 才关联具备时效和海格支持的参考。[公开入口](new_public_intake/README_ZH.md) · [数据和轴的核验](rd_power_land/RESULT_ZH.md) · [十段协议](denmark_iw3_repeat/PROTOCOL_ZH.md) |
+| 独立水面雷达能看到什么 | KuRALS-PD 的 `marine_public_rd/inspect_sea.py` 从作者 PD 档案读海面序列的目录及六帧，验证谱、稀疏和密集标注。WaterScenes 使用官方 100 帧样例，先按来源核对时间戳、返回点类别与实例，再按 UTC 日期拆 6 日拟合、2 日校准、4 日留出，逐点分类。SeaSondeR 另用公开环境谱和配对海流表检查物理轴。[KuRALS 样例](marine_public_rd/RESULT_ZH.md) · [WaterScenes 分类](water_sparse_classification/RESULT_ZH.md) · [SeaSondeR 实测](shore_rd_intake/RESULT_ZH.md) |
+
+复核工程状态时使用同一阈值下的查准率、召回率和每 1,000 km² 实际可核验海面误报数。面积、独立身份或完整背景缺失时对应项保持未评分。7 月 24 日和后续开发日期已多次用于研究选择；它们的新增对照具有时间顺序，不能当成从未见过的正式确认。三次原定确认航过均未计分，其与某些源教师的训练重合已登记。[验收定义](GOAL_ZH.md) · [数据重合核验](teacher_split_audit/RESULT_ZH.md) · [最新进度](STATUS_ZH.md)
