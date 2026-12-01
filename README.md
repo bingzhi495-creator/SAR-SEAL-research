@@ -22,17 +22,11 @@
 - [实测、训练方法与范围](research_round_20260925_global/sar_rd_cv_training_20261201/ACTUAL_ZH.md) · [逐种子分数](research_round_20260925_global/sar_rd_cv_training_20261201/results.json)。Faster R-CNN / RetinaNet 各完成 3 次成像 SAR 短训，按锁定阈值的平均召回率为 75.6% / 73.8%。Maya4 和 OpenSAR 实测 RD 完成两项遮挡恢复实验，保留频率统计对照。真实 RD 船舶监督训练和精度未出。
 
 <!-- SAR_RD_GOAL_20261201 -->
-### 真实 RD 船舶检测工程目标（2026-12-01）
+## 海事 SAR 与同链 RD 船舶检测
 
-[验收目标](research_round_20260925_global/sar_rd_goal_20261201/GOAL_ZH.md) · [工程指标依据](research_round_20260925_global/sar_rd_goal_20261201/ENGINEERING_ZH.md) · [专家参考与搜索范围](research_round_20260925_global/sar_rd_goal_20261201/OPEN_SAR_REFERENCE_ZH.md)。项目工作点为查准率 ≥90%、检出率 ≥80%、每千平方公里虚警 ≤1。目标正在执行，尚未验收。
+[锁定目标](research_round_20260925_global/sar_rd_goal_20261201/GOAL_ZH.md) · [工程指标和原始文献](research_round_20260925_global/sar_rd_goal_20261201/ENGINEERING_ZH.md) · [验证海域和参考](research_round_20260925_global/sar_rd_goal_20261201/OPEN_SAR_REFERENCE_ZH.md) · [模型对照与进度](research_round_20260925_global/sar_rd_goal_20261201/STATUS_ZH.md) · [独立匹配核查](research_round_20260925_global/sar_rd_goal_20261201/scoring_audit/ACTUAL_ZH.md)。查准率 ≥90%、召回率 ≥80%、每千平方公里至多 1 个误报需在同一工作点实现。两个开发航过仍未达标，三个最终确认航过未评分。
 
-[全域实测与对照](research_round_20260925_global/sar_rd_goal_20261201/GROUND_EVALUATION_ZH.md) · [稠密检测与公开 CV 模型](research_round_20260925_global/sar_rd_goal_20261201/chart_detection/ACTUAL_ZH.md) · [相位保留试验](research_round_20260925_global/sar_rd_goal_20261201/PHASE_PROTOCOL_ZH.md)。真实 RD 验证按两个独立航过、87 艘参考船和 2,636.19 km² 搜索海面计分，尚无符合三项目标的工作点。
-
-[相位配对验证与定位进展](research_round_20260925_global/sar_rd_goal_20261201/PROGRESS_ZH.md) · [聚焦域适配迁移](research_round_20260925_global/sar_rd_goal_20261201/focused_adapt/RESULT_ZH.md) · [原生投影适配与低分候选控制](research_round_20260925_global/sar_rd_goal_20261201/phase_adapt/ACTUAL_ZH.md)。80% 验证召回已观察到，严格误报目标仍未达成。
-
-[工程现状、模型与误报曲线](research_round_20260925_global/sar_rd_goal_20261201/STATUS_ZH.md)。18 个条件中，80% 召回处最少 174 次基准误报；严格查准率及误报预算内最多检出 6/87。独立确认集仍未评分。
-
-[独立计分复核](research_round_20260925_global/sar_rd_goal_20261201/scoring_audit/ACTUAL_ZH.md) · [外部真实 SAR 等预算对照](research_round_20260925_global/sar_rd_goal_20261201/external_sar_transfer/RESULT_ZH.md) · [新增实测航过入场状态](research_round_20260925_global/sar_rd_goal_20261201/acquisition_extension/README_ZH.md)。含三个补充条件在内共 21 组，仍无通过联合验收的工作点。
+[纯功率 RD 与宽带对照](research_round_20260925_global/sar_rd_goal_20261201/power_rd_projection/RESULT_ZH.md) · [明确非船的类别监督](research_round_20260925_global/sar_rd_goal_20261201/explicit_nonship_training/RESULT_ZH.md) · [重复告警与邻船](research_round_20260925_global/sar_rd_goal_20261201/duplicate_control/ACTUAL_ZH.md) · [可匿名读取的实测样例](research_round_20260925_global/sar_rd_goal_20261201/anonymous_sample_audit/README_ZH.md)。单极化纯功率输入找回 70/87 艘参考船，伴随 267 次基准误报；单独按宽带功率平均最多找回 26/87。
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->
