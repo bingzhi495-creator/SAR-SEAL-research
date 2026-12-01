@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+OSSDD 的两极化训练窗和采集分组由作者公开归档重建，发布源码与聚合。相同的冻结模型按源真实标签、同采集打乱标签、无训练三种条件，在同一批真实 RD 候选上复算。另一项实测将完全相同的四段复数贡献按保留相位和强度求和两路处理，训练保持相同预算。[源档案与训练窗](ossdd_source/RESULT_ZH.md) · [跨域候选检验](ossdd_source_transfer/RESULT_ZH.md) · [同一复数 RD 的子孔径训练](subaperture_comparison/RESULT_ZH.md)
+
 十月第二次独立过境已完成。按当次 7 段的时刻和实际内区封存全部 15 个工作点后，用 `october_reference_scoring/score.py` 运行匿名匹配，再用 `verify_results.py` 独立复核。聚焦 VV、实测 RD 和源训练模型共用 14 艘参考与 5,615.08 km² 分母。另用 `october_candidate_coverage/coverage.py` 在评分完成后复核选点前后逐阶段的损失。两次过境的对照图仅使用已发布汇总。[数据、方法和基准](october_independent_pass/RESULT_ZH.md) · [15 个工作点](october_reference_scoring/RESULT_ZH.md) · [候选逐层复核](october_candidate_coverage/RESULT_ZH.md) · [可编辑图与重建入口](oct_two_pass_figure/README_ZH.md)
 
 所有计数按历史采集记录。卫星路线按海面内一对一的船舶事件计分；独立雷达的标记点、谱格和船舶事件各有自己的分母。复算下载采用作者公开的普通数据副本。这里的实验与 NORA 聚焦成像域论文分别记录。
