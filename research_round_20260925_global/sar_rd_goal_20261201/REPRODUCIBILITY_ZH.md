@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+独立洪水母采集的公开前缀由 `external_range_pair/admit.py` 读取，需指定普通数据根，并以环境变量 `SAR_RD_RESEARCH_ROOT` 指向普通项目根的既有船舶产品登记。`audit_input.py` 从同档成员独立重算 35 对输入；`score.py`、`range_profile_control/compare.py` 比较同一 48 维聚焦特征目标上的正确／错图和亮度／卷积预测。原生 512 窗与原生 513 经截取的结果按产品分开。两日海域同期第三方资料登记附原始来源、时间和覆盖复核。[信号入场](external_range_pair/INPUT_CHECK_ZH.md) · [外部配对](external_range_pair/RESULT_ZH.md) · [朴素信号基线](range_profile_control/RESULT_ZH.md) · [身份资料分母](public_identity_evidence/METHOD_ZH.md)
+
 四日实测 VH 原生 RD 的 13 个名义距离带与所有既有地面候选四角关联，保留聚焦训练、映射拟合、七月校准、八九月后日检验的分隔。首先用 `native_rd_candidate_band/bands.py` 的 `features`、`locations` 两步，随后用该目录 `evaluate.py` 的 `calibrate`、`evaluate`；新训练依次运行 `native_rd_band_alignment/alignment.py fit`、`charts` 和 `sea.py calibrate`、`evaluate`。上述每步依次接入普通研究根、普通数据根作为参数。`pair_check.py` 与 `sea_verify.py` 分别从双域观测和海面警报独立重算。逐图最优解、细化分带最优解、同图排名损失、局部历史筛选及中心遮挡另有各自的对照。[原生距离带](native_rd_candidate_band/RESULT_ZH.md) · [共享特征及整海计分](native_rd_band_alignment/RESULT_ZH.md) · [独立海面复核](native_rd_band_alignment/sea_verification.json) · [逐图、逐带计数](range_band_order_limit/RESULT_ZH.md) · [同图排序](native_rd_within_band_training/RESULT_ZH.md) · [局部历史](local_history_presence/RESULT_ZH.md) · [中心与周边](central_rd_transfer/RESULT_ZH.md)
 
 普通聚焦海面作为弱背景的三种子训练、同槽重复非船对照、补零程度与曝光次数的对照，以及整幅分数在地面候选的准入和回放可分别复算。三种子概率先平均再由七月聚焦图定裁片门槛；整海面门槛另由七月空间校准集确定。[弱背景训练](native_rd_empty_training/RESULT_ZH.md) · [信号有效范围对照](native_rd_empty_support/RESULT_ZH.md) · [地面候选验收](weak_background_chart_rerank/RESULT_ZH.md)

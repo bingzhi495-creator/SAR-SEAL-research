@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+将同一映射固定后，在三个与船舶母采集完全不同的公开观测上实读 35 对复数距压和聚焦图。33 对有合格的同产品、同波束错图对照，全部是陆地。正确带的低预测误差支持跨观测的距离向统计对应；简单亮暗也能解释其中部分信号。另查两日的研究船导航、海面气象报告、监管机构事故调查，均没有新增可独立判定身份的海面报警。整海验收保持未达标。[外部 35 对](external_range_pair/RESULT_ZH.md) · [共同亮度与卷积对照](range_profile_control/RESULT_ZH.md) · [外部身份资料实际覆盖](public_identity_evidence/RESULT_ZH.md)
+
 五日 471 对聚焦 SAR 与实测 RD 训练后，同图同带特征在 154 幅保留窗上较错图、反带更接近真实聚焦特征，三个日期和三个种子均可复核。相同海域同检 132/165 艘，地面基准、原分类头读取候选条带、重新拟合的跨域局部头、同图成对训练分别多报 370、373、413、534 次；预算 3 次。即使事后用参考船位选逐图最佳阈值，也至少多报 23 次；细到逐带自由选阈则可达零，属于理论可行解。目前的船／非船判别没有实现这个上限，工程目标仍未达到。[读图与分类](SAR_TO_RD_MODEL_ZH.md) · [候选带复核](native_rd_candidate_band/RESULT_ZH.md) · [跨域映射](native_rd_band_alignment/RESULT_ZH.md) · [同图偏好训练](native_rd_within_band_training/RESULT_ZH.md) · [可实现上限](range_band_order_limit/RESULT_ZH.md)
 
 将历史非船地点过滤限定在候选周围，八、九月原来整图否决的 10 张船与非船共存的图中，9 张重新报出候选，其中 7 张在已知船 200 m 内留下峰；同一批 243 图同时增加 19 张纯明确非船图的阳性。只用 160 m 中央或只留周边特征的三种子等预算训练，在 132 艘处均未减少额外报警。[局部历史与覆盖](local_history_presence/RESULT_ZH.md) · [中央与周边训练](central_rd_transfer/RESULT_ZH.md)
