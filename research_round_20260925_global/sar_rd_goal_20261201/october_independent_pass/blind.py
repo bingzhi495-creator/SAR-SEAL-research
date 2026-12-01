@@ -75,7 +75,9 @@ def build():
 def seal(cnn_manifest,cnn_positions):
     domain=load(HERE/'domain.json');classic=load(HERE/'classical.json');cnn=load(cnn_manifest)
     assert classic['domain_receipt']==digest(HERE/'domain.json') and classic['positions_digest']==digest(CACHE/'classical.npz')
-    assert cnn['uses_broadcast'] is False
+    assert cnn['uses_broadcast'] is False and cnn['source_crs']=='EPSG:3035' and cnn['groups']==GROUPS
+    assert cnn['domain_receipt']==digest(HERE/'domain.json') and cnn['positions_digest']==digest(cnn_positions)
+    assert cnn['actual_searched_cells']==domain['summed_searched_native_cells'] and np.isclose(cnn['combined_exposure_km2'],domain['combined_exposure_km2'])
     methods={k:v for k,v in classic['methods'].items() if v['established']}
     combined={}
     with np.load(CACHE/'classical.npz',allow_pickle=False) as data:

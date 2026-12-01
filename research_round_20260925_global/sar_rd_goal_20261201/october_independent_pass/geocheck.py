@@ -6,7 +6,7 @@ from shapely.geometry import shape
 from shapely.ops import unary_union
 import xml.etree.ElementTree as ET
 
-from map_pass import CACHE,DATA,EPOCH,GPS_AT_REF,INVENTORY,REFS,bind_orbit,centres,geo,intensity,iso,project,publish,read,read_orbit
+from map_pass import CACHE,DATA,EPOCH,GPS_AT_REF,INVENTORY,REFS,annotations,bind_orbit,centres,geo,intensity,iso,project,publish,read,read_orbit
 
 
 def xyz(lon,lat,h):
@@ -21,8 +21,7 @@ def stats(x):
 
 def run():
     orbit_name=bind_orbit();orb=read_orbit(CACHE/orbit_name)
-    products=sorted(REFS.glob('S1A_IW_GRDH_1SDV_*/annotation_vv.xml'))
-    assert len(products)==3
+    products=annotations()
     ranges=[];times=[];counts={};position_diff=[]
     for file in products:
         parsed=ET.parse(file);n=0
@@ -41,11 +40,26 @@ def run():
         counts[file.parent.name[-4:]]=n
     assert len(ranges)>50 and np.isfinite(times).all()
     features=read(REFS/'matched_bursts.geojson')['features']
-    feature=next(f for f in features if f['properties']['index']==1);polygon=shape(feature['geometry'])
+    products_checked=[]
+    controls=[]
+    for group in (1,4,7,10,13,16,19):
+        feature=next(f for f in features if f['properties']['index']==group)
+        controls=static_ground(group,shape(feature['geometry']),products,orb)
+        products_checked.append(group)
+        if any(r['range_supported']>=16 for r in controls):break
+    publish('geocheck.json',dict(orbit_product=orbit_name,utc_reference=EPOCH.isoformat(),ground_ties_by_slice=counts,
+         slant_range_difference_m=stats(ranges),zero_doppler_time_difference_ms=stats(times),archive_vs_precise_position_m=stats(position_diff),
+         static_ground_groups_checked=products_checked,first_eligible_static_ground=controls,used_ship_references=False))
+
+
+def static_ground(group,polygon,products,orb):
     sea=unary_union([shape(f['geometry']).buffer(0).intersection(polygon) for f in read(INVENTORY/'ocean.json')['features']]);land=polygon.difference(sea)
-    raw=DATA/'october_echo_intake/private';power=np.load(raw/'power_1.npy',mmap_mode='r',allow_pickle=False)
+    if land.is_empty or land.area<1e-8:return []
+    raw=DATA/'october_echo_intake/private'
+    if group!=1:raw=raw/'groups'/str(group)
+    power=np.load(raw/f'power_{group}.npy',mmap_mode='r',allow_pickle=False)
     packets=read(raw/'timing.json');t=np.array([v['coarse_time']+v['fine_time']-GPS_AT_REF for v in packets]);starts=np.arange(0,len(t)-63,16)
-    c=read(raw/'power_clock_1.json');times_native=(t[starts]+t[starts+63])/2
+    c=read(raw/f'power_clock_{group}.json');times_native=(t[starts]+t[starts+63])/2
     assert np.allclose(c['centres_s'],times_native,rtol=0,atol=1e-6)
     clock=dict(pri_s=packets[0]['pri'],rank_swst_s=packets[0]['pri']*packets[0]['rank']+packets[0]['swst'],centres_s=times_native)
     controls=[]
@@ -64,10 +78,8 @@ def run():
         if len(ref)>1 and all(np.std(r)>0 for r in paired):
             cor={k:float(spearmanr(ref,r).statistic) for k,r in zip(('true','reversed_doppler','permuted_bins','marginal_power'),values[:,good])}
         else:cor=None
-        controls.append(dict(product=name[-4:],sampled=len(ids),range_supported=int(good.sum()),spearman=cor))
-    publish('geocheck.json',dict(orbit_product=orbit_name,utc_reference=EPOCH.isoformat(),ground_ties_by_slice=counts,
-         slant_range_difference_m=stats(ranges),zero_doppler_time_difference_ms=stats(times),archive_vs_precise_position_m=stats(position_diff),
-         chronological_first_complete_iw3_static_land=controls,used_ship_references=False))
+        controls.append(dict(group=group,product=name[-4:],sampled=len(ids),range_supported=int(good.sum()),spearman=cor))
+    return controls
 
 
 if __name__=='__main__':run()

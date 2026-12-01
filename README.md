@@ -39,6 +39,8 @@
 [真实普通海面加入源训练的独立对照](research_round_20260925_global/sar_rd_goal_20261201/source_sea_background/RESULT_ZH.md) · [60/120 m 海格和跨年绝对阈值](research_round_20260925_global/sar_rd_goal_20261201/physical_scale_workpoint/RESULT_ZH.md) · [另一历史过境的预定入选规则](research_round_20260925_global/sar_rd_goal_20261201/independent_pass_inventory/PROTOCOL_ZH.md)。
 
 [第二个真实独立过境及匿名民船参考](research_round_20260925_global/sar_rd_goal_20261201/independent_pass_inventory/RESULT_ZH.md) · [十月单 VV 的历史外测协议](research_round_20260925_global/sar_rd_goal_20261201/october_independent_pass/PROTOCOL_ZH.md) · [隔离的计分与合成自测](research_round_20260925_global/sar_rd_goal_20261201/october_reference_scoring/PROTOCOL_ZH.md) · [公开配对数据历史版本与 L0 对应核验](research_round_20260925_global/sar_rd_goal_20261201/public_pair_extension/RESULT_ZH.md)。
+
+十月已实读七段、194,656,140 个有限复数，取得 595 个带时间戳的实测谱窗。三个同次聚焦 VV 产品的测量与注记已核验。[原始回波到 RD 的独立重算](research_round_20260925_global/sar_rd_goal_20261201/october_echo_intake/RESULT_ZH.md) · [聚焦 VV 和逐段参照](research_round_20260925_global/sar_rd_goal_20261201/october_focus_reference/RESULT_ZH.md) · [独立卷积模型盲试登记](research_round_20260925_global/sar_rd_goal_20261201/october_model_transfer/PROTOCOL_ZH.md)。
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->

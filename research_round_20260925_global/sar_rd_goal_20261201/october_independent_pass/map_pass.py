@@ -2,6 +2,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
+import hashlib
 from io import BytesIO
 import json
 from pathlib import Path
@@ -32,6 +33,7 @@ def publish(filename,value):
     write_atomic(HERE/filename,(json.dumps(value,indent=2,allow_nan=False)+'\n').encode())
 
 
+@lru_cache(maxsize=1)
 def roster():
     rec,=read(INVENTORY/'vliz.json')['features']
     assert int(rec['properties']['mrgid'])==5674
@@ -54,16 +56,58 @@ def header(url):
     cached=CACHE/'grd_overview'/name/'header.bin'
     cached.parent.mkdir(parents=True,exist_ok=True)
     if not cached.is_file():
-        with PublicSession() as session:
-            r=session.get(url,headers={'Range':'bytes=0-1048575','Accept-Encoding':'identity'},timeout=(10,45));r.raise_for_status()
-            if r.status_code!=206 or len(r.content)!=1048576 or not r.headers['Content-Range'].startswith('bytes 0-1048575/'):
-                raise ValueError('Incomplete COG header')
-            write_atomic(cached,r.content)
+        write_atomic(cached,byte_range(url,0,1048576))
     with tifffile.TiffFile(BytesIO(cached.read_bytes())) as t:
         p=t.pages[2]; original=t.pages[0]
         assert abs(p.shape[0]*4-original.shape[0])<4 and abs(p.shape[1]*4-original.shape[1])<4
         assert int(p.compression)==8 and int(p.predictor)==1 and t.byteorder=='<' and p.dtype==np.dtype('uint16')
         return p.shape,p.tilelength,p.tilewidth,p.dataoffsets,p.databytecounts
+
+
+def byte_range(url,start,size):
+    end=start+size-1
+    for attempt in range(4):
+        try:
+            with PublicSession() as session:
+                session.trust_env=bool(attempt%2)
+                r=session.get(url,headers={'Range':f'bytes={start}-{end}','Accept-Encoding':'identity'},timeout=(10,40));r.raise_for_status()
+                if r.status_code!=206 or not r.headers['Content-Range'].startswith(f'bytes {start}-{end}/') or len(r.content)!=size:
+                    raise ValueError('Incomplete historical COG byte range')
+                return r.content
+        except (OSError,ValueError):
+            if attempt==3:raise
+
+
+def annotations():
+    import xml.etree.ElementTree as ET
+    result=[];records=[]
+    parents=sorted(REFS.glob('S1A_IW_GRDH_1SDV_*_056269_06E3F0_*'))
+    assert len(parents)==3
+    for parent in parents:
+        folder=CACHE/'official_xml'/parent.name;folder.mkdir(parents=True,exist_ok=True)
+        for local,member in [('annotation_vv.xml','annotation/iw-vv.xml'),('manifest.safe','manifest.safe')]:
+            target=folder/local;proof=folder/(local+'.integrity.json')
+            url='https://sentinel-s1-l1c.s3.eu-central-1.amazonaws.com/GRD/2024/10/26/IW/DV/'+parent.name+'/'+member
+            if not proof.is_file():
+                with PublicSession() as s:
+                    s.trust_env=False
+                    res=s.head(url,timeout=(10,40));res.raise_for_status();size=int(res.headers['Content-Length']);etag=res.headers['ETag'].strip('"')
+                with ThreadPoolExecutor(3) as pool:
+                    contents=b''.join(pool.map(lambda off:byte_range(url,off,min(262144,size-off)),range(0,size,262144)))
+                assert len(contents)==size
+                if '-' not in etag:assert hashlib.md5(contents).hexdigest()==etag
+                ET.fromstring(contents)
+                write_atomic(target,contents)
+                write_atomic(proof,json.dumps(dict(size=size,etag=etag,sha256=hashlib.sha256(contents).hexdigest())).encode())
+            rec=read(proof);data=target.read_bytes()
+            assert len(data)==rec['size'] and hashlib.sha256(data).hexdigest()==rec['sha256']
+            doc=ET.fromstring(data)
+            if local=='annotation_vv.xml':
+                assert doc.findtext('adsHeader/polarisation')=='VV' and doc.findtext('adsHeader/absoluteOrbitNumber')=='56269'
+                result.append(target)
+            records.append(dict(product=parent.name,member=member,**rec))
+    publish('product_xml.json',{'sources':records})
+    return result
 
 
 @lru_cache(maxsize=32)
@@ -75,19 +119,9 @@ def tile(url,i,j):
     folder=CACHE/'grd_overview'/url.split('/')[-3];folder.mkdir(parents=True,exist_ok=True)
     path=folder/f'{start}_{size}.bin'
     if not path.is_file():
-        for attempt in range(4):
-            try:
-                with PublicSession() as s:
-                    r=s.get(url,headers={'Range':f'bytes={start}-{end}','Accept-Encoding':'identity'},timeout=(10,40));r.raise_for_status()
-                    if r.status_code!=206 or not r.headers['Content-Range'].startswith(f'bytes {start}-{end}/') or len(r.content)!=size:
-                        raise ValueError('Invalid TIFF byte interval')
-                    data=r.content
-                decoded=zlib.decompress(data)
-                if len(decoded)!=h*w*2:raise ValueError('Unexpected overview tile size')
-                write_atomic(path,data)
-                break
-            except OSError:
-                if attempt==3:raise
+        data=byte_range(url,start,size)
+        if len(zlib.decompress(data))!=h*w*2:raise ValueError('Unexpected overview tile size')
+        write_atomic(path,data)
     return np.frombuffer(zlib.decompress(path.read_bytes()),dtype='<u2').reshape(h,w)
 
 
@@ -125,9 +159,7 @@ def run(group,power_file,timing_file):
     convert=Transformer.from_crs(4978,3035,always_xy=True)
     area=poly.intersection(ocean);out=CACHE/str(group);out.mkdir(parents=True,exist_ok=True)
     parts=[]
-    annotations=sorted(REFS.glob('S1A_IW_GRDH_1SDV_*/annotation_vv.xml'))
-    assert len(annotations)==3
-    for xml in annotations:
+    for xml in annotations():
         name=xml.parent.name
         url='https://sentinel-s1-l1c.s3.eu-central-1.amazonaws.com/GRD/2024/10/26/IW/DV/'+name+'/measurement/iw-vv.tiff'
         data=centres(xml,poly,area,12,measurement_url=url,intensity_reader=intensity)
