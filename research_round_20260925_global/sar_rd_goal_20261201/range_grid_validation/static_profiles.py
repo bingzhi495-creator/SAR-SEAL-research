@@ -28,7 +28,11 @@ import shapefile
 
 
 def load_bytes(url, offset, size):
-    cache=PRIVATE/f"grd_bytes_{offset}_{size}.bin"
+    product=url.split("/")[-3]
+    cache=PRIVATE/f"{product}_grd_bytes_{offset}_{size}.bin"
+    first_product_cache=PRIVATE/f"grd_bytes_{offset}_{size}.bin"
+    if product.endswith("_8F80") and first_product_cache.exists() and not cache.exists():
+        return first_product_cache.read_bytes()
     if not cache.exists():
         req=Request(url+f"?part={offset}",headers={"Range":f"bytes={offset}-{offset+size-1}"})
         with urlopen(req,timeout=60) as r:
