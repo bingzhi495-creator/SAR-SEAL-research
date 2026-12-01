@@ -28,11 +28,13 @@
 
 [本轮简报与数据入口](research_round_20260925_global/sar_rd_goal_20261201/PAIRED_RD_BRIEF_ZH.md) · [大规模 SAR 预训练的受控对照](research_round_20260925_global/sar_rd_goal_20261201/dense_ssl_probe/RESULT_ZH.md) · [独立地理子域整片搜索](research_round_20260925_global/sar_rd_goal_20261201/paired_rd_external_water/RESULT_ZH.md) · [成像前复相干与身份的配对观察](research_round_20260925_global/sar_rd_goal_20261201/matched_complex_observations/RESULT_ZH.md)。
 
+整片检测器在地面格上读取两个极化的局部 RD 功率投影，14 份作者距压复数裁片已逐级复算。在后两次历史过境，原 RD 网络与同次聚焦教师在七月锁定的高召回点共同找到 128/165 个船事件，也共同把 183–192 个不同的明确非船事件报成船。正确配对的聚焦教师指导 RD 训练时，同样找到 132 艘需要多报 372 次，打乱教师为 368 次。工程目标尚未达到，三次正式确认过境仍未评分。[从回波读懂一个像元](research_round_20260925_global/sar_rd_goal_20261201/READ_ONE_RD_PIXEL_ZH.md) · [配对训练](research_round_20260925_global/sar_rd_goal_20261201/paired_dense_teacher/RESULT_ZH.md) · [同一物体的错误重叠](research_round_20260925_global/sar_rd_goal_20261201/focused_rd_agreement/RESULT_ZH.md) · [标注来源](research_round_20260925_global/sar_rd_goal_20261201/manual_review_coverage/RESULT_ZH.md)。
+
+<details><summary>历次实测、数据与专题核验</summary>
+
 公开聚焦 SAR 的船舶身份分可部分迁移到同链 RD。在两次历史开发过境，只用七月选择轻融合强度，两路检出同样的 136/165 艘，基准多报从 631 降至 618 次，全部净差在 9 月。把公开设施图用作额外负样本，与同档案同数量噪声对照，同样找回 132 艘时分别多报 492 和 370 次。原检测器近岸和外海每千平方公里基准多报分别为 867.8、130.2 次，未匹配报警仍缺同期身份判读。两日期域内预算为 3 次，工程目标尚未达到，三次原定正式确认过境未评分。[一页研究简报](research_round_20260925_global/sar_rd_goal_20261201/PAIRED_RD_BRIEF_ZH.md) · [图解](research_round_20260925_global/sar_rd_goal_20261201/identity_transfer_figure/README_ZH.md) · [融合校准](research_round_20260925_global/sar_rd_goal_20261201/focused_calibrated_fusion/RESULT_ZH.md) · [公开设施监督](research_round_20260925_global/sar_rd_goal_20261201/gfw_facility_control/RESULT_ZH.md) · [近岸与外海](research_round_20260925_global/sar_rd_goal_20261201/coastal_scope_density/RESULT_ZH.md)。
 
 在七月 1,064 对真实聚焦 SAR／RD 训练窗上比较正确位置的聚焦教师和窗内乱序。后两日同样找到 132/165 艘时，两路分别产生 372、368 次基准额外报警，纯标签为 370 次。公开参考中 225/226 个明确非船有人工参与发现，原作者的文件质量筛选未提供逐个物体的身份复判。[整海面配对训练](research_round_20260925_global/sar_rd_goal_20261201/paired_dense_teacher/RESULT_ZH.md) · [复数谱形实测](research_round_20260925_global/sar_rd_goal_20261201/azimuth_spectrum_observability/RESULT_ZH.md) · [人工参考覆盖](research_round_20260925_global/sar_rd_goal_20261201/manual_review_coverage/RESULT_ZH.md)。
-
-<details><summary>历次实测、数据与专题核验</summary>
 
 九日聚焦 SAR 学到的船舶身份特征直接用于同链 RD，在完整窗内 82 个船和 120 个明确非船报警上的 AUROC 为 0.662，同景打乱训练标签后为 0.521。搜索全部 3,207.90 km²、同样找回 132/165 艘时，原检测器多报 370 次，加入真实源身份分后多报 471 次。另一组在实际报警位置训练的功率模型按七月冻结阈值找到 133 艘、多报 570 次，工程面积预算为 3 次。三个正式确认过境仍未评分。[分类和搜索对照图](research_round_20260925_global/sar_rd_goal_20261201/identity_transfer_figure/README_ZH.md) · [整海面迁移](research_round_20260925_global/sar_rd_goal_20261201/focused_identity_full_sea/RESULT_ZH.md) · [训练位置对照](research_round_20260925_global/sar_rd_goal_20261201/peak_aligned_identity/RESULT_ZH.md) · [三种公开非船监督](research_round_20260925_global/sar_rd_goal_20261201/external_nonship_sources/RESULT_ZH.md)。
 
