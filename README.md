@@ -29,6 +29,8 @@
 [纯功率 RD 与宽带对照](research_round_20260925_global/sar_rd_goal_20261201/power_rd_projection/RESULT_ZH.md) · [明确非船的类别监督](research_round_20260925_global/sar_rd_goal_20261201/explicit_nonship_training/RESULT_ZH.md) · [重复告警与邻船](research_round_20260925_global/sar_rd_goal_20261201/duplicate_control/ACTUAL_ZH.md) · [可匿名读取的实测样例](research_round_20260925_global/sar_rd_goal_20261201/anonymous_sample_audit/README_ZH.md)。单极化纯功率输入找回 70/87 艘参考船，伴随 267 次基准误报；单独按宽带功率平均最多找回 26/87。
 
 [船与非船附近的跨域信号核查](research_round_20260925_global/sar_rd_goal_20261201/object_contrast/RESULT_ZH.md) · [真实背景训练对照](research_round_20260925_global/sar_rd_goal_20261201/native_background/ACTUAL_ZH.md) · [第二极化检测框对照](research_round_20260925_global/sar_rd_goal_20261201/polarization_agreement/RESULT_ZH.md)。同一处的对比度能跨域保留，但两次航过中船与非船亮度的相对次序相反。
+
+[当前验收与续作总览](research_round_20260925_global/sar_rd_goal_20261201/CONTINUATION_RESULTS_ZH.md) · [双极化功率实测](research_round_20260925_global/sar_rd_goal_20261201/power_rd_dual/RESULT_ZH.md)。在同一主海域找回 70/87 艘时，只用当次双极化功率有 200 个基准误报，加入以往非船记录后有 121 个。后一模型的严格阈值命中 12/87、误报 1 个。仍未达到三项联合目标。
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->
