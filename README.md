@@ -45,6 +45,8 @@
 [相邻真实裁片接缝复核](<research_round_20260925_global/sar_rd_goal_20261201/seam_context/RESULT_ZH.md>) · [严格点盲审材料的公开说明](<research_round_20260925_global/sar_rd_goal_20261201/blind_adjudication/README_ZH.md>)。两份本地匿名包各有 33 项，两位独立专家尚未评分。
 
 [29 个独立、明确对象的局部谱对照](<research_round_20260925_global/sar_rd_goal_20261201/inverse_slc_pilot/events/RESULT_ZH.md>)。额外 15 艘船和 14 个明确非船均未用于十图先导。真实相位仅在 2/15 艘船的局部谱上胜过随机相位。
+
+[三个后续公开航过的原阈值实测](<research_round_20260925_global/sar_rd_goal_20261201/later_acquisitions/RESULT_ZH.md>) · [两种极化在命中和漏船上的信号](<research_round_20260925_global/sar_rd_goal_20261201/polar_observability/RESULT_ZH.md>) · [双通道检测器对照](<research_round_20260925_global/sar_rd_goal_20261201/dual_channel_detector/RESULT_ZH.md>)。新增三次采集合计 6,706.78 km²、324 艘。原宽松点找回 296 艘、17,754 个基准误报；严格点找回 39 艘、8 个基准误报。
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->
