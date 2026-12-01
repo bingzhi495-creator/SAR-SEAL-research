@@ -29,6 +29,8 @@
 [局部 RD 功率与聚焦图的对应](research_round_20260925_global/sar_rd_goal_20261201/power_rd_projection/RESULT_ZH.md) · [对象级核查](research_round_20260925_global/sar_rd_goal_20261201/object_contrast/RESULT_ZH.md) · [两个原开发航过的双极化和历史信息对照](research_round_20260925_global/sar_rd_goal_20261201/power_rd_dual/RESULT_ZH.md) · [时空重叠审计](research_round_20260925_global/sar_rd_goal_20261201/power_rd_audit/RESULT_ZH.md)。原两次开发航过等召回下，双极化功率为 70/87、200 个基准误报，加入以往非船记录降至 121 个。
 
 [更早、不重叠的 SAR 训练](research_round_20260925_global/sar_rd_goal_20261201/early_disjoint/RESULT_ZH.md) · [四航过几何与真值](research_round_20260925_global/sar_rd_goal_20261201/third_development_footprint/RESULT_ZH.md) · [单极化固定阈值](research_round_20260925_global/sar_rd_goal_20261201/development_transfer/RESULT_ZH.md) · [双极化固定阈值](research_round_20260925_global/sar_rd_goal_20261201/early_dual_transfer/RESULT_ZH.md) · [全部阶段与负对照](research_round_20260925_global/sar_rd_goal_20261201/STATUS_ZH.md)。四次额外开发航过覆盖 5,898.30 km²、351 艘参考船。早期双极化评分的低阈值为 243 艘、1,053 个基准误报，严格阈值为 24 艘、5 个。两档均未达标。
+
+[训练框与真实船的对应](research_round_20260925_global/sar_rd_goal_20261201/early_supervision_audit/RESULT_ZH.md)。早期 37 张图的 175 个重复报告中，34 个与真实船框的交并比至少为 0.3。已登记按航过匹配数量的随机对照。
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->
