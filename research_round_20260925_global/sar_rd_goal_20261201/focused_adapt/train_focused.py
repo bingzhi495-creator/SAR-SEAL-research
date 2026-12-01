@@ -135,7 +135,7 @@ def shuffled(pool,rng):
             yield pool[i]
 
 
-def run(a):
+def run(a, training=None):
     rng=random.Random(43)
     np.random.seed(43)
     torch.manual_seed(43)
@@ -143,7 +143,7 @@ def run(a):
     torch.backends.cudnn.benchmark=False
     torch.set_num_threads(2)
     torch.cuda.set_per_process_memory_fraction(.37)
-    pos,neg,summary=read_training(a)
+    pos,neg,summary=read_training(a) if training is None else training
     pools=[shuffled(pos,rng),shuffled(neg,rng)]
     model,_,_=build_model(SimpleNamespace(model="faster",min_size=448,max_size=640))
     model.load_state_dict(torch.load(a.teacher,map_location="cpu",weights_only=True))
