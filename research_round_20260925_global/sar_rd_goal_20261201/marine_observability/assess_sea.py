@@ -28,21 +28,22 @@ def aggregate(obs):
                 median_percentile=round(100*float(np.median(obs)),1) if obs else None)
 
 
-def grid(group,step):
-    cat=json.loads((HERE/f"blind_{group}_{step*10}.json").read_text())
+def grid(group,step,catalogue=HERE,directory=LOCAL):
+    cat=json.loads((catalogue/f"blind_{group}_{step*10}.json").read_text())
     allxy=[]
     values=defaultdict(list)
     for part in cat["parts"]:
-        data=np.load(LOCAL/f"sea_{part['suffix']}.npz")
+        data=np.load(directory/f"sea_{part['suffix']}.npz")
         mask=data["mask"]
         allxy.append(data["xy"])
         for channel in ("power","reference"):
             a=data[channel]
             values[(channel,"centre")].extend(a[mask])
             moving=np.full_like(a,np.nan)
-            windows=np.lib.stride_tricks.sliding_window_view(a,5,axis=0)
             # The maximum is valid only if every one of the five cells is a valid sea cell in this GRD slice.
-            moving[2:-2]=np.max(windows,axis=-1)
+            if a.shape[0] >= 5:
+                windows=np.lib.stride_tricks.sliding_window_view(a,5,axis=0)
+                moving[2:-2]=np.max(windows,axis=-1)
             values[(channel,"along_azimuth_corridor")].extend(moving[mask])
     return np.concatenate(allxy),{k:np.array(x) for k,x in values.items()}
 

@@ -15,17 +15,20 @@ sys.path.insert(0,str(HERE.parent/"range_grid_validation"))
 from acquire import HUB, read, save
 
 
-def main():
-    obj="burst_4/"
+def main(group=4, directory=LOCAL, report=None):
+    obj=f"burst_{group}/"
+    directory.mkdir(parents=True,exist_ok=True)
+    if report is None:
+        report=HERE/"intake.json"
     meta=json.loads(read(HUB+obj+"echo/zarr.json"))
     rows=json.loads(read(HUB+obj+"zarr.json"))["attributes"]["metadata"]
     nrow,ncol=meta["shape"]
     assert meta["data_type"]=="complex64" and nrow==len(rows)==1410
-    assert all(p["swath_number"]==12 and p["signal_type"]==0 and p["sync_marker_valid"] and p["samples_per_line"]==ncol for p in rows)
+    assert all(p["swath_number"]==12 and p["signal_type"]==0 and p["sync_marker_valid"] and not p["error_flag"] and p["samples_per_line"]==ncol for p in rows)
     assert np.all(np.diff([p["pri_count"] for p in rows])==1)
     keys=("coarse_time","fine_time","pri","rank","swst","swl","range_decimation","tx_pulse_length","samples_per_line",
           "swath_number","tx_ramp_rate","tx_pulse_start_freq","azimuth_beam_address")
-    save(LOCAL/"timing.json",[{k:p[k] for k in keys} for p in rows])
+    save(directory/"timing.json",[{k:p[k] for k in keys} for p in rows])
     h,w=meta["chunk_grid"]["configuration"]["chunk_shape"]
     assert [v["name"] for v in meta["codecs"]]==["bytes","zstd"] and meta["codecs"][0]["configuration"]["endian"]=="little"
     p=rows[0]
@@ -35,12 +38,12 @@ def main():
     chirp_length=round(fs*p["tx_pulse_length"])
     t=np.arange(chirp_length)/fs
     replica=np.exp(2j*np.pi*(p["tx_pulse_start_freq"]*t+.5*p["tx_ramp_rate"]*t*t)).astype(np.complex64)
-    rc_path=LOCAL/"native_rc.npy"
-    if rc_path.exists():
+    rc_path=directory/"native_rc.npy"
+    if rc_path.exists() and report.exists():
         assert np.load(rc_path,mmap_mode="r").shape==(nrow,ncol-chirp_length+1)
         return
-    rc=np.lib.format.open_memmap(LOCAL/"native_rc.partial.npy",mode="w+",dtype=np.complex64,shape=(nrow,ncol-chirp_length+1))
-    chunks=LOCAL/"echo_chunks"
+    rc=np.lib.format.open_memmap(directory/"native_rc.partial.npy",mode="w+",dtype=np.complex64,shape=(nrow,ncol-chirp_length+1))
+    chunks=directory/"echo_chunks"
     chunks.mkdir(exist_ok=True)
     def block(key):
         i,j=key
@@ -72,11 +75,11 @@ def main():
     assert direct/peak<1e-5
     rc.flush()
     del rc
-    (LOCAL/"native_rc.partial.npy").replace(rc_path)
-    save(HERE/"intake.json",dict(group=4,channel="VH",swath="IW3",nominal_pulses=nrow,
+    (directory/"native_rc.partial.npy").replace(rc_path)
+    save(report,dict(group=group,channel="VH",swath="IW3",nominal_pulses=nrow,
          input_shape=[nrow,ncol],valid_range_columns=ncol-chirp_length+1,chirp_samples=chirp_length,
          sample_rate_hz=fs,pulse_interval_s=p["pri"],direct_correlation_error_over_peak=float(direct/peak),
-         source="published measured echo exclusively",eligibility="next chronological complete IW3 from telemetry"))
+         source="published measured echo exclusively",eligibility="next chronological complete IW3 from telemetry" if group==4 else "all subsequent IW3 groups in instrument order"))
 
 
 if __name__=="__main__":

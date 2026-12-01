@@ -12,8 +12,9 @@ GEO = ROOT.parent/"public_segment_geometry"/"private"/"matched_bursts.geojson"
 REFERENCE_FREQUENCY = 37.53472224e6
 
 
-def prescription(index, xml):
-    meta = json.loads((PRIVATE/f"packet_{index}.json").read_text())
+def prescription(index, xml, meta=None):
+    if meta is None:
+        meta = json.loads((PRIVATE/f"packet_{index}.json").read_text())
     p = meta[0]
     invariant = ("pri", "rank", "swst", "tx_pulse_length", "range_decimation", "samples_per_line", "swath_number")
     assert all(all(row[k] == p[k] for k in invariant) for row in meta)
