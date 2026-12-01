@@ -11,3 +11,5 @@
 | 独立水面雷达能看到什么 | KuRALS-PD 的 `marine_public_rd/inspect_sea.py` 从作者 PD 档案读海面序列的目录及六帧，验证谱、稀疏和密集标注。WaterScenes 使用官方 100 帧样例，先按来源核对时间戳、返回点类别与实例，再按 UTC 日期拆 6 日拟合、2 日校准、4 日留出，逐点分类。SeaSondeR 另用公开环境谱和配对海流表检查物理轴。[KuRALS 样例](marine_public_rd/RESULT_ZH.md) · [WaterScenes 分类](water_sparse_classification/RESULT_ZH.md) · [SeaSondeR 实测](shore_rd_intake/RESULT_ZH.md) |
 
 复核工程状态时使用同一阈值下的查准率、召回率和每 1,000 km² 实际可核验海面误报数。面积、独立身份或完整背景缺失时对应项保持未评分。7 月 24 日和后续开发日期已多次用于研究选择；它们的新增对照具有时间顺序，不能当成从未见过的正式确认。三次原定确认航过均未计分，其与某些源教师的训练重合已登记。[验收定义](GOAL_ZH.md) · [数据重合核验](teacher_split_audit/RESULT_ZH.md) · [最新进度](STATUS_ZH.md)
+
+丹麦十段完成后运行 `denmark_iw3_repeat/verify.py` 核对输入尺寸、信号误差和广播计数。已知位置外围的背景普查见 `denmark_iw3_null`。整片海面报警的复现顺序是 `denmark_rd_blind_search/search.py`、`associate.py`、`verify.py`；后两步才关联独立历史广播。KuRALS 的实际训练分别在 `marine_public_rd/appearance_probe` 和 `marine_public_rd/window_adaptation` 中复现，后者保留两个方向、两档样本量、三组初值和三个种子共 36 次训练及独立重算。[丹麦范围及计数](denmark_rd_blind_search/RESULT_ZH.md) · [已知谱窗排序](marine_public_rd/appearance_probe/RESULTS_ZH.md) · [少量谱窗适配](marine_public_rd/window_adaptation/RESULTS_ZH.md)
