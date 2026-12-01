@@ -1,0 +1,171 @@
+{
+  "seed_metrics": {
+    "true_11": {
+      "training": {
+        "initial_parameters_sha256": "e3ce1eb773ccbb2a07b87d1b077421180d66a84c6a7622e37dcf7a7e96cb2428",
+        "sample_and_augmentation_order_sha256": "b687b00d23477572333f93fabae691ca1b39c30897d4894926febd508f88e7d6",
+        "n_changes_to_training_labels": 0,
+        "first16_mean_bce": 0.727488100528717,
+        "last16_mean_bce": 0.651817299425602
+      },
+      "source_holdout": {
+        "ships": 128,
+        "nonships": 75,
+        "auroc": 0.6364583333333333,
+        "ap": 0.7623530566037655
+      }
+    },
+    "true_29": {
+      "training": {
+        "initial_parameters_sha256": "589b1244471fbf5bd272ab00039ce60d62e5197027a5a11872bc1210d8f29670",
+        "sample_and_augmentation_order_sha256": "3f1227808a7a373a606df68d5f26343bba61d7878e5de2b9607acfadbf93e1c2",
+        "n_changes_to_training_labels": 0,
+        "first16_mean_bce": 0.7392880581319332,
+        "last16_mean_bce": 0.6542165689170361
+      },
+      "source_holdout": {
+        "ships": 128,
+        "nonships": 75,
+        "auroc": 0.7266666666666666,
+        "ap": 0.8486731372746693
+      }
+    },
+    "true_47": {
+      "training": {
+        "initial_parameters_sha256": "15e708eff548b1536ab1b9761119c839de4a0a335f27eb8cfdd2759412ffd6fc",
+        "sample_and_augmentation_order_sha256": "947524d7d1f26a66455a72b0c22fff5b43ce7871339bb62feb55ffc2efd94c78",
+        "n_changes_to_training_labels": 0,
+        "first16_mean_bce": 0.6877496466040611,
+        "last16_mean_bce": 0.642318669706583
+      },
+      "source_holdout": {
+        "ships": 128,
+        "nonships": 75,
+        "auroc": 0.6796875,
+        "ap": 0.813945043370051
+      }
+    },
+    "permuted_11": {
+      "training": {
+        "initial_parameters_sha256": "e3ce1eb773ccbb2a07b87d1b077421180d66a84c6a7622e37dcf7a7e96cb2428",
+        "sample_and_augmentation_order_sha256": "b687b00d23477572333f93fabae691ca1b39c30897d4894926febd508f88e7d6",
+        "n_changes_to_training_labels": 240,
+        "first16_mean_bce": 0.7381419986486435,
+        "last16_mean_bce": 0.6973107755184174
+      },
+      "source_holdout": {
+        "ships": 128,
+        "nonships": 75,
+        "auroc": 0.3748958333333334,
+        "ap": 0.5942987002928488
+      }
+    },
+    "permuted_29": {
+      "training": {
+        "initial_parameters_sha256": "589b1244471fbf5bd272ab00039ce60d62e5197027a5a11872bc1210d8f29670",
+        "sample_and_augmentation_order_sha256": "3f1227808a7a373a606df68d5f26343bba61d7878e5de2b9607acfadbf93e1c2",
+        "n_changes_to_training_labels": 228,
+        "first16_mean_bce": 0.731818363070488,
+        "last16_mean_bce": 0.6847393848001957
+      },
+      "source_holdout": {
+        "ships": 128,
+        "nonships": 75,
+        "auroc": 0.5114583333333333,
+        "ap": 0.619588126749337
+      }
+    },
+    "permuted_47": {
+      "training": {
+        "initial_parameters_sha256": "15e708eff548b1536ab1b9761119c839de4a0a335f27eb8cfdd2759412ffd6fc",
+        "sample_and_augmentation_order_sha256": "947524d7d1f26a66455a72b0c22fff5b43ce7871339bb62feb55ffc2efd94c78",
+        "n_changes_to_training_labels": 212,
+        "first16_mean_bce": 0.6907697282731533,
+        "last16_mean_bce": 0.6829839684069157
+      },
+      "source_holdout": {
+        "ships": 128,
+        "nonships": 75,
+        "auroc": 0.5433333333333333,
+        "ap": 0.6742214759987791
+      }
+    }
+  },
+  "ensemble": {
+    "true": {
+      "source_holdout": {
+        "ships": 128,
+        "nonships": 75,
+        "auroc": 0.7148958333333333,
+        "ap": 0.8426907056868871
+      },
+      "per_holdout_product": [
+        {
+          "ships": 32,
+          "nonships": 4,
+          "auroc": 0.5625,
+          "ap": 0.9367990516475302
+        },
+        {
+          "ships": 32,
+          "nonships": 32,
+          "auroc": 0.642578125,
+          "ap": 0.7486978615574649
+        },
+        {
+          "ships": 32,
+          "nonships": 7,
+          "auroc": 0.6696428571428572,
+          "ap": 0.9189016882038087
+        },
+        {
+          "ships": 32,
+          "nonships": 32,
+          "auroc": 0.8291015625,
+          "ap": 0.8426326910174438
+        }
+      ]
+    },
+    "permuted": {
+      "source_holdout": {
+        "ships": 128,
+        "nonships": 75,
+        "auroc": 0.4660416666666667,
+        "ap": 0.589081210797219
+      },
+      "per_holdout_product": [
+        {
+          "ships": 32,
+          "nonships": 4,
+          "auroc": 0.2421875,
+          "ap": 0.8524443905427177
+        },
+        {
+          "ships": 32,
+          "nonships": 32,
+          "auroc": 0.740234375,
+          "ap": 0.7484460535092258
+        },
+        {
+          "ships": 32,
+          "nonships": 7,
+          "auroc": 0.4285714285714286,
+          "ap": 0.7862378556387128
+        },
+        {
+          "ships": 32,
+          "nonships": 32,
+          "auroc": 0.294921875,
+          "ap": 0.4140442645097361
+        }
+      ]
+    }
+  },
+  "fit": {
+    "ships": 286,
+    "nonships": 216,
+    "auroc": 0.5,
+    "ap": 0.5697211155378487
+  },
+  "parameters": 89
+}

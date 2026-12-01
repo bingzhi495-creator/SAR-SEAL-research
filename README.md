@@ -31,6 +31,8 @@
 2024 年丹麦一次独立过境：先处理十段实测回波，再在约 9,662 km² 的历史海面内区上核对民船广播。相同 96 次总报警预算下，RD、聚焦 VH 和打乱 RD 分别匹配 7/34、23/34、0/34。未关联报警的身份待核。[原始回波和已知位置](research_round_20260925_global/sar_rd_goal_20261201/denmark_iw3_repeat/RESULT_ZH.md) · [海格普查](research_round_20260925_global/sar_rd_goal_20261201/denmark_iw3_null/RESULT_ZH.md) · [实际海面盲搜](research_round_20260925_global/sar_rd_goal_20261201/denmark_rd_blind_search/RESULT_ZH.md)。
 
 另一部海面雷达：KuRALS 两段同日实测资料共有 203 帧并有谱区标注。比较其中 39 个已知船窗，少量本域标签改善窗内排序；四种预算与方向组合中均未观察到 SAR 初始化优势。[真实海面 RD 与标签](research_round_20260925_global/sar_rd_goal_20261201/marine_public_rd/RESULT_ZH.md) · [冻结模型外观迁移](research_round_20260925_global/sar_rd_goal_20261201/marine_public_rd/appearance_probe/RESULTS_ZH.md) · [36 次本域适配](research_round_20260925_global/sar_rd_goal_20261201/marine_public_rd/window_adaptation/RESULTS_ZH.md) · [WaterScenes 逐点分类](research_round_20260925_global/sar_rd_goal_20261201/water_sparse_classification/RESULT_ZH.md)。
+
+早年聚焦 SAR 训练的小卷积模型经过物理间距对齐后，丹麦 96 次报警仅匹配 1/34 个广播参考。按当前 240 m 一对一规则，即使全部报警为不同真船，其召回也至多 74.42%。[同尺度独立海域检验](research_round_20260925_global/sar_rd_goal_20261201/denmark_source_transfer/RESULT_ZH.md) · [由已知漏船推算召回上限](research_round_20260925_global/sar_rd_goal_20261201/denmark_recall_bound/RESULT_ZH.md)。
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->
