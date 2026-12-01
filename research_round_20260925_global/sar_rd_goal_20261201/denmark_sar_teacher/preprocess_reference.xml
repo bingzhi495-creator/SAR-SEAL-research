@@ -1,0 +1,37 @@
+<graph id="xView3-Sentinel1-historical-GRD">
+  <version>1.0</version>
+  <node id="input">
+    <operator>Read</operator>
+    <parameters><file>${scene}</file><formatName>BEAM-DIMAP</formatName></parameters>
+  </node>
+  <node id="border">
+    <operator>Remove-GRD-Border-Noise</operator>
+    <sources><sourceProduct refid="input"/></sources><parameters><borderLimit>500</borderLimit><trimThreshold>0.5</trimThreshold></parameters>
+  </node>
+  <node id="thermal">
+    <operator>ThermalNoiseRemoval</operator>
+    <sources><sourceProduct refid="border"/></sources>
+    <parameters><removeThermalNoise>true</removeThermalNoise><reIntroduceThermalNoise>false</reIntroduceThermalNoise></parameters>
+  </node>
+  <node id="sigma">
+    <operator>Calibration</operator>
+    <sources><sourceProduct refid="thermal"/></sources>
+    <parameters><selectedPolarisations>VV,VH</selectedPolarisations><outputImageScaleInDb>false</outputImageScaleInDb><outputBetaBand>false</outputBetaBand><outputSigmaBand>true</outputSigmaBand></parameters>
+  </node>
+  <node id="ground">
+    <operator>Terrain-Correction</operator>
+    <sources><sourceProduct refid="sigma"/></sources>
+    <parameters>
+      <sourceBands>Sigma0_VV,Sigma0_VH</sourceBands><demName>SRTM 1Sec HGT</demName>
+      <demResamplingMethod>BILINEAR_INTERPOLATION</demResamplingMethod><imgResamplingMethod>BILINEAR_INTERPOLATION</imgResamplingMethod>
+      <pixelSpacingInMeter>20.0</pixelSpacingInMeter><mapProjection>WGS84(DD)</mapProjection>
+      <nodataValueAtSea>false</nodataValueAtSea><saveSelectedSourceBand>true</saveSelectedSourceBand><saveDEM>true</saveDEM><saveLatLon>true</saveLatLon><saveSigmaNought>true</saveSigmaNought><saveProjectedLocalIncidenceAngle>true</saveProjectedLocalIncidenceAngle>
+    </parameters>
+  </node>
+  <node id="write">
+    <operator>Write</operator>
+    <sources><sourceProduct refid="ground"/></sources>
+    <parameters><file>${output}</file><formatName>BEAM-DIMAP</formatName></parameters>
+  </node>
+</graph>
+

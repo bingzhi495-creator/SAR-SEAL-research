@@ -76,7 +76,9 @@ def match_operating_points(truth,calls,area,teacher):
         first_reaches_teacher_recall=recall_match,highest_recall_within_teacher_fp=budget_match,all_candidates=points[-1])
 
 
-def coverage(vv,vh,grid,epsg,sea,truth):
+def coverage(vv,vh,grid,epsg,sea,truth,physical=False):
+    def supported(a,b):
+        return a&b if physical else (a!=-32768)&(b!=-32768)
     t=Transformer.from_crs(4326,epsg,always_xy=True)
     area=transform(t.transform,sea)
     inv=~grid
@@ -90,7 +92,7 @@ def coverage(vv,vh,grid,epsg,sea,truth):
     for y in range(lo_y,hi_y,256):
         end=min(y+256,hi_y)
         region=rasterio.features.geometry_mask([area],(end-y,hi_x-lo_x),grid*Affine.translation(lo_x,y),invert=True)
-        good=(vv[y:end,lo_x:hi_x]!=-32768)&(vh[y:end,lo_x:hi_x]!=-32768)
+        good=supported(vv[y:end,lo_x:hi_x],vh[y:end,lo_x:hi_x])
         sampled+=int(region.sum())
         valid+=int((region&good).sum())
     r=np.stack([pt for _,pt in truth])
@@ -100,7 +102,7 @@ def coverage(vv,vh,grid,epsg,sea,truth):
     px,py=inv*(x,y)
     xx,yy=np.floor(px).astype(int),np.floor(py).astype(int)
     ok=(xx>=0)&(xx<width)&(yy>=0)&(yy<height)
-    ok[ok]=(vv[yy[ok],xx[ok]]!=-32768)&(vh[yy[ok],xx[ok]]!=-32768)
+    ok[ok]=supported(vv[yy[ok],xx[ok]],vh[yy[ok],xx[ok]])
     return dict(water_grid_centres_inside_image_extent=sampled,valid_both_polarizations_water_grid_centres=valid,
         valid_water_grid_km2=valid*abs(grid.a*grid.e-grid.b*grid.d)/1e6,
         reference_roles_with_valid_both_channels=dict(Counter(truth[i][0] for i in np.flatnonzero(ok))))
@@ -128,9 +130,11 @@ def components(work):
     return lon,lat,scores,flag,valid,grid,image["epsg"],vv,vh
 
 
-def run(day):
+def run(day,variant):
     inventory=read(HERE/"audit.json")["dates"][day]
     work=HERE/"private"/day
+    if variant=="official":
+        work=work/"official"
     if inventory["competition_fold"]!=77 or inventory["used_in_single_model_fit"]:
         raise ValueError("Outside the author's five internal hold-outs")
     evidence=(ROOT/"third_development_footprint/additional"/day/"private" if day==DAYS[0]
@@ -157,6 +161,11 @@ def run(day):
         within_sea_components=int(inside.sum()),within_sea_classified_vessel=int((inside&flag).sum()),
         within_sea_vessel_on_valid_both=int((inside&flag&valid).sum()),teacher={},rd_only={})
     report["dual_polarization_coverage"]=coverage(vv,vh,grid,epsg,seawater,truth)
+    if variant=="official":
+        support=[np.load(work/(pol+"_physical.npy"),mmap_mode="r") for pol in ("VV","VH")]
+        if not all(m.shape==vv.shape and m.dtype==bool for m in support):
+            raise ValueError("Positive-linear-echo support mask and model array differ")
+        report["physical_positive_echo_coverage"]=coverage(*support,grid,epsg,seawater,truth,physical=True)
     teacher_sets={}
     for name,keep in (("all_objects",inside),("classified_vessel",inside&flag)):
         calls=[(float(scores[i]),xyz(lat[i],lon[i]),"whole_map") for i in np.flatnonzero(keep)]
@@ -186,10 +195,14 @@ def run(day):
                 teacher_only=len(teacher-ids),rd_only=len(ids-teacher),neither=roles["ship"]-len(teacher|ids)))
         result["post_hoc_same_recall_or_fp"]=match_operating_points(truth,points,area,report["teacher"]["classified_vessel"])
         report["rd_only"][name]=result
-    save(HERE/("score_"+day+".json"),report)
+    report["variant"]=variant
+    prefix="score_official_" if variant=="official" else "score_"
+    save(HERE/(prefix+day+".json"),report)
 
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("day",choices=DAYS)
-    run(parser.parse_args().day)
+    parser.add_argument("--variant",choices=("official","legacy"),default="legacy")
+    args=parser.parse_args()
+    run(args.day,args.variant)
