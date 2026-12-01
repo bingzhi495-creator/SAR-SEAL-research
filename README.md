@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+逐图只改一个分数时，后两日同检 132/165 艘即使理想选阈仍至少多报 23 次，预算 3 次。将历史非船过滤缩至候选附近后，10 张曾漏掉的混合图有 9 张重新报出候选，其中 7 张的峰靠近已知船。另用等预算训练分开核对中央与周边。 [逐图上限](research_round_20260925_global/sar_rd_goal_20261201/chart_order_limit/RESULT_ZH.md) · [混合图里的船](research_round_20260925_global/sar_rd_goal_20261201/local_history_presence/RESULT_ZH.md) · [中央与周边](research_round_20260925_global/sar_rd_goal_20261201/central_rd_transfer/RESULT_ZH.md)
+
 <details><summary>本阶段各项数据、模型和对照实验</summary>
 
 同一聚焦模型不改阈值，在新 133 张多对象原生 RD 图中只检出 57/88 张有船图；174 张经两套岸线确认的全海无登记窗中有 170 张报船。整图分类分数加入地面候选后，80% 召回处额外报警从 370 增到 996；无标签亮度分布对齐也没有减少未登记海面的图级报警。[裁片构成外推试验](research_round_20260925_global/sar_rd_goal_20261201/historical_site_replay/CHIP_MIX_ZH.md) · [两级整海面验证](research_round_20260925_global/sar_rd_goal_20261201/native_rd_chart_rerank/RESULT_ZH.md) · [两域分位映射](research_round_20260925_global/sar_rd_goal_20261201/native_rd_marginal_transfer/RESULT_ZH.md)。
