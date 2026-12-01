@@ -121,6 +121,18 @@ def rd_view(z):
     direct = np.dot(np.exp(-2j*np.pi*shift_f[j]*np.arange(h)), z[:,c])/np.sqrt(h)
     derr = abs(direct-spec[j,c])/max(np.linalg.norm(z[:,c]), 1.e-30)
     assert err < 1.e-11 and derr < 1.e-10
+    db, intensity = pool_rd_power(p)
+    return db, intensity, float(err), float(derr)
+
+
+def pool_rd_power(p):
+    """Model input from fftshift-ordered, linear Doppler-by-range power."""
+    if p.ndim != 2 or p.shape[0] < 64 or p.shape[1] != 512 or np.iscomplexobj(p):
+        raise ValueError("Expected linear power, Doppler rows (at least 64) by 512 slant-range columns.")
+    if not np.isfinite(p).all() or np.min(p) < 0 or np.max(p) <= 0:
+        raise ValueError("Expected finite nonnegative linear power with nonzero energy.")
+    p = p.astype(np.float64, copy=False)
+    shift_f = fftshift(np.fft.fftfreq(len(p)))
     bins = np.floor((shift_f + .5)*64).astype(int).clip(0,63)
     cut = np.r_[0, np.flatnonzero(np.diff(bins))+1]
     assert len(cut) == 64
@@ -129,7 +141,7 @@ def rd_view(z):
     count = int(np.ceil(.01*view.size))
     intensity = np.partition(view.ravel(), -count)[-count:].sum()/total
     db = np.clip(10*np.log10(np.maximum(view/view.mean(), 1.e-12)), -24, 24)/24
-    return db.astype("f4"), float(intensity), float(err), float(derr)
+    return db.astype("f4"), float(intensity)
 
 
 def native_locations(root, data):

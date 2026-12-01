@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+同一份早期多物体训练名录在聚焦 SAR 端的三个等预算类别模型、仅聚焦域校准门槛与后期实际 RD 推理可分别复现。单文件入口可从作者原生 VH 复数距压文件或全孔径的线性功率谱开始，核验覆盖 154 个后期结果。斜距标注的坐标方向、边界和独立依据另行记录。[纯源训练](native_rd_bag_sar_transfer/RESULT_ZH.md) · [模型入口](native_rd_predict/README_ZH.md) · [原生位置核验](native_rd_range_localization/RESULT_ZH.md)
+
 原生 RD 可进一步复算完整公开 MoCo 骨干、同构随机骨干与双极化匹配；训练日期×子波束等曝光；同幅实测复数的相邻频格交叉量、随机相位与纯功率；以及在原测试窗不变时扩大五日多物体训练池。逐例作用域、母采集检查与本机缓存入口见各独立记录。[单 VH 预训练](native_rd_large_sar/RESULT_ZH.md) · [真实 VV/VH](native_rd_dual_polar_probe/RESULT_ZH.md) · [分组训练](native_rd_stratified_training/RESULT_ZH.md) · [相对相位](native_rd_phase_readout/RESULT_ZH.md) · [多物体存在性监督](native_rd_bag_expansion/RESULT_ZH.md)
 
 从作者原始 XML、上游参考、复数距压与 SLC 成对取整窗，独立逐日复核原生二维 RD 的 531 例准入分母、实测谱轴、能量与傅里叶移位性质。分别复算聚焦训练后直接读 RD、正确/错配蒸馏、原生标签监督、多普勒/斜距带汇总、无图子波束先验、同日期同子波束排序、所有阈值与 2.1 km 距离分组。[信号与单一身份分母](native_rd_crop_classification/RESULT_ZH.md) · [SAR 迁移](native_rd_focus_transfer/RESULT_ZH.md) · [频带与斜距带](native_rd_range_pool/RESULT_ZH.md) · [门槛上限](native_rd_operating_points/RESULT_ZH.md) · [原生移位对照](native_rd_shift_audit/RESULT_ZH.md)

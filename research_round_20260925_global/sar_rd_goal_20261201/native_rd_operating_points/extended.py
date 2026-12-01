@@ -15,10 +15,15 @@ def main(data):
     out={}
     for source,fields in sources.items():
         with np.load(data/source) as z:
+            held_only = source=="native_rd_bag_sar_transfer/derived/held_scores.npz"
+            if held_only:
+                with np.load(data/"native_rd_focus_transfer/scores.npz") as previous:
+                    assert np.array_equal(z["rd_single"],previous["sar_on_rd"][take])
             for key in fields:
                 vals=z[key]
-                assert vals.shape==y.shape
-                out[source+":"+key]=envelope(y[take],vals[take])
+                later=vals if held_only else vals[take]
+                assert later.shape==y[take].shape
+                out[source+":"+key]=envelope(y[take],later)
     (HERE/"extended_results.json").write_text(json.dumps(out,indent=2,allow_nan=False)+"\n",encoding="utf8")
 
 
