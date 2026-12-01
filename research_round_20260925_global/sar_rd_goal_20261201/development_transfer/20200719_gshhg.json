@@ -1,0 +1,101 @@
+{
+  "split": "additional_development_acquisition",
+  "product": "S1B_IW_SLC__1SDV_20200719T055553_20200719T055620_022536_02AC5E_ABAE",
+  "area_km2": 1451.8910007374022,
+  "charts": 364,
+  "reference_roles": {
+    "ship": 145,
+    "uncertain": 35,
+    "nonship": 182
+  },
+  "operational_false_alert_density": null,
+  "independent_final_test": "unscored",
+  "upstream_table": "source.csv",
+  "water": "water_gshhg.geojson",
+  "models": {
+    "early94": {
+      "locked_on_previous_two": {
+        "best_budget": {
+          "threshold": 0.9805569648742676,
+          "tp": 8,
+          "fp": 0,
+          "fn": 137,
+          "precision": 1.0,
+          "recall": 0.05517241379310345,
+          "fp_per_1000_km2": 0.0,
+          "breakdown": {
+            "tp": 8
+          }
+        },
+        "first80": {
+          "threshold": 0.3255089521408081,
+          "tp": 71,
+          "fp": 159,
+          "fn": 74,
+          "precision": 0.30869565217391304,
+          "recall": 0.4896551724137931,
+          "fp_per_1000_km2": 109.51235314444772,
+          "breakdown": {
+            "tp": 71,
+            "unmatched": 144,
+            "explicit_nonship": 7,
+            "ignored": 10,
+            "duplicate": 8
+          }
+        }
+      },
+      "exploratory_first80": null,
+      "lowest_emitted": {
+        "threshold": 0.005007589235901833,
+        "tp": 105,
+        "fp": 2582,
+        "fn": 40,
+        "precision": 0.039077037588388534,
+        "recall": 0.7241379310344828,
+        "fp_per_1000_km2": 1778.3704139557485,
+        "breakdown": {
+          "tp": 105,
+          "unmatched": 2209,
+          "explicit_nonship": 94,
+          "ignored": 61,
+          "duplicate": 279
+        }
+      },
+      "cross_chart_merges_full_sweep": 1
+    },
+    "ssdd": {
+      "locked_on_previous_two": {
+        "best_budget": {
+          "threshold": 0.9972621202468872,
+          "tp": 5,
+          "fp": 0,
+          "fn": 140,
+          "precision": 1.0,
+          "recall": 0.034482758620689655,
+          "fp_per_1000_km2": 0.0,
+          "breakdown": {
+            "tp": 5
+          }
+        }
+      },
+      "exploratory_first80": null,
+      "lowest_emitted": {
+        "threshold": 0.005010717082768679,
+        "tp": 72,
+        "fp": 689,
+        "fn": 73,
+        "precision": 0.09461235216819974,
+        "recall": 0.496551724137931,
+        "fp_per_1000_km2": 474.5535302926068,
+        "breakdown": {
+          "tp": 72,
+          "explicit_nonship": 15,
+          "unmatched": 605,
+          "ignored": 16,
+          "duplicate": 69
+        }
+      },
+      "cross_chart_merges_full_sweep": 0
+    }
+  }
+}
