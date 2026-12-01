@@ -13,6 +13,10 @@
 
 [SAR–RD 小窗首轮实测（2026-12-01）](research_round_20260925_global/sar_rd_pilot_20261130/ACTUAL_ZH.md)。公开 Maya4 同源复数数据和 STREAM 独立海事雷达回波已生成 RD。完成粗位置、时间窗与坐标核验。船舶逐实例配准和跨域训练待验证。
 
+### SAR–RD 船舶检测与高精度验收（2026-12-01）
+
+- [模型设计](research_round_20260925_global/sar_rd_detector_20261201/MODEL_DESIGN_ZH.md) · [验证方案](research_round_20260925_global/sar_rd_detector_20261201/VALIDATION_ZH.md)。已完成候选级跨域迁移与低虚警评估设计。真实 RD 船舶关联仍待核验，检测训练与独立评分未执行。
+
 <!-- U57_U60_ACTUAL_20261021_01 -->
 
 
