@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+用相同查询重现像元秩、不同池化尺度、三个网络种子及同类命中变化；双路裁片逐格重现后再检查训练中心与评估海域的地理间隔。中央保留、外围取不同供体另按自然窗和整海面检验。小检测器的逐实例反向传播覆盖、等权损失以及公开源模型的训练名单和独立标签来源可各自复查。[无训练检索](raw_pair_retrieval/RESULT_ZH.md) · [来源位置与海格](paired_embedding_geography/RESULT_ZH.md) · [独立外围供体](foreground_pair_training/RESULT_ZH.md) · [全覆盖身份训练](covered_identity_detector/RESULT_ZH.md) · [新来源核验](semantic_source_intake/README_ZH.md)
+
 复现同一物体的跨视图检索时应保留同日同类换配、整窗与中央/外围遮挡、以及同一批候选的海面重排。阈值先在七月校准，逐事件核对后来两日的船命中集合和完整窗/缺窗的报警变化。另以公开对应观测量出三波段的亮核细长程度、径向功率份额及缺失覆盖。[配对表示与整片评分顺序](paired_semantic_space/RESULT_ZH.md) · [亮核配对和旋转、反射与增益复核](reference_appearance_pairs/RESULT_ZH.md)
 
 在每个当天搜索域内，从没有输入标签的峰重新计算两个物理距离环上的测量覆盖、密度和分数。比较只用中心、只加覆盖、密度、完整邻域，以及在相同日期、中心分数和有效覆盖分组内打乱的对照；日期和子域边界内分别重算，避免用周边未搜索的面积作背景。[邻域预登记与实算](within_scene_context/RESULT_ZH.md)
