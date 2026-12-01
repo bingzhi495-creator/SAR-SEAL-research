@@ -32,6 +32,8 @@
 
 <details><summary>历次实测、数据与专题核验</summary>
 
+在同一组七月已知物体外，增加高分或随机未关联海面峰后，同样检出 132/165 时，未匹配报警从 560 次降至 382 或 311 次，明确非船报警从 162 次增至 181 次；三路总量仍高于原检测器，未知海面身份保留。[弱背景等量对照](research_round_20260925_global/sar_rd_goal_20261201/candidate_background_control/RESULT_ZH.md)。
+
 实测两次后续过境共 165 艘、3,207.90 km²。同位置双极化小模型在七月冻结的高召回阈值下找到 136 艘，多报 631 次，其中 210 次关联明确非船。大规模 SAR 预训练早层在事后找到同样 132 艘的比较中，相对固定随机早层把多报从 752 降至 476 次，覆盖全部阈值的平均精度则从 0.384 降至 0.301。与训练地理隔离的 410.92 km² 子域中，冻结高召回阈值的双极化小模型检出 27/32、多报 59 次。三个正式确认过境仍未评分，工程目标尚未达到。
 
 同样找到 132/165 艘时，真实与打乱身份监督分别有 204、203 次报警匹配到明确非船。固定原候选只改身份排序，两种监督均为 204 次。原两日 164 个可用非船训练事件中，两种子合计实际见过 87 个。[双头训练](research_round_20260925_global/sar_rd_goal_20261201/dense_identity_heads/RESULT_ZH.md) · [固定候选](research_round_20260925_global/sar_rd_goal_20261201/fixed_candidates_identity/RESULT_ZH.md) · [训练曝光](research_round_20260925_global/sar_rd_goal_20261201/identity_exposure_audit/RESULT_ZH.md)。
