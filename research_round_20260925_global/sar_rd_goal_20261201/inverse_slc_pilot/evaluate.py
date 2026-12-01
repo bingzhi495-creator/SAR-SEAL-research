@@ -67,7 +67,7 @@ def block(power, g, centers):
     return tab, mask
 
 
-def chart(k, product, height):
+def chart(k, product, height, summarize=block):
     xml = ET.parse(
         ROOT /
         f"intake_local/full_labels/train/DB_OPENSAR_VD_{k}.xml").getroot()
@@ -102,7 +102,7 @@ def chart(k, product, height):
     device = "cuda" if torch.cuda.is_available() else "cpu"
     op = LocalFocus(xml, safe, height, device)
     checks = independent_check(op, xml, safe, rng)
-    data, mask = block(real, op.geometry, centers)
+    data, mask = summarize(real, op.geometry, centers)
     samples = {"measured": data}
     for tag, image in (("paired", normalized), ("random_phase", scramble)):
         synthetic = op.adjoint(
@@ -110,7 +110,7 @@ def chart(k, product, height):
                             device=device)).cpu().numpy()
         frames, idx = analyze(synthetic)
         assert np.array_equal(idx, centers)
-        samples[tag], _ = block(abs(frames)**2, op.geometry, centers)
+        samples[tag], _ = summarize(abs(frames)**2, op.geometry, centers)
     return samples, mask, checks
 
 
