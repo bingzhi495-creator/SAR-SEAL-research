@@ -1,0 +1,103 @@
+{
+  "status": "completed_one_acquisition_held_out",
+  "dataset_revision": "e90a0c0465cfb8484b4f356ef968d976054f453a",
+  "vessel_labels_used": false,
+  "vessel_detector_updates": 0,
+  "train_acquisition": "20200407t052956-20200407t053029-032017-03b2e2",
+  "train_patch_ids": [
+    1778,
+    1779,
+    1781
+  ],
+  "holdout_acquisition": "20200503t051344-20200503t051416-032396-03c03f",
+  "holdout_patch_ids": [
+    2024,
+    2025,
+    2027
+  ],
+  "train_tiles_per_patch": [
+    144,
+    152,
+    144
+  ],
+  "holdout_tiles_per_patch": [
+    144,
+    152,
+    144
+  ],
+  "rd_window_pulses": 64,
+  "rd_step_pulses": 32,
+  "range_tile_bins": 64,
+  "mask_frequency_bins": 8,
+  "holdout_mask_starts": [
+    8,
+    28,
+    48
+  ],
+  "train_tiles": 440,
+  "holdout_tiles": 440,
+  "holdout_masked_tiles": 1320,
+  "holdout_masked_cells": 675840,
+  "power_scale_db_center_train": -26.656635284423828,
+  "power_scale_db_train": 5.845392449569702,
+  "cpu_threads": 4,
+  "seed": 17,
+  "steps": 40,
+  "batch_size": 8,
+  "optimizer": "AdamW",
+  "lr": 0.002,
+  "weight_decay": 0.0001,
+  "trainable_parameters": 20265,
+  "loss_first_ten_mean_db": 4.847171184057108,
+  "loss_last_ten_mean_db": 4.354589541000925,
+  "holdout": {
+    "cnn": {
+      "mae_db": 4.445391715656627,
+      "rmse_db": 5.950486836078759,
+      "mae_by_mask_start_db": {
+        "8": 4.478498016704212,
+        "28": 4.41741493398493,
+        "48": 4.440262204950506
+      }
+    },
+    "linear": {
+      "mae_db": 5.22102013501254,
+      "rmse_db": 6.856382397062357,
+      "mae_by_mask_start_db": {
+        "8": 5.246239410747181,
+        "28": 5.195423915169456,
+        "48": 5.221397356553511
+      }
+    },
+    "robust_linear": {
+      "mae_db": 5.063361644744873,
+      "rmse_db": 6.471028272913053,
+      "mae_by_mask_start_db": {
+        "8": 5.097604777596214,
+        "28": 5.027152729034424,
+        "48": 5.065327861092308
+      }
+    },
+    "visible_range_median": {
+      "mae_db": 5.124147588556463,
+      "rmse_db": 6.608466613610564,
+      "mae_by_mask_start_db": {
+        "8": 5.153603007576683,
+        "28": 5.071960007060658,
+        "48": 5.146879438920455
+      }
+    },
+    "train_frequency_profile": {
+      "mae_db": 5.1080999200994315,
+      "rmse_db": 6.5926218145726265,
+      "mae_by_mask_start_db": {
+        "8": 5.13521972136064,
+        "28": 5.066778798536821,
+        "48": 5.122301465814764
+      }
+    }
+  },
+  "torch": "2.2.2+cpu",
+  "numpy": "1.26.4",
+  "wall_seconds": 4.093862099995022
+}

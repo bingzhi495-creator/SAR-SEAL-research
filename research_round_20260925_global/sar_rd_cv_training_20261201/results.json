@@ -1,0 +1,567 @@
+{
+  "date": "2026-12-01",
+  "record_type": "actual",
+  "dataset_sha256": "93bfa7b1dd079d30c2beba1b75e6b224103129455b593d5010070d1e8b690462",
+  "task": "axis-aligned ship box detection on focused SAR SSDD crops",
+  "reference_teacher_selection": "highest validation COCO box AP among six completed runs",
+  "reference_teacher": {
+    "model": "faster",
+    "seed": 43,
+    "validation_ap": 0.6681060320802904
+  },
+  "rd_supervised_ship_detector_updates": 0,
+  "runs": [
+    {
+      "model": "faster",
+      "initial_weights": "https://download.pytorch.org/models/maskrcnn_resnet50_fpn_coco-bf2d0c1e.pth",
+      "seed": 17,
+      "steps": 320,
+      "batch_size": 4,
+      "image_size": [
+        448,
+        640
+      ],
+      "versions": {
+        "torch": "2.0.1+cu118",
+        "torchvision": "0.15.2+cu118"
+      },
+      "device": "NVIDIA GeForce RTX 3090 Ti",
+      "split": "numeric suffix, val=0, test=1/9",
+      "split_counts": {
+        "train": {
+          "images": 778,
+          "ships": 1691,
+          "empty_images": 0
+        },
+        "val": {
+          "images": 111,
+          "ships": 239,
+          "empty_images": 0
+        },
+        "test": {
+          "images": 222,
+          "ships": 502,
+          "empty_images": 0
+        }
+      },
+      "duplicate_decoded_images_removed": {
+        "train": 34,
+        "val": 5,
+        "test": 10
+      },
+      "validation_before": {
+        "ap": 0,
+        "ap50": 0,
+        "ap75": 0,
+        "at_validation_recall_80": {
+          "threshold": 0,
+          "tp": 0,
+          "fp": 7,
+          "fn": 239,
+          "precision": 0,
+          "recall": 0
+        }
+      },
+      "validation_after": {
+        "ap": 0.6598019154885695,
+        "ap50": 0.9405971029475488,
+        "ap75": 0.7821734416669235
+      },
+      "validation_operating_point": {
+        "threshold": 0.955669641494751,
+        "tp": 192,
+        "fp": 5,
+        "fn": 47,
+        "precision": 0.9746192893401016,
+        "recall": 0.803347280334728
+      },
+      "test_after": {
+        "ap": 0.6315441043520622,
+        "ap50": 0.9374705937501397,
+        "ap75": 0.7443366122356831
+      },
+      "test_at_locked_threshold": {
+        "threshold": 0.955669641494751,
+        "tp": 373,
+        "fp": 5,
+        "fn": 129,
+        "precision": 0.9867724867724867,
+        "recall": 0.7430278884462151
+      },
+      "loss_first_40": 0.2566924631595612,
+      "loss_last_40": 0.1089463347569108,
+      "elapsed_seconds": 48.488408400000004
+    },
+    {
+      "model": "faster",
+      "initial_weights": "https://download.pytorch.org/models/maskrcnn_resnet50_fpn_coco-bf2d0c1e.pth",
+      "seed": 29,
+      "steps": 320,
+      "batch_size": 4,
+      "image_size": [
+        448,
+        640
+      ],
+      "versions": {
+        "torch": "2.0.1+cu118",
+        "torchvision": "0.15.2+cu118"
+      },
+      "device": "NVIDIA GeForce RTX 3090 Ti",
+      "split": "numeric suffix, val=0, test=1/9",
+      "split_counts": {
+        "train": {
+          "images": 778,
+          "ships": 1691,
+          "empty_images": 0
+        },
+        "val": {
+          "images": 111,
+          "ships": 239,
+          "empty_images": 0
+        },
+        "test": {
+          "images": 222,
+          "ships": 502,
+          "empty_images": 0
+        }
+      },
+      "duplicate_decoded_images_removed": {
+        "train": 34,
+        "val": 5,
+        "test": 10
+      },
+      "validation_before": {
+        "ap": 0,
+        "ap50": 0,
+        "ap75": 0,
+        "at_validation_recall_80": {
+          "threshold": 0,
+          "tp": 0,
+          "fp": 7,
+          "fn": 239,
+          "precision": 0,
+          "recall": 0
+        }
+      },
+      "validation_after": {
+        "ap": 0.6577076624354871,
+        "ap50": 0.9369599166974909,
+        "ap75": 0.7812925835764126
+      },
+      "validation_operating_point": {
+        "threshold": 0.9495736956596375,
+        "tp": 192,
+        "fp": 9,
+        "fn": 47,
+        "precision": 0.9552238805970149,
+        "recall": 0.803347280334728
+      },
+      "test_after": {
+        "ap": 0.6212373884020034,
+        "ap50": 0.924296297184739,
+        "ap75": 0.7432280639850278
+      },
+      "test_at_locked_threshold": {
+        "threshold": 0.9495736956596375,
+        "tp": 387,
+        "fp": 12,
+        "fn": 115,
+        "precision": 0.9699248120300752,
+        "recall": 0.7709163346613546
+      },
+      "loss_first_40": 0.38745648209005595,
+      "loss_last_40": 0.12217287458479405,
+      "elapsed_seconds": 48.0724167
+    },
+    {
+      "model": "faster",
+      "initial_weights": "https://download.pytorch.org/models/maskrcnn_resnet50_fpn_coco-bf2d0c1e.pth",
+      "seed": 43,
+      "steps": 320,
+      "batch_size": 4,
+      "image_size": [
+        448,
+        640
+      ],
+      "versions": {
+        "torch": "2.0.1+cu118",
+        "torchvision": "0.15.2+cu118"
+      },
+      "device": "NVIDIA GeForce RTX 3090 Ti",
+      "split": "numeric suffix, val=0, test=1/9",
+      "split_counts": {
+        "train": {
+          "images": 778,
+          "ships": 1691,
+          "empty_images": 0
+        },
+        "val": {
+          "images": 111,
+          "ships": 239,
+          "empty_images": 0
+        },
+        "test": {
+          "images": 222,
+          "ships": 502,
+          "empty_images": 0
+        }
+      },
+      "duplicate_decoded_images_removed": {
+        "train": 34,
+        "val": 5,
+        "test": 10
+      },
+      "validation_before": {
+        "ap": 0,
+        "ap50": 0,
+        "ap75": 0,
+        "at_validation_recall_80": {
+          "threshold": 0,
+          "tp": 0,
+          "fp": 7,
+          "fn": 239,
+          "precision": 0,
+          "recall": 0
+        }
+      },
+      "validation_after": {
+        "ap": 0.6681060320802904,
+        "ap50": 0.9453779308602246,
+        "ap75": 0.7726772092140753
+      },
+      "validation_operating_point": {
+        "threshold": 0.9579175710678101,
+        "tp": 192,
+        "fp": 6,
+        "fn": 47,
+        "precision": 0.9696969696969697,
+        "recall": 0.803347280334728
+      },
+      "test_after": {
+        "ap": 0.6357620983762805,
+        "ap50": 0.937152516001768,
+        "ap75": 0.745909418649942
+      },
+      "test_at_locked_threshold": {
+        "threshold": 0.9579175710678101,
+        "tp": 378,
+        "fp": 6,
+        "fn": 124,
+        "precision": 0.984375,
+        "recall": 0.7529880478087649
+      },
+      "loss_first_40": 0.25783958192914724,
+      "loss_last_40": 0.1330791070125997,
+      "elapsed_seconds": 47.7899918
+    },
+    {
+      "model": "retina",
+      "initial_weights": "https://download.pytorch.org/models/retinanet_resnet50_fpn_coco-eeacb38b.pth",
+      "seed": 17,
+      "steps": 320,
+      "batch_size": 4,
+      "image_size": [
+        448,
+        640
+      ],
+      "versions": {
+        "torch": "2.0.1+cu118",
+        "torchvision": "0.15.2+cu118"
+      },
+      "device": "NVIDIA GeForce RTX 3090 Ti",
+      "split": "numeric suffix, val=0, test=1/9",
+      "split_counts": {
+        "train": {
+          "images": 778,
+          "ships": 1691,
+          "empty_images": 0
+        },
+        "val": {
+          "images": 111,
+          "ships": 239,
+          "empty_images": 0
+        },
+        "test": {
+          "images": 222,
+          "ships": 502,
+          "empty_images": 0
+        }
+      },
+      "duplicate_decoded_images_removed": {
+        "train": 34,
+        "val": 5,
+        "test": 10
+      },
+      "validation_before": {
+        "ap": 0.0016146846688094448,
+        "ap50": 0.0049030299376922725,
+        "ap75": 0.0010271561297595564,
+        "at_validation_recall_80": {
+          "threshold": 0,
+          "tp": 24,
+          "fp": 2542,
+          "fn": 215,
+          "precision": 0.009353078721745909,
+          "recall": 0.100418410041841
+        }
+      },
+      "validation_after": {
+        "ap": 0.6178178218350308,
+        "ap50": 0.9274250452411724,
+        "ap75": 0.6963952381255947
+      },
+      "validation_operating_point": {
+        "threshold": 0.44383126497268677,
+        "tp": 192,
+        "fp": 9,
+        "fn": 47,
+        "precision": 0.9552238805970149,
+        "recall": 0.803347280334728
+      },
+      "test_after": {
+        "ap": 0.6033442605332034,
+        "ap50": 0.9126778933782732,
+        "ap75": 0.6767493544565732
+      },
+      "test_at_locked_threshold": {
+        "threshold": 0.44383126497268677,
+        "tp": 368,
+        "fp": 17,
+        "fn": 134,
+        "precision": 0.9558441558441558,
+        "recall": 0.7330677290836654
+      },
+      "loss_first_40": 0.8155938528478146,
+      "loss_last_40": 0.26493585854768753,
+      "elapsed_seconds": 54.613523
+    },
+    {
+      "model": "retina",
+      "initial_weights": "https://download.pytorch.org/models/retinanet_resnet50_fpn_coco-eeacb38b.pth",
+      "seed": 29,
+      "steps": 320,
+      "batch_size": 4,
+      "image_size": [
+        448,
+        640
+      ],
+      "versions": {
+        "torch": "2.0.1+cu118",
+        "torchvision": "0.15.2+cu118"
+      },
+      "device": "NVIDIA GeForce RTX 3090 Ti",
+      "split": "numeric suffix, val=0, test=1/9",
+      "split_counts": {
+        "train": {
+          "images": 778,
+          "ships": 1691,
+          "empty_images": 0
+        },
+        "val": {
+          "images": 111,
+          "ships": 239,
+          "empty_images": 0
+        },
+        "test": {
+          "images": 222,
+          "ships": 502,
+          "empty_images": 0
+        }
+      },
+      "duplicate_decoded_images_removed": {
+        "train": 34,
+        "val": 5,
+        "test": 10
+      },
+      "validation_before": {
+        "ap": 0.0016146846688094448,
+        "ap50": 0.0049030299376922725,
+        "ap75": 0.0010271561297595564,
+        "at_validation_recall_80": {
+          "threshold": 0,
+          "tp": 24,
+          "fp": 2542,
+          "fn": 215,
+          "precision": 0.009353078721745909,
+          "recall": 0.100418410041841
+        }
+      },
+      "validation_after": {
+        "ap": 0.6231959168027521,
+        "ap50": 0.9259716057352122,
+        "ap75": 0.7245379991162645
+      },
+      "validation_operating_point": {
+        "threshold": 0.4714284837245941,
+        "tp": 192,
+        "fp": 10,
+        "fn": 47,
+        "precision": 0.9504950495049505,
+        "recall": 0.803347280334728
+      },
+      "test_after": {
+        "ap": 0.5987806391923285,
+        "ap50": 0.8997776701973288,
+        "ap75": 0.6973326538776033
+      },
+      "test_at_locked_threshold": {
+        "threshold": 0.4714284837245941,
+        "tp": 371,
+        "fp": 27,
+        "fn": 131,
+        "precision": 0.9321608040201005,
+        "recall": 0.7390438247011952
+      },
+      "loss_first_40": 0.8038434274494648,
+      "loss_last_40": 0.2669128403067589,
+      "elapsed_seconds": 41.552875
+    },
+    {
+      "model": "retina",
+      "initial_weights": "https://download.pytorch.org/models/retinanet_resnet50_fpn_coco-eeacb38b.pth",
+      "seed": 43,
+      "steps": 320,
+      "batch_size": 4,
+      "image_size": [
+        448,
+        640
+      ],
+      "versions": {
+        "torch": "2.0.1+cu118",
+        "torchvision": "0.15.2+cu118"
+      },
+      "device": "NVIDIA GeForce RTX 3090 Ti",
+      "split": "numeric suffix, val=0, test=1/9",
+      "split_counts": {
+        "train": {
+          "images": 778,
+          "ships": 1691,
+          "empty_images": 0
+        },
+        "val": {
+          "images": 111,
+          "ships": 239,
+          "empty_images": 0
+        },
+        "test": {
+          "images": 222,
+          "ships": 502,
+          "empty_images": 0
+        }
+      },
+      "duplicate_decoded_images_removed": {
+        "train": 34,
+        "val": 5,
+        "test": 10
+      },
+      "validation_before": {
+        "ap": 0.0016146846688094448,
+        "ap50": 0.0049030299376922725,
+        "ap75": 0.0010271561297595564,
+        "at_validation_recall_80": {
+          "threshold": 0,
+          "tp": 24,
+          "fp": 2542,
+          "fn": 215,
+          "precision": 0.009353078721745909,
+          "recall": 0.100418410041841
+        }
+      },
+      "validation_after": {
+        "ap": 0.6362157655888596,
+        "ap50": 0.9234966176628339,
+        "ap75": 0.7200709590157446
+      },
+      "validation_operating_point": {
+        "threshold": 0.5044640302658081,
+        "tp": 192,
+        "fp": 15,
+        "fn": 47,
+        "precision": 0.927536231884058,
+        "recall": 0.803347280334728
+      },
+      "test_after": {
+        "ap": 0.606943436098047,
+        "ap50": 0.9143304618217138,
+        "ap75": 0.7095648797664087
+      },
+      "test_at_locked_threshold": {
+        "threshold": 0.5044640302658081,
+        "tp": 372,
+        "fp": 20,
+        "fn": 130,
+        "precision": 0.9489795918367347,
+        "recall": 0.7410358565737052
+      },
+      "loss_first_40": 0.8271142065525054,
+      "loss_last_40": 0.2662763178348541,
+      "elapsed_seconds": 41.656218200000005
+    }
+  ],
+  "grouped": {
+    "faster": {
+      "means": {
+        "ap": 0.6295145303767821,
+        "ap50": 0.932973135645549,
+        "ap75": 0.7444913649568843,
+        "precision": 0.9803574329341873,
+        "recall": 0.7556440903054448
+      },
+      "ranges": {
+        "ap": [
+          0.6212373884020034,
+          0.6357620983762805
+        ],
+        "ap50": [
+          0.924296297184739,
+          0.9374705937501397
+        ],
+        "ap75": [
+          0.7432280639850278,
+          0.745909418649942
+        ],
+        "precision": [
+          0.9699248120300752,
+          0.9867724867724867
+        ],
+        "recall": [
+          0.7430278884462151,
+          0.7709163346613546
+        ]
+      },
+      "passes_90_precision_80_recall": 0
+    },
+    "retina": {
+      "means": {
+        "ap": 0.6030227786078596,
+        "ap50": 0.9089286751324387,
+        "ap75": 0.694548962700195,
+        "precision": 0.9456615172336637,
+        "recall": 0.7377158034528554
+      },
+      "ranges": {
+        "ap": [
+          0.5987806391923285,
+          0.606943436098047
+        ],
+        "ap50": [
+          0.8997776701973288,
+          0.9143304618217138
+        ],
+        "ap75": [
+          0.6767493544565732,
+          0.7095648797664087
+        ],
+        "precision": [
+          0.9321608040201005,
+          0.9558441558441558
+        ],
+        "recall": [
+          0.7330677290836654,
+          0.7410358565737052
+        ]
+      },
+      "passes_90_precision_80_recall": 0
+    }
+  }
+}

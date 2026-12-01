@@ -17,6 +17,10 @@
 
 - [模型设计](research_round_20260925_global/sar_rd_detector_20261201/MODEL_DESIGN_ZH.md) · [验证方案](research_round_20260925_global/sar_rd_detector_20261201/VALIDATION_ZH.md)。已完成候选级跨域迁移与低虚警评估设计。真实 RD 船舶关联仍待核验，检测训练与独立评分未执行。
 
+### SAR–RD 的 CV 检测器训练与实测 RD 自监督（2026-12-01）
+
+- [实测、训练方法与范围](research_round_20260925_global/sar_rd_cv_training_20261201/ACTUAL_ZH.md) · [逐种子分数](research_round_20260925_global/sar_rd_cv_training_20261201/results.json)。Faster R-CNN / RetinaNet 各完成 3 次成像 SAR 短训，按锁定阈值的平均召回率为 75.6% / 73.8%。Maya4 和 OpenSAR 实测 RD 完成两项遮挡恢复实验，保留频率统计对照。真实 RD 船舶监督训练和精度未出。
+
 <!-- U57_U60_ACTUAL_20261021_01 -->
 
 

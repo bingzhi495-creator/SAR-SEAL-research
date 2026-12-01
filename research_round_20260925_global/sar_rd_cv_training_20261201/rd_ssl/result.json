@@ -1,0 +1,98 @@
+{
+  "status": "completed_single_acquisition_pretraining_smoke",
+  "vessel_labels_used": false,
+  "vessel_detector_updates": 0,
+  "product": "s1c-s1-raw-s-vv-20250328t052810-20250328t052835-001637-002a0d.zarr",
+  "azimuth_block": 87,
+  "train_range_blocks": [
+    20,
+    40,
+    60
+  ],
+  "heldout_range_block": 80,
+  "rd_window_pulses": 64,
+  "rd_step_pulses": 32,
+  "range_tile_bins": 64,
+  "mask_frequency_bins": 8,
+  "test_mask_starts": [
+    8,
+    28,
+    48
+  ],
+  "n_train_tiles": 84,
+  "n_heldout_tiles": 28,
+  "n_heldout_masked_tiles": 84,
+  "n_heldout_masked_cells": 43008,
+  "power_scale_db_center_train": 71.15483093261719,
+  "power_scale_db_train": 7.409923315429687,
+  "cpu_threads": 4,
+  "seed": 17,
+  "steps": 40,
+  "batch_size": 8,
+  "optimizer": "AdamW",
+  "lr": 0.002,
+  "weight_decay": 0.0001,
+  "trainable_parameters": 20265,
+  "loss_first_ten_mean_db": 4.983949145020235,
+  "loss_last_ten_mean_db": 4.419355635285349,
+  "additional_control": "Train-set per-frequency medians with offset from visible test cells",
+  "heldout_init": {
+    "mae_db": 5.0931220054626465,
+    "rmse_db": 6.533605098724365,
+    "mae_by_mask_start_db": {
+      "8": 5.32815408706665,
+      "28": 4.896126747131348,
+      "48": 5.055086612701416
+    }
+  },
+  "heldout": {
+    "cnn": {
+      "mae_db": 4.442327499389648,
+      "rmse_db": 5.939089298248291,
+      "mae_by_mask_start_db": {
+        "8": 4.520003795623779,
+        "28": 4.491108417510986,
+        "48": 4.31587028503418
+      }
+    },
+    "linear": {
+      "mae_db": 5.265986919403076,
+      "rmse_db": 6.89654016494751,
+      "mae_by_mask_start_db": {
+        "8": 5.3275556564331055,
+        "28": 5.266845703125,
+        "48": 5.2035603523254395
+      }
+    },
+    "robust_linear": {
+      "mae_db": 5.0931220054626465,
+      "rmse_db": 6.533605098724365,
+      "mae_by_mask_start_db": {
+        "8": 5.32815408706665,
+        "28": 4.896126747131348,
+        "48": 5.055086612701416
+      }
+    },
+    "visible_range_median": {
+      "mae_db": 7.070681095123291,
+      "rmse_db": 8.635760307312012,
+      "mae_by_mask_start_db": {
+        "8": 6.005113124847412,
+        "28": 9.9650239944458,
+        "48": 5.241905212402344
+      }
+    },
+    "train_frequency_profile": {
+      "mae_db": 4.431000709533691,
+      "rmse_db": 5.847645282745361,
+      "mae_by_mask_start_db": {
+        "8": 4.667375087738037,
+        "28": 4.292150974273682,
+        "48": 4.333475589752197
+      }
+    }
+  },
+  "torch": "2.2.2+cpu",
+  "numpy": "1.26.4",
+  "wall_seconds": 3.1539617000089493
+}
