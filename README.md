@@ -39,6 +39,8 @@
 [七月训练与工程验收图](<research_round_20260925_global/sar_rd_goal_20261201/JULY_RESULTS_ZH.md>) · [无图像位置对照](<research_round_20260925_global/sar_rd_goal_20261201/chart_prior/RESULT_ZH.md>) · [成对教师学生实验](<research_round_20260925_global/sar_rd_goal_20261201/paired_distillation/RESULT_ZH.md>) · [相同 328 张图上改变 RD 监督比例](<research_round_20260925_global/sar_rd_goal_20261201/paired_detector/RESULT_ZH.md>)。全部配对 RD 监督的短预算检测器在后一航过主域严格点命中 16/146 艘，出现 7 个基准误报。
 
 [整景覆盖与官方回波资料](<research_round_20260925_global/sar_rd_goal_20261201/segment_intake/README_ZH.md>) · [同一海域验收点的不确定性](<research_round_20260925_global/sar_rd_goal_20261201/protocol_validation/july_intervals.json>)。7 月 19 日上游整景 299 艘参考船中，196 艘落入公开裁片四角，146 艘进入主搜索海域。
+
+[空间特征跨域检索及全零图核查](<research_round_20260925_global/sar_rd_goal_20261201/chart_retrieval/RESULT_ZH.md>) · [把复数聚焦图反投影为 RD 的实测验证](<research_round_20260925_global/sar_rd_goal_20261201/inverse_slc_pilot/RESULT_ZH.md>)。7 月 19 日 198 张双域有信号的配对图中，185 张对应图在同子波束候选库中排第一；五个早期航过的反投影均未通过局部谱形状对照。
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->
