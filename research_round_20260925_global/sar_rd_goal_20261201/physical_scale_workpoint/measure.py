@@ -36,7 +36,9 @@ def block_average(array, n):
     return array.reshape(h//n,n,w//n,n).mean(axis=(1,3), dtype=np.float64)
 
 
-def scene_inputs(day):
+def scene_inputs(day, polarization="VH"):
+    if polarization not in {"VH", "VV"}:
+        raise ValueError("Expected measured Sentinel-1 polarization")
     if day == "20200719":
         stage = ROOT / "combined_rd_models/private" / day
         cover = ROOT / "third_development_footprint/additional" / day / "private"
@@ -64,7 +66,8 @@ def scene_inputs(day):
     end_col = min(int(np.ceil(right/12))*12,shape_hw[1]//12*12)
     end_row = min(int(np.ceil(bottom/12))*12,shape_hw[0]//12*12)
     arrays = [np.load(path,mmap_mode="r",allow_pickle=False) for path in
-              (stage/"raw/VH_dB.npy", official/"VH_dB.npy", stage/"support.npy", official/"VH_physical.npy")]
+              (stage/"raw"/(polarization+"_dB.npy"), official/(polarization+"_dB.npy"),
+               stage/"support.npy", official/(polarization+"_physical.npy"))]
     assert all(tuple(a.shape)==tuple(shape_hw) for a in arrays)
     fine_shape = ((end_row-row)//6,(end_col-col)//6)
     fine = {k:np.zeros(fine_shape,dtype=np.float64) for k in ("rd","focused")}
@@ -121,8 +124,8 @@ def choose(points):
             "recall_80":None if loose is None else loose["threshold"],"fixed_four":4.}
 
 
-def run_day(day, locked=None):
-    bands, origin, forward, inverse, original, info = scene_inputs(day)
+def run_day(day, locked=None, polarization="VH"):
+    bands, origin, forward, inverse, original, info = scene_inputs(day,polarization)
     sizes = {60:(25,9),120:(13,5)}
     domains = {s:local_domain(mask,*sizes[s]) for s,(_,mask) in bands.items()}
     common = domains[120][0] & (block_average(domains[60][0],2)==1)

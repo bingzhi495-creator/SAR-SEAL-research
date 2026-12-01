@@ -12,16 +12,17 @@ sys.path.insert(0,str(HERE.parent/"range_grid_validation"))
 from validate_grid import C,precise_orbit
 
 
-def project(power,grid,clock,geo,return_support=False):
+def project(power,grid,clock,geo,return_support=False,orbit=None):
     x=grid["xyz"]
     q=x.reshape(-1,3)
     t=np.array(clock["centres_s"])
     rank_swst=clock["rank_swst_s"]
-    orbit=precise_orbit()
+    if orbit is None:
+        orbit=precise_orbit()
     tx,vtx=orbit(t-rank_swst),orbit(t-rank_swst,1)
     nominal_rx,vrx=orbit(t),orbit(t,1)
     nw,nf,nr=power.shape
-    assert len(t)==nw==85 and nf==64 and nr>=2
+    assert len(t)==nw and 1<=nw<=255 and nf==64 and nr>=2
     assert np.issubdtype(power.dtype,np.floating)
     # Real power marginalized over frequency is the matched negative control.
     marginal=power.mean(axis=1,dtype=np.float64)

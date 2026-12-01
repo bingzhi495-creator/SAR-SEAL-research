@@ -46,7 +46,7 @@ def real_grd_intensity(url,rows,cols):
     return (1-yf)*top+yf*bottom
 
 
-def centres(path,poly,coast,step):
+def centres(path,poly,coast,step,measurement_url=None,intensity_reader=real_grd_intensity):
     xml=ET.parse(path)
     records=xml.findall(".//geolocationGridPoint")
     rc=np.array([(int(r.findtext("line")),int(r.findtext("pixel"))) for r in records])
@@ -71,7 +71,7 @@ def centres(path,poly,coast,step):
     sw,=[r for r in xml.findall(".//swathMerge") if r.findtext("swath")=="IW3"]
     bounds=sw.find("swathBoundsList/swathBounds")
     col=col[(col>=int(bounds.findtext("firstRangeSample"))+dy+2)&(col<=int(bounds.findtext("lastRangeSample"))-dy-2)]
-    url=BUCKET+"GRD/2024/4/3/IW/DV/"+path.stem+"/measurement/iw-vh.tiff"
+    url=measurement_url or BUCKET+"GRD/2024/4/3/IW/DV/"+path.stem+"/measurement/iw-vh.tiff"
     valid=np.ones((len(line),len(col)),dtype=bool)
     points=[]
     obs=[]
@@ -80,7 +80,7 @@ def centres(path,poly,coast,step):
         geo=forward(np.stack((rr,cc),axis=-1))
         lon,lat,h=geo[...,0],geo[...,1],geo[...,2]
         mask=contains_xy(coast,lon,lat)&contains_xy(poly,lon,lat)
-        sampled=real_grd_intensity(url,line+rowoff,col+coloff)
+        sampled=intensity_reader(url,line+rowoff,col+coloff)
         valid&=mask&(sampled>0)
         lo,la=np.deg2rad(lon),np.deg2rad(lat)
         e2=6.6943799901413165e-3

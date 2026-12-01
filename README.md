@@ -37,6 +37,8 @@
 [已核查的 87,435 个公开回波与标注产品组合](research_round_20260925_global/sar_rd_goal_20261201/independent_truth_overlap/RESULT_ZH.md)：RFInject 的 145 个基础数组与 SARFish 553 个训练、50 个验证场景中没有同一次采集。另一个缺公开产品映射的原始训练 ID 和 237 个原比赛最终保留景未纳入。
 
 [真实普通海面加入源训练的独立对照](research_round_20260925_global/sar_rd_goal_20261201/source_sea_background/RESULT_ZH.md) · [60/120 m 海格和跨年绝对阈值](research_round_20260925_global/sar_rd_goal_20261201/physical_scale_workpoint/RESULT_ZH.md) · [另一历史过境的预定入选规则](research_round_20260925_global/sar_rd_goal_20261201/independent_pass_inventory/PROTOCOL_ZH.md)。
+
+[第二个真实独立过境及匿名民船参考](research_round_20260925_global/sar_rd_goal_20261201/independent_pass_inventory/RESULT_ZH.md) · [十月单 VV 的历史外测协议](research_round_20260925_global/sar_rd_goal_20261201/october_independent_pass/PROTOCOL_ZH.md) · [隔离的计分与合成自测](research_round_20260925_global/sar_rd_goal_20261201/october_reference_scoring/PROTOCOL_ZH.md) · [公开配对数据历史版本与 L0 对应核验](research_round_20260925_global/sar_rd_goal_20261201/public_pair_extension/RESULT_ZH.md)。
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->
