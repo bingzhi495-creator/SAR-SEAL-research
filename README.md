@@ -24,29 +24,9 @@
 <!-- SAR_RD_GOAL_20261201 -->
 ## 民用海事 SAR 与同链 RD 检测
 
-[续作总览与结果图](research_round_20260925_global/sar_rd_goal_20261201/CONTINUATION_RESULTS_ZH.md) · [验收目标](research_round_20260925_global/sar_rd_goal_20261201/GOAL_ZH.md) · [工程文献及指标来源](research_round_20260925_global/sar_rd_goal_20261201/ENGINEERING_ZH.md) · [可读数据与独立复核范围](research_round_20260925_global/sar_rd_goal_20261201/validation_reference_intake/README_ZH.md)。同一阈值需查准率 ≥90%、召回率 ≥80%、每 1,000 km² 至多 1 个误报。目标在进行中，最终三个确认航过未评分。
+[最新三次航过与验收状态](research_round_20260925_global/sar_rd_goal_20261201/LATER_RESULTS_ZH.md) · [工程目标与依据](research_round_20260925_global/sar_rd_goal_20261201/ENGINEERING_ZH.md) · [全程状态和历史对照](research_round_20260925_global/sar_rd_goal_20261201/STATUS_ZH.md)。在 6,706.78 km² 上需同一阈值检出至少 260/324 艘且至多 6 个基准误报。两极化晚融合在冻结宽松点为 301 艘/15,276 个；聚焦训练模型叠加固定历史筛查的严格点为 39 艘/4 个。三个最终航过未评分。
 
-[局部 RD 功率与聚焦图的对应](research_round_20260925_global/sar_rd_goal_20261201/power_rd_projection/RESULT_ZH.md) · [对象级核查](research_round_20260925_global/sar_rd_goal_20261201/object_contrast/RESULT_ZH.md) · [两个原开发航过的双极化和历史信息对照](research_round_20260925_global/sar_rd_goal_20261201/power_rd_dual/RESULT_ZH.md) · [时空重叠审计](research_round_20260925_global/sar_rd_goal_20261201/power_rd_audit/RESULT_ZH.md)。原两次开发航过等召回下，双极化功率为 70/87、200 个基准误报，加入以往非船记录降至 121 个。
-
-[更早、不重叠的 SAR 训练](research_round_20260925_global/sar_rd_goal_20261201/early_disjoint/RESULT_ZH.md) · [四航过几何与真值](research_round_20260925_global/sar_rd_goal_20261201/third_development_footprint/RESULT_ZH.md) · [单极化固定阈值](research_round_20260925_global/sar_rd_goal_20261201/development_transfer/RESULT_ZH.md) · [双极化固定阈值](research_round_20260925_global/sar_rd_goal_20261201/early_dual_transfer/RESULT_ZH.md) · [全部阶段与负对照](research_round_20260925_global/sar_rd_goal_20261201/STATUS_ZH.md)。四次额外开发航过覆盖 5,898.30 km²、351 艘参考船。早期双极化评分的低阈值为 243 艘、1,053 个基准误报，严格阈值为 24 艘、5 个。两档均未达标。
-
-[船舶监督与重复框核查](research_round_20260925_global/sar_rd_goal_20261201/early_supervision_audit/RESULT_ZH.md) · [按航过匹配数量的训练修正](research_round_20260925_global/sar_rd_goal_20261201/early_duplicate_loss/RESULT_ZH.md)。去掉确实压到船框的重复训练候选，原两景在相同召回下基准误报由 256 至 264，按预案不再用另外四景检验这一改动。
-
-[五个较早航过的训练与空间隔离](research_round_20260925_global/sar_rd_goal_20261201/rolling_origin/RESULT_ZH.md) · [按时间校准及迁移的工作点](research_round_20260925_global/sar_rd_goal_20261201/rolling_scoring/RESULT_ZH.md) · [独立海外固定设施实测样本](research_round_20260925_global/sar_rd_goal_20261201/fixed_structure_appearance/README_ZH.md)。7 月 6 日校准的五航过检测器在 7 月 19 日命中 15/146 艘、误报 1 个。查准率 93.75%，召回率 10.27%。
-
-[候选覆盖与误报](<research_round_20260925_global/sar_rd_goal_20261201/rolling_proposals/RESULT_ZH.md>) · [邻近偏移对照](<research_round_20260925_global/sar_rd_goal_20261201/local_coverage/RESULT_ZH.md>) · [同一航过聚焦与 RD 的逐船核对](<research_round_20260925_global/sar_rd_goal_20261201/focused_ceiling/RESULT_ZH.md>) · [等预算四次训练](<research_round_20260925_global/sar_rd_goal_20261201/equal_budget_flights/RESULT_ZH.md>) · [固定面积海岸核验](<research_round_20260925_global/sar_rd_goal_20261201/coast_reference_audit/RESULT_ZH.md>) · [六站迁移](<research_round_20260925_global/sar_rd_goal_20261201/fixed_structure_transfer/RESULT_ZH.md>) · [验收区间复核](<research_round_20260925_global/sar_rd_goal_20261201/protocol_validation/README_ZH.md>)。最密的初始候选在 7 月 6 日覆盖 23/24 艘，在邻近偏移 750 m 的对照位置也有 95.98% 覆盖。
-
-[七月训练与工程验收图](<research_round_20260925_global/sar_rd_goal_20261201/JULY_RESULTS_ZH.md>) · [无图像位置对照](<research_round_20260925_global/sar_rd_goal_20261201/chart_prior/RESULT_ZH.md>) · [成对教师学生实验](<research_round_20260925_global/sar_rd_goal_20261201/paired_distillation/RESULT_ZH.md>) · [相同 328 张图上改变 RD 监督比例](<research_round_20260925_global/sar_rd_goal_20261201/paired_detector/RESULT_ZH.md>)。全部配对 RD 监督的短预算检测器在后一航过主域严格点命中 16/146 艘，出现 7 个基准误报。
-
-[整景覆盖与官方回波资料](<research_round_20260925_global/sar_rd_goal_20261201/segment_intake/README_ZH.md>) · [同一海域验收点的不确定性](<research_round_20260925_global/sar_rd_goal_20261201/protocol_validation/july_intervals.json>)。7 月 19 日上游整景 299 艘参考船中，196 艘落入公开裁片四角，146 艘进入主搜索海域。
-
-[空间特征跨域检索及全零图核查](<research_round_20260925_global/sar_rd_goal_20261201/chart_retrieval/RESULT_ZH.md>) · [把复数聚焦图反投影为 RD 的实测验证](<research_round_20260925_global/sar_rd_goal_20261201/inverse_slc_pilot/RESULT_ZH.md>)。7 月 19 日 198 张双域有信号的配对图中，185 张对应图在同子波束候选库中排第一；五个早期航过的反投影均未通过局部谱形状对照。
-
-[相邻真实裁片接缝复核](<research_round_20260925_global/sar_rd_goal_20261201/seam_context/RESULT_ZH.md>) · [严格点盲审材料的公开说明](<research_round_20260925_global/sar_rd_goal_20261201/blind_adjudication/README_ZH.md>)。两份本地匿名包各有 33 项，两位独立专家尚未评分。
-
-[29 个独立、明确对象的局部谱对照](<research_round_20260925_global/sar_rd_goal_20261201/inverse_slc_pilot/events/RESULT_ZH.md>)。额外 15 艘船和 14 个明确非船均未用于十图先导。真实相位仅在 2/15 艘船的局部谱上胜过随机相位。
-
-[三个后续公开航过的原阈值实测](<research_round_20260925_global/sar_rd_goal_20261201/later_acquisitions/RESULT_ZH.md>) · [两种极化在命中和漏船上的信号](<research_round_20260925_global/sar_rd_goal_20261201/polar_observability/RESULT_ZH.md>) · [双通道检测器对照](<research_round_20260925_global/sar_rd_goal_20261201/dual_channel_detector/RESULT_ZH.md>)。新增三次采集合计 6,706.78 km²、324 艘。原宽松点找回 296 艘、17,754 个基准误报；严格点找回 39 艘、8 个基准误报。
+[固定阈值跨日迁移](research_round_20260925_global/sar_rd_goal_20261201/later_acquisitions/RESULT_ZH.md) · [双极化外推](research_round_20260925_global/sar_rd_goal_20261201/later_polar_transfer/RESULT_ZH.md) · [历史非船筛查](research_round_20260925_global/sar_rd_goal_20261201/historical_revisit/RESULT_ZH.md) · [事后可达上界](research_round_20260925_global/sar_rd_goal_20261201/cutoff_ceiling/RESULT_ZH.md) · [七月实测和诊断图](research_round_20260925_global/sar_rd_goal_20261201/JULY_RESULTS_ZH.md) · [早期工作总览](research_round_20260925_global/sar_rd_goal_20261201/CONTINUATION_RESULTS_ZH.md) · [独立参考与盲审范围](research_round_20260925_global/sar_rd_goal_20261201/blind_adjudication/README_ZH.md)。
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->
