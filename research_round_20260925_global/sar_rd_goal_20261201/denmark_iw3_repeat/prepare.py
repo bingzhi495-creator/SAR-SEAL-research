@@ -89,7 +89,8 @@ def run(selected=None):
             done = json.loads(report.read_text())
             if all((work / f"sea_{p['suffix']}.npz").is_file() for p in done["parts"]):
                 continue
-        intake.main(index, work, HERE / f"intake_{index}.json")
+        metadata_ready = all((work / name).is_file() for name in ("archive_echo_zarr.json", "archive_zarr.json"))
+        intake.main(index, work, HERE / f"intake_{index}.json", work if metadata_ready else None)
         if not ((HERE / f"encoding_{index}.json").is_file() and (work / f"power_{index}.npy").is_file()
                 and (work / f"power_clock_{index}.json").is_file()):
             encode(index, work / "native_rc.npy", work / "timing.json", work, HERE)

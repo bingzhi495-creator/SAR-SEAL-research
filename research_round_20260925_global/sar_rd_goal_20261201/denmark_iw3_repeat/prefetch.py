@@ -1,6 +1,7 @@
 """Prefetch the later stripes of an admitted public burst, without reading run outputs."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import json
 import os
 from pathlib import Path
 import tempfile
@@ -10,7 +11,48 @@ import zstandard
 from prepare import LOCAL, ROOT, intake, roster
 import sys
 sys.path.insert(0,str(ROOT))
-from acquire_positive import PublicSession
+from acquire_positive import PublicSession, write_atomic
+
+
+def packet_headers(group):
+    if group not in roster()[1]:
+        raise ValueError("Unregistered burst")
+    folder = LOCAL / str(group)
+    folder.mkdir(parents=True, exist_ok=True)
+    base = intake.HUB + f"burst_{group}/"
+    for name in ("echo/zarr.json", "zarr.json"):
+        dest = folder / ("archive_" + name.replace("/", "_"))
+        if dest.exists():
+            continue
+        url = base + name
+        with PublicSession() as session:
+            r = session.get(url, headers={"Range":"bytes=0-0", "Accept-Encoding":"identity"}, timeout=(10,30))
+            r.raise_for_status()
+            if r.status_code != 206 or not r.headers["Content-Range"].startswith("bytes 0-0/"):
+                raise ValueError("Public object does not support exact byte ranges")
+            length = int(r.headers["Content-Range"].split("/")[-1])
+        def fetch(start):
+            end = min(start + 131072, length) - 1
+            for attempt in range(4):
+                try:
+                    with PublicSession() as session:
+                        r = session.get(url, headers={"Range":f"bytes={start}-{end}", "Accept-Encoding":"identity"}, timeout=(8,25))
+                        r.raise_for_status()
+                        if r.headers.get("Content-Range") != f"bytes {start}-{end}/{length}" or len(r.content) != end-start+1:
+                            raise ValueError("Public object byte range mismatch")
+                        return r.content
+                except OSError:
+                    if attempt == 3:
+                        raise
+        with ThreadPoolExecutor(5) as pool:
+            content = b"".join(pool.map(fetch, range(0, length, 131072)))
+        parsed = json.loads(content)
+        if name.startswith("echo"):
+            assert parsed["shape"][0] == 1410
+        else:
+            assert len(parsed["attributes"]["metadata"]) == 1410
+        write_atomic(dest, content)
+        print("public metadata ready", group, name, length, flush=True)
 
 
 def run(group,first):
@@ -62,5 +104,9 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("group",type=int)
     p.add_argument("--first-stripe",type=int,default=1)
+    p.add_argument("--headers-only",action="store_true")
     args=p.parse_args()
-    run(args.group,args.first_stripe)
+    if args.headers_only:
+        packet_headers(args.group)
+    else:
+        run(args.group,args.first_stripe)

@@ -15,13 +15,19 @@ sys.path.insert(0,str(HERE.parent/"range_grid_validation"))
 from acquire import HUB, read, save
 
 
-def main(group=4, directory=LOCAL, report=None):
+def main(group=4, directory=LOCAL, report=None, metadata_directory=None):
     obj=f"burst_{group}/"
     directory.mkdir(parents=True,exist_ok=True)
     if report is None:
         report=HERE/"intake.json"
-    meta=json.loads(read(HUB+obj+"echo/zarr.json"))
-    rows=json.loads(read(HUB+obj+"zarr.json"))["attributes"]["metadata"]
+    def metadata(name):
+        if metadata_directory is not None:
+            path = metadata_directory / ("archive_" + name.replace("/", "_"))
+            return json.loads(path.read_bytes())
+        return json.loads(read(HUB+obj+name))
+
+    meta=metadata("echo/zarr.json")
+    rows=metadata("zarr.json")["attributes"]["metadata"]
     nrow,ncol=meta["shape"]
     assert meta["data_type"]=="complex64" and nrow==len(rows)==1410
     assert all(p["swath_number"]==12 and p["signal_type"]==0 and p["sync_marker_valid"] and not p["error_flag"] and p["samples_per_line"]==ncol for p in rows)
