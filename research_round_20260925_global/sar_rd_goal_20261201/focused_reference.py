@@ -23,7 +23,11 @@ def main(args):
         files=sorted(args.projection.glob("*.npy"))
     else:
         files=sorted((args.focused/"val").glob("*_SLC_VH.tiff"))
-    if len(files)!=311:
+    if getattr(args,"projection_roster",None):
+        ids=json.loads(args.projection_roster.read_text(encoding="utf8"))["chart_ids"]
+        if not args.projection or not ids or len(ids)!=len(set(ids)) or {f.stem for f in files}!=set(ids):
+            raise ValueError("Projection files differ from the complete registered development roster")
+    elif len(files)!=311:
         raise ValueError("Need all 311 public validation SLC images.")
     predictions={}
     with torch.inference_mode():
@@ -48,6 +52,7 @@ def main(args):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for k in ("teacher","out"): p.add_argument("--"+k,required=True,type=Path)
+    p.add_argument("--projection-roster",type=Path)
     inputs=p.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--focused",type=Path)
     inputs.add_argument("--projection",type=Path)

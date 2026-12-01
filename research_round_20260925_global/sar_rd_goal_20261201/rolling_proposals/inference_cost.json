@@ -1,0 +1,61 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3090 Ti",
+  "batch": 4,
+  "charts": 68,
+  "warmup": "one batch per option; complete 68-chart sweep 3x per option in rotating order",
+  "scope": "detector forward including proposal processing; resident input tensors, no file IO or geoscoring",
+  "families": {
+    "early": {
+      "baseline": {
+        "ms_per_chart_runs": [
+          10.712238235294123,
+          11.112295588235312,
+          10.478102941176486
+        ],
+        "median_ms_per_chart": 10.712238235294123
+      },
+      "zero100": {
+        "ms_per_chart_runs": [
+          10.254573529411765,
+          10.588942647058818,
+          10.530380882352945
+        ],
+        "median_ms_per_chart": 10.530380882352945
+      },
+      "zero300": {
+        "ms_per_chart_runs": [
+          10.294880882352942,
+          10.633407352941179,
+          10.75152647058823
+        ],
+        "median_ms_per_chart": 10.633407352941179
+      }
+    },
+    "expanded": {
+      "baseline": {
+        "ms_per_chart_runs": [
+          10.86833970588236,
+          10.619972058823524,
+          10.591491176470585
+        ],
+        "median_ms_per_chart": 10.619972058823524
+      },
+      "zero100": {
+        "ms_per_chart_runs": [
+          10.51253970588235,
+          10.333267647058832,
+          10.833908823529455
+        ],
+        "median_ms_per_chart": 10.51253970588235
+      },
+      "zero300": {
+        "ms_per_chart_runs": [
+          10.211876470588233,
+          10.296966176470585,
+          11.118075000000015
+        ],
+        "median_ms_per_chart": 10.296966176470585
+      }
+    }
+  }
+}
