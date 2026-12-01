@@ -37,6 +37,8 @@
 [候选覆盖与误报](<research_round_20260925_global/sar_rd_goal_20261201/rolling_proposals/RESULT_ZH.md>) · [邻近偏移对照](<research_round_20260925_global/sar_rd_goal_20261201/local_coverage/RESULT_ZH.md>) · [同一航过聚焦与 RD 的逐船核对](<research_round_20260925_global/sar_rd_goal_20261201/focused_ceiling/RESULT_ZH.md>) · [等预算四次训练](<research_round_20260925_global/sar_rd_goal_20261201/equal_budget_flights/RESULT_ZH.md>) · [固定面积海岸核验](<research_round_20260925_global/sar_rd_goal_20261201/coast_reference_audit/RESULT_ZH.md>) · [六站迁移](<research_round_20260925_global/sar_rd_goal_20261201/fixed_structure_transfer/RESULT_ZH.md>) · [验收区间复核](<research_round_20260925_global/sar_rd_goal_20261201/protocol_validation/README_ZH.md>)。最密的初始候选在 7 月 6 日覆盖 23/24 艘，在邻近偏移 750 m 的对照位置也有 95.98% 覆盖。
 
 [七月训练与工程验收图](<research_round_20260925_global/sar_rd_goal_20261201/JULY_RESULTS_ZH.md>) · [无图像位置对照](<research_round_20260925_global/sar_rd_goal_20261201/chart_prior/RESULT_ZH.md>) · [成对教师学生实验](<research_round_20260925_global/sar_rd_goal_20261201/paired_distillation/RESULT_ZH.md>) · [相同 328 张图上改变 RD 监督比例](<research_round_20260925_global/sar_rd_goal_20261201/paired_detector/RESULT_ZH.md>)。全部配对 RD 监督的短预算检测器在后一航过主域严格点命中 16/146 艘，出现 7 个基准误报。
+
+[整景覆盖与官方回波资料](<research_round_20260925_global/sar_rd_goal_20261201/segment_intake/README_ZH.md>) · [同一海域验收点的不确定性](<research_round_20260925_global/sar_rd_goal_20261201/protocol_validation/july_intervals.json>)。7 月 19 日上游整景 299 艘参考船中，196 艘落入公开裁片四角，146 艘进入主搜索海域。
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->
