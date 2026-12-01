@@ -26,6 +26,10 @@
 
 [通俗图解与数据入口](research_round_20260925_global/sar_rd_goal_20261201/PLAIN_GUIDE_ZH.md) · [文献与实测对照](research_round_20260925_global/sar_rd_goal_20261201/RESEARCH_AND_EVIDENCE_ZH.md) · [工程指标](research_round_20260925_global/sar_rd_goal_20261201/ENGINEERING_ZH.md) · [状态与结果索引](research_round_20260925_global/sar_rd_goal_20261201/STATUS_ZH.md) · [复现入口](research_round_20260925_global/sar_rd_goal_20261201/REPRODUCIBILITY_ZH.md)。
 
+加入第二次早日 RD 过境、匹配每批船中心数量后，后两日实际海域累计 3,207.90 km²。随机初值模型按事后共同阈值检出 132/165 时多报 361 次；使用早日冻结高召回阈值时为 140/165，多报 1,151 次。联合目标仍未达到，正式确认集未评分。[双日期训练与独立地理子域](research_round_20260925_global/sar_rd_goal_20261201/multidate_dense_control/RESULT_ZH.md) · [三月原始父数据的入场状态](research_round_20260925_global/sar_rd_goal_20261201/march_raw_intake/README.md)。
+
+<details><summary>历次实测、数据与专题核验</summary>
+
 工程目标要求在同一个工作点查准率≥90%、召回率≥80%、每 1,000 km² 实搜海面至多一次虚假报警。开发三次过境 324 艘、6,706.78 km²，严格点用早期非船筛查后为 39 艘、4 个基准误报；宽松学生为 305 艘、5,704 个基准误报。三次原定最终确认采集仍未评分。[严格点](research_round_20260925_global/sar_rd_goal_20261201/historical_revisit/RESULT_ZH.md) · [宽松点](research_round_20260925_global/sar_rd_goal_20261201/unlabelled_cutoff/RESULT_ZH.md) · [完整公开配对数据的入场条件](research_round_20260925_global/sar_rd_goal_20261201/public_pair_extension/RESULT_ZH.md)。
 
 两次独立丹麦过境中，同一报警密度上限下，仅用聚焦对象训练、加入弱海面训练、局部强度三种方法读取真实 RD，四月 VH 为 1/34、2/34、7/34，十月 VV 为 1/14、1/14、0/14。报警身份未普查。十月全部 34,095 个去重 RD 强度候选最多匹配 5/14 个参考。[两次实测对比图](research_round_20260925_global/sar_rd_goal_20261201/oct_two_pass_figure/README_ZH.md) · [十月 15 个工作点](research_round_20260925_global/sar_rd_goal_20261201/october_reference_scoring/RESULT_ZH.md) · [候选覆盖诊断](research_round_20260925_global/sar_rd_goal_20261201/october_candidate_coverage/RESULT_ZH.md) · [其他国家历史海事数据覆盖](research_round_20260925_global/sar_rd_goal_20261201/alternative_reference_coverage/RESULT_ZH.md)。
@@ -47,6 +51,8 @@
 7 月 24 日的七条路线各自达到八成召回时，至少 82 处作者 HIGH 非船被全部报出。改变早日非船训练惩罚的同预算重训未稳定解决该差距。[实体误报下界](research_round_20260925_global/sar_rd_goal_20261201/dense_error_floor/RESULT_ZH.md) · [匹配海面对照](research_round_20260925_global/sar_rd_goal_20261201/dense_hard_background/RESULT_ZH.md) · [参考来源核验](research_round_20260925_global/sar_rd_goal_20261201/reference_provenance_audit/README.md)。
 
 对八月和九月 488 张注册裁片回放七月模型，实搜 3,207.90 km²。三条主路线在同一阈值合计找到 132/165 个参考船观测时，最少多报 383 次，其中 208 次关联明确非船，累计预算为 3 次。[两个后续日期的结果及复算图](research_round_20260925_global/sar_rd_goal_20261201/dense_later_replay/RESULT_ZH.md)。
+
+</details>
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->
