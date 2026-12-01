@@ -64,10 +64,10 @@ def read_predictions(args):
     return centers
 
 
-def geocode(args, regions, pieces):
+def geocode(args, regions, pieces, expected_charts=311):
     scores = read_predictions(args)
-    if set(scores) != set(pieces) or len(scores) != 311:
-        raise ValueError("Predictions must cover every validation chart")
+    if set(scores) != set(pieces) or len(scores) != expected_charts:
+        raise ValueError("Predictions must cover every registered chart")
     geos = defaultdict(list)
     charts = sorted(args.validation.glob("*-vh-*-VD_*_rescaled.npy"))
     ids = [re.search(r"VD_(\d+)_rescaled", path.name)[1] for path in charts]
