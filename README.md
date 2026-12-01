@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+在 641.60 km² 同次挪威实测海域，4 条独立广播航迹可评分。RD 源模型前 32 个报警命中 0/4，同期聚焦局部对比前 6 个命中 2/4。加入弱海面后 RD 的报警减少 2,021 次，源阈值下的命中由 2/4 降为 0/4。[信号与搜索图解](research_round_20260925_global/sar_rd_goal_20261201/norway_focused_cnn/RESULT_ZH.md) · [实测海域和信号几何](research_round_20260925_global/sar_rd_goal_20261201/norway_rd_search/RESULT_ZH.md) · [等预算训练](research_round_20260925_global/sar_rd_goal_20261201/coarse_sea_training/RESULT_ZH.md)。
+
 挪威海域找到四次新的公开复数采集，两次已经重建同链 RD。2024-03-11 取得四个满足 30 秒双侧时间条件的匿名航迹参考，静态船型与同时刻独立渔船确认均为空。[雷达与参考覆盖](research_round_20260925_global/sar_rd_goal_20261201/north_atlantic_source_check/RESULT_ZH.md) · [渔业和科研导航核验](research_round_20260925_global/sar_rd_goal_20261201/norway_vessel_references/RESULT_ZH.md)。
 
 从三个独立母产品实读 35 对聚焦与距压数据，同波束可作错图对照的 33 对均为陆地。核验了共享的距离向亮暗与剩余卷积信息，并另查两日海域的独立船载、海面与监管记录。[外部观测](research_round_20260925_global/sar_rd_goal_20261201/external_range_pair/RESULT_ZH.md) · [亮度基准](research_round_20260925_global/sar_rd_goal_20261201/range_profile_control/RESULT_ZH.md) · [独立资料覆盖](research_round_20260925_global/sar_rd_goal_20261201/public_identity_evidence/RESULT_ZH.md)
