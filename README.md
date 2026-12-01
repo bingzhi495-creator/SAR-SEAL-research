@@ -41,6 +41,8 @@
 [研究先例与实测总表](research_round_20260925_global/sar_rd_goal_20261201/RESEARCH_AND_EVIDENCE_ZH.md) · [两条路线的复现入口](research_round_20260925_global/sar_rd_goal_20261201/REPRODUCIBILITY_ZH.md) · [另一部海面雷达的聚焦特征迁移检验方案](research_round_20260925_global/sar_rd_goal_20261201/marine_public_rd/appearance_probe/PROTOCOL_ZH.md)。
 
 [丹麦十段的已知民船位置与 RD 实测](research_round_20260925_global/sar_rd_goal_20261201/denmark_iw3_repeat/RESULT_ZH.md)。
+
+[盲选海面背景普查及地块对照](research_round_20260925_global/sar_rd_goal_20261201/denmark_iw3_null/RESULT_ZH.md) · [9,662 km² 独立海面盲搜](research_round_20260925_global/sar_rd_goal_20261201/denmark_rd_blind_search/RESULT_ZH.md)。
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->
