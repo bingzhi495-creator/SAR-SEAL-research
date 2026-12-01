@@ -35,6 +35,8 @@
 [时间与海域分开后重新训练](research_round_20260925_global/sar_rd_goal_20261201/early_disjoint/RESULT_ZH.md) · [采集及地理覆盖核查](research_round_20260925_global/sar_rd_goal_20261201/power_rd_audit/RESULT_ZH.md) · [冻结阈值的十折敏感性](research_round_20260925_global/sar_rd_goal_20261201/power_rd_sensitivity/ACTUAL_ZH.md) · [其他影像可复核的海面范围](research_round_20260925_global/sar_rd_goal_20261201/validation_reference_intake/README_ZH.md)。仅用 94 张更早且空间分开的本地 SAR 图重新学习后，单极化主域检出 70/87 艘，基准误报 256。
 
 [冻结第三航过的评估规则](research_round_20260925_global/sar_rd_goal_20261201/development_transfer/PROTOCOL_ZH.md) · [早期且空间隔离的物理定标](research_round_20260925_global/sar_rd_goal_20261201/early_disjoint/calibrate/README_ZH.md)。已按采集时间和地理范围选中额外开发航过，使用早期 94 图模型预先选定的两个阈值检验跨采集表现。
+
+[按同一空间规则预先纳入的全部四次后续开发航过](research_round_20260925_global/sar_rd_goal_20261201/development_transfer/ALL_ELIGIBLE_ZH.md)，合计 991 张，分别登记按原阈值的精确率、召回率与面积误报密度。
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->
