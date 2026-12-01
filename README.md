@@ -29,6 +29,8 @@
 [全域实测与对照](research_round_20260925_global/sar_rd_goal_20261201/GROUND_EVALUATION_ZH.md) · [稠密检测与公开 CV 模型](research_round_20260925_global/sar_rd_goal_20261201/chart_detection/ACTUAL_ZH.md) · [相位保留试验](research_round_20260925_global/sar_rd_goal_20261201/PHASE_PROTOCOL_ZH.md)。真实 RD 验证按两个独立航过、87 艘参考船和 2,636.19 km² 搜索海面计分，尚无符合三项目标的工作点。
 
 [相位配对验证与定位进展](research_round_20260925_global/sar_rd_goal_20261201/PROGRESS_ZH.md) · [聚焦域适配迁移](research_round_20260925_global/sar_rd_goal_20261201/focused_adapt/RESULT_ZH.md) · [原生投影适配与低分候选控制](research_round_20260925_global/sar_rd_goal_20261201/phase_adapt/ACTUAL_ZH.md)。80% 验证召回已观察到，严格误报目标仍未达成。
+
+[工程现状、模型与误报曲线](research_round_20260925_global/sar_rd_goal_20261201/STATUS_ZH.md)。18 个条件中，80% 召回处最少 174 次基准误报；严格查准率及误报预算内最多检出 6/87。独立确认集仍未评分。
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->

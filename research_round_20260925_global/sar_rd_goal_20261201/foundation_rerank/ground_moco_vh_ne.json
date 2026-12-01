@@ -1,0 +1,137 @@
+{
+  "split": "validation",
+  "model": "moco_vh",
+  "input": "projected",
+  "exposure": "val_searchable_water.geojson",
+  "association_m": 200,
+  "cross_patch_dedup_m": 75,
+  "area_km2": 2636.1919840062437,
+  "acquisitions": {
+    "S1A_IW_SLC__1SDV_20200503T051344_20200503T051413_032396_03C03F_CD9E": {
+      "truth": {
+        "nonship": 25,
+        "ship": 26,
+        "uncertain": 4
+      },
+      "area_km2": 556.8461211917354,
+      "merges": 0,
+      "best_budget": {
+        "threshold": 0.9814826827286185,
+        "tp": 2,
+        "fp": 0,
+        "fn": 24,
+        "precision": 1.0,
+        "recall": 0.07692307692307693,
+        "fp_per_1000_km2": 0.0,
+        "breakdown": {
+          "tp": 2
+        }
+      },
+      "first80": {
+        "threshold": 0.2678467188430969,
+        "tp": 17,
+        "fp": 179,
+        "fn": 9,
+        "precision": 0.08673469387755102,
+        "recall": 0.6538461538461539,
+        "fp_per_1000_km2": 321.4532582482801,
+        "breakdown": {
+          "tp": 17,
+          "unmatched": 119,
+          "explicit_nonship": 30,
+          "duplicate": 30,
+          "ignored": 4
+        }
+      }
+    },
+    "S1A_IW_SLC__1SDV_20201121T175319_20201121T175346_035350_04214D_710B": {
+      "truth": {
+        "nonship": 124,
+        "uncertain": 29,
+        "ship": 61
+      },
+      "area_km2": 2079.345862814508,
+      "merges": 0,
+      "best_budget": {
+        "threshold": 0.9814826827286185,
+        "tp": 4,
+        "fp": 0,
+        "fn": 57,
+        "precision": 1.0,
+        "recall": 0.06557377049180328,
+        "fp_per_1000_km2": 0.0,
+        "breakdown": {
+          "tp": 4
+        }
+      },
+      "first80": {
+        "threshold": 0.2678467188430969,
+        "tp": 53,
+        "fp": 387,
+        "fn": 8,
+        "precision": 0.12045454545454545,
+        "recall": 0.8688524590163934,
+        "fp_per_1000_km2": 186.11622381866496,
+        "breakdown": {
+          "tp": 53,
+          "ignored": 37,
+          "explicit_nonship": 130,
+          "unmatched": 224,
+          "duplicate": 33
+        }
+      }
+    }
+  },
+  "reference_roles": {
+    "nonship": 149,
+    "ship": 87,
+    "uncertain": 33
+  },
+  "best_budget": {
+    "threshold": 0.9814826827286185,
+    "tp": 6,
+    "fp": 0,
+    "fn": 81,
+    "precision": 1.0,
+    "recall": 0.06896551724137931,
+    "fp_per_1000_km2": 0.0,
+    "breakdown": {
+      "tp": 6
+    }
+  },
+  "first80": {
+    "threshold": 0.2678467188430969,
+    "tp": 70,
+    "fp": 566,
+    "fn": 17,
+    "precision": 0.11006289308176101,
+    "recall": 0.8045977011494253,
+    "fp_per_1000_km2": 214.70363442189247,
+    "breakdown": {
+      "tp": 70,
+      "ignored": 41,
+      "explicit_nonship": 160,
+      "unmatched": 343,
+      "duplicate": 63
+    }
+  },
+  "lowest_emitted_threshold": {
+    "threshold": 0.0026668799787714598,
+    "tp": 77,
+    "fp": 2650,
+    "fn": 10,
+    "precision": 0.028236156949028236,
+    "recall": 0.8850574712643678,
+    "fp_per_1000_km2": 1005.2378643427828,
+    "breakdown": {
+      "tp": 77,
+      "ignored": 127,
+      "explicit_nonship": 616,
+      "unmatched": 1728,
+      "duplicate": 306
+    }
+  },
+  "benchmark_pass": false,
+  "independent_test_status": "unscored",
+  "operational_false_alert_density": null
+}

@@ -7,23 +7,28 @@ matplotlib.use("Agg")
 matplotlib.rcParams["svg.fonttype"]="none"
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib import font_manager
 
 
 def make(files, out):
     entries = [json.loads(f.read_text(encoding="utf-8")) for f in files]
     if len({(v["area_km2"],v["n_ship"]) for v in entries})!=1:
         raise ValueError("Each curve must use identical reference and area")
-    names = {
-        "range":"Range energy, heatmap", "rd":"Eight Doppler bands, heatmap",
-        "rd_ssdd_r50":"Eight bands + SSDD features", "opensar26s":"Published RC YOLO26s",
-        "focused_ssdd":"Focused SLC, SSDD detector", "phase_ssdd":"Complex RD, SSDD detector",
-        "phase_adapt":"Complex RD, adapted detector", "focused_adapt":"Focused SLC, adapted detector",
-        "focused_to_phase":"Complex RD, SLC-adapted detector",
-        "history_phase":"Complex RD + prior nonship reports", "foundation":"Dual-pol RD + SAR pretraining"}
+    fonts={f.name for f in font_manager.fontManager.ttflist}
+    for family in ("Microsoft YaHei", "Noto Sans CJK SC", "SimHei"):
+        if family in fonts:
+            plt.rcParams["font.family"]=[family,"DejaVu Sans"]
+            break
+    names = {"range":"距离能量热图", "rd":"八个多普勒频带热图", "rd_ssdd_r50":"频带热图 + SSDD 特征",
+             "opensar26s":"公开距压 YOLO26s 对照", "focused_ssdd":"真实聚焦图 + SSDD 检测器",
+             "phase_ssdd":"复数 RD + SSDD 检测器", "phase_adapt":"复数 RD + 原生适配",
+             "focused_adapt":"真实聚焦图 + 聚焦域适配", "focused_to_phase":"复数 RD + 聚焦域适配",
+             "hist_1":"复数 RD + 历史非船过滤", "moco_dual":"双极化 RD + 大样本 SAR 预训练",
+             "moco_vh":"单极化 RD + 大样本 SAR 预训练", "physics_history":"双极化 RD + 物理特征与既往记录"}
     palette = {"range":"#8f8b83","rd":"#9c6543","rd_ssdd_r50":"#a58049",
                "opensar26s":"#71818c","focused_ssdd":"#678565","phase_ssdd":"#bd612c",
                "phase_adapt":"#a44218","focused_adapt":"#2b6951","focused_to_phase":"#b27d4e",
-               "history_phase":"#83565a","foundation":"#426977"}
+               "hist_1":"#83565a","moco_dual":"#426977","moco_vh":"#46757b","physics_history":"#476b4c"}
     fig,ax=plt.subplots(figsize=(8.1,4.6),constrained_layout=True)
     ax.set_facecolor("#fcfaf4")
     for v in entries:
@@ -39,12 +44,12 @@ def make(files, out):
     ax.axvline(1,color="#56554d",lw=1,ls=":")
     ax.axhline(80,color="#56554d",lw=1,ls=":")
     ax.scatter([1],[80],color="#292b25",marker="x",s=50,zorder=5)
-    ax.annotate("Engineering target",(1,80),xytext=(7,6),textcoords="offset points",fontsize=8)
+    ax.annotate("工程目标",(1,80),xytext=(7,6),textcoords="offset points",fontsize=8)
     ax.set_ylim(-2,101)
-    ax.set_xlabel("Allowed benchmark false alerts per 1,000 km²")
-    ax.set_ylabel("Vessels found (%)")
-    ax.set_title(f"Two validation acquisitions · {entries[0]['n_ship']} vessels · "
-                 f"{entries[0]['area_km2']:,.0f} km²")
+    ax.set_xlabel("允许的基准误报数（次 / 1,000 km²）")
+    ax.set_ylabel("检出的参考船比例（%）")
+    ax.set_title(f"两个验证航过 · {entries[0]['n_ship']} 艘参考船 · "
+                 f"{entries[0]['area_km2']:,.0f} km² 搜索海面")
     ax.grid(axis="y",color="#cfcac1",alpha=.6)
     ax.legend(loc="upper left",bbox_to_anchor=(1.01,1),frameon=False,fontsize=8)
     fig.savefig(out,dpi=165)
