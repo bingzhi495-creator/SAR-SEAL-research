@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+十月第二次独立过境已完成。按当次 7 段的时刻和实际内区封存全部 15 个工作点后，用 `october_reference_scoring/score.py` 运行匿名匹配，再用 `verify_results.py` 独立复核。聚焦 VV、实测 RD 和源训练模型共用 14 艘参考与 5,615.08 km² 分母。另用 `october_candidate_coverage/coverage.py` 在评分完成后复核选点前后逐阶段的损失。两次过境的对照图仅使用已发布汇总。[数据、方法和基准](october_independent_pass/RESULT_ZH.md) · [15 个工作点](october_reference_scoring/RESULT_ZH.md) · [候选逐层复核](october_candidate_coverage/RESULT_ZH.md) · [可编辑图与重建入口](oct_two_pass_figure/README_ZH.md)
+
 所有计数按历史采集记录。卫星路线按海面内一对一的船舶事件计分；独立雷达的标记点、谱格和船舶事件各有自己的分母。复算下载采用作者公开的普通数据副本。这里的实验与 NORA 聚焦成像域论文分别记录。
 
 | 复现问题 | 数据、执行顺序与核对项 |

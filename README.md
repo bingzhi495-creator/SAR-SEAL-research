@@ -41,6 +41,8 @@
 [第二个真实独立过境及匿名民船参考](research_round_20260925_global/sar_rd_goal_20261201/independent_pass_inventory/RESULT_ZH.md) · [十月单 VV 的历史外测协议](research_round_20260925_global/sar_rd_goal_20261201/october_independent_pass/PROTOCOL_ZH.md) · [隔离的计分与合成自测](research_round_20260925_global/sar_rd_goal_20261201/october_reference_scoring/PROTOCOL_ZH.md) · [公开配对数据历史版本与 L0 对应核验](research_round_20260925_global/sar_rd_goal_20261201/public_pair_extension/RESULT_ZH.md)。
 
 十月已实读七段、194,656,140 个有限复数，取得 595 个带时间戳的实测谱窗。三个同次聚焦 VV 产品的测量与注记已核验。[原始回波到 RD 的独立重算](research_round_20260925_global/sar_rd_goal_20261201/october_echo_intake/RESULT_ZH.md) · [聚焦 VV 和逐段参照](research_round_20260925_global/sar_rd_goal_20261201/october_focus_reference/RESULT_ZH.md) · [独立卷积模型盲试登记](research_round_20260925_global/sar_rd_goal_20261201/october_model_transfer/PROTOCOL_ZH.md)。
+
+第二次独立过境已评分。在 5,615.08 km² 的海面上每种方法报 56 次，两种聚焦 SAR 训练的小模型用 RD 各命中 1/14，局部强度用 RD 为 0/14、用聚焦 VV 为 3/14。将全部 34,095 个去重 RD 强度候选纳入，最多找回 5/14 个合格广播参考。[两次过境图](research_round_20260925_global/sar_rd_goal_20261201/oct_two_pass_figure/README_ZH.md) · [真实回波和同次聚焦图](research_round_20260925_global/sar_rd_goal_20261201/october_independent_pass/RESULT_ZH.md) · [十月全部计数](research_round_20260925_global/sar_rd_goal_20261201/october_reference_scoring/RESULT_ZH.md) · [候选覆盖诊断](research_round_20260925_global/sar_rd_goal_20261201/october_candidate_coverage/RESULT_ZH.md)。
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->
