@@ -67,14 +67,15 @@ class RemoteSlice(io.RawIOBase):
         return data[start-first:stop-first]
 
 
-def fetch_one(entry, root):
+def fetch_one(entry, root, polarization="vh"):
     product = Path(entry["path"]).name.removesuffix(".SAFE.zip")
     url = f"https://huggingface.co/datasets/{DATASET}/resolve/{REVISION}/{entry['path']}"
     remote = RemoteSlice(url, entry["size"])
     out = root / product
     out.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(remote) as archive:
-        files = [x for x in archive.namelist() if re.search(r"\.SAFE/annotation/s1[ab]-iw[123]-slc-vh-[^/]+\.xml$",x,re.I)]
+        pattern = rf"\.SAFE/annotation/s1[ab]-iw[123]-slc-{polarization}-[^/]+\.xml$"
+        files = [x for x in archive.namelist() if re.search(pattern,x,re.I)]
         if len(files) != 3:
             raise ValueError("Missing SAFE annotation files")
         result = {}
@@ -82,7 +83,7 @@ def fetch_one(entry, root):
             raw = archive.read(name)
             hdr = ET.fromstring(raw).find("adsHeader")
             swath = hdr.findtext("swath").upper()
-            if hdr.findtext("polarisation").upper() != "VH" or swath in result:
+            if hdr.findtext("polarisation").lower() != polarization or swath in result:
                 raise ValueError("Unexpected measurement annotation")
             (out / (swath + ".xml")).write_bytes(raw)
             result[swath] = {"zip_member":name,"sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw)}
@@ -93,6 +94,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--output", type=Path, required=True)
     cli.add_argument("--products", nargs="+", required=True)
+    cli.add_argument("--polarization", choices=["vh","vv"],default="vh")
     args = cli.parse_args()
     response = requests.get(f"https://huggingface.co/api/datasets/{DATASET}/tree/{REVISION}/SLC/validation",
                             params={"limit":1000},timeout=20)
@@ -101,7 +103,7 @@ def main():
     if len(entries) != len(set(args.products)):
         raise ValueError("Could not identify all SAFE archives in the original SARFish partition")
     with ThreadPoolExecutor(max_workers=2) as pool:
-        records = list(pool.map(lambda entry:fetch_one(entry,args.output),entries))
+        records = list(pool.map(lambda entry:fetch_one(entry,args.output,args.polarization),entries))
     print(json.dumps(records, indent=2))
 
 

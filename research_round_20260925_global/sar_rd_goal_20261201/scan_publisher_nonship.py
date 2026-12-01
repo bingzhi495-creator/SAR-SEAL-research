@@ -50,6 +50,8 @@ def scan(split, intake, train_stop_id=None, cache_root=None):
     snapshot = Snapshot(cache / "range_compressed_rescaled")
     found = []
     reached_stop = False
+    vh_ids = set()
+    vh_headers = 0
     try:
         with zstandard.ZstdDecompressor().stream_reader(snapshot,closefd=False) as stream, tarfile.open(fileobj=stream, mode="r|") as tf:
             for m in tf:
@@ -60,6 +62,8 @@ def scan(split, intake, train_stop_id=None, cache_root=None):
                 if not (match and "-vh-" in name and m.isfile() and 0 < m.size < 16_000_000):
                     continue
                 idx = match[1]
+                vh_ids.add(idx)
+                vh_headers += 1
                 reached_stop = split == "train" and idx == str(train_stop_id)
                 if idx not in eligible:
                     continue
@@ -80,7 +84,7 @@ def scan(split, intake, train_stop_id=None, cache_root=None):
         if snapshot.limit == snapshot.total:
             raise
     summary = {"revision":REVISION,"split":split,"publisher_flag":"false", "requested_train_stop_id":train_stop_id if split=="train" else None,"stop_id_reached":reached_stop,"available_prefix":snapshot.limit,"total_bytes":snapshot.total,
-               "eligible_xml":len(eligible),"accepted":found}
+               "eligible_xml":len(eligible),"unique_vh_ids_encountered":len(vh_ids),"vh_headers_encountered":vh_headers,"accepted":found}
     write_atomic(destination.parent / f"{split}_admission.json", (json.dumps(summary,indent=2)+"\n").encode())
     print(split, snapshot.limit, "available compressed bytes", len(found),"publisher-negative patches",flush=True)
 

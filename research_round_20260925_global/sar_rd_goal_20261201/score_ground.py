@@ -154,6 +154,17 @@ def main(a):
         scopes[scene] = dict(truth=dict(refs[scene]), area_km2=areas[scene], merges=merged)
     marks = list(itertools.chain.from_iterable(marked.values()))
     series = curve(marks, sum(v["ship"] for v in refs.values()), sum(areas.values()))
+    if a.curve_out:
+        # For an allowed count of benchmark false alarms, return the highest recall.
+        # Equal-score groups are indivisible. Threshold ties retain the higher cutoff.
+        caps = [0,1,2,5,10,20,50,100,200,500,1000,2000,5000,10000]
+        budget_curve = {}
+        for cap in caps:
+            allowed = [p for p in series if p["fp"] <= cap]
+            budget_curve[cap] = max(allowed, key=lambda p:(p["tp"],p["threshold"])) if allowed else None
+        a.curve_out.write_text(json.dumps(dict(model=a.model, area_km2=sum(areas.values()),
+                               n_ship=sum(v["ship"] for v in refs.values()), by_fp_cap=budget_curve),
+                               indent=2)+"\n", encoding="utf-8")
     feasible = [p for p in series if p["precision"] is not None and p["precision"] >= .9 and p["fp_per_1000_km2"] <= 1]
     best = max(feasible, key=lambda p: (p["recall"], p["threshold"])) if feasible else None
     first80 = next((p for p in series if p["recall"] >= .8), None)
@@ -179,4 +190,5 @@ if __name__ == "__main__":
         p.add_argument("--" + key, required=True, type=Path)
     p.add_argument("--format", choices=["chart", "blind", "publisher", "focused", "projected"], required=True)
     p.add_argument("--model", required=True)
+    p.add_argument("--curve-out", type=Path)
     main(p.parse_args())

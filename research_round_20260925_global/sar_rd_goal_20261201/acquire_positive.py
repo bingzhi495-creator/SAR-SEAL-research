@@ -117,8 +117,11 @@ class CachedStream:
         return part
 
 
-def annotations(tf, vessel_flag="true"):
+def annotations(tf, vessel_flag="true", label_directory=None):
     eligible = {}
+    acquisition_map = {}
+    if label_directory is not None:
+        label_directory.mkdir(parents=True, exist_ok=True)
     for member in tf:
         if not member.isfile() or member.size > 1_000_000:
             continue
@@ -128,6 +131,12 @@ def annotations(tf, vessel_flag="true"):
             continue
         data = tf.extractfile(member).read()
         root = ET.fromstring(data)
+        scene = root.findtext("SARData/SARProduct")
+        if label_directory is not None:
+            if not scene or m[1] in acquisition_map:
+                raise ValueError("Missing acquisition or repeated source patch in XML archive")
+            acquisition_map[m[1]] = scene
+            write_atomic(label_directory / name, data)
         boxes = []
         for ship in root.findall(".//List_of_ships/Ship"):
             if ship.findtext("Confidence","").strip().upper() != "HIGH" or ship.findtext("Is_Vessel","").strip().lower() != vessel_flag:
@@ -141,18 +150,22 @@ def annotations(tf, vessel_flag="true"):
                 if 0 <= box[0] < box[2] and 0 <= box[1] < box[3]:
                     boxes.append(box)
         if boxes:
-            eligible[m[1]] = (name, data, boxes, root.findtext("SARData/SARProduct"))
+            eligible[m[1]] = (name, data, boxes, scene)
+    if label_directory is not None:
+        mapping = {"publication_revision": REVISION, "id_to_sar_product": acquisition_map}
+        write_atomic(label_directory / "patch_to_acquisition.json", (json.dumps(mapping, indent=2, sort_keys=True) + "\n").encode())
     return eligible
 
 
-def process(split, dest, requested, min_scenes, prefetch, cache_root=None, kind="range_compressed_rescaled"):
+def process(split, dest, requested, min_scenes, prefetch, cache_root=None, kind="range_compressed_rescaled", all_labels=False):
     accepted, examined, rejected = {}, 0, 0
     output = dest / split
     output.mkdir(parents=True,exist_ok=True)
     with PublicSession() as s:
         reader=CachedStream(split,cache_root or dest,"labels",s)
         with zstandard.ZstdDecompressor().stream_reader(reader,closefd=False) as decoded, tarfile.open(fileobj=decoded,mode="r|") as tf:
-            labels=annotations(tf)
+            label_directory = (cache_root or dest) / "full_labels" / split if all_labels else None
+            labels=annotations(tf, label_directory=label_directory)
         print(split,"eligible",len(labels),flush=True)
         reader=CachedStream(split,cache_root or dest,kind,s,prefetch)
         def progress():
@@ -181,8 +194,9 @@ def process(split, dest, requested, min_scenes, prefetch, cache_root=None, kind=
                 if not boxes_in:
                     rejected+=1
                     continue
-                write_atomic(output / name,data)
-                write_atomic(output / xmlname,xml)
+                for path, content in ((output / name, data), (output / xmlname, xml)):
+                    if not path.is_file() or path.read_bytes() != content:
+                        write_atomic(path, content)
                 accepted[idx]={"id":int(idx),"scene":scene,"shape":list(arr.shape),"dtype":str(arr.dtype),"rc_sha256":hashlib.sha256(data).hexdigest(),
                                "xml_sha256":hashlib.sha256(xml).hexdigest(),"high_in_bounds":len(boxes_in)}
                 progress()
@@ -203,9 +217,10 @@ if __name__=="__main__":
     cli.add_argument("--min-scenes",type=int,default=1)
     cli.add_argument("--prefetch",type=int,default=0)
     cli.add_argument("--cache-root",type=Path,default=None)
+    cli.add_argument("--all-labels", action="store_true", help="Restore all original XMLs and patch-to-acquisition mapping for chart-level evaluation in the local cache")
     cli.add_argument("--splits",nargs="+",choices=("train","val","test"),default=["train","val","test"])
     args=cli.parse_args()
     with concurrent.futures.ThreadPoolExecutor(len(args.splits)) as pool:
-        futures=[pool.submit(process,s,args.out,args.requested,args.min_scenes,args.prefetch,args.cache_root) for s in args.splits]
+        futures=[pool.submit(process,s,args.out,args.requested,args.min_scenes,args.prefetch,args.cache_root,all_labels=args.all_labels) for s in args.splits]
         for f in concurrent.futures.as_completed(futures):
             print("complete",f.result(),flush=True)
