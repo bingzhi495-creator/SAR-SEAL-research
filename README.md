@@ -30,7 +30,7 @@
 
 [更早、不重叠的 SAR 训练](research_round_20260925_global/sar_rd_goal_20261201/early_disjoint/RESULT_ZH.md) · [四航过几何与真值](research_round_20260925_global/sar_rd_goal_20261201/third_development_footprint/RESULT_ZH.md) · [单极化固定阈值](research_round_20260925_global/sar_rd_goal_20261201/development_transfer/RESULT_ZH.md) · [双极化固定阈值](research_round_20260925_global/sar_rd_goal_20261201/early_dual_transfer/RESULT_ZH.md) · [全部阶段与负对照](research_round_20260925_global/sar_rd_goal_20261201/STATUS_ZH.md)。四次额外开发航过覆盖 5,898.30 km²、351 艘参考船。早期双极化评分的低阈值为 243 艘、1,053 个基准误报，严格阈值为 24 艘、5 个。两档均未达标。
 
-[训练框与真实船的对应](research_round_20260925_global/sar_rd_goal_20261201/early_supervision_audit/RESULT_ZH.md)。早期 37 张图的 175 个重复报告中，34 个与真实船框的交并比至少为 0.3。已登记按航过匹配数量的随机对照。
+[船舶监督与重复框核查](research_round_20260925_global/sar_rd_goal_20261201/early_supervision_audit/RESULT_ZH.md) · [按航过匹配数量的训练修正](research_round_20260925_global/sar_rd_goal_20261201/early_duplicate_loss/RESULT_ZH.md)。去掉确实压到船框的重复训练候选，原两景在相同召回下基准误报由 256 至 264，按预案不再用另外四景检验这一改动。
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->
