@@ -41,6 +41,8 @@
 7 月 24 日 16 选 1 对应海面检索为 23.75%，亮度对照 15.74%、随机期望 6.25%。12 次早日训练和整片海域回放显示，达到 80% 召回所需的最少基准额外报告仍为 173 个，本域只允许 3 个。[同地特征比较](research_round_20260925_global/sar_rd_goal_20261201/paired_feature_space/RESULT_ZH.md) · [整域 RD 适配](research_round_20260925_global/sar_rd_goal_20261201/ossdd_dense_adaptation/RESULT_ZH.md) · [框候选的实测窗口评分](research_round_20260925_global/sar_rd_goal_20261201/full_scene_adapted_rerank/RESULT_ZH.md) · [新公开参考覆盖](research_round_20260925_global/sar_rd_goal_20261201/channel_independent_sources/README.md)。
 
 七月规则冻结后，在丹麦四月、十月的 120 m 格上，同位置首选分别为 12/128 与 12/80（16 选 1）。统一投影并用第二投影重算，四月已有实测海域内有 3 幅 UEIKAP 尾迹裁片，此前的零交集已更正。[外部地理配对检验](research_round_20260925_global/sar_rd_goal_20261201/paired_feature_external/RESULT_ZH.md) · [公开标签交集更正](research_round_20260925_global/sar_rd_goal_20261201/channel_independent_sources/README.md)。
+
+三幅公开成对尾迹裁片（合计 43.48 km²）有真实接收与距离采样支持，尾迹约 1.71 km²。实测 RD 的尾迹中心区域并非在三幅图中一致偏暗。[采样核实](research_round_20260925_global/sar_rd_goal_20261201/ueikap_signal_coverage/README.md) · [尾迹可见性](research_round_20260925_global/sar_rd_goal_20261201/ueikap_wake_visibility/RESULT_ZH.md)。
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->

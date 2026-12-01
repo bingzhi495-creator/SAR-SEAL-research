@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+可从作者标注和公开实测资料复算三幅四月裁片的采样覆盖，十段真实观测内逐点核对全部 85 个方位窗。该入口记录投影更正、实际距离样本和按面积覆盖的参考范围。[从矢量交集到接收样本](ueikap_signal_coverage/README.md)
+
 对另两次公开观测的表征回放，可在完成七月冻结模型与特征统计后，复算丹麦两日 282 个不重叠海面窗；全部 225 组指标表已重新计数。[外部检索的复算步骤](paired_feature_external/RESULT_ZH.md)
 
 2026-12-02 增加五组已执行的通用入口。先由 OSSDD 源域影像训练整图中心检测器，生成两日共同地面格并按日期回放。随后可复算无船位的同位置特征检索，或用早日空间隔离的训练区与校准区进行同预算适配。另两组程序复算全海面候选分类和按物体位置合并的明确非船报告。各模块的阈值、实际样本数、独立复核与负结果列在相应报告中。[整图训练与输入](ossdd_dense_detector/RESULT_ZH.md) · [配对特征](paired_feature_space/RESULT_ZH.md) · [早日适配](ossdd_dense_adaptation/RESULT_ZH.md) · [整域候选](full_scene_adapted_rerank/RESULT_ZH.md) · [非船身份](nonship_event_audit/RESULT_ZH.md)
