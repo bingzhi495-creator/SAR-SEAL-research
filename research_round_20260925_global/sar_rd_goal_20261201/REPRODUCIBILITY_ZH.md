@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+五日历史名录和原高召回模型可在四个积分区域上独立重算。对两个后日，另以直接距离矩阵核对全部盲候选的历史标记、命中船的得失、200 m 规则的理论界限，以及与历史影像亮峰的交集。历史影像有独立像元复读。原生 RD 地点加权训练保留三种子、普通/真实权重/乱权重对照和只含汇总的阈值、报告。[历史名录与命令](historical_site_replay/REPRO_ZH.md) · [历史影像入口](historical_image_repeat/PROTOCOL_ZH.md) · [训练与复核](geo_balanced_native/RESULT_ZH.md)
+
 同一份早期多物体训练名录在聚焦 SAR 端的三个等预算类别模型、仅聚焦域校准门槛与后期实际 RD 推理可分别复现。单文件入口可从作者原生 VH 复数距压文件或全孔径的线性功率谱开始，核验覆盖 154 个后期结果。斜距标注的坐标方向、边界和独立依据另行记录。[纯源训练](native_rd_bag_sar_transfer/RESULT_ZH.md) · [模型入口](native_rd_predict/README_ZH.md) · [原生位置核验](native_rd_range_localization/RESULT_ZH.md)
 
 原生 RD 可进一步复算完整公开 MoCo 骨干、同构随机骨干与双极化匹配；训练日期×子波束等曝光；同幅实测复数的相邻频格交叉量、随机相位与纯功率；以及在原测试窗不变时扩大五日多物体训练池。逐例作用域、母采集检查与本机缓存入口见各独立记录。[单 VH 预训练](native_rd_large_sar/RESULT_ZH.md) · [真实 VV/VH](native_rd_dual_polar_probe/RESULT_ZH.md) · [分组训练](native_rd_stratified_training/RESULT_ZH.md) · [相对相位](native_rd_phase_readout/RESULT_ZH.md) · [多物体存在性监督](native_rd_bag_expansion/RESULT_ZH.md)

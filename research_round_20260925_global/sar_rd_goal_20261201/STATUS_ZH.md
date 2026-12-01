@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+在 8 月与 9 月共 3,207.90 km² 的实测有效海面，排查五次早期航过中至少两日标为非船的位置，把锁点额外报警从 631 次减到 479 次，少检 1 艘，剩 135/165 艘。即使允许完美修改所有早期记录周围 200 m 的报告，区域外保留原候选和分数时，要达到 80% 召回仍至少产生 92 次额外报警，预算为 3 次。两期早期聚焦影像的同位亮峰也会筛掉 14 艘真船。用按地点调权的 36 次小规模模型训练进一步检查了地理重复，在 471 张扩展训练图上未稳定改善组内排序。三次最终确认采集继续保留。[整海面实测、组合与上限](historical_site_replay/RESULT_ZH.md) · [两期影像复测](historical_image_repeat/RESULT_ZH.md) · [地理重复与新训练](geo_balanced_native/RESULT_ZH.md)
+
 将同一批新增多物体窗只用于聚焦 SAR 训练，扩展源模型通过聚焦门槛在原生 RD 后日 154 例中检出 30/102 艘、错判 4/52 个非船，原单例为 60/102、错判 18/52 个。对应推理入口已用全部 154 个后日窗重算，三种子平均分逐项相等，两种输入形式由 15 份实测复数裁片复核。原生 RD 的逐物体斜距标注也经背景剖面和坐标独立检查，实际入场精度不足以评分。[只用聚焦 SAR 扩充训练](native_rd_bag_sar_transfer/RESULT_ZH.md) · [可运行的单文件研究模型](native_rd_predict/README_ZH.md) · [原生定位核查](native_rd_range_localization/RESULT_ZH.md)
 
 用公开大规模 Sentinel-1 MoCo 冻结骨干和已有两种真实极化的 531 个对象，比较聚焦标签直接迁移、原生 RD 标签与同结构随机骨干。153/154 个后续裁片在聚焦门槛被双极化直接迁移模型判为船；用七月 RD 校准后仅命中 19 艘、错判 2 个非船。扩大原生 RD 训练池，加入 173 个各参考身份均明确的多物体裁片，同一后日持出池从 57 船／13 错变为 59 船／12 错，同日同子波束 AUC 从 0.451 升为 0.558；同曝光重复单例为 0.494。整组与各层成绩仍有差异。[通俗解读](NATIVE_RD_GUIDE_ZH.md) · [真实双极化与源预训练](native_rd_dual_polar_probe/RESULT_ZH.md) · [扩大训练池](native_rd_bag_expansion/RESULT_ZH.md) · [同组训练](native_rd_stratified_training/RESULT_ZH.md) · [相对相位信息](native_rd_phase_readout/RESULT_ZH.md)
