@@ -24,18 +24,23 @@ from instrument import fetch,RESOLVE,read,write,shape_info,utc,GPS_EPOCH
 
 def acquire(group):
     assert group in (30,33)
-    dest=CACHE/str(group);chunks=dest/"chunks";chunks.mkdir(parents=True,exist_ok=True)
-    if (HERE/f"signal_{group}.json").exists() and (dest/"power.npy").exists():
+    return acquire_measured(group,SOURCE,METADATA,EPOCH,CACHE/str(group),HERE/f"signal_{group}.json",
+                            (1409,23684),10,8,4*37.53472224e6*3/7)
+
+
+def acquire_measured(group,source,metadata,epoch,dest,summary,expected_shape,swath,decimation,fs):
+    chunks=dest/"chunks";chunks.mkdir(parents=True,exist_ok=True)
+    if summary.exists() and (dest/"power.npy").exists():
         return
-    url=RESOLVE+SOURCE+f"/burst_{group}/"
+    url=RESOLVE+source+f"/burst_{group}/"
     packet=json.loads(fetch(url+"zarr.json",dest/"headers.json"))["attributes"]["metadata"]
-    (rows,cols),(h,w)=shape_info(read(METADATA/f"shape{group}.json"))
-    assert len(packet)==rows==1409 and cols==23684
-    p=packet[0];fs=4*37.53472224e6*3/7
+    (rows,cols),(h,w)=shape_info(read(metadata/f"shape{group}.json"))
+    assert len(packet)==rows and (rows,cols)==tuple(expected_shape)
+    p=packet[0]
     keys=("swath_number","range_decimation","tx_pulse_length","tx_pulse_start_freq","tx_ramp_rate","pri","rank","swst","samples_per_line")
-    assert all(all(q[k]==p[k] for k in keys) and q["swath_number"]==10 and q["range_decimation"]==8 and q["sync_marker_valid"]
+    assert all(all(q[k]==p[k] for k in keys) and q["swath_number"]==swath and q["range_decimation"]==decimation and q["sync_marker_valid"]
                and q["signal_type_name"]=="echo" and not q["error_flag"] for q in packet)
-    times=np.asarray([q["coarse_time"]+q["fine_time"]-((EPOCH-GPS_EPOCH).total_seconds()+18) for q in packet])
+    times=np.asarray([q["coarse_time"]+q["fine_time"]-((epoch-GPS_EPOCH).total_seconds()+18) for q in packet])
     assert np.all(np.diff([q["pri_count"] for q in packet])==1) and max(abs(np.diff(times)-p["pri"]))<2.e-5
     nx=(cols+w-1)//w;ny=(rows+h-1)//h
     def block(ij):
@@ -74,8 +79,8 @@ def acquire(group):
     assert maxerr<1.e-6
     (dest/"power.partial.npy").replace(dest/"power.npy")
     write(dest/"clock.json",dict(centres_s=((times[starts]+times[starts+63])/2).tolist(),pri_s=p["pri"],rank_swst_s=p["rank"]*p["pri"]+p["swst"]))
-    write(HERE/f"signal_{group}.json",dict(group=group,first_utc=utc(packet[0]).isoformat(),last_utc=utc(packet[-1]).isoformat(),
-        raw_shape=[rows,cols],signal="baseline echo VH IW1",finite_complex_samples=rows*cols,chunks=ny*nx,compressed_bytes=compressed,
+    write(summary,dict(group=group,first_utc=utc(packet[0]).isoformat(),last_utc=utc(packet[-1]).isoformat(),
+        raw_shape=[rows,cols],signal=f"baseline echo {source.split('-')[4].upper()} IW{swath-9}",finite_complex_samples=rows*cols,chunks=ny*nx,compressed_bytes=compressed,
         power_shape=sh,fc_sample_rate_hz=fs,slant_spacing_m=299792458/(2*fs),doppler_bin_spacing_hz=1/(64*p["pri"]),
         direct_range_filter_rel_error=float(err),max_parseval_rel_error=float(maxerr),unused_trailing_pulses=int(rows-starts[-1]-64)))
 

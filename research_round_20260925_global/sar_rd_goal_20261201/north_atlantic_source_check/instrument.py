@@ -148,7 +148,7 @@ def inventory(project,data,cache):
     return summary,preferred,by
 
 
-def match_bursts(product,hs,data,cache):
+def catalogue_matches(product,hs,cache,ocean):
     start=hs[0]["first"]-timedelta(seconds=8)
     end=hs[-1]["last_estimate"]+timedelta(seconds=8)
     query={"collection_concept_id":"C2709161906-ASF","temporal":start.strftime("%Y-%m-%dT%H:%M:%SZ")+","+end.strftime("%Y-%m-%dT%H:%M:%SZ"),"page_size":200}
@@ -156,14 +156,11 @@ def match_bursts(product,hs,data,cache):
     rows=json.loads(fetch(CMR+"?"+urlencode(query),local/"cmr_focused.json"))["feed"]["entry"]
     orbit,take=product[:-5].upper().split("-")[-2:]
     wanted="_"+orbit+"_"+take+"_"
-    zone=[j for j in read(data/HERE.name/"zones.geojson")["features"] if j["properties"]["mrgid"]==5686]
-    sea=read(data/"independent_pass_inventory/catalog_cache/ocean.json")["features"]
-    norway=unary_union([make_valid(shape(x["geometry"])) for x in zone])
-    ocean=unary_union([make_valid(shape(x["geometry"])).intersection(norway) for x in sea])
+    polarization=product.split("-")[4].upper()
     nasa={}
     for row in rows:
         urls=[x.get("href","") for x in row["links"] if "sentinel1-burst.asf.alaska.edu/" in x.get("href","") and wanted in x.get("href","") and x["href"].endswith(".xml")]
-        if "_VH_" not in row["title"] or not urls:
+        if "_"+polarization+"_" not in row["title"] or not urls:
             continue
         paths=[]
         for poly in row["polygons"]:
@@ -185,7 +182,7 @@ def match_bursts(product,hs,data,cache):
         for records in ex.map(cdse_query,sorted({k[0] for k in nasa})):
             for row in records:
                 key=row["ParentProductName"],row["SwathIdentifier"],row["BurstId"]
-                if key not in nasa or row["PolarisationChannels"]!="VH":
+                if key not in nasa or row["PolarisationChannels"]!=polarization:
                     continue
                 assert row["DatatakeID"]==int(take,16)
                 name,geom=nasa[key]
@@ -203,6 +200,16 @@ def match_bursts(product,hs,data,cache):
             matched.append((h,a,len(candidates)))
     repeats=Counter(v[1][0] for v in matched)
     resolved=[v for v in matched if v[2]==1 and repeats[v[1][0]]==1]
+    return resolved,len(matched)
+
+
+def match_bursts(product,hs,data,cache):
+    local=cache/product
+    zone=[j for j in read(data/HERE.name/"zones.geojson")["features"] if j["properties"]["mrgid"]==5686]
+    sea=read(data/"independent_pass_inventory/catalog_cache/ocean.json")["features"]
+    norway=unary_union([make_valid(shape(x["geometry"])) for x in zone])
+    ocean=unary_union([make_valid(shape(x["geometry"])).intersection(norway) for x in sea])
+    resolved,matched_count=catalogue_matches(product,hs,cache,ocean)
     write(local/"matched_local.geojson",dict(type="FeatureCollection",features=[dict(type="Feature",
           geometry=a[6].__geo_interface__,properties=dict(index=h["i"],swath=h["swath"],focused_id=a[0],
               first_measured_utc=h["first"].isoformat(),last_estimated_utc=h["last_estimate"].isoformat(),
@@ -217,7 +224,7 @@ def match_bursts(product,hs,data,cache):
     assert options, "No uniquely matched burst with positive catalogued Norwegian water."
     chosen=max(options,key=lambda v:(round(v[1][4],3),-v[0]["i"]))
     return chosen,dict(focused_catalog="NASA ASF Sentinel-1 burst SLC matched to Copernicus Data Space Bursts",
-                       matching_collection="C2709161906-ASF",time_overlap_matches=len(matched),
+                       matching_collection="C2709161906-ASF",time_overlap_matches=matched_count,
                        unique_focused_bursts_matched=len(resolved),min_two_catalogue_footprint_iou=min(v[1][7] for v in resolved),
                        nominal_sea_by_group=[dict(index=h["i"],swath=h["swath"],norwegian_water_km2=round(a[4],3)) for h,a,n in resolved if a[4]>0],
                        with_positive_norwegian_water=sum(a[4]>0 for h,a,n in resolved),
