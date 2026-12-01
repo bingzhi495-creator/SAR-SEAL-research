@@ -33,6 +33,8 @@
 另一套公开 OSSDD 聚焦 SAR 训练的 CNN，在 203 个开发 RD 候选中找到 84/104 个参考船、把 83/99 个明确非船判为船。相同复数回波的四段功率合并在两日期产生方向不同的分类变化。[作者档案实读审计](research_round_20260925_global/sar_rd_goal_20261201/ossdd_source/RESULT_ZH.md) · [同候选域转换与负类](research_round_20260925_global/sar_rd_goal_20261201/ossdd_source_transfer/RESULT_ZH.md) · [相干与四段功率的等预算训练](research_round_20260925_global/sar_rd_goal_20261201/subaperture_comparison/RESULT_ZH.md)。
 
 独立海面雷达 KuRALS 同日两段共 203 帧，提供实测 RD 和谱区标签。39 个已知窗口的少量标注训练改善排序，四种预算与方向组合中未见 SAR 初始化优势。[原始数据](research_round_20260925_global/sar_rd_goal_20261201/marine_public_rd/RESULT_ZH.md) · [实测窗口适配](research_round_20260925_global/sar_rd_goal_20261201/marine_public_rd/window_adaptation/RESULTS_ZH.md)。
+
+两次独立过境合计，三种 RD 工作点的全海面召回上限为 76.77% 至 78.76%。在 174 个已知候选上用 RD 做小规模适配，后两日的候选排序改善，固定阈值下仍有 44 个明确非船被报为船。[上限计算](research_round_20260925_global/sar_rd_goal_20261201/two_pass_feasibility/RESULT_ZH.md) · [早期标签适配](research_round_20260925_global/sar_rd_goal_20261201/ossdd_adaptation/RESULT_ZH.md) · [局部亮点怎样落到盲搜候选](research_round_20260925_global/sar_rd_goal_20261201/october_focus_scale/RESULT_ZH.md) · [七月整片海面选点对照](research_round_20260925_global/sar_rd_goal_20261201/proposal_order/RESULT_ZH.md) · [源母产品与确认集独立性](research_round_20260925_global/sar_rd_goal_20261201/ossdd_source_registry/RESULT_ZH.md)。
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->
