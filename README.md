@@ -31,6 +31,8 @@
 [2024 丹麦实测回波与官方民船广播](research_round_20260925_global/sar_rd_goal_20261201/new_public_intake/README_ZH.md) · [独立聚焦图命中与分母](research_round_20260925_global/sar_rd_goal_20261201/denmark_focused_control/RESULT_ZH.md) · [原始脉冲组地理覆盖](research_round_20260925_global/sar_rd_goal_20261201/public_segment_geometry/RESULT_ZH.md) · [距压处理和旧训练图对照](research_round_20260925_global/sar_rd_goal_20261201/external_processor_parity/RESULT_ZH.md)。
 
 [867 对实测聚焦 SAR 与 RD 的同船比较](research_round_20260925_global/sar_rd_goal_20261201/later_paired_focus/RESULT_ZH.md) · [丹麦船位与附近水域对照](research_round_20260925_global/sar_rd_goal_20261201/denmark_focused_control/OFFSET_ZH.md)。 [距离压缩校准时延的独立核验](research_round_20260925_global/sar_rd_goal_20261201/denmark_calibration_audit/RESULT_ZH.md)。
+
+[两域的通俗说明与工程实测](research_round_20260925_global/sar_rd_goal_20261201/PLAIN_GUIDE_ZH.md) · [中心热图跨域训练](research_round_20260925_global/sar_rd_goal_20261201/heatmap_transfer/RESULT_ZH.md) · [热图与检测框位置互证](research_round_20260925_global/sar_rd_goal_20261201/center_box_agreement/RESULT_ZH.md) · [丹麦实测距离配准](research_round_20260925_global/sar_rd_goal_20261201/range_grid_validation/RESULT_ZH.md)。
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->
