@@ -24,17 +24,11 @@
 <!-- SAR_RD_GOAL_20261201 -->
 ## 民用海事 SAR 与同链 RD 检测
 
-[最新三次航过与验收状态](research_round_20260925_global/sar_rd_goal_20261201/LATER_RESULTS_ZH.md) · [工程目标与依据](research_round_20260925_global/sar_rd_goal_20261201/ENGINEERING_ZH.md) · [全程状态和历史对照](research_round_20260925_global/sar_rd_goal_20261201/STATUS_ZH.md)。在 6,706.78 km² 上需同一阈值检出至少 260/324 艘且至多 6 个基准误报。两极化晚融合在冻结宽松点为 301 艘/15,276 个；聚焦训练模型叠加固定历史筛查的严格点为 39 艘/4 个。三个最终航过未评分。
+[通俗说明与数据入口](research_round_20260925_global/sar_rd_goal_20261201/PLAIN_GUIDE_ZH.md) · [工程目标与应用依据](research_round_20260925_global/sar_rd_goal_20261201/ENGINEERING_ZH.md) · [当前状态](research_round_20260925_global/sar_rd_goal_20261201/STATUS_ZH.md)。在 6,706.78 km² 上需同一工作点至少检出 260/324 艘、至多 6 个基准误报。仅用聚焦教师软标签训练，并以同海面报警数换算阈值的 RD 学生为 305 艘、5,704 个误报。固定历史筛查的严格点为 39 艘、4 个误报。三个最终确认航过未评分。
 
-[固定阈值跨日迁移](research_round_20260925_global/sar_rd_goal_20261201/later_acquisitions/RESULT_ZH.md) · [双极化外推](research_round_20260925_global/sar_rd_goal_20261201/later_polar_transfer/RESULT_ZH.md) · [历史非船筛查](research_round_20260925_global/sar_rd_goal_20261201/historical_revisit/RESULT_ZH.md) · [事后可达上界](research_round_20260925_global/sar_rd_goal_20261201/cutoff_ceiling/RESULT_ZH.md) · [七月实测和诊断图](research_round_20260925_global/sar_rd_goal_20261201/JULY_RESULTS_ZH.md) · [早期工作总览](research_round_20260925_global/sar_rd_goal_20261201/CONTINUATION_RESULTS_ZH.md) · [独立参考与盲审范围](research_round_20260925_global/sar_rd_goal_20261201/blind_adjudication/README_ZH.md)。
+[867 对实测 SAR/RD 的同船与等召回对照](research_round_20260925_global/sar_rd_goal_20261201/later_paired_focus/RESULT_ZH.md) · [监督热图训练](research_round_20260925_global/sar_rd_goal_20261201/heatmap_transfer/RESULT_ZH.md) · [同位与错配软标签](research_round_20260925_global/sar_rd_goal_20261201/unsupervised_heatmap_bridge/RESULT_ZH.md) · [无 RD 人工标签的阈值换算](research_round_20260925_global/sar_rd_goal_20261201/unlabelled_cutoff/RESULT_ZH.md) · [多模型、双极化与负结果](research_round_20260925_global/sar_rd_goal_20261201/LATER_RESULTS_ZH.md)。
 
-[2024 丹麦实测回波与官方民船广播](research_round_20260925_global/sar_rd_goal_20261201/new_public_intake/README_ZH.md) · [独立聚焦图命中与分母](research_round_20260925_global/sar_rd_goal_20261201/denmark_focused_control/RESULT_ZH.md) · [原始脉冲组地理覆盖](research_round_20260925_global/sar_rd_goal_20261201/public_segment_geometry/RESULT_ZH.md) · [距压处理和旧训练图对照](research_round_20260925_global/sar_rd_goal_20261201/external_processor_parity/RESULT_ZH.md)。
-
-[867 对实测聚焦 SAR 与 RD 的同船比较](research_round_20260925_global/sar_rd_goal_20261201/later_paired_focus/RESULT_ZH.md) · [丹麦船位与附近水域对照](research_round_20260925_global/sar_rd_goal_20261201/denmark_focused_control/OFFSET_ZH.md)。 [距离压缩校准时延的独立核验](research_round_20260925_global/sar_rd_goal_20261201/denmark_calibration_audit/RESULT_ZH.md)。
-
-[两域的通俗说明与工程实测](research_round_20260925_global/sar_rd_goal_20261201/PLAIN_GUIDE_ZH.md) · [中心热图跨域训练](research_round_20260925_global/sar_rd_goal_20261201/heatmap_transfer/RESULT_ZH.md) · [热图与检测框位置互证](research_round_20260925_global/sar_rd_goal_20261201/center_box_agreement/RESULT_ZH.md) · [丹麦实测距离配准](research_round_20260925_global/sar_rd_goal_20261201/range_grid_validation/RESULT_ZH.md)。
-
-[不使用 RD 人工中心的整图迁移](research_round_20260925_global/sar_rd_goal_20261201/unsupervised_heatmap_bridge/RESULT_ZH.md) · [同轨第二组回波的静止地物二维复核](research_round_20260925_global/sar_rd_goal_20261201/static_land_transfer/RESULT_ZH.md)。
+[独立丹麦回波与广播](research_round_20260925_global/sar_rd_goal_20261201/new_public_intake/README_ZH.md) · [带时间索引的纯 RD 功率实测](research_round_20260925_global/sar_rd_goal_20261201/rd_power_land/RESULT_ZH.md) · [聚焦图上的独立民船对照](research_round_20260925_global/sar_rd_goal_20261201/denmark_focused_control/RESULT_ZH.md) · [七月开发结果](research_round_20260925_global/sar_rd_goal_20261201/JULY_RESULTS_ZH.md) · [早期实验](research_round_20260925_global/sar_rd_goal_20261201/CONTINUATION_RESULTS_ZH.md) · [背景审阅范围](research_round_20260925_global/sar_rd_goal_20261201/blind_adjudication/README_ZH.md)。
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->
