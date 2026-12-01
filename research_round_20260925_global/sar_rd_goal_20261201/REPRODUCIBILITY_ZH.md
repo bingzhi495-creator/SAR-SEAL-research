@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+四日实测 VH 原生 RD 的 13 个名义距离带与所有既有地面候选四角关联，保留聚焦训练、映射拟合、七月校准、八九月后日检验的分隔。首先用 `native_rd_candidate_band/bands.py` 的 `features`、`locations` 两步，随后用该目录 `evaluate.py` 的 `calibrate`、`evaluate`；新训练依次运行 `native_rd_band_alignment/alignment.py fit`、`charts` 和 `sea.py calibrate`、`evaluate`。上述每步依次接入普通研究根、普通数据根作为参数。`pair_check.py` 与 `sea_verify.py` 分别从双域观测和海面警报独立重算。逐图最优解、细化分带最优解、同图排名损失、局部历史筛选及中心遮挡另有各自的对照。[原生距离带](native_rd_candidate_band/RESULT_ZH.md) · [共享特征及整海计分](native_rd_band_alignment/RESULT_ZH.md) · [独立海面复核](native_rd_band_alignment/sea_verification.json) · [逐图、逐带计数](range_band_order_limit/RESULT_ZH.md) · [同图排序](native_rd_within_band_training/RESULT_ZH.md) · [局部历史](local_history_presence/RESULT_ZH.md) · [中心与周边](central_rd_transfer/RESULT_ZH.md)
+
 普通聚焦海面作为弱背景的三种子训练、同槽重复非船对照、补零程度与曝光次数的对照，以及整幅分数在地面候选的准入和回放可分别复算。三种子概率先平均再由七月聚焦图定裁片门槛；整海面门槛另由七月空间校准集确定。[弱背景训练](native_rd_empty_training/RESULT_ZH.md) · [信号有效范围对照](native_rd_empty_support/RESULT_ZH.md) · [地面候选验收](weak_background_chart_rerank/RESULT_ZH.md)
 
 裁片外推由两个互不重叠的新增输入层复验：133 张多对象和 174 张两岸线全海、同波束有其他参考的图内未登记窗。汇总程序从匿名结果读出每一类分母，每个方法分别回放；整图迁移及两级海域候选另外校准。四日期实际 1,231 张 VH 图与作者完整档案逐元素核对。[三类图幅汇总](historical_site_replay/CHIP_MIX_ZH.md) · [完整地面搜索](native_rd_chart_rerank/RESULT_ZH.md) · [亮度分布映射](native_rd_marginal_transfer/RESULT_ZH.md)
