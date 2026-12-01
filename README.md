@@ -29,6 +29,8 @@
 [固定阈值跨日迁移](research_round_20260925_global/sar_rd_goal_20261201/later_acquisitions/RESULT_ZH.md) · [双极化外推](research_round_20260925_global/sar_rd_goal_20261201/later_polar_transfer/RESULT_ZH.md) · [历史非船筛查](research_round_20260925_global/sar_rd_goal_20261201/historical_revisit/RESULT_ZH.md) · [事后可达上界](research_round_20260925_global/sar_rd_goal_20261201/cutoff_ceiling/RESULT_ZH.md) · [七月实测和诊断图](research_round_20260925_global/sar_rd_goal_20261201/JULY_RESULTS_ZH.md) · [早期工作总览](research_round_20260925_global/sar_rd_goal_20261201/CONTINUATION_RESULTS_ZH.md) · [独立参考与盲审范围](research_round_20260925_global/sar_rd_goal_20261201/blind_adjudication/README_ZH.md)。
 
 [2024 丹麦实测回波与官方民船广播](research_round_20260925_global/sar_rd_goal_20261201/new_public_intake/README_ZH.md) · [独立聚焦图命中与分母](research_round_20260925_global/sar_rd_goal_20261201/denmark_focused_control/RESULT_ZH.md) · [原始脉冲组地理覆盖](research_round_20260925_global/sar_rd_goal_20261201/public_segment_geometry/RESULT_ZH.md) · [距压处理和旧训练图对照](research_round_20260925_global/sar_rd_goal_20261201/external_processor_parity/RESULT_ZH.md)。
+
+[867 对实测聚焦 SAR 与 RD 的同船比较](research_round_20260925_global/sar_rd_goal_20261201/later_paired_focus/RESULT_ZH.md) · [丹麦船位与附近水域对照](research_round_20260925_global/sar_rd_goal_20261201/denmark_focused_control/OFFSET_ZH.md)。 [距离压缩校准时延的独立核验](research_round_20260925_global/sar_rd_goal_20261201/denmark_calibration_audit/RESULT_ZH.md)。
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->
