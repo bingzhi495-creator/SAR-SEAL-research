@@ -21,6 +21,12 @@
 
 - [实测、训练方法与范围](research_round_20260925_global/sar_rd_cv_training_20261201/ACTUAL_ZH.md) · [逐种子分数](research_round_20260925_global/sar_rd_cv_training_20261201/results.json)。Faster R-CNN / RetinaNet 各完成 3 次成像 SAR 短训，按锁定阈值的平均召回率为 75.6% / 73.8%。Maya4 和 OpenSAR 实测 RD 完成两项遮挡恢复实验，保留频率统计对照。真实 RD 船舶监督训练和精度未出。
 
+<!-- SAR_RD_GOAL_20261201 -->
+### 真实 RD 船舶检测工程目标（2026-12-01）
+
+[验收目标](research_round_20260925_global/sar_rd_goal_20261201/GOAL_ZH.md) · [工程指标依据](research_round_20260925_global/sar_rd_goal_20261201/ENGINEERING_ZH.md) · [专家参考与搜索范围](research_round_20260925_global/sar_rd_goal_20261201/OPEN_SAR_REFERENCE_ZH.md)。项目工作点为查准率 ≥90%、检出率 ≥80%、每千平方公里虚警 ≤1。目标正在执行，尚未验收。
+<!-- END_SAR_RD_GOAL_20261201 -->
+
 <!-- U57_U60_ACTUAL_20261021_01 -->
 
 
