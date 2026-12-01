@@ -35,6 +35,8 @@
 独立海面雷达 KuRALS 同日两段共 203 帧，提供实测 RD 和谱区标签。39 个已知窗口的少量标注训练改善排序，四种预算与方向组合中未见 SAR 初始化优势。[原始数据](research_round_20260925_global/sar_rd_goal_20261201/marine_public_rd/RESULT_ZH.md) · [实测窗口适配](research_round_20260925_global/sar_rd_goal_20261201/marine_public_rd/window_adaptation/RESULTS_ZH.md)。
 
 两次独立过境合计，三种 RD 工作点的全海面召回上限为 76.77% 至 78.76%。在 174 个已知候选上用 RD 做小规模适配，后两日的候选排序改善，固定阈值下仍有 44 个明确非船被报为船。[上限计算](research_round_20260925_global/sar_rd_goal_20261201/two_pass_feasibility/RESULT_ZH.md) · [早期标签适配](research_round_20260925_global/sar_rd_goal_20261201/ossdd_adaptation/RESULT_ZH.md) · [局部亮点怎样落到盲搜候选](research_round_20260925_global/sar_rd_goal_20261201/october_focus_scale/RESULT_ZH.md) · [七月整片海面选点对照](research_round_20260925_global/sar_rd_goal_20261201/proposal_order/RESULT_ZH.md) · [源母产品与确认集独立性](research_round_20260925_global/sar_rd_goal_20261201/ossdd_source_registry/RESULT_ZH.md)。
+
+整幅公开 SAR 船中心训练后，7 月 24 日在 3,225.21 km² 真实 RD 与同景聚焦海面均找到 88/153 艘，共同命中 75 艘，各有 13 艘独有。两路分别有 93 与 37 个基准额外报告。另核清早期模型 990 次明确非船警报来自 122 处。[跨域定位模型与聚合图](research_round_20260925_global/sar_rd_goal_20261201/ossdd_dense_detector/RESULT_ZH.md) · [重复非船的实体位置计数](research_round_20260925_global/sar_rd_goal_20261201/nonship_event_audit/RESULT_ZH.md)。
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->
