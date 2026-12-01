@@ -35,6 +35,8 @@
 早年聚焦 SAR 训练的小卷积模型经过物理间距对齐后，丹麦 96 次报警仅匹配 1/34 个广播参考。按当前 240 m 一对一规则，即使全部报警为不同真船，其召回也至多 74.42%。[同尺度独立海域检验](research_round_20260925_global/sar_rd_goal_20261201/denmark_source_transfer/RESULT_ZH.md) · [由已知漏船推算召回上限](research_round_20260925_global/sar_rd_goal_20261201/denmark_recall_bound/RESULT_ZH.md)。
 
 [已核查的 87,435 个公开回波与标注产品组合](research_round_20260925_global/sar_rd_goal_20261201/independent_truth_overlap/RESULT_ZH.md)：RFInject 的 145 个基础数组与 SARFish 553 个训练、50 个验证场景中没有同一次采集。另一个缺公开产品映射的原始训练 ID 和 237 个原比赛最终保留景未纳入。
+
+[真实普通海面加入源训练的独立对照](research_round_20260925_global/sar_rd_goal_20261201/source_sea_background/RESULT_ZH.md) · [60/120 m 海格和跨年绝对阈值](research_round_20260925_global/sar_rd_goal_20261201/physical_scale_workpoint/RESULT_ZH.md) · [另一历史过境的预定入选规则](research_round_20260925_global/sar_rd_goal_20261201/independent_pass_inventory/PROTOCOL_ZH.md)。
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->
