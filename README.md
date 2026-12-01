@@ -24,7 +24,7 @@
 <!-- SAR_RD_GOAL_20261201 -->
 ### 真实 RD 船舶检测工程目标（2026-12-01）
 
-[验收目标](research_round_20260925_global/sar_rd_goal_20261201/GOAL_ZH.md) · [工程指标依据](research_round_20260925_global/sar_rd_goal_20261201/ENGINEERING_ZH.md) · [专家参考与搜索范围](research_round_20260925_global/sar_rd_goal_20261201/OPEN_SAR_REFERENCE_ZH.md)。项目工作点为查准率 ≥90%、检出率 ≥80%、每千平方公里虚警 ≤1。目标正在执行，尚未验收。
+[验收目标](research_round_20260925_global/sar_rd_goal_20261201/GOAL_ZH.md) · [工程指标依据](research_round_20260925_global/sar_rd_goal_20261201/ENGINEERING_ZH.md) · [专家参考与搜索范围](research_round_20260925_global/sar_rd_goal_20261201/OPEN_SAR_REFERENCE_ZH.md)。项目工作点为查准率 ≥90%、检出率 ≥80%、每千平方公里虚警 ≤1。目标正在执行，尚未验收。 [配对训练和全裁片搜索进度](research_round_20260925_global/sar_rd_goal_20261201/PROGRESS_ZH.md)
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->

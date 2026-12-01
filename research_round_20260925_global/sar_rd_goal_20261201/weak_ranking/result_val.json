@@ -1,0 +1,978 @@
+{
+  "task": "weak publisher support ranking with unverified alternatives",
+  "seed": 17,
+  "updates_per_learned_condition": 120,
+  "train_db_limits": [
+    -51.93148754119873,
+    -20.77569362640384
+  ],
+  "losses": {
+    "native_cnn": {
+      "initial_10_loss": 1.369827675819397,
+      "final_10_loss": 1.353110945224762
+    },
+    "coco_probe": {
+      "initial_10_loss": 1.1163880586624146,
+      "final_10_loss": 0.39072615951299666
+    },
+    "sar_probe": {
+      "initial_10_loss": 1.1848365634679794,
+      "final_10_loss": 0.35071536898612976
+    }
+  },
+  "torch_version": "2.0.1+cu118",
+  "device": "cuda",
+  "groups": {
+    "train": {
+      "intake": {
+        "paired_patches": 78,
+        "authored_high_boxes": 128,
+        "missing_feasible_candidates": 22,
+        "invalid_or_duplicated_boxes": 8,
+        "incomplete_geometry_patches": 1,
+        "eligible_bags": 96,
+        "eligible_patches": 73
+      },
+      "acquisitions": [
+        "S1A_20200407_032017",
+        "S1A_20200421_032221"
+      ],
+      "input_patch_ids": [
+        261,
+        274,
+        275,
+        280,
+        281,
+        285,
+        286,
+        292,
+        293,
+        299,
+        300,
+        303,
+        306,
+        317,
+        328,
+        329,
+        341,
+        342,
+        349,
+        356,
+        361,
+        363,
+        367,
+        373,
+        376,
+        377,
+        381,
+        383,
+        384,
+        385,
+        395,
+        397,
+        418,
+        420,
+        427,
+        431,
+        435,
+        439,
+        441,
+        442,
+        447,
+        449,
+        450,
+        452,
+        454,
+        455,
+        458,
+        464,
+        467,
+        470,
+        471,
+        472,
+        473,
+        476,
+        477,
+        481,
+        482,
+        486,
+        487,
+        491,
+        5758,
+        5765,
+        5772,
+        5780,
+        5789,
+        5790,
+        5798,
+        5799,
+        5802,
+        5808,
+        5824,
+        5828,
+        5833,
+        5838,
+        5846,
+        5851,
+        5856,
+        5860
+      ],
+      "eligible_public_patch_ids": [
+        274,
+        275,
+        280,
+        281,
+        285,
+        286,
+        292,
+        293,
+        299,
+        300,
+        303,
+        306,
+        317,
+        328,
+        329,
+        341,
+        342,
+        349,
+        356,
+        361,
+        367,
+        373,
+        376,
+        377,
+        381,
+        383,
+        384,
+        385,
+        395,
+        397,
+        418,
+        420,
+        427,
+        431,
+        435,
+        439,
+        441,
+        442,
+        447,
+        449,
+        452,
+        454,
+        455,
+        458,
+        464,
+        467,
+        470,
+        471,
+        472,
+        473,
+        476,
+        477,
+        481,
+        486,
+        487,
+        491,
+        5758,
+        5772,
+        5780,
+        5789,
+        5790,
+        5798,
+        5799,
+        5802,
+        5808,
+        5824,
+        5828,
+        5833,
+        5838,
+        5846,
+        5851,
+        5856,
+        5860
+      ],
+      "rank": {
+        "mean_power": {
+          "S1A_20200407_032017": {
+            "pair_win": {
+              "n_bags": 78,
+              "mean": 0.8760683760683762
+            },
+            "random_rank1": {
+              "n_bags": 78,
+              "mean": 0.2557692307692307
+            },
+            "range_pair_win": {
+              "n_bags": 75,
+              "mean": 0.8666666666666667
+            },
+            "rank1": {
+              "n_bags": 78,
+              "mean": 0.7051282051282052
+            },
+            "time_pair_win": {
+              "n_bags": 74,
+              "mean": 0.918918918918919
+            }
+          },
+          "all": {
+            "pair_win": {
+              "n_bags": 96,
+              "mean": 0.8663194444444443
+            },
+            "random_rank1": {
+              "n_bags": 96,
+              "mean": 0.2503472222222223
+            },
+            "range_pair_win": {
+              "n_bags": 93,
+              "mean": 0.8655913978494624
+            },
+            "rank1": {
+              "n_bags": 96,
+              "mean": 0.6770833333333334
+            },
+            "time_pair_win": {
+              "n_bags": 92,
+              "mean": 0.8913043478260869
+            }
+          },
+          "S1A_20200421_032221": {
+            "pair_win": {
+              "n_bags": 18,
+              "mean": 0.824074074074074
+            },
+            "random_rank1": {
+              "n_bags": 18,
+              "mean": 0.2268518518518519
+            },
+            "range_pair_win": {
+              "n_bags": 18,
+              "mean": 0.8611111111111112
+            },
+            "rank1": {
+              "n_bags": 18,
+              "mean": 0.5555555555555556
+            },
+            "time_pair_win": {
+              "n_bags": 18,
+              "mean": 0.7777777777777778
+            }
+          }
+        },
+        "range_p95": {
+          "S1A_20200407_032017": {
+            "pair_win": {
+              "n_bags": 78,
+              "mean": 0.9027777777777778
+            },
+            "random_rank1": {
+              "n_bags": 78,
+              "mean": 0.2557692307692307
+            },
+            "range_pair_win": {
+              "n_bags": 75,
+              "mean": 0.9066666666666666
+            },
+            "rank1": {
+              "n_bags": 78,
+              "mean": 0.7435897435897436
+            },
+            "time_pair_win": {
+              "n_bags": 74,
+              "mean": 0.918918918918919
+            }
+          },
+          "all": {
+            "pair_win": {
+              "n_bags": 96,
+              "mean": 0.881076388888889
+            },
+            "random_rank1": {
+              "n_bags": 96,
+              "mean": 0.2503472222222223
+            },
+            "range_pair_win": {
+              "n_bags": 93,
+              "mean": 0.8870967741935484
+            },
+            "rank1": {
+              "n_bags": 96,
+              "mean": 0.7083333333333334
+            },
+            "time_pair_win": {
+              "n_bags": 92,
+              "mean": 0.8913043478260869
+            }
+          },
+          "S1A_20200421_032221": {
+            "pair_win": {
+              "n_bags": 18,
+              "mean": 0.787037037037037
+            },
+            "random_rank1": {
+              "n_bags": 18,
+              "mean": 0.2268518518518519
+            },
+            "range_pair_win": {
+              "n_bags": 18,
+              "mean": 0.8055555555555556
+            },
+            "rank1": {
+              "n_bags": 18,
+              "mean": 0.5555555555555556
+            },
+            "time_pair_win": {
+              "n_bags": 18,
+              "mean": 0.7777777777777778
+            }
+          }
+        },
+        "native_cnn": {
+          "S1A_20200407_032017": {
+            "pair_win": {
+              "n_bags": 78,
+              "mean": 0.8322649572649573
+            },
+            "random_rank1": {
+              "n_bags": 78,
+              "mean": 0.2557692307692307
+            },
+            "range_pair_win": {
+              "n_bags": 75,
+              "mean": 0.8533333333333334
+            },
+            "rank1": {
+              "n_bags": 78,
+              "mean": 0.5897435897435898
+            },
+            "time_pair_win": {
+              "n_bags": 74,
+              "mean": 0.8108108108108109
+            }
+          },
+          "all": {
+            "pair_win": {
+              "n_bags": 96,
+              "mean": 0.7994791666666666
+            },
+            "random_rank1": {
+              "n_bags": 96,
+              "mean": 0.2503472222222223
+            },
+            "range_pair_win": {
+              "n_bags": 93,
+              "mean": 0.8118279569892473
+            },
+            "rank1": {
+              "n_bags": 96,
+              "mean": 0.5520833333333334
+            },
+            "time_pair_win": {
+              "n_bags": 92,
+              "mean": 0.7880434782608695
+            }
+          },
+          "S1A_20200421_032221": {
+            "pair_win": {
+              "n_bags": 18,
+              "mean": 0.6574074074074073
+            },
+            "random_rank1": {
+              "n_bags": 18,
+              "mean": 0.2268518518518519
+            },
+            "range_pair_win": {
+              "n_bags": 18,
+              "mean": 0.6388888888888888
+            },
+            "rank1": {
+              "n_bags": 18,
+              "mean": 0.3888888888888889
+            },
+            "time_pair_win": {
+              "n_bags": 18,
+              "mean": 0.6944444444444444
+            }
+          }
+        },
+        "coco_probe": {
+          "S1A_20200407_032017": {
+            "pair_win": {
+              "n_bags": 78,
+              "mean": 0.9690170940170939
+            },
+            "random_rank1": {
+              "n_bags": 78,
+              "mean": 0.2557692307692307
+            },
+            "range_pair_win": {
+              "n_bags": 75,
+              "mean": 0.9666666666666667
+            },
+            "rank1": {
+              "n_bags": 78,
+              "mean": 0.9358974358974359
+            },
+            "time_pair_win": {
+              "n_bags": 74,
+              "mean": 0.9662162162162162
+            }
+          },
+          "all": {
+            "pair_win": {
+              "n_bags": 96,
+              "mean": 0.9461805555555555
+            },
+            "random_rank1": {
+              "n_bags": 96,
+              "mean": 0.2503472222222223
+            },
+            "range_pair_win": {
+              "n_bags": 93,
+              "mean": 0.946236559139785
+            },
+            "rank1": {
+              "n_bags": 96,
+              "mean": 0.875
+            },
+            "time_pair_win": {
+              "n_bags": 92,
+              "mean": 0.9456521739130435
+            }
+          },
+          "S1A_20200421_032221": {
+            "pair_win": {
+              "n_bags": 18,
+              "mean": 0.8472222222222222
+            },
+            "random_rank1": {
+              "n_bags": 18,
+              "mean": 0.2268518518518519
+            },
+            "range_pair_win": {
+              "n_bags": 18,
+              "mean": 0.8611111111111112
+            },
+            "rank1": {
+              "n_bags": 18,
+              "mean": 0.6111111111111112
+            },
+            "time_pair_win": {
+              "n_bags": 18,
+              "mean": 0.8611111111111112
+            }
+          }
+        },
+        "sar_probe": {
+          "S1A_20200407_032017": {
+            "pair_win": {
+              "n_bags": 78,
+              "mean": 0.9775641025641025
+            },
+            "random_rank1": {
+              "n_bags": 78,
+              "mean": 0.2557692307692307
+            },
+            "range_pair_win": {
+              "n_bags": 75,
+              "mean": 0.9733333333333334
+            },
+            "rank1": {
+              "n_bags": 78,
+              "mean": 0.9487179487179487
+            },
+            "time_pair_win": {
+              "n_bags": 74,
+              "mean": 0.9797297297297297
+            }
+          },
+          "all": {
+            "pair_win": {
+              "n_bags": 96,
+              "mean": 0.9592013888888888
+            },
+            "random_rank1": {
+              "n_bags": 96,
+              "mean": 0.2503472222222223
+            },
+            "range_pair_win": {
+              "n_bags": 93,
+              "mean": 0.956989247311828
+            },
+            "rank1": {
+              "n_bags": 96,
+              "mean": 0.8958333333333334
+            },
+            "time_pair_win": {
+              "n_bags": 92,
+              "mean": 0.9619565217391305
+            }
+          },
+          "S1A_20200421_032221": {
+            "pair_win": {
+              "n_bags": 18,
+              "mean": 0.8796296296296295
+            },
+            "random_rank1": {
+              "n_bags": 18,
+              "mean": 0.2268518518518519
+            },
+            "range_pair_win": {
+              "n_bags": 18,
+              "mean": 0.8888888888888888
+            },
+            "rank1": {
+              "n_bags": 18,
+              "mean": 0.6666666666666666
+            },
+            "time_pair_win": {
+              "n_bags": 18,
+              "mean": 0.8888888888888888
+            }
+          }
+        }
+      }
+    },
+    "val": {
+      "intake": {
+        "paired_patches": 33,
+        "authored_high_boxes": 42,
+        "missing_feasible_candidates": 3,
+        "incomplete_geometry_patches": 1,
+        "eligible_bags": 38,
+        "eligible_patches": 29
+      },
+      "acquisitions": [
+        "S1A_20200503_032396",
+        "S1A_20201121_035350"
+      ],
+      "input_patch_ids": [
+        569,
+        3639,
+        3640,
+        3643,
+        3647,
+        3649,
+        3658,
+        3661,
+        3662,
+        3664,
+        3669,
+        3672,
+        3674,
+        3675,
+        3679,
+        3684,
+        3685,
+        3688,
+        3691,
+        3697,
+        3717,
+        3719,
+        3722,
+        3724,
+        3729,
+        3732,
+        3737,
+        3744,
+        3747,
+        3749,
+        3761,
+        3764,
+        3770
+      ],
+      "eligible_public_patch_ids": [
+        569,
+        3639,
+        3640,
+        3643,
+        3647,
+        3649,
+        3658,
+        3661,
+        3662,
+        3664,
+        3669,
+        3672,
+        3674,
+        3675,
+        3679,
+        3684,
+        3685,
+        3688,
+        3691,
+        3697,
+        3719,
+        3722,
+        3724,
+        3732,
+        3737,
+        3744,
+        3761,
+        3764,
+        3770
+      ],
+      "rank": {
+        "mean_power": {
+          "S1A_20200503_032396": {
+            "pair_win": {
+              "n_bags": 1,
+              "mean": 0.75
+            },
+            "random_rank1": {
+              "n_bags": 1,
+              "mean": 0.2
+            },
+            "range_pair_win": {
+              "n_bags": 1,
+              "mean": 1.0
+            },
+            "rank1": {
+              "n_bags": 1,
+              "mean": 0.0
+            },
+            "time_pair_win": {
+              "n_bags": 1,
+              "mean": 0.5
+            }
+          },
+          "all": {
+            "pair_win": {
+              "n_bags": 38,
+              "mean": 0.837719298245614
+            },
+            "random_rank1": {
+              "n_bags": 38,
+              "mean": 0.22982456140350874
+            },
+            "range_pair_win": {
+              "n_bags": 37,
+              "mean": 0.8648648648648649
+            },
+            "rank1": {
+              "n_bags": 38,
+              "mean": 0.7105263157894737
+            },
+            "time_pair_win": {
+              "n_bags": 38,
+              "mean": 0.8421052631578947
+            }
+          },
+          "S1A_20201121_035350": {
+            "pair_win": {
+              "n_bags": 37,
+              "mean": 0.8400900900900901
+            },
+            "random_rank1": {
+              "n_bags": 37,
+              "mean": 0.23063063063063058
+            },
+            "range_pair_win": {
+              "n_bags": 36,
+              "mean": 0.8611111111111112
+            },
+            "rank1": {
+              "n_bags": 37,
+              "mean": 0.7297297297297297
+            },
+            "time_pair_win": {
+              "n_bags": 37,
+              "mean": 0.8513513513513513
+            }
+          }
+        },
+        "range_p95": {
+          "S1A_20200503_032396": {
+            "pair_win": {
+              "n_bags": 1,
+              "mean": 1.0
+            },
+            "random_rank1": {
+              "n_bags": 1,
+              "mean": 0.2
+            },
+            "range_pair_win": {
+              "n_bags": 1,
+              "mean": 1.0
+            },
+            "rank1": {
+              "n_bags": 1,
+              "mean": 1.0
+            },
+            "time_pair_win": {
+              "n_bags": 1,
+              "mean": 1.0
+            }
+          },
+          "all": {
+            "pair_win": {
+              "n_bags": 38,
+              "mean": 0.8618421052631579
+            },
+            "random_rank1": {
+              "n_bags": 38,
+              "mean": 0.22982456140350874
+            },
+            "range_pair_win": {
+              "n_bags": 37,
+              "mean": 0.9054054054054054
+            },
+            "rank1": {
+              "n_bags": 38,
+              "mean": 0.7368421052631579
+            },
+            "time_pair_win": {
+              "n_bags": 38,
+              "mean": 0.8421052631578947
+            }
+          },
+          "S1A_20201121_035350": {
+            "pair_win": {
+              "n_bags": 37,
+              "mean": 0.8581081081081081
+            },
+            "random_rank1": {
+              "n_bags": 37,
+              "mean": 0.23063063063063058
+            },
+            "range_pair_win": {
+              "n_bags": 36,
+              "mean": 0.9027777777777778
+            },
+            "rank1": {
+              "n_bags": 37,
+              "mean": 0.7297297297297297
+            },
+            "time_pair_win": {
+              "n_bags": 37,
+              "mean": 0.8378378378378378
+            }
+          }
+        },
+        "native_cnn": {
+          "S1A_20200503_032396": {
+            "pair_win": {
+              "n_bags": 1,
+              "mean": 0.5
+            },
+            "random_rank1": {
+              "n_bags": 1,
+              "mean": 0.2
+            },
+            "range_pair_win": {
+              "n_bags": 1,
+              "mean": 0.5
+            },
+            "rank1": {
+              "n_bags": 1,
+              "mean": 0.0
+            },
+            "time_pair_win": {
+              "n_bags": 1,
+              "mean": 0.5
+            }
+          },
+          "all": {
+            "pair_win": {
+              "n_bags": 38,
+              "mean": 0.7149122807017544
+            },
+            "random_rank1": {
+              "n_bags": 38,
+              "mean": 0.22982456140350874
+            },
+            "range_pair_win": {
+              "n_bags": 37,
+              "mean": 0.7162162162162162
+            },
+            "rank1": {
+              "n_bags": 38,
+              "mean": 0.47368421052631576
+            },
+            "time_pair_win": {
+              "n_bags": 38,
+              "mean": 0.7236842105263158
+            }
+          },
+          "S1A_20201121_035350": {
+            "pair_win": {
+              "n_bags": 37,
+              "mean": 0.7207207207207208
+            },
+            "random_rank1": {
+              "n_bags": 37,
+              "mean": 0.23063063063063058
+            },
+            "range_pair_win": {
+              "n_bags": 36,
+              "mean": 0.7222222222222222
+            },
+            "rank1": {
+              "n_bags": 37,
+              "mean": 0.4864864864864865
+            },
+            "time_pair_win": {
+              "n_bags": 37,
+              "mean": 0.7297297297297297
+            }
+          }
+        },
+        "coco_probe": {
+          "S1A_20200503_032396": {
+            "pair_win": {
+              "n_bags": 1,
+              "mean": 1.0
+            },
+            "random_rank1": {
+              "n_bags": 1,
+              "mean": 0.2
+            },
+            "range_pair_win": {
+              "n_bags": 1,
+              "mean": 1.0
+            },
+            "rank1": {
+              "n_bags": 1,
+              "mean": 1.0
+            },
+            "time_pair_win": {
+              "n_bags": 1,
+              "mean": 1.0
+            }
+          },
+          "all": {
+            "pair_win": {
+              "n_bags": 38,
+              "mean": 0.850877192982456
+            },
+            "random_rank1": {
+              "n_bags": 38,
+              "mean": 0.22982456140350874
+            },
+            "range_pair_win": {
+              "n_bags": 37,
+              "mean": 0.8378378378378378
+            },
+            "rank1": {
+              "n_bags": 38,
+              "mean": 0.7368421052631579
+            },
+            "time_pair_win": {
+              "n_bags": 38,
+              "mean": 0.8421052631578947
+            }
+          },
+          "S1A_20201121_035350": {
+            "pair_win": {
+              "n_bags": 37,
+              "mean": 0.8468468468468469
+            },
+            "random_rank1": {
+              "n_bags": 37,
+              "mean": 0.23063063063063058
+            },
+            "range_pair_win": {
+              "n_bags": 36,
+              "mean": 0.8333333333333334
+            },
+            "rank1": {
+              "n_bags": 37,
+              "mean": 0.7297297297297297
+            },
+            "time_pair_win": {
+              "n_bags": 37,
+              "mean": 0.8378378378378378
+            }
+          }
+        },
+        "sar_probe": {
+          "S1A_20200503_032396": {
+            "pair_win": {
+              "n_bags": 1,
+              "mean": 1.0
+            },
+            "random_rank1": {
+              "n_bags": 1,
+              "mean": 0.2
+            },
+            "range_pair_win": {
+              "n_bags": 1,
+              "mean": 1.0
+            },
+            "rank1": {
+              "n_bags": 1,
+              "mean": 1.0
+            },
+            "time_pair_win": {
+              "n_bags": 1,
+              "mean": 1.0
+            }
+          },
+          "all": {
+            "pair_win": {
+              "n_bags": 38,
+              "mean": 0.9100877192982457
+            },
+            "random_rank1": {
+              "n_bags": 38,
+              "mean": 0.22982456140350874
+            },
+            "range_pair_win": {
+              "n_bags": 37,
+              "mean": 0.8918918918918919
+            },
+            "rank1": {
+              "n_bags": 38,
+              "mean": 0.8157894736842105
+            },
+            "time_pair_win": {
+              "n_bags": 38,
+              "mean": 0.9210526315789473
+            }
+          },
+          "S1A_20201121_035350": {
+            "pair_win": {
+              "n_bags": 37,
+              "mean": 0.9076576576576575
+            },
+            "random_rank1": {
+              "n_bags": 37,
+              "mean": 0.23063063063063058
+            },
+            "range_pair_win": {
+              "n_bags": 36,
+              "mean": 0.8888888888888888
+            },
+            "rank1": {
+              "n_bags": 37,
+              "mean": 0.8108108108108109
+            },
+            "time_pair_win": {
+              "n_bags": 37,
+              "mean": 0.918918918918919
+            }
+          }
+        }
+      }
+    },
+    "test": {
+      "intake": {
+        "eligible_bags": 0,
+        "eligible_patches": 0
+      },
+      "acquisitions": [],
+      "input_patch_ids": [],
+      "eligible_public_patch_ids": [],
+      "rank": {
+        "mean_power": {},
+        "range_p95": {},
+        "native_cnn": {},
+        "coco_probe": {},
+        "sar_probe": {}
+      }
+    }
+  },
+  "independent_vessel_search_metrics": null
+}

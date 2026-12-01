@@ -22,6 +22,8 @@ UPSTREAM = "https://raw.githubusercontent.com/ESA-PhiLab/OpenSARInsight/192ded68
 SOURCES = {
     "mapping.csv": (SARFISH, "e753182c05bac2793a0db59d6fa66a42fcf5a95dd8bb607e30b06f0dc2ab2c64"),
     "SLCvalidation.csv": (UPSTREAM, "ad4b99a7a08a6d09e9dff3a7b0be26e2f315975ccaadfcc11607ea502ab0cf08"),
+    "Tanner_SLC_validation.csv": ("https://raw.githubusercontent.com/John-J-Tanner/Extract-SARFish-Data/9a06750051ab61ff0f8f86cf4317788295c8a909/Labels/SLC_validation.csv", "ad4b99a7a08a6d09e9dff3a7b0be26e2f315975ccaadfcc11607ea502ab0cf08"),
+    "train_labels.tar.zst": (OPENSAR + "/train/train_labels.tar.zst", "eacce986c1c63e5ee508bae84c7d8c743f49a8bab32f8ef9046c802d685ec91b"),
     "val_labels.tar.zst": (OPENSAR + "/val/val_labels.tar.zst", "5abe968a54ad6fc863ab39ef7e7acfa1e2a11cfb9563e9f02d616a15ec64b3fe"),
     "test_labels.tar.zst": (OPENSAR + "/test/test_labels.tar.zst", "649af181e149733f6ddbdea457a50c6ea7fbce6a979797e2557276a68045e4dc"),
 }
@@ -172,7 +174,8 @@ def main():
             if row["DATA_PARTITION"]!="validation" or not source_rows or any(r["scene_id"]!=row["scene_id"] for r in source_rows):
                 raise ValueError("Unexpected source scene or partition")
             scenes.append({"opensar_split":split,"scene_id":row["scene_id"],"source_partition":row["DATA_PARTITION"],"product":product,**audit(records,source_rows)})
-    summary={"sources":{n:{"url":u,"sha256":h} for n,(u,h) in SOURCES.items()},"scenes":scenes}
+    used_sources = ("mapping.csv", "SLCvalidation.csv", "val_labels.tar.zst", "test_labels.tar.zst")
+    summary={"sources":{n:{"url":SOURCES[n][0],"sha256":SOURCES[n][1]} for n in used_sources},"scenes":scenes}
     args.summary.write_text(json.dumps(summary,indent=2,sort_keys=True)+"\n",encoding="utf-8")
 
 
