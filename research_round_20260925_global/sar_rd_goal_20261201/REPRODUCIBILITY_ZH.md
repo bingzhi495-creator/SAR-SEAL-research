@@ -1,5 +1,9 @@
 # 两条 SAR–RD 路线的复现入口
 
+对另两次公开观测的表征回放，可在完成七月冻结模型与特征统计后，复算丹麦两日 282 个不重叠海面窗；全部 225 组指标表已重新计数。[外部检索的复算步骤](paired_feature_external/RESULT_ZH.md)
+
+2026-12-02 增加五组已执行的通用入口。先由 OSSDD 源域影像训练整图中心检测器，生成两日共同地面格并按日期回放。随后可复算无船位的同位置特征检索，或用早日空间隔离的训练区与校准区进行同预算适配。另两组程序复算全海面候选分类和按物体位置合并的明确非船报告。各模块的阈值、实际样本数、独立复核与负结果列在相应报告中。[整图训练与输入](ossdd_dense_detector/RESULT_ZH.md) · [配对特征](paired_feature_space/RESULT_ZH.md) · [早日适配](ossdd_dense_adaptation/RESULT_ZH.md) · [整域候选](full_scene_adapted_rerank/RESULT_ZH.md) · [非船身份](nonship_event_audit/RESULT_ZH.md)
+
 在十月已知船位对照中，`october_focus_scale` 用同一个实际二维网格重建三种不同的候选选择及相对同片海面的排名。七月 `proposal_order` 单独复现旧路径，并只在较早日期选择各自阈值。母产品独立性另外核对上海交大原始发布档案与 Copernicus 的完整产品名。[分辨率与标准分](october_focus_scale/RESULT_ZH.md) · [换候选形成顺序](proposal_order/RESULT_ZH.md) · [OSSDD 日期与产品证据](ossdd_source_registry/RESULT_ZH.md)
 
 对早期 174 个配对候选进行等预算适配的程序、冻结点和空间分组不确定性分别见 `ossdd_adaptation`。将两个独立过境的已知漏船数合并，可直接由公开计数重建有限报警量下的召回上界，无需读取任一逐船位置。[适配记录](ossdd_adaptation/RESULT_ZH.md) · [报警量与验收的关系](two_pass_feasibility/RESULT_ZH.md)

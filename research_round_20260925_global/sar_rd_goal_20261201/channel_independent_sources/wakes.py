@@ -22,7 +22,8 @@ from search import domain_geometry,ring_sum
 DATE="20240403"
 SELECTED=("20240403T052438","20240403T052503")
 CDSE="https://catalogue.dataspace.copernicus.eu/odata/v1/Products"
-TO=Transformer.from_crs(4326,3035,always_xy=True).transform
+# The upstream sea-grid writer stores UTM 33N coordinates in xy.
+TO=Transformer.from_crs(4326,32633,always_xy=True).transform
 stamp=lambda s:datetime.strptime(s,"%Y%m%dT%H%M%S")
 
 
@@ -71,10 +72,11 @@ def grds(cache):
     return result
 
 
-def run(cache,output):
+def run_crs(cache,crs):
     from sys import path
     path.insert(0,str(STUDY/"alternative_reference_coverage"))
     from coverage import footprints
+    TO=Transformer.from_crs(4326,crs,always_xy=True).transform
     z=Directory(cache,zen_record(cache,18391027),"UEIKAP_SAR.zip")
     raw=footprints(cache.parent/"independent_pass_inventory"/"catalog_cache")
     radar,=[r for r in raw if r["slug"].startswith("s1a-") and "-053265-0674b9." in r["slug"]]
@@ -91,11 +93,13 @@ def run(cache,output):
         key=make_key(f.filename);assert pick not in files[key];files[key][pick]=f
     assert all(len(g)==3 for g in files.values())
     products=grds(cache)
-    groups,domain=rebuild_domains(cache)
+    groups,native_domain=rebuild_domains(cache)
+    domain=native_domain if crs==32633 else transform(Transformer.from_crs(32633,crs,always_xy=True).transform,native_domain)
     official=json.loads((STUDY/"public_segment_geometry/private/matched_bursts.geojson").read_bytes())["features"]
     assert len(official)==36
     burst_union=unary_union([transform(TO,segmentize(shape(f["geometry"]),.01)) for f in official])
     iw3=unary_union([transform(TO,segmentize(shape(f["geometry"]),.01)) for f in official if f["properties"]["index"] in groups])
+    assert iw3.buffer(1000).intersection(domain).area/domain.area>.99
     def one(key):
         f=files[key];date=key[1]
         img=z.member(f["images_tifs"]);ann=json.loads(z.member(f["labels_jsons"]))
@@ -133,7 +137,13 @@ def run(cache,output):
         a=[r for r in res if geom.intersection(r["frame"]).area>0]
         w=[r for r in res if geom.intersection(r["wake"]).area>0]
         p=[r for r in res if geom.covers(r["point"])]
-        return dict(geoTIFFs_positive_area=len(a),distinct_geoTIFF_footprints=len({r["frame"].wkb for r in a}),
+        frames=unary_union([r["frame"] for r in res])
+        labels=unary_union([r["wake"] for r in res])
+        return dict(scope_area_km2=geom.area/1e6,overlap_with_chip_union_km2=geom.intersection(frames).area/1e6,
+                    overlap_with_wake_union_km2=geom.intersection(labels).area/1e6,
+                    chips_fully_covered_99_9pct=sum(geom.intersection(r["frame"]).area>=.999*r["frame"].area for r in a),
+                    wakes_fully_covered_99_9pct=sum(geom.intersection(r["wake"]).area>=.999*r["wake"].area for r in w),
+                    geoTIFFs_positive_area=len(a),distinct_geoTIFF_footprints=len({r["frame"].wkb for r in a}),
                     wake_label_files_with_positive_area=len(w),single_interpolated_reference_points_inside=len(p),
                     unique_anonymous_keys_of_inside_points=len({r["key"][-1] for r in p}))
     near=[(r,ts) for r in raw for sat,ts in times if r["slug"][:3].upper()==sat and
@@ -146,11 +156,23 @@ def run(cache,output):
        observed_annotations=sum(r["polygons"] for r in res),declared_COCO_category="wake",AIS_rows_per_member=1,
        AIS_time_offset_from_GRDH_start_seconds_range=[min(r["offset"] for r in res),max(r["offset"] for r in res)],
        phase_or_complex_echo_in_UEIKAP=False,author_image_axes="geocoded WGS84",
-       actual_common_searched_area_april_km2=domain.area/1e6,
+       common_intersection_crs=f"EPSG:{crs}",actual_common_searched_area_april_km2=domain.area/1e6,
        chip_footprint_intersection_with_searched_area_km2=domain.intersection(area).area/1e6,
        geometry_coverage={"whole_RAW_catalogue":count(raw_geo),"all_36_focused_bursts":count(burst_union),
                           "ten_IW3_nominal_footprints":count(iw3),"ten_actual_joint_support":count(domain)},
        scored_ship_detection=False,scoreable_independent_new_acquisitions=0)
+    return report
+
+def run(cache,output):
+    report=run_crs(cache,32633)
+    independent=run_crs(cache,3035)
+    counts=("geoTIFFs_positive_area","wake_label_files_with_positive_area","single_interpolated_reference_points_inside",
+            "chips_fully_covered_99_9pct","wakes_fully_covered_99_9pct")
+    for scope,row in report["geometry_coverage"].items():
+        assert all(row[k]==independent["geometry_coverage"][scope][k] for k in counts)
+    report["independent_equal_area_check"]={"common_crs":independent["common_intersection_crs"],
+                                            "geometry_coverage":independent["geometry_coverage"],
+                                            "all_intersection_and_full_coverage_counts_agree":True}
     write_atomic(output/"wake_geometry.json",(json.dumps(report,indent=2)+"\n").encode())
 
 
