@@ -31,6 +31,8 @@
 [更早、不重叠的 SAR 训练](research_round_20260925_global/sar_rd_goal_20261201/early_disjoint/RESULT_ZH.md) · [四航过几何与真值](research_round_20260925_global/sar_rd_goal_20261201/third_development_footprint/RESULT_ZH.md) · [单极化固定阈值](research_round_20260925_global/sar_rd_goal_20261201/development_transfer/RESULT_ZH.md) · [双极化固定阈值](research_round_20260925_global/sar_rd_goal_20261201/early_dual_transfer/RESULT_ZH.md) · [全部阶段与负对照](research_round_20260925_global/sar_rd_goal_20261201/STATUS_ZH.md)。四次额外开发航过覆盖 5,898.30 km²、351 艘参考船。早期双极化评分的低阈值为 243 艘、1,053 个基准误报，严格阈值为 24 艘、5 个。两档均未达标。
 
 [船舶监督与重复框核查](research_round_20260925_global/sar_rd_goal_20261201/early_supervision_audit/RESULT_ZH.md) · [按航过匹配数量的训练修正](research_round_20260925_global/sar_rd_goal_20261201/early_duplicate_loss/RESULT_ZH.md)。去掉确实压到船框的重复训练候选，原两景在相同召回下基准误报由 256 至 264，按预案不再用另外四景检验这一改动。
+
+[五个较早航过的训练与空间隔离](research_round_20260925_global/sar_rd_goal_20261201/rolling_origin/RESULT_ZH.md) · [按时间校准及迁移的工作点](research_round_20260925_global/sar_rd_goal_20261201/rolling_scoring/RESULT_ZH.md) · [独立海外固定设施实测样本](research_round_20260925_global/sar_rd_goal_20261201/fixed_structure_appearance/README_ZH.md)。7 月 6 日校准的五航过检测器在 7 月 19 日命中 15/146 艘、误报 1 个。查准率 93.75%，召回率 10.27%。
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->
