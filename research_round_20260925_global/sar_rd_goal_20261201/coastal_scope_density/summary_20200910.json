@@ -1,0 +1,814 @@
+{
+  "area": {
+    "total_cells": 6098768,
+    "total_area_km2": 2439.5072,
+    "maps": {
+      "natural_earth": {
+        "cells": {
+          "offshore": 5561114,
+          "nearshore": 537654,
+          "map_land": 0
+        },
+        "area_km2": {
+          "offshore": 2224.4456,
+          "nearshore": 215.0616,
+          "map_land": 0.0
+        },
+        "cells_within_20m_of_2km": 7392,
+        "cells_within_200m_of_2km": 73739,
+        "raw_buffer_exact_point_checks": 10700,
+        "raw_buffer_labels_corrected": 3
+      },
+      "gshhg_full": {
+        "cells": {
+          "offshore": 5575392,
+          "nearshore": 427555,
+          "map_land": 95821
+        },
+        "area_km2": {
+          "offshore": 2230.1568,
+          "nearshore": 171.02200000000002,
+          "map_land": 38.3284
+        },
+        "cells_within_20m_of_2km": 7017,
+        "cells_within_200m_of_2km": 71642,
+        "raw_buffer_exact_point_checks": 10328,
+        "raw_buffer_labels_corrected": 13
+      }
+    },
+    "by_natural_earth_and_gshhg_cell_count": {
+      "offshore/offshore": 5522736,
+      "offshore/nearshore": 38191,
+      "offshore/map_land": 187,
+      "nearshore/offshore": 52656,
+      "nearshore/nearshore": 389364,
+      "nearshore/map_land": 95634,
+      "map_land/offshore": 0,
+      "map_land/nearshore": 0,
+      "map_land/map_land": 0
+    }
+  },
+  "source_clip_margin_m": 20025.231196608103,
+  "layers": {
+    "natural_earth": {
+      "reference_roles": {
+        "offshore": {
+          "uncertain": 12,
+          "nonship": 116,
+          "ship": 98
+        },
+        "nearshore": {
+          "nonship": 9,
+          "ship": 25,
+          "uncertain": 5
+        },
+        "map_land": {}
+      },
+      "nominal_reference_outside_supported_by_region": {
+        "offshore": {
+          "nonship": 4,
+          "uncertain": 3,
+          "ship": 1
+        },
+        "nearshore": {
+          "ship": 1,
+          "nonship": 1
+        },
+        "map_land": {}
+      },
+      "map_region_then_author_reference_region": {
+        "author_xview3": {
+          "offshore/offshore": 224,
+          "nearshore/nearshore": 36,
+          "offshore/nearshore": 2,
+          "nearshore/offshore": 3
+        },
+        "author_global_vector": {
+          "offshore/offshore": 221,
+          "nearshore/nearshore": 38,
+          "offshore/nearshore": 5,
+          "nearshore/offshore": 1
+        }
+      },
+      "models": {
+        "ordinary/cal_strict": {
+          "regions": {
+            "offshore": {
+              "alarm_roles": {
+                "explicit_nonship": 3,
+                "tp": 3
+              },
+              "matched_ship_references": 3,
+              "area_km2": 2224.4456,
+              "reference_roles": {
+                "uncertain": 12,
+                "nonship": 116,
+                "ship": 98
+              },
+              "false_negatives": 95,
+              "precision_by_alarm_location": 0.5,
+              "recall_by_reference_location": 0.030612244897959183,
+              "benchmark_additional_alarms": 3,
+              "benchmark_extras_per_1000_km2": 1.3486506480536093
+            },
+            "nearshore": {
+              "alarm_roles": {
+                "tp": 1,
+                "unmatched": 1
+              },
+              "matched_ship_references": 1,
+              "area_km2": 215.0616,
+              "reference_roles": {
+                "nonship": 9,
+                "ship": 25,
+                "uncertain": 5
+              },
+              "false_negatives": 24,
+              "precision_by_alarm_location": 0.5,
+              "recall_by_reference_location": 0.04,
+              "benchmark_additional_alarms": 1,
+              "benchmark_extras_per_1000_km2": 4.6498305601743875
+            },
+            "map_land": {
+              "alarm_roles": {},
+              "matched_ship_references": 0,
+              "area_km2": 0.0,
+              "reference_roles": {},
+              "false_negatives": 0,
+              "precision_by_alarm_location": null,
+              "recall_by_reference_location": null,
+              "benchmark_additional_alarms": 0,
+              "benchmark_extras_per_1000_km2": null
+            }
+          },
+          "alarm_region_then_reference_region_by_role": {
+            "explicit_nonship": {
+              "offshore/offshore": 3
+            },
+            "tp": {
+              "nearshore/nearshore": 1,
+              "offshore/offshore": 3
+            }
+          },
+          "whole_check": {
+            "threshold": -0.6399296522140503,
+            "tp": 4,
+            "fp": 4,
+            "fn": 119,
+            "precision": 0.5,
+            "recall": 0.032520325203252036,
+            "fp_per_1000_km2": 1.639675422970672,
+            "breakdown": {
+              "tp": 4,
+              "explicit_nonship": 3,
+              "unmatched": 1
+            },
+            "p90_r80_d1": false
+          }
+        },
+        "ordinary/cal_recall80": {
+          "regions": {
+            "offshore": {
+              "alarm_roles": {
+                "explicit_nonship": 111,
+                "tp": 84,
+                "unmatched": 140,
+                "ignored": 5
+              },
+              "matched_ship_references": 84,
+              "area_km2": 2224.4456,
+              "reference_roles": {
+                "uncertain": 12,
+                "nonship": 116,
+                "ship": 98
+              },
+              "false_negatives": 14,
+              "precision_by_alarm_location": 0.2507462686567164,
+              "recall_by_reference_location": 0.8571428571428571,
+              "benchmark_additional_alarms": 251,
+              "benchmark_extras_per_1000_km2": 112.83710422048532
+            },
+            "nearshore": {
+              "alarm_roles": {
+                "tp": 16,
+                "unmatched": 215,
+                "explicit_nonship": 8,
+                "ignored": 2
+              },
+              "matched_ship_references": 16,
+              "area_km2": 215.0616,
+              "reference_roles": {
+                "nonship": 9,
+                "ship": 25,
+                "uncertain": 5
+              },
+              "false_negatives": 9,
+              "precision_by_alarm_location": 0.06694560669456066,
+              "recall_by_reference_location": 0.64,
+              "benchmark_additional_alarms": 223,
+              "benchmark_extras_per_1000_km2": 1036.9122149188884
+            },
+            "map_land": {
+              "alarm_roles": {},
+              "matched_ship_references": 0,
+              "area_km2": 0.0,
+              "reference_roles": {},
+              "false_negatives": 0,
+              "precision_by_alarm_location": null,
+              "recall_by_reference_location": null,
+              "benchmark_additional_alarms": 0,
+              "benchmark_extras_per_1000_km2": null
+            }
+          },
+          "alarm_region_then_reference_region_by_role": {
+            "explicit_nonship": {
+              "offshore/offshore": 111,
+              "nearshore/nearshore": 8
+            },
+            "tp": {
+              "nearshore/nearshore": 16,
+              "offshore/offshore": 84
+            },
+            "ignored": {
+              "offshore/offshore": 5,
+              "nearshore/nearshore": 2
+            }
+          },
+          "whole_check": {
+            "threshold": -2.3752784729003906,
+            "tp": 100,
+            "fp": 474,
+            "fn": 23,
+            "precision": 0.17421602787456447,
+            "recall": 0.8130081300813008,
+            "fp_per_1000_km2": 194.30153762202465,
+            "breakdown": {
+              "tp": 100,
+              "explicit_nonship": 119,
+              "unmatched": 355,
+              "ignored": 7
+            },
+            "p90_r80_d1": false
+          }
+        },
+        "peak_power/cal_strict": {
+          "regions": {
+            "offshore": {
+              "alarm_roles": {
+                "explicit_nonship": 4,
+                "tp": 2,
+                "unmatched": 1
+              },
+              "matched_ship_references": 2,
+              "area_km2": 2224.4456,
+              "reference_roles": {
+                "uncertain": 12,
+                "nonship": 116,
+                "ship": 98
+              },
+              "false_negatives": 96,
+              "precision_by_alarm_location": 0.2857142857142857,
+              "recall_by_reference_location": 0.02040816326530612,
+              "benchmark_additional_alarms": 5,
+              "benchmark_extras_per_1000_km2": 2.247751080089349
+            },
+            "nearshore": {
+              "alarm_roles": {
+                "unmatched": 3,
+                "explicit_nonship": 1
+              },
+              "matched_ship_references": 0,
+              "area_km2": 215.0616,
+              "reference_roles": {
+                "nonship": 9,
+                "ship": 25,
+                "uncertain": 5
+              },
+              "false_negatives": 25,
+              "precision_by_alarm_location": 0.0,
+              "recall_by_reference_location": 0.0,
+              "benchmark_additional_alarms": 4,
+              "benchmark_extras_per_1000_km2": 18.59932224069755
+            },
+            "map_land": {
+              "alarm_roles": {},
+              "matched_ship_references": 0,
+              "area_km2": 0.0,
+              "reference_roles": {},
+              "false_negatives": 0,
+              "precision_by_alarm_location": null,
+              "recall_by_reference_location": null,
+              "benchmark_additional_alarms": 0,
+              "benchmark_extras_per_1000_km2": null
+            }
+          },
+          "alarm_region_then_reference_region_by_role": {
+            "explicit_nonship": {
+              "offshore/offshore": 4,
+              "nearshore/nearshore": 1
+            },
+            "tp": {
+              "offshore/offshore": 2
+            }
+          },
+          "whole_check": {
+            "threshold": -1.8525387059849523,
+            "tp": 2,
+            "fp": 9,
+            "fn": 121,
+            "precision": 0.18181818181818182,
+            "recall": 0.016260162601626018,
+            "fp_per_1000_km2": 3.689269701684012,
+            "breakdown": {
+              "tp": 2,
+              "explicit_nonship": 5,
+              "unmatched": 4
+            },
+            "p90_r80_d1": false
+          }
+        },
+        "peak_power/cal_recall80": {
+          "regions": {
+            "offshore": {
+              "alarm_roles": {
+                "explicit_nonship": 110,
+                "tp": 83,
+                "unmatched": 117,
+                "ignored": 5
+              },
+              "matched_ship_references": 83,
+              "area_km2": 2224.4456,
+              "reference_roles": {
+                "uncertain": 12,
+                "nonship": 116,
+                "ship": 98
+              },
+              "false_negatives": 15,
+              "precision_by_alarm_location": 0.267741935483871,
+              "recall_by_reference_location": 0.8469387755102041,
+              "benchmark_additional_alarms": 227,
+              "benchmark_extras_per_1000_km2": 102.04789903605645
+            },
+            "nearshore": {
+              "alarm_roles": {
+                "unmatched": 196,
+                "explicit_nonship": 8,
+                "tp": 15,
+                "ignored": 2
+              },
+              "matched_ship_references": 15,
+              "area_km2": 215.0616,
+              "reference_roles": {
+                "nonship": 9,
+                "ship": 25,
+                "uncertain": 5
+              },
+              "false_negatives": 10,
+              "precision_by_alarm_location": 0.0684931506849315,
+              "recall_by_reference_location": 0.6,
+              "benchmark_additional_alarms": 204,
+              "benchmark_extras_per_1000_km2": 948.5654342755751
+            },
+            "map_land": {
+              "alarm_roles": {},
+              "matched_ship_references": 0,
+              "area_km2": 0.0,
+              "reference_roles": {},
+              "false_negatives": 0,
+              "precision_by_alarm_location": null,
+              "recall_by_reference_location": null,
+              "benchmark_additional_alarms": 0,
+              "benchmark_extras_per_1000_km2": null
+            }
+          },
+          "alarm_region_then_reference_region_by_role": {
+            "explicit_nonship": {
+              "offshore/offshore": 110,
+              "nearshore/nearshore": 8
+            },
+            "tp": {
+              "offshore/offshore": 83,
+              "nearshore/nearshore": 15
+            },
+            "ignored": {
+              "offshore/offshore": 5,
+              "nearshore/nearshore": 2
+            }
+          },
+          "whole_check": {
+            "threshold": -2.8301124087728144,
+            "tp": 98,
+            "fp": 431,
+            "fn": 25,
+            "precision": 0.18525519848771266,
+            "recall": 0.7967479674796748,
+            "fp_per_1000_km2": 176.67502682508993,
+            "breakdown": {
+              "tp": 98,
+              "explicit_nonship": 118,
+              "unmatched": 313,
+              "ignored": 7
+            },
+            "p90_r80_d1": false
+          }
+        }
+      }
+    },
+    "gshhg_full": {
+      "reference_roles": {
+        "offshore": {
+          "uncertain": 12,
+          "nonship": 115,
+          "ship": 92
+        },
+        "nearshore": {
+          "nonship": 10,
+          "ship": 28,
+          "uncertain": 1
+        },
+        "map_land": {
+          "uncertain": 4,
+          "ship": 3
+        }
+      },
+      "nominal_reference_outside_supported_by_region": {
+        "offshore": {
+          "nonship": 4,
+          "uncertain": 3,
+          "ship": 2
+        },
+        "nearshore": {
+          "nonship": 1
+        },
+        "map_land": {}
+      },
+      "map_region_then_author_reference_region": {
+        "author_xview3": {
+          "offshore/offshore": 219,
+          "nearshore/nearshore": 31,
+          "nearshore/offshore": 8,
+          "map_land/nearshore": 7
+        },
+        "author_global_vector": {
+          "offshore/offshore": 219,
+          "nearshore/nearshore": 36,
+          "map_land/nearshore": 7,
+          "nearshore/offshore": 3
+        }
+      },
+      "models": {
+        "ordinary/cal_strict": {
+          "regions": {
+            "offshore": {
+              "alarm_roles": {
+                "explicit_nonship": 3,
+                "tp": 3
+              },
+              "matched_ship_references": 3,
+              "area_km2": 2230.1568,
+              "reference_roles": {
+                "uncertain": 12,
+                "nonship": 115,
+                "ship": 92
+              },
+              "false_negatives": 89,
+              "precision_by_alarm_location": 0.5,
+              "recall_by_reference_location": 0.03260869565217391,
+              "benchmark_additional_alarms": 3,
+              "benchmark_extras_per_1000_km2": 1.3451968937789485
+            },
+            "nearshore": {
+              "alarm_roles": {
+                "tp": 1,
+                "unmatched": 1
+              },
+              "matched_ship_references": 1,
+              "area_km2": 171.02200000000002,
+              "reference_roles": {
+                "nonship": 10,
+                "ship": 28,
+                "uncertain": 1
+              },
+              "false_negatives": 27,
+              "precision_by_alarm_location": 0.5,
+              "recall_by_reference_location": 0.03571428571428571,
+              "benchmark_additional_alarms": 1,
+              "benchmark_extras_per_1000_km2": 5.847200944907672
+            },
+            "map_land": {
+              "alarm_roles": {},
+              "matched_ship_references": 0,
+              "area_km2": 38.3284,
+              "reference_roles": {
+                "uncertain": 4,
+                "ship": 3
+              },
+              "false_negatives": 3,
+              "precision_by_alarm_location": null,
+              "recall_by_reference_location": 0.0,
+              "benchmark_additional_alarms": 0,
+              "benchmark_extras_per_1000_km2": 0.0
+            }
+          },
+          "alarm_region_then_reference_region_by_role": {
+            "explicit_nonship": {
+              "offshore/offshore": 3
+            },
+            "tp": {
+              "nearshore/nearshore": 1,
+              "offshore/offshore": 3
+            }
+          },
+          "whole_check": {
+            "threshold": -0.6399296522140503,
+            "tp": 4,
+            "fp": 4,
+            "fn": 119,
+            "precision": 0.5,
+            "recall": 0.032520325203252036,
+            "fp_per_1000_km2": 1.639675422970672,
+            "breakdown": {
+              "tp": 4,
+              "explicit_nonship": 3,
+              "unmatched": 1
+            },
+            "p90_r80_d1": false
+          }
+        },
+        "ordinary/cal_recall80": {
+          "regions": {
+            "offshore": {
+              "alarm_roles": {
+                "explicit_nonship": 110,
+                "tp": 81,
+                "unmatched": 129,
+                "ignored": 5
+              },
+              "matched_ship_references": 81,
+              "area_km2": 2230.1568,
+              "reference_roles": {
+                "uncertain": 12,
+                "nonship": 115,
+                "ship": 92
+              },
+              "false_negatives": 11,
+              "precision_by_alarm_location": 0.253125,
+              "recall_by_reference_location": 0.8804347826086957,
+              "benchmark_additional_alarms": 239,
+              "benchmark_extras_per_1000_km2": 107.16735253772289
+            },
+            "nearshore": {
+              "alarm_roles": {
+                "tp": 18,
+                "unmatched": 155,
+                "explicit_nonship": 9
+              },
+              "matched_ship_references": 18,
+              "area_km2": 171.02200000000002,
+              "reference_roles": {
+                "nonship": 10,
+                "ship": 28,
+                "uncertain": 1
+              },
+              "false_negatives": 10,
+              "precision_by_alarm_location": 0.0989010989010989,
+              "recall_by_reference_location": 0.6428571428571429,
+              "benchmark_additional_alarms": 164,
+              "benchmark_extras_per_1000_km2": 958.9409549648582
+            },
+            "map_land": {
+              "alarm_roles": {
+                "unmatched": 71,
+                "ignored": 2,
+                "tp": 1
+              },
+              "matched_ship_references": 1,
+              "area_km2": 38.3284,
+              "reference_roles": {
+                "uncertain": 4,
+                "ship": 3
+              },
+              "false_negatives": 2,
+              "precision_by_alarm_location": 0.013888888888888888,
+              "recall_by_reference_location": 0.3333333333333333,
+              "benchmark_additional_alarms": 71,
+              "benchmark_extras_per_1000_km2": 1852.4123104538671
+            }
+          },
+          "alarm_region_then_reference_region_by_role": {
+            "explicit_nonship": {
+              "offshore/offshore": 110,
+              "nearshore/nearshore": 9
+            },
+            "tp": {
+              "nearshore/nearshore": 18,
+              "offshore/offshore": 81,
+              "map_land/map_land": 1
+            },
+            "ignored": {
+              "offshore/offshore": 5,
+              "map_land/map_land": 2
+            }
+          },
+          "whole_check": {
+            "threshold": -2.3752784729003906,
+            "tp": 100,
+            "fp": 474,
+            "fn": 23,
+            "precision": 0.17421602787456447,
+            "recall": 0.8130081300813008,
+            "fp_per_1000_km2": 194.30153762202465,
+            "breakdown": {
+              "tp": 100,
+              "explicit_nonship": 119,
+              "unmatched": 355,
+              "ignored": 7
+            },
+            "p90_r80_d1": false
+          }
+        },
+        "peak_power/cal_strict": {
+          "regions": {
+            "offshore": {
+              "alarm_roles": {
+                "explicit_nonship": 4,
+                "tp": 2,
+                "unmatched": 1
+              },
+              "matched_ship_references": 2,
+              "area_km2": 2230.1568,
+              "reference_roles": {
+                "uncertain": 12,
+                "nonship": 115,
+                "ship": 92
+              },
+              "false_negatives": 90,
+              "precision_by_alarm_location": 0.2857142857142857,
+              "recall_by_reference_location": 0.021739130434782608,
+              "benchmark_additional_alarms": 5,
+              "benchmark_extras_per_1000_km2": 2.241994822964914
+            },
+            "nearshore": {
+              "alarm_roles": {
+                "unmatched": 3,
+                "explicit_nonship": 1
+              },
+              "matched_ship_references": 0,
+              "area_km2": 171.02200000000002,
+              "reference_roles": {
+                "nonship": 10,
+                "ship": 28,
+                "uncertain": 1
+              },
+              "false_negatives": 28,
+              "precision_by_alarm_location": 0.0,
+              "recall_by_reference_location": 0.0,
+              "benchmark_additional_alarms": 4,
+              "benchmark_extras_per_1000_km2": 23.38880377963069
+            },
+            "map_land": {
+              "alarm_roles": {},
+              "matched_ship_references": 0,
+              "area_km2": 38.3284,
+              "reference_roles": {
+                "uncertain": 4,
+                "ship": 3
+              },
+              "false_negatives": 3,
+              "precision_by_alarm_location": null,
+              "recall_by_reference_location": 0.0,
+              "benchmark_additional_alarms": 0,
+              "benchmark_extras_per_1000_km2": 0.0
+            }
+          },
+          "alarm_region_then_reference_region_by_role": {
+            "explicit_nonship": {
+              "offshore/offshore": 4,
+              "nearshore/nearshore": 1
+            },
+            "tp": {
+              "offshore/offshore": 2
+            }
+          },
+          "whole_check": {
+            "threshold": -1.8525387059849523,
+            "tp": 2,
+            "fp": 9,
+            "fn": 121,
+            "precision": 0.18181818181818182,
+            "recall": 0.016260162601626018,
+            "fp_per_1000_km2": 3.689269701684012,
+            "breakdown": {
+              "tp": 2,
+              "explicit_nonship": 5,
+              "unmatched": 4
+            },
+            "p90_r80_d1": false
+          }
+        },
+        "peak_power/cal_recall80": {
+          "regions": {
+            "offshore": {
+              "alarm_roles": {
+                "explicit_nonship": 109,
+                "tp": 80,
+                "unmatched": 109,
+                "ignored": 5
+              },
+              "matched_ship_references": 80,
+              "area_km2": 2230.1568,
+              "reference_roles": {
+                "uncertain": 12,
+                "nonship": 115,
+                "ship": 92
+              },
+              "false_negatives": 12,
+              "precision_by_alarm_location": 0.2684563758389262,
+              "recall_by_reference_location": 0.8695652173913043,
+              "benchmark_additional_alarms": 218,
+              "benchmark_extras_per_1000_km2": 97.75097428127026
+            },
+            "nearshore": {
+              "alarm_roles": {
+                "unmatched": 143,
+                "explicit_nonship": 9,
+                "tp": 18
+              },
+              "matched_ship_references": 18,
+              "area_km2": 171.02200000000002,
+              "reference_roles": {
+                "nonship": 10,
+                "ship": 28,
+                "uncertain": 1
+              },
+              "false_negatives": 10,
+              "precision_by_alarm_location": 0.10588235294117647,
+              "recall_by_reference_location": 0.6428571428571429,
+              "benchmark_additional_alarms": 152,
+              "benchmark_extras_per_1000_km2": 888.7745436259662
+            },
+            "map_land": {
+              "alarm_roles": {
+                "unmatched": 61,
+                "ignored": 2
+              },
+              "matched_ship_references": 0,
+              "area_km2": 38.3284,
+              "reference_roles": {
+                "uncertain": 4,
+                "ship": 3
+              },
+              "false_negatives": 3,
+              "precision_by_alarm_location": 0.0,
+              "recall_by_reference_location": 0.0,
+              "benchmark_additional_alarms": 61,
+              "benchmark_extras_per_1000_km2": 1591.5091681364208
+            }
+          },
+          "alarm_region_then_reference_region_by_role": {
+            "explicit_nonship": {
+              "offshore/offshore": 109,
+              "nearshore/nearshore": 9
+            },
+            "tp": {
+              "offshore/offshore": 80,
+              "nearshore/nearshore": 18
+            },
+            "ignored": {
+              "offshore/offshore": 5,
+              "map_land/map_land": 2
+            }
+          },
+          "whole_check": {
+            "threshold": -2.8301124087728144,
+            "tp": 98,
+            "fp": 431,
+            "fn": 25,
+            "precision": 0.18525519848771266,
+            "recall": 0.7967479674796748,
+            "fp_per_1000_km2": 176.67502682508993,
+            "breakdown": {
+              "tp": 98,
+              "explicit_nonship": 118,
+              "unmatched": 313,
+              "ignored": 7
+            },
+            "p90_r80_d1": false
+          }
+        }
+      }
+    }
+  },
+  "reference_roles_complete_observed": {
+    "uncertain": 17,
+    "nonship": 125,
+    "ship": 123
+  },
+  "nominal_reference_roles": {
+    "uncertain": 20,
+    "nonship": 130,
+    "ship": 125
+  },
+  "port_reference_status": null,
+  "actual_false_alarm_density": null
+}
