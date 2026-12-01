@@ -23,13 +23,18 @@ def prepare_input(raw, kind):
     return record[0]
 
 
-def load_model(weights, arm):
+def load_weights(weights, arm):
     models = []
     for seed in SEEDS:
         model = Net()
         state = torch.load(weights/f"{arm}_{seed}.pt", map_location="cpu", weights_only=True)
         model.load_state_dict(state, strict=True)
         models.append(model.eval())
+    return models
+
+
+def load_model(weights, arm):
+    models = load_weights(weights, arm)
     cut_file = HERE.parent / "native_rd_bag_sar_transfer/thresholds.json"
     threshold = json.loads(cut_file.read_bytes())["cuts"][arm]
     return models, threshold
