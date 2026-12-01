@@ -32,6 +32,8 @@
 
 同样找到 132/165 艘时，真实与打乱身份监督分别有 204、203 次报警匹配到明确非船。固定原候选只改身份排序，两种监督均为 204 次。原两日 164 个可用非船训练事件中，两种子合计实际见过 87 个。[双头训练](research_round_20260925_global/sar_rd_goal_20261201/dense_identity_heads/RESULT_ZH.md) · [固定候选](research_round_20260925_global/sar_rd_goal_20261201/fixed_candidates_identity/RESULT_ZH.md) · [训练曝光](research_round_20260925_global/sar_rd_goal_20261201/identity_exposure_audit/RESULT_ZH.md)。
 
+让单独分类器覆盖七月全部 317 个已知船和非船后，后两日在等召回处多报 369 次，原检测器 370 次。对同样 124 个船和 195 个非船，功率身份分在标注中心与实际检测峰的 AUROC 分别为 0.679、0.582。[全参考标签训练](research_round_20260925_global/sar_rd_goal_20261201/all_reference_identity/RESULT_ZH.md) · [同物体两种读取位置](research_round_20260925_global/sar_rd_goal_20261201/identity_center_peak/RESULT_ZH.md)。
+
 <details><summary>历次实测、数据与专题核验</summary>
 
 固定七月高召回阈值，八、九月实测 3,207.90 km²、165 艘。单通道找到 139 艘、基准多报 1,224 次；同位置双通道找到 136 艘、多报 631 次，面积预算为 3 次。逐日等召回对照方向相反，工程目标尚未达到。[两种工作点的图解](research_round_20260925_global/sar_rd_goal_20261201/paired_rd_figure/README_ZH.md) · [双通道训练](research_round_20260925_global/sar_rd_goal_20261201/dense_polar_channels/RESULT_ZH.md) · [船长与缺失参考](research_round_20260925_global/sar_rd_goal_20261201/length_recall_audit/RESULT_ZH.md)。
