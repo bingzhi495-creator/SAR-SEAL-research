@@ -56,8 +56,12 @@ def read_predictions(args):
         return {r["id"]: r["predictions"][args.model] for r in raw}
     if args.format == "publisher":
         return {k: v["points"] for k, v in raw.items()}
-    return {k: [[s, (b[1]+b[3])/2, (b[0]+b[2])/2] for s, b in zip(v["scores"], v["boxes"])]
-            for k, v in raw.items()}
+    centers = {}
+    for key, item in raw.items():
+        if len(item["scores"]) != len(item["boxes"]):
+            raise ValueError("Prediction boxes and scores differ in size for chart " + key)
+        centers[key] = [[s, (b[1]+b[3])/2, (b[0]+b[2])/2] for s,b in zip(item["scores"],item["boxes"])]
+    return centers
 
 
 def geocode(args, regions, pieces):
@@ -65,8 +69,11 @@ def geocode(args, regions, pieces):
     if set(scores) != set(pieces) or len(scores) != 311:
         raise ValueError("Predictions must cover every validation chart")
     geos = defaultdict(list)
-    for path in sorted(args.validation.glob("*-vh-*-VD_*_rescaled.npy")):
-        idx = re.search(r"VD_(\d+)_rescaled", path.name)[1]
+    charts = sorted(args.validation.glob("*-vh-*-VD_*_rescaled.npy"))
+    ids = [re.search(r"VD_(\d+)_rescaled", path.name)[1] for path in charts]
+    if len(ids) != len(pieces) or set(ids) != set(pieces):
+        raise ValueError("Signal coverage differs from the registered validation chart set")
+    for path, idx in zip(charts,ids):
         patch = ET.parse(args.validation / ("DB_OPENSAR_VD_" + idx + ".xml")).getroot()
         scene = patch.findtext("SARData/SARProduct")
         rc = np.load(path, allow_pickle=False, mmap_mode="r")

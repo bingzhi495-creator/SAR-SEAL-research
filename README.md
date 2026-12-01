@@ -27,6 +27,8 @@
 [锁定目标](research_round_20260925_global/sar_rd_goal_20261201/GOAL_ZH.md) · [工程指标和原始文献](research_round_20260925_global/sar_rd_goal_20261201/ENGINEERING_ZH.md) · [验证海域和参考](research_round_20260925_global/sar_rd_goal_20261201/OPEN_SAR_REFERENCE_ZH.md) · [模型对照与进度](research_round_20260925_global/sar_rd_goal_20261201/STATUS_ZH.md) · [独立匹配核查](research_round_20260925_global/sar_rd_goal_20261201/scoring_audit/ACTUAL_ZH.md)。查准率 ≥90%、召回率 ≥80%、每千平方公里至多 1 个误报需在同一工作点实现。两个开发航过仍未达标，三个最终确认航过未评分。
 
 [纯功率 RD 与宽带对照](research_round_20260925_global/sar_rd_goal_20261201/power_rd_projection/RESULT_ZH.md) · [明确非船的类别监督](research_round_20260925_global/sar_rd_goal_20261201/explicit_nonship_training/RESULT_ZH.md) · [重复告警与邻船](research_round_20260925_global/sar_rd_goal_20261201/duplicate_control/ACTUAL_ZH.md) · [可匿名读取的实测样例](research_round_20260925_global/sar_rd_goal_20261201/anonymous_sample_audit/README_ZH.md)。单极化纯功率输入找回 70/87 艘参考船，伴随 267 次基准误报；单独按宽带功率平均最多找回 26/87。
+
+[船与非船附近的跨域信号核查](research_round_20260925_global/sar_rd_goal_20261201/object_contrast/RESULT_ZH.md) · [真实背景训练对照](research_round_20260925_global/sar_rd_goal_20261201/native_background/ACTUAL_ZH.md) · [第二极化检测框对照](research_round_20260925_global/sar_rd_goal_20261201/polarization_agreement/RESULT_ZH.md)。同一处的对比度能跨域保留，但两次航过中船与非船亮度的相对次序相反。
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->

@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from rerank_physics import feature
+from rerank_physics import feature, locked_scores
 
 
 class RadiometricContrast(unittest.TestCase):
@@ -13,6 +13,11 @@ class RadiometricContrast(unittest.TestCase):
         a=np.zeros((64,64));a[20:30,20:30]=1
         _,ok=feature([20,20,30,30],.6,a,a)
         self.assertFalse(ok)
+
+    def test_training_selection_controls_the_emitted_scores(self):
+        baseline=np.array([.7,.2]);physics=np.array([.3,.8])
+        np.testing.assert_array_equal(locked_scores('original',baseline,physics),baseline)
+        np.testing.assert_array_equal(locked_scores('physics',baseline,physics),physics)
 
 
 if __name__=='__main__':unittest.main()

@@ -93,6 +93,14 @@ def replace_scores(keys,props,flat):
     return out
 
 
+def locked_scores(selected, original, physics):
+    if selected == 'original':
+        return original
+    if selected == 'physics':
+        return physics
+    raise ValueError('Unrecognized training selection')
+
+
 def ap(records,props):
     labels=training_targets(records,props)
     scores=np.concatenate([props[r['id']]['scores'] for r in records]);tags=np.concatenate([labels[r['id']] for r in records]); keep=tags!='ignore'
@@ -120,7 +128,7 @@ def run(a):
     pv=json.loads(a.val_proposals.read_text());vk=sorted(pv,key=int)
     if len(vk)!=311 or set(vk)&set(keys):raise ValueError('Wrong validation chart set')
     v,ok,_=extract(vk,pv,a.vv_val,a.vh_val);base=np.concatenate([pv[k]['scores'] for k in vk]);new=score(v,s,m,base,ok)
-    a.out.write_text(json.dumps(replace_scores(vk,pv,new),separators=(',',':')),encoding='utf8')
+    a.out.write_text(json.dumps(replace_scores(vk,pv,locked_scores(selected,base,new)),separators=(',',':')),encoding='utf8')
     report.update(n_validation_charts=311,n_validation_candidates=len(v),n_validation_insufficient_ring=int((~ok).sum()))
     a.summary.write_text(json.dumps(report,indent=2)+'\n',encoding='utf8');print('Validation predictions',len(v),flush=True)
 

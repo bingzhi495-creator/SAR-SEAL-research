@@ -1,12 +1,34 @@
 """Check ground matching, uncertain labels and score ties on synthetic metre coordinates."""
 import unittest
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 
 import numpy as np
 
-from score_ground import curve, mark_scene
+from score_ground import curve, geocode, mark_scene, read_predictions
 
 
 class GroundMatching(unittest.TestCase):
+    def test_every_box_requires_a_score(self):
+        with TemporaryDirectory() as d:
+            path = Path(d) / "predictions.json"
+            path.write_text(json.dumps({"23": {"boxes": [[0, 0, 2, 4]], "scores": []}}))
+            args = SimpleNamespace(format="projected", predictions=path)
+            with self.assertRaisesRegex(ValueError, "differ in size for chart 23"):
+                read_predictions(args)
+
+    def test_full_prediction_roster_does_not_replace_missing_chart(self):
+        with TemporaryDirectory() as d:
+            path = Path(d) / "predictions.json"
+            pieces = {str(i): None for i in range(311)}
+            rows = {k: {"boxes": [], "scores": []} for k in pieces}
+            path.write_text(json.dumps(rows))
+            args = SimpleNamespace(format="projected", predictions=path, validation=Path(d))
+            with self.assertRaisesRegex(ValueError, "Signal coverage differs"):
+                geocode(args, {}, pieces)
+
     def test_repeated_ship_and_unmatched_contact(self):
         point = lambda m: np.array([float(m),0,0])
         events = [(r,point(i)) for r,i in (("ship",0),("nonship",800),("uncertain",1600))]
