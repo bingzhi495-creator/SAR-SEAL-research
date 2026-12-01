@@ -31,6 +31,8 @@
 [相位配对验证与定位进展](research_round_20260925_global/sar_rd_goal_20261201/PROGRESS_ZH.md) · [聚焦域适配迁移](research_round_20260925_global/sar_rd_goal_20261201/focused_adapt/RESULT_ZH.md) · [原生投影适配与低分候选控制](research_round_20260925_global/sar_rd_goal_20261201/phase_adapt/ACTUAL_ZH.md)。80% 验证召回已观察到，严格误报目标仍未达成。
 
 [工程现状、模型与误报曲线](research_round_20260925_global/sar_rd_goal_20261201/STATUS_ZH.md)。18 个条件中，80% 召回处最少 174 次基准误报；严格查准率及误报预算内最多检出 6/87。独立确认集仍未评分。
+
+[独立计分复核](research_round_20260925_global/sar_rd_goal_20261201/scoring_audit/ACTUAL_ZH.md) · [外部真实 SAR 等预算对照](research_round_20260925_global/sar_rd_goal_20261201/external_sar_transfer/RESULT_ZH.md) · [新增实测航过入场状态](research_round_20260925_global/sar_rd_goal_20261201/acquisition_extension/README_ZH.md)。含三个补充条件在内共 21 组，仍无通过联合验收的工作点。
 <!-- END_SAR_RD_GOAL_20261201 -->
 
 <!-- U57_U60_ACTUAL_20261021_01 -->

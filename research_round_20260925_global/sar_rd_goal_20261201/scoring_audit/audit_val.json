@@ -1,0 +1,358 @@
+{
+  "table": {
+    "number_of_table_rows": 18,
+    "unique_source_files": 18,
+    "acquisitions": {
+      "S1A_IW_SLC__1SDV_20200503T051344_20200503T051413_032396_03C03F_CD9E": [
+        {
+          "nonship": 25,
+          "ship": 26,
+          "uncertain": 4
+        },
+        556.8461211917354
+      ],
+      "S1A_IW_SLC__1SDV_20201121T175319_20201121T175346_035350_04214D_710B": [
+        {
+          "nonship": 124,
+          "uncertain": 29,
+          "ship": 61
+        },
+        2079.345862814508
+      ]
+    },
+    "reference_roles": {
+      "nonship": 149,
+      "ship": 87,
+      "uncertain": 33
+    },
+    "area_km2": 2636.1919840062437,
+    "checked_point_and_input_counts": {
+      "blind": 1,
+      "chart": 4,
+      "best_budget": 10,
+      "projected": 13,
+      "first80": 12
+    },
+    "passed_joint": 0
+  },
+  "split_scope": {
+    "train_charts": 2671,
+    "validation_charts": 311,
+    "unique_training_products": 10,
+    "unique_validation_products": 2,
+    "shared_chart_ids": 0,
+    "shared_products": 0,
+    "shared_mission_absolute_orbits": 0,
+    "phase_calibration_train_chart_count": 28,
+    "history_prior_training_product_counts": [
+      2,
+      10
+    ]
+  },
+  "threshold_checks": {
+    "ne": {
+      "physics_history": {
+        "point": "first80",
+        "threshold": 0.3899022494225471,
+        "scenes": {
+          "S1A_IW_SLC__1SDV_20200503T051344_20200503T051413_032396_03C03F_CD9E": {
+            "raw_calls": 89,
+            "merged_cross_chart": 0,
+            "retained": 89,
+            "ship_refs": 26,
+            "greedy_tp": 17,
+            "maximum_tp": 17,
+            "minimum_fn": 9,
+            "no_reference_within_200m": 30,
+            "explicit_nonship": 31,
+            "ignored": 2,
+            "minimum_duplicates": 9,
+            "minimum_benchmark_fp": 70,
+            "duplicate_plus_explicit_even_if_all_no_ref_reclassified": 40,
+            "references_with_any_call": 17,
+            "calls_near_multiple_ships": 9
+          },
+          "S1A_IW_SLC__1SDV_20201121T175319_20201121T175346_035350_04214D_710B": {
+            "raw_calls": 173,
+            "merged_cross_chart": 0,
+            "retained": 173,
+            "ship_refs": 61,
+            "greedy_tp": 53,
+            "maximum_tp": 53,
+            "minimum_fn": 8,
+            "no_reference_within_200m": 49,
+            "explicit_nonship": 32,
+            "ignored": 16,
+            "minimum_duplicates": 23,
+            "minimum_benchmark_fp": 104,
+            "duplicate_plus_explicit_even_if_all_no_ref_reclassified": 55,
+            "references_with_any_call": 53,
+            "calls_near_multiple_ships": 0
+          }
+        },
+        "totals": {
+          "raw_calls": 262,
+          "merged_cross_chart": 0,
+          "retained": 262,
+          "ship_refs": 87,
+          "greedy_tp": 70,
+          "maximum_tp": 70,
+          "minimum_fn": 17,
+          "no_reference_within_200m": 79,
+          "explicit_nonship": 63,
+          "ignored": 18,
+          "minimum_duplicates": 32,
+          "minimum_benchmark_fp": 174,
+          "duplicate_plus_explicit_even_if_all_no_ref_reclassified": 95,
+          "references_with_any_call": 70,
+          "calls_near_multiple_ships": 9
+        },
+        "optimal_prefix_workpoints": {
+          "first80": {
+            "threshold": 0.3899022494225471,
+            "tp": 70,
+            "minimum_fp": 174,
+            "fn": 17,
+            "precision": 0.28688524590163933,
+            "recall": 0.8045977011494253
+          },
+          "best_budget": {
+            "threshold": 0.9955151153939606,
+            "tp": 3,
+            "minimum_fp": 0,
+            "fn": 84,
+            "precision": 1.0,
+            "recall": 0.034482758620689655
+          }
+        }
+      },
+      "moco_vh": {
+        "point": "best_budget",
+        "threshold": 0.9814826827286185,
+        "scenes": {
+          "S1A_IW_SLC__1SDV_20200503T051344_20200503T051413_032396_03C03F_CD9E": {
+            "raw_calls": 2,
+            "merged_cross_chart": 0,
+            "retained": 2,
+            "ship_refs": 26,
+            "greedy_tp": 2,
+            "maximum_tp": 2,
+            "minimum_fn": 24,
+            "no_reference_within_200m": 0,
+            "explicit_nonship": 0,
+            "ignored": 0,
+            "minimum_duplicates": 0,
+            "minimum_benchmark_fp": 0,
+            "duplicate_plus_explicit_even_if_all_no_ref_reclassified": 0,
+            "references_with_any_call": 2,
+            "calls_near_multiple_ships": 0
+          },
+          "S1A_IW_SLC__1SDV_20201121T175319_20201121T175346_035350_04214D_710B": {
+            "raw_calls": 4,
+            "merged_cross_chart": 0,
+            "retained": 4,
+            "ship_refs": 61,
+            "greedy_tp": 4,
+            "maximum_tp": 4,
+            "minimum_fn": 57,
+            "no_reference_within_200m": 0,
+            "explicit_nonship": 0,
+            "ignored": 0,
+            "minimum_duplicates": 0,
+            "minimum_benchmark_fp": 0,
+            "duplicate_plus_explicit_even_if_all_no_ref_reclassified": 0,
+            "references_with_any_call": 4,
+            "calls_near_multiple_ships": 0
+          }
+        },
+        "totals": {
+          "raw_calls": 6,
+          "merged_cross_chart": 0,
+          "retained": 6,
+          "ship_refs": 87,
+          "greedy_tp": 6,
+          "maximum_tp": 6,
+          "minimum_fn": 81,
+          "no_reference_within_200m": 0,
+          "explicit_nonship": 0,
+          "ignored": 0,
+          "minimum_duplicates": 0,
+          "minimum_benchmark_fp": 0,
+          "duplicate_plus_explicit_even_if_all_no_ref_reclassified": 0,
+          "references_with_any_call": 6,
+          "calls_near_multiple_ships": 0
+        },
+        "optimal_prefix_workpoints": {
+          "first80": {
+            "threshold": 0.2678467188430969,
+            "tp": 70,
+            "minimum_fp": 566,
+            "fn": 17,
+            "precision": 0.11006289308176101,
+            "recall": 0.8045977011494253
+          },
+          "best_budget": {
+            "threshold": 0.9814826827286185,
+            "tp": 6,
+            "minimum_fp": 0,
+            "fn": 81,
+            "precision": 1.0,
+            "recall": 0.06896551724137931
+          }
+        }
+      }
+    },
+    "gshhg": {
+      "physics_history": {
+        "point": "first80",
+        "threshold": 0.3899022494225471,
+        "scenes": {
+          "S1A_IW_SLC__1SDV_20200503T051344_20200503T051413_032396_03C03F_CD9E": {
+            "raw_calls": 67,
+            "merged_cross_chart": 0,
+            "retained": 67,
+            "ship_refs": 28,
+            "greedy_tp": 19,
+            "maximum_tp": 19,
+            "minimum_fn": 9,
+            "no_reference_within_200m": 7,
+            "explicit_nonship": 31,
+            "ignored": 2,
+            "minimum_duplicates": 8,
+            "minimum_benchmark_fp": 46,
+            "duplicate_plus_explicit_even_if_all_no_ref_reclassified": 39,
+            "references_with_any_call": 19,
+            "calls_near_multiple_ships": 9
+          },
+          "S1A_IW_SLC__1SDV_20201121T175319_20201121T175346_035350_04214D_710B": {
+            "raw_calls": 171,
+            "merged_cross_chart": 0,
+            "retained": 171,
+            "ship_refs": 67,
+            "greedy_tp": 57,
+            "maximum_tp": 57,
+            "minimum_fn": 10,
+            "no_reference_within_200m": 41,
+            "explicit_nonship": 32,
+            "ignored": 14,
+            "minimum_duplicates": 27,
+            "minimum_benchmark_fp": 100,
+            "duplicate_plus_explicit_even_if_all_no_ref_reclassified": 59,
+            "references_with_any_call": 57,
+            "calls_near_multiple_ships": 0
+          }
+        },
+        "totals": {
+          "raw_calls": 238,
+          "merged_cross_chart": 0,
+          "retained": 238,
+          "ship_refs": 95,
+          "greedy_tp": 76,
+          "maximum_tp": 76,
+          "minimum_fn": 19,
+          "no_reference_within_200m": 48,
+          "explicit_nonship": 63,
+          "ignored": 16,
+          "minimum_duplicates": 35,
+          "minimum_benchmark_fp": 146,
+          "duplicate_plus_explicit_even_if_all_no_ref_reclassified": 98,
+          "references_with_any_call": 76,
+          "calls_near_multiple_ships": 9
+        },
+        "optimal_prefix_workpoints": {
+          "first80": {
+            "threshold": 0.3899022494225471,
+            "tp": 76,
+            "minimum_fp": 146,
+            "fn": 19,
+            "precision": 0.34234234234234234,
+            "recall": 0.8
+          },
+          "best_budget": {
+            "threshold": 0.9955151153939606,
+            "tp": 3,
+            "minimum_fp": 0,
+            "fn": 92,
+            "precision": 1.0,
+            "recall": 0.031578947368421054
+          }
+        }
+      },
+      "moco_vh": {
+        "point": "best_budget",
+        "threshold": 0.9814826827286185,
+        "scenes": {
+          "S1A_IW_SLC__1SDV_20200503T051344_20200503T051413_032396_03C03F_CD9E": {
+            "raw_calls": 3,
+            "merged_cross_chart": 0,
+            "retained": 3,
+            "ship_refs": 28,
+            "greedy_tp": 3,
+            "maximum_tp": 3,
+            "minimum_fn": 25,
+            "no_reference_within_200m": 0,
+            "explicit_nonship": 0,
+            "ignored": 0,
+            "minimum_duplicates": 0,
+            "minimum_benchmark_fp": 0,
+            "duplicate_plus_explicit_even_if_all_no_ref_reclassified": 0,
+            "references_with_any_call": 3,
+            "calls_near_multiple_ships": 0
+          },
+          "S1A_IW_SLC__1SDV_20201121T175319_20201121T175346_035350_04214D_710B": {
+            "raw_calls": 5,
+            "merged_cross_chart": 0,
+            "retained": 5,
+            "ship_refs": 67,
+            "greedy_tp": 5,
+            "maximum_tp": 5,
+            "minimum_fn": 62,
+            "no_reference_within_200m": 0,
+            "explicit_nonship": 0,
+            "ignored": 0,
+            "minimum_duplicates": 0,
+            "minimum_benchmark_fp": 0,
+            "duplicate_plus_explicit_even_if_all_no_ref_reclassified": 0,
+            "references_with_any_call": 5,
+            "calls_near_multiple_ships": 0
+          }
+        },
+        "totals": {
+          "raw_calls": 8,
+          "merged_cross_chart": 0,
+          "retained": 8,
+          "ship_refs": 95,
+          "greedy_tp": 8,
+          "maximum_tp": 8,
+          "minimum_fn": 87,
+          "no_reference_within_200m": 0,
+          "explicit_nonship": 0,
+          "ignored": 0,
+          "minimum_duplicates": 0,
+          "minimum_benchmark_fp": 0,
+          "duplicate_plus_explicit_even_if_all_no_ref_reclassified": 0,
+          "references_with_any_call": 8,
+          "calls_near_multiple_ships": 0
+        },
+        "optimal_prefix_workpoints": {
+          "first80": {
+            "threshold": 0.28124243857586245,
+            "tp": 76,
+            "minimum_fp": 448,
+            "fn": 19,
+            "precision": 0.1450381679389313,
+            "recall": 0.8
+          },
+          "best_budget": {
+            "threshold": 0.9814826827286185,
+            "tp": 8,
+            "minimum_fp": 0,
+            "fn": 87,
+            "precision": 1.0,
+            "recall": 0.08421052631578947
+          }
+        }
+      }
+    }
+  }
+}

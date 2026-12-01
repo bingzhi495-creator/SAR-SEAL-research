@@ -1,0 +1,411 @@
+{
+  "validation_ships": 87,
+  "area_km2": 2636.1919840062437,
+  "minimum_ship_hits": 70,
+  "maximum_false_alerts": 2,
+  "rows": [
+    {
+      "file": "ground_sar_probe_val.json",
+      "model": "sar_probe",
+      "at_recall80": null,
+      "at_precision90_and_area_budget": null,
+      "all_three": false
+    },
+    {
+      "file": "chart_detection/ground_range_val.json",
+      "model": "range",
+      "at_recall80": null,
+      "at_precision90_and_area_budget": null,
+      "all_three": false
+    },
+    {
+      "file": "chart_detection/ground_rd_val.json",
+      "model": "rd",
+      "at_recall80": null,
+      "at_precision90_and_area_budget": null,
+      "all_three": false
+    },
+    {
+      "file": "chart_detection/ground_rd_coco_r50_val.json",
+      "model": "rd_coco_r50",
+      "at_recall80": null,
+      "at_precision90_and_area_budget": null,
+      "all_three": false
+    },
+    {
+      "file": "chart_detection/ground_rd_ssdd_r50_val.json",
+      "model": "rd_ssdd_r50",
+      "at_recall80": null,
+      "at_precision90_and_area_budget": null,
+      "all_three": false
+    },
+    {
+      "file": "ground_phase_ssdd_val.json",
+      "model": "phase_ssdd",
+      "at_recall80": null,
+      "at_precision90_and_area_budget": {
+        "threshold": 0.9967558979988098,
+        "tp": 1,
+        "fp": 0,
+        "fn": 86,
+        "precision": 1.0,
+        "recall": 0.011494252873563218,
+        "fp_per_1000_km2": 0.0
+      },
+      "all_three": false
+    },
+    {
+      "file": "phase_adapt/ground_lowfloor_ne.json",
+      "model": "phase_unadapted_lowfloor",
+      "at_recall80": {
+        "threshold": 7.307504711207002e-05,
+        "tp": 70,
+        "fp": 3161,
+        "fn": 17,
+        "precision": 0.02166511915815537,
+        "recall": 0.8045977011494253,
+        "fp_per_1000_km2": 1199.0780713915233
+      },
+      "at_precision90_and_area_budget": {
+        "threshold": 0.9967558979988098,
+        "tp": 1,
+        "fp": 0,
+        "fn": 86,
+        "precision": 1.0,
+        "recall": 0.011494252873563218,
+        "fp_per_1000_km2": 0.0
+      },
+      "all_three": false
+    },
+    {
+      "file": "phase_adapt/ground_adapt_ne.json",
+      "model": "phase_adapt",
+      "at_recall80": {
+        "threshold": 0.07017455995082855,
+        "tp": 70,
+        "fp": 3231,
+        "fn": 17,
+        "precision": 0.021205695243865494,
+        "recall": 0.8045977011494253,
+        "fp_per_1000_km2": 1225.6315244118987
+      },
+      "at_precision90_and_area_budget": null,
+      "all_three": false
+    },
+    {
+      "file": "focused_adapt/ground_phase_val.json",
+      "model": "phase-locked-focused-adapt-s43",
+      "at_recall80": {
+        "threshold": 0.08858577907085419,
+        "tp": 70,
+        "fp": 292,
+        "fn": 17,
+        "precision": 0.19337016574585636,
+        "recall": 0.8045977011494253,
+        "fp_per_1000_km2": 110.76583259928022
+      },
+      "at_precision90_and_area_budget": {
+        "threshold": 0.9610390663146973,
+        "tp": 2,
+        "fp": 0,
+        "fn": 85,
+        "precision": 1.0,
+        "recall": 0.022988505747126436,
+        "fp_per_1000_km2": 0.0
+      },
+      "all_three": false
+    },
+    {
+      "file": "historical_context/ground_1_ne.json",
+      "model": "hist_1",
+      "at_recall80": {
+        "threshold": 0.08858577907085419,
+        "tp": 70,
+        "fp": 201,
+        "fn": 17,
+        "precision": 0.25830258302583026,
+        "recall": 0.8045977011494253,
+        "fp_per_1000_km2": 76.24634367279221
+      },
+      "at_precision90_and_area_budget": {
+        "threshold": 0.9610390663146973,
+        "tp": 2,
+        "fp": 0,
+        "fn": 85,
+        "precision": 1.0,
+        "recall": 0.022988505747126436,
+        "fp_per_1000_km2": 0.0
+      },
+      "all_three": false
+    },
+    {
+      "file": "historical_context/ground_2_ne.json",
+      "model": "hist_2",
+      "at_recall80": {
+        "threshold": 0.08858577907085419,
+        "tp": 70,
+        "fp": 215,
+        "fn": 17,
+        "precision": 0.24561403508771928,
+        "recall": 0.8045977011494253,
+        "fp_per_1000_km2": 81.55703427686728
+      },
+      "at_precision90_and_area_budget": {
+        "threshold": 0.9610390663146973,
+        "tp": 2,
+        "fp": 0,
+        "fn": 85,
+        "precision": 1.0,
+        "recall": 0.022988505747126436,
+        "fp_per_1000_km2": 0.0
+      },
+      "all_three": false
+    },
+    {
+      "file": "foundation_rerank/ground_moco_dual_ne.json",
+      "model": "moco_dual",
+      "at_recall80": {
+        "threshold": 0.24792008106750532,
+        "tp": 70,
+        "fp": 528,
+        "fn": 17,
+        "precision": 0.11705685618729098,
+        "recall": 0.8045977011494253,
+        "fp_per_1000_km2": 200.28890278226012
+      },
+      "at_precision90_and_area_budget": null,
+      "all_three": false
+    },
+    {
+      "file": "foundation_rerank/ground_random_dual_ne.json",
+      "model": "random_dual",
+      "at_recall80": {
+        "threshold": 0.31101200076469304,
+        "tp": 70,
+        "fp": 446,
+        "fn": 17,
+        "precision": 0.13565891472868216,
+        "recall": 0.8045977011494253,
+        "fp_per_1000_km2": 169.1834292441061
+      },
+      "at_precision90_and_area_budget": null,
+      "all_three": false
+    },
+    {
+      "file": "foundation_rerank/ground_moco_vh_ne.json",
+      "model": "moco_vh",
+      "at_recall80": {
+        "threshold": 0.2678467188430969,
+        "tp": 70,
+        "fp": 566,
+        "fn": 17,
+        "precision": 0.11006289308176101,
+        "recall": 0.8045977011494253,
+        "fp_per_1000_km2": 214.70363442189247
+      },
+      "at_precision90_and_area_budget": {
+        "threshold": 0.9814826827286185,
+        "tp": 6,
+        "fp": 0,
+        "fn": 81,
+        "precision": 1.0,
+        "recall": 0.06896551724137931,
+        "fp_per_1000_km2": 0.0
+      },
+      "all_three": false
+    },
+    {
+      "file": "foundation_rerank/ground_random_vh_ne.json",
+      "model": "random_vh",
+      "at_recall80": {
+        "threshold": 0.22555438990293403,
+        "tp": 70,
+        "fp": 616,
+        "fn": 17,
+        "precision": 0.10204081632653061,
+        "recall": 0.8045977011494253,
+        "fp_per_1000_km2": 233.67038657930348
+      },
+      "at_precision90_and_area_budget": {
+        "threshold": 0.9867868165771931,
+        "tp": 1,
+        "fp": 0,
+        "fn": 86,
+        "precision": 1.0,
+        "recall": 0.011494252873563218,
+        "fp_per_1000_km2": 0.0
+      },
+      "all_three": false
+    },
+    {
+      "file": "foundation_rerank/residual_ne.json",
+      "model": "moco-dual-residual-crossfit",
+      "at_recall80": {
+        "threshold": 0.16516601341504342,
+        "tp": 70,
+        "fp": 304,
+        "fn": 17,
+        "precision": 0.18716577540106952,
+        "recall": 0.8045977011494253,
+        "fp_per_1000_km2": 115.31785311705886
+      },
+      "at_precision90_and_area_budget": {
+        "threshold": 0.9835023742229497,
+        "tp": 2,
+        "fp": 0,
+        "fn": 85,
+        "precision": 1.0,
+        "recall": 0.022988505747126436,
+        "fp_per_1000_km2": 0.0
+      },
+      "all_three": false
+    },
+    {
+      "file": "polarimetric_rerank/ground_physics_ne.json",
+      "model": "physics",
+      "at_recall80": {
+        "threshold": 0.3899022494225471,
+        "tp": 70,
+        "fp": 265,
+        "fn": 17,
+        "precision": 0.208955223880597,
+        "recall": 0.8045977011494253,
+        "fp_per_1000_km2": 100.52378643427828
+      },
+      "at_precision90_and_area_budget": {
+        "threshold": 0.9955151153939606,
+        "tp": 3,
+        "fp": 0,
+        "fn": 84,
+        "precision": 1.0,
+        "recall": 0.034482758620689655,
+        "fp_per_1000_km2": 0.0
+      },
+      "all_three": false
+    },
+    {
+      "file": "polarimetric_rerank/ground_physics_history_ne.json",
+      "model": "physics_history",
+      "at_recall80": {
+        "threshold": 0.3899022494225471,
+        "tp": 70,
+        "fp": 174,
+        "fn": 17,
+        "precision": 0.28688524590163933,
+        "recall": 0.8045977011494253,
+        "fp_per_1000_km2": 66.00429750779027
+      },
+      "at_precision90_and_area_budget": {
+        "threshold": 0.9955151153939606,
+        "tp": 3,
+        "fp": 0,
+        "fn": 84,
+        "precision": 1.0,
+        "recall": 0.034482758620689655,
+        "fp_per_1000_km2": 0.0
+      },
+      "all_three": false
+    },
+    {
+      "file": "external_sar_transfer/mixed_vh_ne.json",
+      "model": "LS-mixed-VH",
+      "at_recall80": {
+        "threshold": 0.09436333924531937,
+        "tp": 70,
+        "fp": 327,
+        "fn": 17,
+        "precision": 0.17632241813602015,
+        "recall": 0.8045977011494253,
+        "fp_per_1000_km2": 124.04255910946792
+      },
+      "at_precision90_and_area_budget": {
+        "threshold": 0.9691897034645081,
+        "tp": 2,
+        "fp": 0,
+        "fn": 85,
+        "precision": 1.0,
+        "recall": 0.022988505747126436,
+        "fp_per_1000_km2": 0.0
+      },
+      "all_three": false
+    },
+    {
+      "file": "external_sar_transfer/mixed_vv_ne.json",
+      "model": "mixed-VV",
+      "at_recall80": {
+        "threshold": 0.12297182530164719,
+        "tp": 70,
+        "fp": 325,
+        "fn": 17,
+        "precision": 0.17721518987341772,
+        "recall": 0.8045977011494253,
+        "fp_per_1000_km2": 123.28388902317148
+      },
+      "at_precision90_and_area_budget": null,
+      "all_three": false
+    },
+    {
+      "file": "external_sar_transfer/native_vv_ne.json",
+      "model": "native-VV",
+      "at_recall80": {
+        "threshold": 0.11896020174026489,
+        "tp": 70,
+        "fp": 331,
+        "fn": 17,
+        "precision": 0.1745635910224439,
+        "recall": 0.8045977011494253,
+        "fp_per_1000_km2": 125.5598992820608
+      },
+      "at_precision90_and_area_budget": null,
+      "all_three": false
+    }
+  ],
+  "lowest_false_count_at_recall80": {
+    "file": "polarimetric_rerank/ground_physics_history_ne.json",
+    "model": "physics_history",
+    "at_recall80": {
+      "threshold": 0.3899022494225471,
+      "tp": 70,
+      "fp": 174,
+      "fn": 17,
+      "precision": 0.28688524590163933,
+      "recall": 0.8045977011494253,
+      "fp_per_1000_km2": 66.00429750779027
+    },
+    "at_precision90_and_area_budget": {
+      "threshold": 0.9955151153939606,
+      "tp": 3,
+      "fp": 0,
+      "fn": 84,
+      "precision": 1.0,
+      "recall": 0.034482758620689655,
+      "fp_per_1000_km2": 0.0
+    },
+    "all_three": false
+  },
+  "most_reference_ships_with_both_budgets": {
+    "file": "foundation_rerank/ground_moco_vh_ne.json",
+    "model": "moco_vh",
+    "at_recall80": {
+      "threshold": 0.2678467188430969,
+      "tp": 70,
+      "fp": 566,
+      "fn": 17,
+      "precision": 0.11006289308176101,
+      "recall": 0.8045977011494253,
+      "fp_per_1000_km2": 214.70363442189247
+    },
+    "at_precision90_and_area_budget": {
+      "threshold": 0.9814826827286185,
+      "tp": 6,
+      "fp": 0,
+      "fn": 81,
+      "precision": 1.0,
+      "recall": 0.06896551724137931,
+      "fp_per_1000_km2": 0.0
+    },
+    "all_three": false
+  },
+  "independent_test_status": "unscored",
+  "confirmed_operational_false_alert_density": null
+}
