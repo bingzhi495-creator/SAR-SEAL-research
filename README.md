@@ -26,7 +26,7 @@
 
 [通俗图解与数据入口](research_round_20260925_global/sar_rd_goal_20261201/PLAIN_GUIDE_ZH.md) · [文献与实测对照](research_round_20260925_global/sar_rd_goal_20261201/RESEARCH_AND_EVIDENCE_ZH.md) · [工程指标](research_round_20260925_global/sar_rd_goal_20261201/ENGINEERING_ZH.md) · [状态与结果索引](research_round_20260925_global/sar_rd_goal_20261201/STATUS_ZH.md) · [复现入口](research_round_20260925_global/sar_rd_goal_20261201/REPRODUCIBILITY_ZH.md)。
 
-[本轮简报与数据入口](research_round_20260925_global/sar_rd_goal_20261201/PAIRED_RD_BRIEF_ZH.md) · [大规模 SAR 预训练的受控对照](research_round_20260925_global/sar_rd_goal_20261201/dense_ssl_probe/RESULT_ZH.md) · [独立地理子域整片搜索](research_round_20260925_global/sar_rd_goal_20261201/paired_rd_external_water/RESULT_ZH.md)。
+[本轮简报与数据入口](research_round_20260925_global/sar_rd_goal_20261201/PAIRED_RD_BRIEF_ZH.md) · [大规模 SAR 预训练的受控对照](research_round_20260925_global/sar_rd_goal_20261201/dense_ssl_probe/RESULT_ZH.md) · [独立地理子域整片搜索](research_round_20260925_global/sar_rd_goal_20261201/paired_rd_external_water/RESULT_ZH.md) · [成像前复相干与身份的配对观察](research_round_20260925_global/sar_rd_goal_20261201/matched_complex_observations/RESULT_ZH.md)。
 
 实测两次后续过境共 165 艘、3,207.90 km²。同位置双极化小模型在七月冻结的高召回阈值下找到 136 艘，多报 631 次，其中 210 次关联明确非船。大规模 SAR 预训练早层在事后找到同样 132 艘的比较中，相对固定随机早层把多报从 752 降至 476 次，覆盖全部阈值的平均精度则从 0.384 降至 0.301。与训练地理隔离的 410.92 km² 子域中，冻结高召回阈值的双极化小模型检出 27/32、多报 59 次。三个正式确认过境仍未评分，工程目标尚未达到。
 
