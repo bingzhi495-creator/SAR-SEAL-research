@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+用公开大规模 Sentinel-1 MoCo 冻结骨干和已有两种真实极化的 531 个对象，比较聚焦标签直接迁移、原生 RD 标签与同结构随机骨干。153/154 个后续裁片在聚焦门槛被双极化直接迁移模型判为船；用七月 RD 校准后仅命中 19 艘、错判 2 个非船。扩大原生 RD 训练池，加入 173 个各参考身份均明确的多物体裁片，同一后日持出池从 57 船／13 错变为 59 船／12 错，同日同子波束 AUC 从 0.451 升为 0.558；同曝光重复单例为 0.494。整组与各层成绩仍有差异。[通俗解读](NATIVE_RD_GUIDE_ZH.md) · [真实双极化与源预训练](native_rd_dual_polar_probe/RESULT_ZH.md) · [扩大训练池](native_rd_bag_expansion/RESULT_ZH.md) · [同组训练](native_rd_stratified_training/RESULT_ZH.md) · [相对相位信息](native_rd_phase_readout/RESULT_ZH.md)
+
 已在 531 对单一明确参考的真实聚焦 SAR／原生二维 RD 裁片上开展实验。五日 298 个对象用于训练，七月两日 79 个对象校准，后续三日 154 个对象评价。只用聚焦图训练、门槛直接迁移，检出 60/102 艘船，多判 18/52 个明确非船。直接用 RD 标签训练的普通卷积模型为 57/102、多判 13。多普勒频带加权为 84/102、多判 30，保持至少九成查准时最多检出 46/102。数据构成影响合并排序，另报同日、同子波束内的 672 个可比对。实测 30 幅回波也核实整孔径矩形功率对循环脉冲移位不变；固定窗函数和带时刻的局部谱具有不同的移位性质。[原生 RD 分类](native_rd_crop_classification/RESULT_ZH.md) · [SAR 类别迁移](native_rd_focus_transfer/RESULT_ZH.md) · [沿两轴读取的对照](native_rd_range_pool/RESULT_ZH.md) · [全部门槛](native_rd_operating_points/RESULT_ZH.md) · [移位核验与标签分母](native_rd_shift_audit/RESULT_ZH.md)
 
 无需训练的逐像元对照在 8 月同类检索为 77.0%，9 月仅 9.2%；共享卷积表示为 61.3% 和 49.3%。同时避开七月训练海域和五个配对训练日的中心 2.1 km 后，仍有 403.44 km² 和 31 个船参考，真配对冻结点检出 26 个、额外报警 56 次，原模型为 26 个、59 次。不同外围训练或完整覆盖 317 个真实身份标签，都没有稳定消除明确非船。核验了现有外部冠军模型的采集重合，也实读另一个独立冰山混淆源。[像素基准](raw_pair_retrieval/RESULT_ZH.md) · [同时隔离各训练来源](paired_embedding_geography/RESULT_ZH.md) · [控制两视图外围](foreground_pair_training/RESULT_ZH.md) · [全部身份标签监督](covered_identity_detector/RESULT_ZH.md) · [外部模型与数据资格](semantic_source_intake/README_ZH.md)
