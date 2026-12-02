@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+固定 RD 报警近分配对中，八月与九月的全有效 17×17 聚焦／RD 窗均无法形成已知船—明确非船对。放宽到已有真实聚焦峰，并额外匹配双极化实测功率对比和中心频份额，聚焦峰分别给船更高分 7/11、17/24，原 RD 分为 8/11、9/24。局部增量只在九月出现。七月逐对象校准复算仍未确认，不增训、不改工作点，三个正式确认未评分。[难例对照](research_round_20260925_global/sar_rd_goal_20261201/focused_teacher_hard_pairs/RESULT_ZH.md)
+
 三次港口过境同址外围聚焦小幅改善留出 RD 背景误差，纽瓦克真校正的主组前 20 分别由 1/6、1/4 变为 2/6、0/4，尺度单项也未跨港复现。西非五个匹配随机分组均可事后达到八成召回、零基准额外。三个正式确认未评分。[外围背景实测](research_round_20260925_global/sar_rd_goal_20261201/newark_focus_background/RESULT_ZH.md) · [随机分组上界](research_round_20260925_global/sar_rd_goal_20261201/range_band_randomized_control/RESULT_ZH.md)
 
 三个公开港口实测跨窗峰位排序，48 m 真配对在宽时间组前 20 仍为 1/5、1/10、2/8。放宽加分的萨凡纳收益未跨港，长滩最大权重由 2/8 降到 0。西非同候选物理错位残差在已知对象中未超过受限错配。三个正式确认未评分。[跨窗峰位实测](research_round_20260925_global/sar_rd_goal_20261201/port_peak_correspondence/RESULT_ZH.md) · [西非残差对照](research_round_20260925_global/sar_rd_goal_20261201/west_range_doppler_joint/RESIDUAL_READOUT_ZH.md)

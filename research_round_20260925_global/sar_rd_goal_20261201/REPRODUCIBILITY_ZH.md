@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+从两次历史开发过境的普通数据用 `focused_teacher_hard_pairs/study.py DATA PROJECT OUTPUT` 复算固定 RD 候选的一对一难例配对、真实聚焦和投影 RD 的固定格读出，以及原真实聚焦峰。全窗、部分环、稀疏峰的支持分别记录。七月参考的普通副本重建未达到原未决口径，未评分。[规则与结果](focused_teacher_hard_pairs/RESULT_ZH.md)
+
 从普通 `newark_january_search`、`newark_jan28_search`、`savannah_time_alignment` 的公共数据派生图，按 `newark_focus_background/study.py lock`、`score`、`verify` 顺序得到背景两折和既有 AIS 分母的复核。西非同范围随机分组从 `range_band_randomized_control/audit.py --project PROJECT --data DATA --output PATH` 复算，可核对五种子、两个区域及原一对一各个整数见证。[背景复现](newark_focus_background/RESULT_ZH.md) · [西非复现](range_band_randomized_control/RESULT_ZH.md)
 
 在 `port_peak_correspondence` 运行 `replay_long_beach.py` 可按原闭合回执重建三个普通长滩短窗，再按 `study.py lock`、`score`、`verify` 运行。另两处从普通萨凡纳和纽瓦克缓存复用。经锁定的水面、全部锚位和参照通过既有公式计算，公开保留各臂匿名结果、全扫点数和回执，临时信号与峰位置仅用于本机。西非错位残差说明列出可复算数组、原锁点与置换规则。[跨窗复现](port_peak_correspondence/RESULT_ZH.md) · [西非复核](west_range_doppler_joint/RESIDUAL_READOUT_ZH.md)
