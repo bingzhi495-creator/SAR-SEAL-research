@@ -55,7 +55,7 @@ def probes(data, day, original_cut):
     return probe_calls(day, ordinary[ordinary[:, 0] >= original_cut])
 
 
-def probe_calls(day, calls):
+def probe_calls(day, calls, observe=None):
     sys.path.insert(0, str(PUBLIC / "west_complete_rd_fallback"))
     from extract_native import choose_native_crops, physical_locations, radar
 
@@ -93,6 +93,7 @@ def probe_calls(day, calls):
         _, _, vv, vh, _ = source[key]
         index = np.array([item[0] for item in objects])
         observations = []
+        responses = [] if observe is not None else None
         traces = np.concatenate([item[1] for item in objects])
         for path, prm in zip((vv, vh), prms[key]):
             raw = np.load(path, mmap_mode="r", allow_pickle=False)
@@ -101,7 +102,11 @@ def probe_calls(day, calls):
             errors.append(error)
             values = values.reshape(len(objects), len(CORE) + len(RING), len(ARMS))
             observations.append(numerical_contrasts(values))
+            if responses is not None:
+                responses.append(values)
         feature[index] = np.mean(observations, axis=0)
+        if responses is not None:
+            observe(index, np.stack(responses, axis=1))
     assert np.isfinite(feature[complete]).all()
     assert np.isnan(feature[~complete]).all()
     info = dict(available_raw=inventory, original_routed=len(calls),
