@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+在 `west_native_window_transfer` 用 `extract.py` 从普通发布方归档流读 7 月 24 日、8 月 24 日和 9 月 10 日，`july19.py` 恢复另一天校准窗口。`experiment.py calibrate` 先锁阈，`evaluate` 使用同候选和预算；`verify.py` 复算两步、原掩膜和 32 项支持分层。仅保存源码、普通汇总与未达标状态。 [短窗复算](west_native_window_transfer/RESULT_ZH.md)
+
 在 `west_object_identity_factorization` 可用普通四窗候选和公开母景参照独立恢复训练标签。`study.py calibrate` 固定原阈允许的降分幅度，`calibrate-common` 独立记录预设0.5幅度的补充阈值，`replay` 和 `verify.py` 复算日级及隔离域结果。两个优化目标的有限差分、两种切点及未关联记账均入记录。[复现入口](west_object_identity_factorization/RESULT_ZH.md)
 
 在 `port_historical_rd_clutter` 依次运行 `lock.py`、`score.py`、`verify.py`。严格复用原海面候选。纽瓦克 1 月 23 日的普通 NOAA 整日档结合 CPHD 几何和 TIGER 水面重建，另外两景使用旧匿名参照。`enc_overlap.py` 可独立读取 NOAA 当前海图快照。[复现入口](port_historical_rd_clutter/RESULT_ZH.md)
