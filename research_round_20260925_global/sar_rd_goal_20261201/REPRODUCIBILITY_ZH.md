@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+[单期聚焦支持](west_current_grd_support/RESULT_ZH.md) 复用 [三期公开资产](west_grd_novelty/sources.json)，对同次 VH GRD 和旧三期共同采样分别核查。通过确定性区间清单一次请求每个缺块，影像只在内存中解码。按 extract_current.py、study_current.py 的 calibrate/replay/verify 与 ceiling_current.py 的顺序运行。小头只用 7 月 24 日训练区，两个七月校准区域锁点后才能晚日回放。旧三期和名录合用分支重现，三个正式确认未评分。
+
 同期及前两期 Sentinel-1 GRD 的实测变化由 [公开索引](west_grd_novelty/sources.json) 和匿名按需 Range 实现。measure.py 对四个普通开发日期各写取样汇总，实测影像留内存。随后按 [复算命令](west_grd_novelty/RESULT_ZH.md) 执行 early calibrate、late replay、verify、oracle 和探索 combine。正式确认无评分。另提供 [NISAR 官方目录配对复查](nisar_public_transfer/INTAKE_ZH.md)，单独记录产品成熟度、访问条件、官方 AIS 和固定设施来源。
 
 斜距—多普勒有向结构实验用 [普通三日双极化取样](west_range_tilt_repeat/extract.py) 与 [七月 19 日取样](west_range_tilt_repeat/july19_tilt.py) 从既有发布裁片流式提取。按 [协议](west_range_tilt_repeat/PROTOCOL_ZH.md) 对照边际、无符号、错频和同波束近分换后半窗。现有候选缓存按原流程重建后，运行 study_tilt.py 的 calibrate、replay、verify，参数依次为数据根和独立研究根。校准只用七月，回放读取两次历史开发采集，输出 [锁点](west_range_tilt_repeat/lock.json)、[逐域汇总](west_range_tilt_repeat/results.json) 与 [一致性核验](west_range_tilt_repeat/verification.json)。四个可重建中间缓存用后清理。
