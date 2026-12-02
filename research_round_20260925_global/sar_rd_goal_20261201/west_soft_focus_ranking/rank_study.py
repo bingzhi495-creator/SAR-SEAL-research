@@ -91,7 +91,7 @@ def eligible_order(score, route, common, cutoff):
     return r[np.argsort(-score[r], kind="stable")]
 
 
-def choose(arm, model, rows, scope):
+def choose(arm, model, rows, scope, score_builder=fusion):
     baseline = {}
     for date, (rec, neighbours, labels) in rows.items():
         where = route_mask(rec, scope)
@@ -99,7 +99,7 @@ def choose(arm, model, rows, scope):
         baseline[date] = match(order, neighbours, labels)
     choices = []
     for gain in (GAINS if model is not None else (0.,)):
-        scores = {date: fusion(rec, arm, date, model, gain) for date, (rec, _, _) in rows.items()}
+        scores = {date: score_builder(rec, arm, date, model, gain) for date, (rec, _, _) in rows.items()}
         common_scores = [scores[date][route_mask(rec, scope) & rec["fit_avail"]]
                          for date, (rec, _, _) in rows.items()]
         values = np.unique(np.concatenate(common_scores))
@@ -120,7 +120,8 @@ def choose(arm, model, rows, scope):
     return dict(feasible=True, gain=gain, cutoff=-minus_cut, dates=selected), baseline
 
 
-def calibrate(data, project):
+def calibrate(data, project, *, directory=HERE, build=admitted, arms=ARMS,
+              design_builder=design, score_builder=fusion, extra_receipt=None):
     import torch
 
     torch.set_num_threads(6)
@@ -135,7 +136,7 @@ def calibrate(data, project):
     rows = {}
     early_roles = None
     for day, entry in prepared.items():
-        rec = admitted(entry, day, "cal", data, route, phase_cut)
+        rec = build(entry, day, "cal", data, route, phase_cut)
         _, refs, area, aff, inv, *_ = entry
         calls = rec["calls"]
         roles = np.asarray([role for _, role in scorer.mark(calls, refs, aff, inv)])
@@ -150,39 +151,40 @@ def calibrate(data, project):
     known = np.isin(early_roles, native.phase.KNOWN)[seed["fit_avail"]]
     truth = (early_roles[seed["fit_avail"]][known] == "tp")
     assert truth.any() and not truth.all()
-    fitted = {arm: (None if arm=="rd_trim" else train_gate(design(seed, arm, JULY[1])[known], truth))
-              for arm in ARMS}
+    fitted = {arm: (None if arm=="rd_trim" else train_gate(design_builder(seed, arm, JULY[1])[known], truth))
+              for arm in arms}
     locks = {}
     baseline_calibration = {}
     for scope in route:
         locks[scope] = {}
-        for arm in ARMS:
-            locks[scope][arm], original = choose(arm, fitted[arm], rows, scope)
+        for arm in arms:
+            locks[scope][arm], original = choose(arm, fitted[arm], rows, scope, score_builder)
             baseline_calibration[scope] = {
                 day: dict(reference_ships=rows[day][2].count("ship"), hits=len(ids), extra=extra(counts),
                           candidates=int(route_mask(rows[day][0],scope).sum()),
                           common_support=int((route_mask(rows[day][0],scope) & rows[day][0]["fit_avail"]).sum()))
                 for day,(ids, counts) in original.items()}
     assert sum(row["reference_ships"] for row in baseline_calibration["compact"].values())==88
-    path = data / HERE.name
+    path = data / directory.name
     path.mkdir(exist_ok=True)
     dump(path / "private_calibration.json", dict(models=fitted, locks=locks))
-    dump(HERE / "calibration.json", dict(fit_day=JULY[1], lock_days=JULY,
+    receipt = {} if extra_receipt is None else extra_receipt(rows)
+    dump(directory / "calibration.json", dict(fit_day=JULY[1], lock_days=JULY,
             fit_counts=dict(ship=int(truth.sum()), explicit_nonship=int((~truth).sum())),
             baseline_calibration=baseline_calibration, locks=locks, cutoff_preserves_baseline_ship_identities=True,
-            formal_confirmation_scored=False))
+            formal_confirmation_scored=False, **receipt))
     print("Original counts",baseline_calibration,flush=True)
     print("Locked arms", {s: {a:x.get("gain") for a,x in ls.items()} for s,ls in locks.items()},flush=True)
 
 
-def evaluate(data, project):
+def evaluate(data, project, *, directory=HERE, score_builder=fusion):
     scorer, _, route, _ = native.prepare(data, project)
     from score_ground import metrics
 
-    scratch = data / HERE.name
+    scratch = data / directory.name
     private = native.get(scratch / "private_calibration.json")
-    public = (HERE / "calibration.json").read_bytes()
-    assert private["locks"] == native.get(HERE / "calibration.json")["locks"]
+    public = (directory / "calibration.json").read_bytes()
+    assert private["locks"] == native.get(directory / "calibration.json")["locks"]
     previous = native.get(BASE / "results.json")
     by_day = {}
     totals = defaultdict(lambda: defaultdict(list))
@@ -208,7 +210,7 @@ def evaluate(data, project):
             for arm, spec in private["locks"][scope].items():
                 if not spec["feasible"]:
                     continue
-                score = fusion(rec,arm,day,private["models"][arm],spec["gain"])
+                score = score_builder(rec,arm,day,private["models"][arm],spec["gain"])
                 revised = calls.copy()
                 revised[:,0] = score
                 order = eligible_order(score,where,rec["fit_avail"],spec["cutoff"])
@@ -230,8 +232,8 @@ def evaluate(data, project):
             post = scorer.summaries(all_scores,ship_count,area_total,{})["ranking"]
             report[scope][arm] = dict(fixed=fixed, retrospective_same136=native.point(all_scores,ship_count,area_total,136),
                                      retrospective_max_at_area_budget=post["max_tp_at_area_budget"])
-    assert public == (HERE / "calibration.json").read_bytes()
-    dump(HERE / "results.json", dict(days=by_day,pooled=report,area_km2=area_total,reference_ships=ship_count,
+    assert public == (directory / "calibration.json").read_bytes()
+    dump(directory / "results.json", dict(days=by_day,pooled=report,area_km2=area_total,reference_ships=ship_count,
             frozen_calibration_sha256=hashlib.sha256(public).hexdigest(),
             retrospective_uses_all_original_phase_accepted_rows=True,
             fixed_fallbacks_kept=True,formal_confirmation_scored=False))
