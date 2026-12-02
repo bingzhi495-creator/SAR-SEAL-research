@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+两种同容量读出只用聚焦 SAR 训练，迁移到四月、十月 RD 后，加入交错采样一致性在固定总量下的命中没有增加，各自源阈还分别少找两艘和一艘。又以同次聚焦的局部方向排序辅助短训，八、九月同找 132 艘仅少 1 次额外报警，锁定阈值未获得收益。[聚焦源训练](research_round_20260925_global/sar_rd_goal_20261201/focused_source_consensus/RESULT_ZH.md) · [四月迁移](research_round_20260925_global/sar_rd_goal_20261201/april_source_readout/RESULT_ZH.md) · [十月迁移](research_round_20260925_global/sar_rd_goal_20261201/october_source_readout/RESULT_ZH.md) · [局部方向短训](research_round_20260925_global/sar_rd_goal_20261201/focused_local_rank_training/RESULT_ZH.md)。
+
 在两次同次配准的真实船窗中，聚焦最亮格在 RD 5×5 窗的相对秩均明显高于邻海，同时精确峰位一致仅 10/30、3/14。[局部邻域排序证据](research_round_20260925_global/sar_rd_goal_20261201/scandinavia_peak_correspondence/RESULT_ZH.md)。
 
 四月独立过境按同一方案复验，在 200 m 与两档报警预算各多匹配一艘，120 m 各少一艘，240 m 持平。十月四相位均值在原聚焦源阈值少报 35 次并保留原已关联两艘，固定报警总量未增命中。[四月复现](research_round_20260925_global/sar_rd_goal_20261201/april_staggered_cnn/RESULT_ZH.md) · [四相位一致性](research_round_20260925_global/sar_rd_goal_20261201/october_phase_consensus/RESULT_ZH.md)。
