@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西非既存名录锁点的 135 艘／479 次额外，在 400 m 同日整组操作可做到的上界为 128 艘，至少 4 个混合组必须逐对象辨识，现成资料未核实未关联身份。实测海杂波指数尾在隔离半环更接近名义概率，整海同找 132 艘反增额外，七月锁点选择零扣分。七月 135 条已知候选的跨极化首模式未改善实测分类。悉尼公开雷达可按范围读取且已对齐时钟，州图水域交集 10.303 km²，同期 AIS 在孔径与前后 60 秒均无匹配网格记录。验收未达，三个正式确认留出。[误警空间边界](west_alarm_group_resolution/RESULT_ZH.md) · [尾部复测](west_rd_pareto_tail/RESULT_ZH.md) · [跨极化复测](west_crosspol_first_mode_july/RESULT_ZH.md) · [悉尼公开资料](sydney_public_phase_reference/RESULT_ZH.md) · [悉尼水面](sydney_water_footprint/RESULT_ZH.md)
+
 固定原 RD 阈值的八槽有界校正直接训练明确非船计数。七月 1.75 分上限必留至少 7 个训练非船。扩大到 3.5 分后，真实物理头在 0.05 分边距和至多 3 个训练明确非船下可行 39 艘、上界 83，离 96 仍远；移除边距后的训练放松上界为 99。晚日与既存名录合用，七月锁点 135 艘／452 次额外，名录 135／479；同 132 艘时 235 对 230，隔离域 27／59。工程验收未达且三个正式确认留出。[直接工作点训练](west_rd_budget_integer/RESULT_ZH.md) · [跨半窗模式](west_crosspol_second_mode/RESULT_ZH.md) · [协方差白化](west_rd_covariance_whitening/RESULT_ZH.md) · [新公开参考接入](new_public_reference_intake/RESULT_ZH.md)
 
 四期严格早于七月的同轨 VH 在晚日原高分 781/788 处共测。固定幅度 0.5 与同一七月基线阈，四期同址保留原 134 艘，额外 365→334，旋转 354、两期 332。各自七月高召锁点四期 136／430，单期 134／367；四期可触达位置即使不限幅理想压分，同 132 艘仍至少 92 次额外。另有 2017/18 年历史热红外旁证，750 m 硬门晚日 133／610，原 RD 为 136／631。工程目标未达，三个正式确认留出。[历史多观察](west_prejuly_persistent_sites/RESULT_ZH.md) · [热红外独立观测](west_thermal_flare_history/RESULT_ZH.md)

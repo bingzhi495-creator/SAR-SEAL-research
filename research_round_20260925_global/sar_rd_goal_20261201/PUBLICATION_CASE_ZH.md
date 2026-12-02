@@ -1,5 +1,7 @@
 # 成像前 SAR 船检的直接先例与论文路线
 
+实际低预算需同时解决误警占据的空间区域和同一微区的对象身份。名录后 400 m 同日理想整组操作仍需细分至少四组，先解决明确非船和重复后同 132 艘仍至少五个未关联。海杂波格概率更准确、跨极化模式可复测，都未转成已知身份和同召回整海优势。悉尼证据确认公开同链雷达可读及外部时标校正，不能支撑独立准确率。保留负结果与正式确认未阅状态。[分组边界](west_alarm_group_resolution/RESULT_ZH.md) · [格尾与整海](west_rd_pareto_tail/RESULT_ZH.md) · [身份实测](west_crosspol_first_mode_july/RESULT_ZH.md) · [外部资料](sydney_public_phase_reference/RESULT_ZH.md)
+
 在固定候选和计算量下，直接优化明确负例训练代理可以查出有限头的局部上限。0.05 分边距下低于给定训练召回的证书不能推广到零边距和整海。真实特征得到的晚日预锁小幅额外减少未在相同召回回看重现，强对照相当或更好。首跨极化模式仅有重复观测证据，第二模式和局部协方差白化保留负结果，均不支持提升船舶检测主张。新的 AIS 位置参考也尚未与可访问原始采集配成对应样本。[阈值证据](west_rd_budget_integer/RESULT_ZH.md) · [模式证据](west_crosspol_second_mode/RESULT_ZH.md) · [白化证据](west_rd_covariance_whitening/RESULT_ZH.md) · [外部参考核验](new_public_reference_intake/RESULT_ZH.md)
 
 四期复访与旋转对照共用测区和局部强度，固定幅度与同阈下验证了适量补充抑制，两期与四期接近。各自锁点和隔离域限制整体工程效用。按实际可改区域做最有利分配，仍超原预算。热红外火炬在已有公开年度表中提供局部独立观测，但距离直接门控跨日收益很小并漏船。复访应定位为可查的上下文增量。正式确认仍留出。[同阈指标与界限](west_prejuly_persistent_sites/RESULT_ZH.md) · [热源对照](west_thermal_flare_history/RESULT_ZH.md)

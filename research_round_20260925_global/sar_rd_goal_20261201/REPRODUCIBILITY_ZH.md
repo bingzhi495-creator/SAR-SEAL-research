@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+整组误警诊断复现原和名录的固定候选，然后按同日或跨日 400、800、1,600 m 构连通组，允许有利逐对象操作并穷举核对动态规划。尾部测量从普通多极化功率窗即时读格，先训练七月形状和锁阈再处理晚日，结果逐字节复播，无新逐候选中间数据。跨极化实测公开运行只保存汇总。悉尼足迹用官方 STAC 和 NSW 开放图层，独立 AIS 预检只投影报告时刻和粗网格，分开保留尺度及无覆盖边界。[整组复算](west_alarm_group_resolution/RESULT_ZH.md) · [尾部复算](west_rd_pareto_tail/RESULT_ZH.md) · [首模式](west_crosspol_first_mode_july/RESULT_ZH.md) · [悉尼入口](sydney_public_phase_reference/RESULT_ZH.md)
+
 固定候选阈值训练从七月两个普通空间训练区取 119 艘、67 个明确非船，两个空间校准区有 88 艘。须先运行原上限和宽上限训练，复核整数界后再锁阈值和晚日回放。独立重复复播使用本轮临时系数得到相同锁文件及聚合结果，求解时限内重训可行解可能变化。只发布配方、源码和聚合回执。无边距七月诊断单列，三个正式确认留出。[入口及复算顺序](west_rd_budget_integer/RESULT_ZH.md) · [运行核验](west_rd_budget_integer/verification.json) · [公开参考交集脚本](new_public_reference_intake/check_overlap.py)
 
 [四期固定地点](west_prejuly_persistent_sites/RESULT_ZH.md) 先由 prepare_sources.py 核验官方 COG；extract_sites.py 为四个历史开发日分开取同次 VH 和四期过去位置。sites_bank.py 守住候选与同支持，study.py 依次锁定、回放、复核，capacity_sites.py 重算已触达位置的有限与无限压分界限。另保留[热红外火炬旁证](west_thermal_flare_history/RESULT_ZH.md) 的只读年度工作簿、匿名覆盖和固定七月阈值回放的复现工具，工作簿及候选坐标不发布。
