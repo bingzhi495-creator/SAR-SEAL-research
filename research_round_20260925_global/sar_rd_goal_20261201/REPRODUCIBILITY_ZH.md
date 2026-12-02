@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+[候选暗条带](west_grd_wake_context/RESULT_ZH.md) 使用 extract_wake.py 重建四日 120–400 m 双极化三线取样，训练与两个平移对照采用共同支持。eval_wake.py 依次完成校准、历史回放和逐字节复算。各路均用原 RD 提案及评分口径。独立的[母散射体物理试验](west_parent_echo_residual/RESULT_ZH.md) 流式读取同一八月普通公开归档，并比较互不重叠半窗的复数残差。[RD 响应局部连通对照](west_rd_basin_topology/RESULT_ZH.md) 重新计算原两种子连续响应并验证与原候选中心分数一致。study_topology.py 固定已登记七月的同一空间分割、共同支持的环内置换和晚日历史工作点。[NISAR 匿名测量入口](nisar_public_transfer/RANGE_ACCESS_ZH.md) 记录实际范围 GET 结果。
+
 [五月同次双极化扩充](west_grd_polar_expanded/RESULT_ZH.md) 固定五月实测来源、候选与语义角色。先运行 extract_expanded.py 的六个注册日期，普通候选中间文件通过同目录空间保存。随后使用 eval_expanded.py 分开七月校准与晚日回放，verify 对逐字节重跑核验。budget.py 明确分开存在性与身份权重，并提供原阈抽样对照。中间缓存按原规则释放。
 
 [同期聚焦极化对照](west_grd_polar_contrast/RESULT_ZH.md) 复用四日普通公开 GRD 资产和跨块真实采样。通过 extract_polar.py 构造 VV VH 共支持特征与 VV 镜像，再用 cal_centers.py 只访问官方 LUT，加上中心噪声条件对照。拟合和门槛使用七月，晚日回放和复跑用 study_polar.py 的 replay、verify。释放逐候选中间缓存，正式确认无评分。
