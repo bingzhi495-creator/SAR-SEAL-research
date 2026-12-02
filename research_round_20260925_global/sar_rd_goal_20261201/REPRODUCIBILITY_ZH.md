@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+斜距—多普勒有向结构实验用 [普通三日双极化取样](west_range_tilt_repeat/extract.py) 与 [七月 19 日取样](west_range_tilt_repeat/july19_tilt.py) 从既有发布裁片流式提取。按 [协议](west_range_tilt_repeat/PROTOCOL_ZH.md) 对照边际、无符号、错频和同波束近分换后半窗。现有候选缓存按原流程重建后，运行 study_tilt.py 的 calibrate、replay、verify，参数依次为数据根和独立研究根。校准只用七月，回放读取两次历史开发采集，输出 [锁点](west_range_tilt_repeat/lock.json)、[逐域汇总](west_range_tilt_repeat/results.json) 与 [一致性核验](west_range_tilt_repeat/verification.json)。四个可重建中间缓存用后清理。
+
 在 `west_residual_coast` 以 `coast.py` 复核 GSHHG 与 Natural Earth 有符号岸距，`optical_water.py` 仅读普通公开 Landsat 年度清晰计数影像区段，`rd_template.py` 做同观测位置的外圈预测。`workpoints.py` 先预锁七月再评晚日，`hard_joint.py` 复算固定组合，`residual_audit.py` 独立恢复前一设施及历史理想并集的 144 条未关联。所有输出的逐候选坐标保持在发布范围外。[岸线和光学复算](west_residual_coast/RESULT_ZH.md)
 
 `west_facility_conditional/catalog.py` 获取当前公开目录并与固定原候选及可测水面配准。`experiment.py` 只用七月锁阈，`history_combo.py` 核验旧历史对照和联合，`ceiling_study.py` 精确遍历受影响候选的理想降分。`test_model.py` 核验掩膜和信号方向。逐设施和候选文件仍在发布范围外。[设施复算流程](west_facility_conditional/RESULT_ZH.md)

@@ -1,0 +1,2385 @@
+{
+  "ship_references": 88,
+  "area_km2": 1230.6768,
+  "counts_and_coverage": {
+    "20200719": {
+      "counts": {
+        "uncertain": 6,
+        "ship": 36,
+        "nonship": 24
+      },
+      "coverage": {
+        "candidates": 3001,
+        "actual": 2996,
+        "nominal": 2996,
+        "common": 2996,
+        "raw_high_total": 265,
+        "raw_high_measured": 265,
+        "raw_high_common": 265,
+        "donor_absolute_score_gap": [
+          0.0006101131439208984,
+          0.004250884056091309,
+          0.1498394012451172
+        ]
+      }
+    },
+    "20200724": {
+      "counts": {
+        "ship": 52,
+        "nonship": 18,
+        "uncertain": 8
+      },
+      "coverage": {
+        "candidates": 8011,
+        "actual": 8005,
+        "nominal": 8005,
+        "common": 8002,
+        "raw_high_total": 131,
+        "raw_high_measured": 131,
+        "raw_high_common": 128,
+        "donor_absolute_score_gap": [
+          0.00018870830535888672,
+          0.0008715629577636724,
+          0.14330041408538818
+        ]
+      }
+    }
+  },
+  "training": {
+    "training_day": "20200724",
+    "training_reference": {
+      "candidates": 13931,
+      "label_counts": [
+        135,
+        66,
+        69
+      ],
+      "weak_minimum_distance_m": 628.8614975712004,
+      "grid": {
+        "anchors": 8011,
+        "released_charts": 136,
+        "held_out_chart_anchors": 3835,
+        "held_out_max_range_pixel_error": 1.3462690731103066e-06
+      }
+    },
+    "measured": {
+      "candidates": 13931,
+      "actual": 13907,
+      "nominal": 13907,
+      "common": 13907,
+      "raw_high_total": 432,
+      "raw_high_measured": 432,
+      "raw_high_common": 432,
+      "donor_absolute_score_gap": [
+        0.00011968612670898438,
+        0.0005788803100585938,
+        0.09573030471801758
+      ]
+    },
+    "common_weak_nonship_and_ship": [
+      135,
+      66,
+      69
+    ],
+    "arms": {
+      "score_only": {
+        "parameter_slots": 34,
+        "steps": 13,
+        "finite_difference_error": 3.399755403681925e-08,
+        "training_ship_vs_nonship_auc": 0.5527009222661396
+      },
+      "marginals": {
+        "parameter_slots": 34,
+        "steps": 26,
+        "finite_difference_error": 5.8266572365462474e-08,
+        "training_ship_vs_nonship_auc": 0.7848045674132631
+      },
+      "unsigned_repeat": {
+        "parameter_slots": 34,
+        "steps": 30,
+        "finite_difference_error": 4.913961788694651e-08,
+        "training_ship_vs_nonship_auc": 0.7942468159859465
+      },
+      "true_repeat": {
+        "parameter_slots": 34,
+        "steps": 27,
+        "finite_difference_error": 7.032369866600711e-08,
+        "training_ship_vs_nonship_auc": 0.8003952569169961
+      },
+      "wrong_frequency": {
+        "parameter_slots": 34,
+        "steps": 28,
+        "finite_difference_error": 1.1425902659696606e-07,
+        "training_ship_vs_nonship_auc": 0.7979797979797979
+      },
+      "matched_donor": {
+        "parameter_slots": 34,
+        "steps": 28,
+        "finite_difference_error": 6.844235172114449e-08,
+        "training_ship_vs_nonship_auc": 0.7865612648221344
+      }
+    },
+    "l2": 0.05,
+    "original_score_and_same_physical_margins": true
+  },
+  "trials": {
+    "original": [
+      {
+        "strength": 0.0,
+        "cal_strict": {
+          "threshold": -0.6399296522140503,
+          "tp": 2,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.022727272727272728,
+          "extra_per_1000_km2": 0.0,
+          "breakdown": {
+            "tp": 2
+          },
+          "days": {
+            "20200719": {
+              "tp": 1
+            },
+            "20200724": {
+              "tp": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -2.3752784729003906,
+          "tp": 71,
+          "fp": 316,
+          "precision": 0.1834625322997416,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 256.76928337318134,
+          "breakdown": {
+            "tp": 71,
+            "ignored": 9,
+            "unmatched": 297,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "ignored": 5,
+              "unmatched": 237,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 60,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      }
+    ],
+    "score_only": [
+      {
+        "strength": 0.0,
+        "cal_strict": {
+          "threshold": -0.6399296522140503,
+          "tp": 2,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.022727272727272728,
+          "extra_per_1000_km2": 0.0,
+          "breakdown": {
+            "tp": 2
+          },
+          "days": {
+            "20200719": {
+              "tp": 1
+            },
+            "20200724": {
+              "tp": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -2.3752784729003906,
+          "tp": 71,
+          "fp": 316,
+          "precision": 0.1834625322997416,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 256.76928337318134,
+          "breakdown": {
+            "tp": 71,
+            "ignored": 9,
+            "unmatched": 297,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "ignored": 5,
+              "unmatched": 237,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 60,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      },
+      {
+        "strength": 0.25,
+        "cal_strict": {
+          "threshold": -0.5599356889724731,
+          "tp": 1,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.011363636363636364,
+          "extra_per_1000_km2": 0.0,
+          "breakdown": {
+            "tp": 1
+          },
+          "days": {
+            "20200719": {},
+            "20200724": {
+              "tp": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -2.5330183283126257,
+          "tp": 71,
+          "fp": 316,
+          "precision": 0.1834625322997416,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 256.76928337318134,
+          "breakdown": {
+            "tp": 71,
+            "ignored": 9,
+            "unmatched": 297,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "ignored": 5,
+              "unmatched": 237,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 60,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      },
+      {
+        "strength": 0.5,
+        "cal_strict": {
+          "threshold": -0.5599356889724731,
+          "tp": 1,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.011363636363636364,
+          "extra_per_1000_km2": 0.0,
+          "breakdown": {
+            "tp": 1
+          },
+          "days": {
+            "20200719": {},
+            "20200724": {
+              "tp": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -2.6907581837248604,
+          "tp": 71,
+          "fp": 316,
+          "precision": 0.1834625322997416,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 256.76928337318134,
+          "breakdown": {
+            "tp": 71,
+            "ignored": 9,
+            "unmatched": 297,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "ignored": 5,
+              "unmatched": 237,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 60,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      },
+      {
+        "strength": 1.0,
+        "cal_strict": {
+          "threshold": -0.5599356889724731,
+          "tp": 1,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.011363636363636364,
+          "extra_per_1000_km2": 0.0,
+          "breakdown": {
+            "tp": 1
+          },
+          "days": {
+            "20200719": {},
+            "20200724": {
+              "tp": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -3.0062378945493307,
+          "tp": 71,
+          "fp": 316,
+          "precision": 0.1834625322997416,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 256.76928337318134,
+          "breakdown": {
+            "tp": 71,
+            "ignored": 9,
+            "unmatched": 297,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "ignored": 5,
+              "unmatched": 237,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 60,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      },
+      {
+        "strength": 2.0,
+        "cal_strict": {
+          "threshold": -0.5599356889724731,
+          "tp": 1,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.011363636363636364,
+          "extra_per_1000_km2": 0.0,
+          "breakdown": {
+            "tp": 1
+          },
+          "days": {
+            "20200719": {},
+            "20200724": {
+              "tp": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -3.6371973161982707,
+          "tp": 71,
+          "fp": 322,
+          "precision": 0.1806615776081425,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 261.6446495131784,
+          "breakdown": {
+            "tp": 71,
+            "ignored": 9,
+            "unmatched": 303,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "ignored": 5,
+              "unmatched": 240,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 63,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      }
+    ],
+    "marginals": [
+      {
+        "strength": 0.0,
+        "cal_strict": {
+          "threshold": -0.6399296522140503,
+          "tp": 2,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.022727272727272728,
+          "extra_per_1000_km2": 0.0,
+          "breakdown": {
+            "tp": 2
+          },
+          "days": {
+            "20200719": {
+              "tp": 1
+            },
+            "20200724": {
+              "tp": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -2.3752784729003906,
+          "tp": 71,
+          "fp": 316,
+          "precision": 0.1834625322997416,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 256.76928337318134,
+          "breakdown": {
+            "tp": 71,
+            "ignored": 9,
+            "unmatched": 297,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "ignored": 5,
+              "unmatched": 237,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 60,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      },
+      {
+        "strength": 0.25,
+        "cal_strict": {
+          "threshold": -0.5599356889724731,
+          "tp": 1,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.011363636363636364,
+          "extra_per_1000_km2": 0.0,
+          "breakdown": {
+            "tp": 1
+          },
+          "days": {
+            "20200719": {},
+            "20200724": {
+              "tp": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -2.5075707840036383,
+          "tp": 71,
+          "fp": 294,
+          "precision": 0.19452054794520549,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 238.89294085985858,
+          "breakdown": {
+            "tp": 71,
+            "ignored": 9,
+            "unmatched": 275,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "ignored": 5,
+              "unmatched": 225,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 50,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      },
+      {
+        "strength": 0.5,
+        "cal_strict": {
+          "threshold": -0.9954965762295864,
+          "tp": 11,
+          "fp": 1,
+          "precision": 0.9166666666666666,
+          "recall": 0.125,
+          "extra_per_1000_km2": 0.8125610233328523,
+          "breakdown": {
+            "tp": 11,
+            "explicit_nonship": 1
+          },
+          "days": {
+            "20200719": {
+              "tp": 5
+            },
+            "20200724": {
+              "tp": 6,
+              "explicit_nonship": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -2.7096045826099378,
+          "tp": 71,
+          "fp": 313,
+          "precision": 0.18489583333333334,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 254.33160030318277,
+          "breakdown": {
+            "tp": 71,
+            "ignored": 9,
+            "unmatched": 294,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "ignored": 5,
+              "unmatched": 241,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 53,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      },
+      {
+        "strength": 1.0,
+        "cal_strict": {
+          "threshold": -1.2943789404585717,
+          "tp": 14,
+          "fp": 1,
+          "precision": 0.9333333333333333,
+          "recall": 0.1590909090909091,
+          "extra_per_1000_km2": 0.8125610233328523,
+          "breakdown": {
+            "tp": 14,
+            "explicit_nonship": 1
+          },
+          "days": {
+            "20200719": {
+              "tp": 6
+            },
+            "20200724": {
+              "tp": 8,
+              "explicit_nonship": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -3.1007883786827923,
+          "tp": 71,
+          "fp": 346,
+          "precision": 0.17026378896882494,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 281.1461140731669,
+          "breakdown": {
+            "tp": 71,
+            "ignored": 9,
+            "unmatched": 327,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "ignored": 5,
+              "unmatched": 273,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 54,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      },
+      {
+        "strength": 2.0,
+        "cal_strict": {
+          "threshold": -1.4862065521870227,
+          "tp": 14,
+          "fp": 1,
+          "precision": 0.9333333333333333,
+          "recall": 0.1590909090909091,
+          "extra_per_1000_km2": 0.8125610233328523,
+          "breakdown": {
+            "tp": 14,
+            "explicit_nonship": 1
+          },
+          "days": {
+            "20200719": {
+              "tp": 6
+            },
+            "20200724": {
+              "tp": 8,
+              "explicit_nonship": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -3.812307882243515,
+          "tp": 71,
+          "fp": 361,
+          "precision": 0.16435185185185186,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 293.33452942315967,
+          "breakdown": {
+            "tp": 71,
+            "unmatched": 342,
+            "ignored": 11,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "unmatched": 290,
+              "ignored": 6,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 52,
+              "ignored": 5
+            }
+          },
+          "accepted": false
+        }
+      }
+    ],
+    "unsigned_repeat": [
+      {
+        "strength": 0.0,
+        "cal_strict": {
+          "threshold": -0.6399296522140503,
+          "tp": 2,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.022727272727272728,
+          "extra_per_1000_km2": 0.0,
+          "breakdown": {
+            "tp": 2
+          },
+          "days": {
+            "20200719": {
+              "tp": 1
+            },
+            "20200724": {
+              "tp": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -2.3752784729003906,
+          "tp": 71,
+          "fp": 316,
+          "precision": 0.1834625322997416,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 256.76928337318134,
+          "breakdown": {
+            "tp": 71,
+            "ignored": 9,
+            "unmatched": 297,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "ignored": 5,
+              "unmatched": 237,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 60,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      },
+      {
+        "strength": 0.25,
+        "cal_strict": {
+          "threshold": -0.5599356889724731,
+          "tp": 1,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.011363636363636364,
+          "extra_per_1000_km2": 0.0,
+          "breakdown": {
+            "tp": 1
+          },
+          "days": {
+            "20200719": {},
+            "20200724": {
+              "tp": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -2.5117513459051035,
+          "tp": 71,
+          "fp": 295,
+          "precision": 0.19398907103825136,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 239.70550188319143,
+          "breakdown": {
+            "tp": 71,
+            "ignored": 9,
+            "unmatched": 276,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "ignored": 5,
+              "unmatched": 225,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 51,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      },
+      {
+        "strength": 0.5,
+        "cal_strict": {
+          "threshold": -0.9942613717242335,
+          "tp": 11,
+          "fp": 1,
+          "precision": 0.9166666666666666,
+          "recall": 0.125,
+          "extra_per_1000_km2": 0.8125610233328523,
+          "breakdown": {
+            "tp": 11,
+            "explicit_nonship": 1
+          },
+          "days": {
+            "20200719": {
+              "tp": 5
+            },
+            "20200724": {
+              "tp": 6,
+              "explicit_nonship": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -2.7179657064128677,
+          "tp": 71,
+          "fp": 314,
+          "precision": 0.18441558441558442,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 255.14416132651564,
+          "breakdown": {
+            "tp": 71,
+            "ignored": 9,
+            "unmatched": 295,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "ignored": 5,
+              "unmatched": 241,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 54,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      },
+      {
+        "strength": 1.0,
+        "cal_strict": {
+          "threshold": -1.2699945232678007,
+          "tp": 14,
+          "fp": 1,
+          "precision": 0.9333333333333333,
+          "recall": 0.1590909090909091,
+          "extra_per_1000_km2": 0.8125610233328523,
+          "breakdown": {
+            "tp": 14,
+            "explicit_nonship": 1
+          },
+          "days": {
+            "20200719": {
+              "tp": 6
+            },
+            "20200724": {
+              "tp": 8,
+              "explicit_nonship": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -3.1204111696343206,
+          "tp": 71,
+          "fp": 349,
+          "precision": 0.16904761904761906,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 283.58379714316544,
+          "breakdown": {
+            "tp": 71,
+            "unmatched": 330,
+            "ignored": 10,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "unmatched": 276,
+              "ignored": 5,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 54,
+              "ignored": 5
+            }
+          },
+          "accepted": false
+        }
+      },
+      {
+        "strength": 2.0,
+        "cal_strict": {
+          "threshold": -1.4812657341656104,
+          "tp": 14,
+          "fp": 1,
+          "precision": 0.9333333333333333,
+          "recall": 0.1590909090909091,
+          "extra_per_1000_km2": 0.8125610233328523,
+          "breakdown": {
+            "tp": 14,
+            "explicit_nonship": 1
+          },
+          "days": {
+            "20200719": {
+              "tp": 6
+            },
+            "20200724": {
+              "tp": 8,
+              "explicit_nonship": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -3.8515534641465714,
+          "tp": 71,
+          "fp": 368,
+          "precision": 0.16173120728929385,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 299.0224565864897,
+          "breakdown": {
+            "tp": 71,
+            "unmatched": 349,
+            "ignored": 11,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "unmatched": 295,
+              "ignored": 6,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 54,
+              "ignored": 5
+            }
+          },
+          "accepted": false
+        }
+      }
+    ],
+    "true_repeat": [
+      {
+        "strength": 0.0,
+        "cal_strict": {
+          "threshold": -0.6399296522140503,
+          "tp": 2,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.022727272727272728,
+          "extra_per_1000_km2": 0.0,
+          "breakdown": {
+            "tp": 2
+          },
+          "days": {
+            "20200719": {
+              "tp": 1
+            },
+            "20200724": {
+              "tp": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -2.3752784729003906,
+          "tp": 71,
+          "fp": 316,
+          "precision": 0.1834625322997416,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 256.76928337318134,
+          "breakdown": {
+            "tp": 71,
+            "ignored": 9,
+            "unmatched": 297,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "ignored": 5,
+              "unmatched": 237,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 60,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      },
+      {
+        "strength": 0.25,
+        "cal_strict": {
+          "threshold": -0.5599356889724731,
+          "tp": 1,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.011363636363636364,
+          "extra_per_1000_km2": 0.0,
+          "breakdown": {
+            "tp": 1
+          },
+          "days": {
+            "20200719": {},
+            "20200724": {
+              "tp": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -2.510633670218892,
+          "tp": 71,
+          "fp": 292,
+          "precision": 0.19559228650137742,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 237.2678188131929,
+          "breakdown": {
+            "tp": 71,
+            "ignored": 9,
+            "unmatched": 273,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "ignored": 5,
+              "unmatched": 222,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 51,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      },
+      {
+        "strength": 0.5,
+        "cal_strict": {
+          "threshold": -0.9880017352247119,
+          "tp": 11,
+          "fp": 1,
+          "precision": 0.9166666666666666,
+          "recall": 0.125,
+          "extra_per_1000_km2": 0.8125610233328523,
+          "breakdown": {
+            "tp": 11,
+            "explicit_nonship": 1
+          },
+          "days": {
+            "20200719": {
+              "tp": 5
+            },
+            "20200724": {
+              "tp": 6,
+              "explicit_nonship": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -2.7157303550404452,
+          "tp": 71,
+          "fp": 306,
+          "precision": 0.1883289124668435,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 248.6436731398528,
+          "breakdown": {
+            "tp": 71,
+            "ignored": 9,
+            "unmatched": 287,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "ignored": 5,
+              "unmatched": 236,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 51,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      },
+      {
+        "strength": 1.0,
+        "cal_strict": {
+          "threshold": -1.2436840743990443,
+          "tp": 14,
+          "fp": 1,
+          "precision": 0.9333333333333333,
+          "recall": 0.1590909090909091,
+          "extra_per_1000_km2": 0.8125610233328523,
+          "breakdown": {
+            "tp": 14,
+            "explicit_nonship": 1
+          },
+          "days": {
+            "20200719": {
+              "tp": 6
+            },
+            "20200724": {
+              "tp": 8,
+              "explicit_nonship": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -3.1259237246835516,
+          "tp": 71,
+          "fp": 349,
+          "precision": 0.16904761904761906,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 283.58379714316544,
+          "breakdown": {
+            "tp": 71,
+            "unmatched": 330,
+            "ignored": 10,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "unmatched": 275,
+              "ignored": 5,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 55,
+              "ignored": 5
+            }
+          },
+          "accepted": false
+        }
+      },
+      {
+        "strength": 2.0,
+        "cal_strict": {
+          "threshold": -1.4562271881675244,
+          "tp": 14,
+          "fp": 1,
+          "precision": 0.9333333333333333,
+          "recall": 0.1590909090909091,
+          "extra_per_1000_km2": 0.8125610233328523,
+          "breakdown": {
+            "tp": 14,
+            "explicit_nonship": 1
+          },
+          "days": {
+            "20200719": {
+              "tp": 6
+            },
+            "20200724": {
+              "tp": 8,
+              "explicit_nonship": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -3.945947385262735,
+          "tp": 71,
+          "fp": 405,
+          "precision": 0.14915966386554622,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 329.0872144498052,
+          "breakdown": {
+            "tp": 71,
+            "unmatched": 386,
+            "ignored": 11,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "unmatched": 310,
+              "ignored": 6,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 76,
+              "ignored": 5
+            }
+          },
+          "accepted": false
+        }
+      }
+    ],
+    "wrong_frequency": [
+      {
+        "strength": 0.0,
+        "cal_strict": {
+          "threshold": -0.6399296522140503,
+          "tp": 2,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.022727272727272728,
+          "extra_per_1000_km2": 0.0,
+          "breakdown": {
+            "tp": 2
+          },
+          "days": {
+            "20200719": {
+              "tp": 1
+            },
+            "20200724": {
+              "tp": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -2.3752784729003906,
+          "tp": 71,
+          "fp": 316,
+          "precision": 0.1834625322997416,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 256.76928337318134,
+          "breakdown": {
+            "tp": 71,
+            "ignored": 9,
+            "unmatched": 297,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "ignored": 5,
+              "unmatched": 237,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 60,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      },
+      {
+        "strength": 0.25,
+        "cal_strict": {
+          "threshold": -0.5599356889724731,
+          "tp": 1,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.011363636363636364,
+          "extra_per_1000_km2": 0.0,
+          "breakdown": {
+            "tp": 1
+          },
+          "days": {
+            "20200719": {},
+            "20200724": {
+              "tp": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -2.504458845664516,
+          "tp": 71,
+          "fp": 291,
+          "precision": 0.19613259668508287,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 236.45525778986,
+          "breakdown": {
+            "tp": 71,
+            "ignored": 9,
+            "unmatched": 272,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "ignored": 5,
+              "unmatched": 222,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 50,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      },
+      {
+        "strength": 0.5,
+        "cal_strict": {
+          "threshold": -1.025645416290635,
+          "tp": 11,
+          "fp": 1,
+          "precision": 0.9166666666666666,
+          "recall": 0.125,
+          "extra_per_1000_km2": 0.8125610233328523,
+          "breakdown": {
+            "tp": 11,
+            "explicit_nonship": 1
+          },
+          "days": {
+            "20200719": {
+              "tp": 5
+            },
+            "20200724": {
+              "tp": 6,
+              "explicit_nonship": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -2.668574561406343,
+          "tp": 71,
+          "fp": 291,
+          "precision": 0.19613259668508287,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 236.45525778986,
+          "breakdown": {
+            "tp": 71,
+            "ignored": 9,
+            "unmatched": 272,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "ignored": 5,
+              "unmatched": 225,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 47,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      },
+      {
+        "strength": 1.0,
+        "cal_strict": {
+          "threshold": -1.299875252063547,
+          "tp": 14,
+          "fp": 1,
+          "precision": 0.9333333333333333,
+          "recall": 0.1590909090909091,
+          "extra_per_1000_km2": 0.8125610233328523,
+          "breakdown": {
+            "tp": 14,
+            "explicit_nonship": 1
+          },
+          "days": {
+            "20200719": {
+              "tp": 6
+            },
+            "20200724": {
+              "tp": 8,
+              "explicit_nonship": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -3.0316121374153475,
+          "tp": 71,
+          "fp": 307,
+          "precision": 0.18783068783068782,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 249.45623416318566,
+          "breakdown": {
+            "tp": 71,
+            "unmatched": 288,
+            "ignored": 9,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "unmatched": 244,
+              "ignored": 5,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 44,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      },
+      {
+        "strength": 2.0,
+        "cal_strict": {
+          "threshold": -1.4394798338542132,
+          "tp": 12,
+          "fp": 1,
+          "precision": 0.9230769230769231,
+          "recall": 0.13636363636363635,
+          "extra_per_1000_km2": 0.8125610233328523,
+          "breakdown": {
+            "tp": 12,
+            "explicit_nonship": 1
+          },
+          "days": {
+            "20200719": {
+              "tp": 6
+            },
+            "20200724": {
+              "tp": 6,
+              "explicit_nonship": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -3.8017681168312643,
+          "tp": 71,
+          "fp": 355,
+          "precision": 0.16666666666666666,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 288.4591632831626,
+          "breakdown": {
+            "tp": 71,
+            "unmatched": 336,
+            "ignored": 10,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "unmatched": 286,
+              "ignored": 5,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 50,
+              "ignored": 5
+            }
+          },
+          "accepted": false
+        }
+      }
+    ],
+    "matched_donor": [
+      {
+        "strength": 0.0,
+        "cal_strict": {
+          "threshold": -0.6399296522140503,
+          "tp": 2,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.022727272727272728,
+          "extra_per_1000_km2": 0.0,
+          "breakdown": {
+            "tp": 2
+          },
+          "days": {
+            "20200719": {
+              "tp": 1
+            },
+            "20200724": {
+              "tp": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -2.3752784729003906,
+          "tp": 71,
+          "fp": 316,
+          "precision": 0.1834625322997416,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 256.76928337318134,
+          "breakdown": {
+            "tp": 71,
+            "ignored": 9,
+            "unmatched": 297,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "ignored": 5,
+              "unmatched": 237,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 60,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      },
+      {
+        "strength": 0.25,
+        "cal_strict": {
+          "threshold": -0.5599356889724731,
+          "tp": 1,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.011363636363636364,
+          "extra_per_1000_km2": 0.0,
+          "breakdown": {
+            "tp": 1
+          },
+          "days": {
+            "20200719": {},
+            "20200724": {
+              "tp": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -2.5173664455008815,
+          "tp": 71,
+          "fp": 299,
+          "precision": 0.1918918918918919,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 242.95574597652285,
+          "breakdown": {
+            "tp": 71,
+            "ignored": 9,
+            "unmatched": 280,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "ignored": 5,
+              "unmatched": 228,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 52,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      },
+      {
+        "strength": 0.5,
+        "cal_strict": {
+          "threshold": -0.9911540137607171,
+          "tp": 11,
+          "fp": 1,
+          "precision": 0.9166666666666666,
+          "recall": 0.125,
+          "extra_per_1000_km2": 0.8125610233328523,
+          "breakdown": {
+            "tp": 11,
+            "explicit_nonship": 1
+          },
+          "days": {
+            "20200719": {
+              "tp": 5
+            },
+            "20200724": {
+              "tp": 6,
+              "explicit_nonship": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -2.729195905604424,
+          "tp": 71,
+          "fp": 321,
+          "precision": 0.18112244897959184,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 260.8320884898456,
+          "breakdown": {
+            "tp": 71,
+            "ignored": 9,
+            "unmatched": 302,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "ignored": 5,
+              "unmatched": 247,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 55,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      },
+      {
+        "strength": 1.0,
+        "cal_strict": {
+          "threshold": -1.2915234457078846,
+          "tp": 13,
+          "fp": 1,
+          "precision": 0.9285714285714286,
+          "recall": 0.14772727272727273,
+          "extra_per_1000_km2": 0.8125610233328523,
+          "breakdown": {
+            "tp": 13,
+            "ignored": 1,
+            "explicit_nonship": 1
+          },
+          "days": {
+            "20200719": {
+              "tp": 6,
+              "ignored": 1
+            },
+            "20200724": {
+              "tp": 7,
+              "explicit_nonship": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -3.1161665667619785,
+          "tp": 71,
+          "fp": 350,
+          "precision": 0.16864608076009502,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 284.3963581664983,
+          "breakdown": {
+            "tp": 71,
+            "ignored": 9,
+            "unmatched": 331,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "ignored": 5,
+              "unmatched": 276,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 55,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      },
+      {
+        "strength": 2.0,
+        "cal_strict": {
+          "threshold": -1.5366612761093228,
+          "tp": 15,
+          "fp": 1,
+          "precision": 0.9375,
+          "recall": 0.17045454545454544,
+          "extra_per_1000_km2": 0.8125610233328523,
+          "breakdown": {
+            "tp": 15,
+            "explicit_nonship": 1
+          },
+          "days": {
+            "20200719": {
+              "tp": 6
+            },
+            "20200724": {
+              "tp": 9,
+              "explicit_nonship": 1
+            }
+          },
+          "accepted": false
+        },
+        "cal_recall80": {
+          "threshold": -3.843064258401887,
+          "tp": 71,
+          "fp": 370,
+          "precision": 0.16099773242630386,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 300.6475786331554,
+          "breakdown": {
+            "tp": 71,
+            "unmatched": 351,
+            "ignored": 11,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "unmatched": 294,
+              "ignored": 6,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 57,
+              "ignored": 5
+            }
+          },
+          "accepted": false
+        }
+      }
+    ]
+  },
+  "locked": {
+    "original": {
+      "cal_strict": {
+        "strength": 0.0,
+        "point": {
+          "threshold": -0.6399296522140503,
+          "tp": 2,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.022727272727272728,
+          "extra_per_1000_km2": 0.0,
+          "breakdown": {
+            "tp": 2
+          },
+          "days": {
+            "20200719": {
+              "tp": 1
+            },
+            "20200724": {
+              "tp": 1
+            }
+          },
+          "accepted": false
+        }
+      },
+      "cal_recall80": {
+        "strength": 0.0,
+        "point": {
+          "threshold": -2.3752784729003906,
+          "tp": 71,
+          "fp": 316,
+          "precision": 0.1834625322997416,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 256.76928337318134,
+          "breakdown": {
+            "tp": 71,
+            "ignored": 9,
+            "unmatched": 297,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "ignored": 5,
+              "unmatched": 237,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 60,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      }
+    },
+    "score_only": {
+      "cal_strict": {
+        "strength": 0.0,
+        "point": {
+          "threshold": -0.6399296522140503,
+          "tp": 2,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.022727272727272728,
+          "extra_per_1000_km2": 0.0,
+          "breakdown": {
+            "tp": 2
+          },
+          "days": {
+            "20200719": {
+              "tp": 1
+            },
+            "20200724": {
+              "tp": 1
+            }
+          },
+          "accepted": false
+        }
+      },
+      "cal_recall80": {
+        "strength": 0.0,
+        "point": {
+          "threshold": -2.3752784729003906,
+          "tp": 71,
+          "fp": 316,
+          "precision": 0.1834625322997416,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 256.76928337318134,
+          "breakdown": {
+            "tp": 71,
+            "ignored": 9,
+            "unmatched": 297,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "ignored": 5,
+              "unmatched": 237,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 60,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      }
+    },
+    "marginals": {
+      "cal_strict": {
+        "strength": 1.0,
+        "point": {
+          "threshold": -1.2943789404585717,
+          "tp": 14,
+          "fp": 1,
+          "precision": 0.9333333333333333,
+          "recall": 0.1590909090909091,
+          "extra_per_1000_km2": 0.8125610233328523,
+          "breakdown": {
+            "tp": 14,
+            "explicit_nonship": 1
+          },
+          "days": {
+            "20200719": {
+              "tp": 6
+            },
+            "20200724": {
+              "tp": 8,
+              "explicit_nonship": 1
+            }
+          },
+          "accepted": false
+        }
+      },
+      "cal_recall80": {
+        "strength": 0.25,
+        "point": {
+          "threshold": -2.5075707840036383,
+          "tp": 71,
+          "fp": 294,
+          "precision": 0.19452054794520549,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 238.89294085985858,
+          "breakdown": {
+            "tp": 71,
+            "ignored": 9,
+            "unmatched": 275,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "ignored": 5,
+              "unmatched": 225,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 50,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      }
+    },
+    "unsigned_repeat": {
+      "cal_strict": {
+        "strength": 1.0,
+        "point": {
+          "threshold": -1.2699945232678007,
+          "tp": 14,
+          "fp": 1,
+          "precision": 0.9333333333333333,
+          "recall": 0.1590909090909091,
+          "extra_per_1000_km2": 0.8125610233328523,
+          "breakdown": {
+            "tp": 14,
+            "explicit_nonship": 1
+          },
+          "days": {
+            "20200719": {
+              "tp": 6
+            },
+            "20200724": {
+              "tp": 8,
+              "explicit_nonship": 1
+            }
+          },
+          "accepted": false
+        }
+      },
+      "cal_recall80": {
+        "strength": 0.25,
+        "point": {
+          "threshold": -2.5117513459051035,
+          "tp": 71,
+          "fp": 295,
+          "precision": 0.19398907103825136,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 239.70550188319143,
+          "breakdown": {
+            "tp": 71,
+            "ignored": 9,
+            "unmatched": 276,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "ignored": 5,
+              "unmatched": 225,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 51,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      }
+    },
+    "true_repeat": {
+      "cal_strict": {
+        "strength": 1.0,
+        "point": {
+          "threshold": -1.2436840743990443,
+          "tp": 14,
+          "fp": 1,
+          "precision": 0.9333333333333333,
+          "recall": 0.1590909090909091,
+          "extra_per_1000_km2": 0.8125610233328523,
+          "breakdown": {
+            "tp": 14,
+            "explicit_nonship": 1
+          },
+          "days": {
+            "20200719": {
+              "tp": 6
+            },
+            "20200724": {
+              "tp": 8,
+              "explicit_nonship": 1
+            }
+          },
+          "accepted": false
+        }
+      },
+      "cal_recall80": {
+        "strength": 0.25,
+        "point": {
+          "threshold": -2.510633670218892,
+          "tp": 71,
+          "fp": 292,
+          "precision": 0.19559228650137742,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 237.2678188131929,
+          "breakdown": {
+            "tp": 71,
+            "ignored": 9,
+            "unmatched": 273,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "ignored": 5,
+              "unmatched": 222,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 51,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      }
+    },
+    "wrong_frequency": {
+      "cal_strict": {
+        "strength": 1.0,
+        "point": {
+          "threshold": -1.299875252063547,
+          "tp": 14,
+          "fp": 1,
+          "precision": 0.9333333333333333,
+          "recall": 0.1590909090909091,
+          "extra_per_1000_km2": 0.8125610233328523,
+          "breakdown": {
+            "tp": 14,
+            "explicit_nonship": 1
+          },
+          "days": {
+            "20200719": {
+              "tp": 6
+            },
+            "20200724": {
+              "tp": 8,
+              "explicit_nonship": 1
+            }
+          },
+          "accepted": false
+        }
+      },
+      "cal_recall80": {
+        "strength": 0.25,
+        "point": {
+          "threshold": -2.504458845664516,
+          "tp": 71,
+          "fp": 291,
+          "precision": 0.19613259668508287,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 236.45525778986,
+          "breakdown": {
+            "tp": 71,
+            "ignored": 9,
+            "unmatched": 272,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "ignored": 5,
+              "unmatched": 222,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 50,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      }
+    },
+    "matched_donor": {
+      "cal_strict": {
+        "strength": 2.0,
+        "point": {
+          "threshold": -1.5366612761093228,
+          "tp": 15,
+          "fp": 1,
+          "precision": 0.9375,
+          "recall": 0.17045454545454544,
+          "extra_per_1000_km2": 0.8125610233328523,
+          "breakdown": {
+            "tp": 15,
+            "explicit_nonship": 1
+          },
+          "days": {
+            "20200719": {
+              "tp": 6
+            },
+            "20200724": {
+              "tp": 9,
+              "explicit_nonship": 1
+            }
+          },
+          "accepted": false
+        }
+      },
+      "cal_recall80": {
+        "strength": 0.25,
+        "point": {
+          "threshold": -2.5173664455008815,
+          "tp": 71,
+          "fp": 299,
+          "precision": 0.1918918918918919,
+          "recall": 0.8068181818181818,
+          "extra_per_1000_km2": 242.95574597652285,
+          "breakdown": {
+            "tp": 71,
+            "ignored": 9,
+            "unmatched": 280,
+            "explicit_nonship": 19
+          },
+          "days": {
+            "20200719": {
+              "tp": 22,
+              "ignored": 5,
+              "unmatched": 228,
+              "explicit_nonship": 1
+            },
+            "20200724": {
+              "tp": 49,
+              "explicit_nonship": 18,
+              "unmatched": 52,
+              "ignored": 4
+            }
+          },
+          "accepted": false
+        }
+      }
+    }
+  },
+  "at_common_width": {
+    "original": {
+      "threshold": -2.3752784729003906,
+      "tp": 71,
+      "fp": 316,
+      "precision": 0.1834625322997416,
+      "recall": 0.8068181818181818,
+      "extra_per_1000_km2": 256.76928337318134,
+      "breakdown": {
+        "tp": 71,
+        "ignored": 9,
+        "unmatched": 297,
+        "explicit_nonship": 19
+      },
+      "days": {
+        "20200719": {
+          "tp": 22,
+          "ignored": 5,
+          "unmatched": 237,
+          "explicit_nonship": 1
+        },
+        "20200724": {
+          "tp": 49,
+          "explicit_nonship": 18,
+          "unmatched": 60,
+          "ignored": 4
+        }
+      },
+      "accepted": false
+    },
+    "score_only": {
+      "threshold": -2.6907581837248604,
+      "tp": 71,
+      "fp": 316,
+      "precision": 0.1834625322997416,
+      "recall": 0.8068181818181818,
+      "extra_per_1000_km2": 256.76928337318134,
+      "breakdown": {
+        "tp": 71,
+        "ignored": 9,
+        "unmatched": 297,
+        "explicit_nonship": 19
+      },
+      "days": {
+        "20200719": {
+          "tp": 22,
+          "ignored": 5,
+          "unmatched": 237,
+          "explicit_nonship": 1
+        },
+        "20200724": {
+          "tp": 49,
+          "explicit_nonship": 18,
+          "unmatched": 60,
+          "ignored": 4
+        }
+      },
+      "accepted": false
+    },
+    "marginals": {
+      "threshold": -2.7096045826099378,
+      "tp": 71,
+      "fp": 313,
+      "precision": 0.18489583333333334,
+      "recall": 0.8068181818181818,
+      "extra_per_1000_km2": 254.33160030318277,
+      "breakdown": {
+        "tp": 71,
+        "ignored": 9,
+        "unmatched": 294,
+        "explicit_nonship": 19
+      },
+      "days": {
+        "20200719": {
+          "tp": 22,
+          "ignored": 5,
+          "unmatched": 241,
+          "explicit_nonship": 1
+        },
+        "20200724": {
+          "tp": 49,
+          "explicit_nonship": 18,
+          "unmatched": 53,
+          "ignored": 4
+        }
+      },
+      "accepted": false
+    },
+    "unsigned_repeat": {
+      "threshold": -2.7179657064128677,
+      "tp": 71,
+      "fp": 314,
+      "precision": 0.18441558441558442,
+      "recall": 0.8068181818181818,
+      "extra_per_1000_km2": 255.14416132651564,
+      "breakdown": {
+        "tp": 71,
+        "ignored": 9,
+        "unmatched": 295,
+        "explicit_nonship": 19
+      },
+      "days": {
+        "20200719": {
+          "tp": 22,
+          "ignored": 5,
+          "unmatched": 241,
+          "explicit_nonship": 1
+        },
+        "20200724": {
+          "tp": 49,
+          "explicit_nonship": 18,
+          "unmatched": 54,
+          "ignored": 4
+        }
+      },
+      "accepted": false
+    },
+    "true_repeat": {
+      "threshold": -2.7157303550404452,
+      "tp": 71,
+      "fp": 306,
+      "precision": 0.1883289124668435,
+      "recall": 0.8068181818181818,
+      "extra_per_1000_km2": 248.6436731398528,
+      "breakdown": {
+        "tp": 71,
+        "ignored": 9,
+        "unmatched": 287,
+        "explicit_nonship": 19
+      },
+      "days": {
+        "20200719": {
+          "tp": 22,
+          "ignored": 5,
+          "unmatched": 236,
+          "explicit_nonship": 1
+        },
+        "20200724": {
+          "tp": 49,
+          "explicit_nonship": 18,
+          "unmatched": 51,
+          "ignored": 4
+        }
+      },
+      "accepted": false
+    },
+    "wrong_frequency": {
+      "threshold": -2.668574561406343,
+      "tp": 71,
+      "fp": 291,
+      "precision": 0.19613259668508287,
+      "recall": 0.8068181818181818,
+      "extra_per_1000_km2": 236.45525778986,
+      "breakdown": {
+        "tp": 71,
+        "ignored": 9,
+        "unmatched": 272,
+        "explicit_nonship": 19
+      },
+      "days": {
+        "20200719": {
+          "tp": 22,
+          "ignored": 5,
+          "unmatched": 225,
+          "explicit_nonship": 1
+        },
+        "20200724": {
+          "tp": 49,
+          "explicit_nonship": 18,
+          "unmatched": 47,
+          "ignored": 4
+        }
+      },
+      "accepted": false
+    },
+    "matched_donor": {
+      "threshold": -2.729195905604424,
+      "tp": 71,
+      "fp": 321,
+      "precision": 0.18112244897959184,
+      "recall": 0.8068181818181818,
+      "extra_per_1000_km2": 260.8320884898456,
+      "breakdown": {
+        "tp": 71,
+        "ignored": 9,
+        "unmatched": 302,
+        "explicit_nonship": 19
+      },
+      "days": {
+        "20200719": {
+          "tp": 22,
+          "ignored": 5,
+          "unmatched": 247,
+          "explicit_nonship": 1
+        },
+        "20200724": {
+          "tp": 49,
+          "explicit_nonship": 18,
+          "unmatched": 55,
+          "ignored": 4
+        }
+      },
+      "accepted": false
+    }
+  },
+  "late_labels_before_freeze": false,
+  "scored_formal_confirmation": false
+}
