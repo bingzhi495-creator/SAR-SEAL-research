@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+从普通 `newark_january_search`、`newark_jan28_search`、`savannah_time_alignment` 的公共数据派生图，按 `newark_focus_background/study.py lock`、`score`、`verify` 顺序得到背景两折和既有 AIS 分母的复核。西非同范围随机分组从 `range_band_randomized_control/audit.py --project PROJECT --data DATA --output PATH` 复算，可核对五种子、两个区域及原一对一各个整数见证。[背景复现](newark_focus_background/RESULT_ZH.md) · [西非复现](range_band_randomized_control/RESULT_ZH.md)
+
 在 `port_peak_correspondence` 运行 `replay_long_beach.py` 可按原闭合回执重建三个普通长滩短窗，再按 `study.py lock`、`score`、`verify` 运行。另两处从普通萨凡纳和纽瓦克缓存复用。经锁定的水面、全部锚位和参照通过既有公式计算，公开保留各臂匿名结果、全扫点数和回执，临时信号与峰位置仅用于本机。西非错位残差说明列出可复算数组、原锁点与置换规则。[跨窗复现](port_peak_correspondence/RESULT_ZH.md) · [西非复核](west_range_doppler_joint/RESIDUAL_READOUT_ZH.md)
 
 长滩 1 月 28 日以 `range_transport.py probe` 复核同对象的严格字节分段，`range_transport.py measure` 进入原三窗锁点，`score.py` 使用已核验 NOAA 整日档，`verify_results.py` 重算报警与固定参照。可用 `gec_transport.py` 有界重读相同官方概览，核对三窗用的聚焦格。临时回波分段只用于拼装，发布内容限于公共配方、匿名统计与校验摘要。[运行范围](long_beach_clock_check/RESULT_ZH.md) · [独立复算](long_beach_clock_check/verification.json)
