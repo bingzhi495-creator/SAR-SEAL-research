@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+固定原 RD 阈值的八槽有界校正直接训练明确非船计数。七月 1.75 分上限必留至少 7 个训练非船。扩大到 3.5 分后，真实物理头在 0.05 分边距和至多 3 个训练明确非船下可行 39 艘、上界 83，离 96 仍远；移除边距后的训练放松上界为 99。晚日与既存名录合用，七月锁点 135 艘／452 次额外，名录 135／479；同 132 艘时 235 对 230，隔离域 27／59。工程验收未达且三个正式确认留出。[直接工作点训练](west_rd_budget_integer/RESULT_ZH.md) · [跨半窗模式](west_crosspol_second_mode/RESULT_ZH.md) · [协方差白化](west_rd_covariance_whitening/RESULT_ZH.md) · [新公开参考接入](new_public_reference_intake/RESULT_ZH.md)
+
 四期严格早于七月的同轨 VH 在晚日原高分 781/788 处共测。固定幅度 0.5 与同一七月基线阈，四期同址保留原 134 艘，额外 365→334，旋转 354、两期 332。各自七月高召锁点四期 136／430，单期 134／367；四期可触达位置即使不限幅理想压分，同 132 艘仍至少 92 次额外。另有 2017/18 年历史热红外旁证，750 m 硬门晚日 133／610，原 RD 为 136／631。工程目标未达，三个正式确认留出。[历史多观察](west_prejuly_persistent_sites/RESULT_ZH.md) · [热红外独立观测](west_thermal_flare_history/RESULT_ZH.md)
 
 三窗速度确认新增休斯敦和福尔雄港实测。休斯敦严格共同支持 0.460 km²、无合格参考，事后支持回退至 1.274 km²、1 艘孔径内直接报位，各路前 20 为 0/1。福尔雄 CPHD 相对官方聚焦轨道修正 −27.636983 秒，独立冻结 14.131 km²，NOAA 限量全国档前缀提供 1 艘附加民船，各路前 20 为 0/1。纽瓦克长时段几何有一维速度信息，实测运动模板留出 4/8 胜静止，静态控制 5/8。正式确认未评分，工程目标仍未达到。[三窗盲测](public_motion_rd_transfer/RESULT_ZH.md) · [纽瓦克留出](motion_heldout_pilot/RESULT_ZH.md) · [几何与可辨识性](motion_reference_uncertainty_extension/RESULT_ZH.md) · [福尔雄时标](physical_motion_data_access/RESULT_ZH.md) · [参考入口](port_fourchon_ais_intake/RESULT_ZH.md)

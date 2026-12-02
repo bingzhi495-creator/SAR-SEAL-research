@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+固定候选阈值训练从七月两个普通空间训练区取 119 艘、67 个明确非船，两个空间校准区有 88 艘。须先运行原上限和宽上限训练，复核整数界后再锁阈值和晚日回放。独立重复复播使用本轮临时系数得到相同锁文件及聚合结果，求解时限内重训可行解可能变化。只发布配方、源码和聚合回执。无边距七月诊断单列，三个正式确认留出。[入口及复算顺序](west_rd_budget_integer/RESULT_ZH.md) · [运行核验](west_rd_budget_integer/verification.json) · [公开参考交集脚本](new_public_reference_intake/check_overlap.py)
+
 [四期固定地点](west_prejuly_persistent_sites/RESULT_ZH.md) 先由 prepare_sources.py 核验官方 COG；extract_sites.py 为四个历史开发日分开取同次 VH 和四期过去位置。sites_bank.py 守住候选与同支持，study.py 依次锁定、回放、复核，capacity_sites.py 重算已触达位置的有限与无限压分界限。另保留[热红外火炬旁证](west_thermal_flare_history/RESULT_ZH.md) 的只读年度工作簿、匿名覆盖和固定七月阈值回放的复现工具，工作簿及候选坐标不发布。
 
 [三窗验证](public_motion_rd_transfer/RESULT_ZH.md) 用 measure.py 读取三个独立公开 CPHD 范围，保存固定地面域和临时候选后独立读选定 AIS 日分区。休斯敦首轮和重跑一致，支持回退是事后诊断。福尔雄先以[公开轨道代码](physical_motion_data_access/verify_port_fourchon.py) 复核绝对时间，再按逐速度支持锁定域，运行 score_fourchon.py 只读官方日档规定前缀。并行的[实际 PVP 几何](motion_reference_uncertainty_extension/RESULT_ZH.md) 与[纽瓦克复回波留出](motion_heldout_pilot/RESULT_ZH.md) 分别保留无身份几何与小样本实测界限。
