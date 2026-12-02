@@ -28,9 +28,11 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+合用七月、八月同地历史增至九月 1,094.27 km²，两个日期都能查为 89.65 km²。最近历史合库在两日 3 次额外预算内的事后最多命中为 14/165，基准查准至少 90% 时为 11/165。旧高召回锁点少找 3 艘、多期仍未过线。[多期回放、错移对照与独立复核](research_round_20260925_global/sar_rd_goal_20261201/revisit_history_fusion/RESULT_ZH.md)。
+
 九月开发海域使用八月同地实测 RD 作历史参照，固定高召点仍检出 100/123 艘，额外报警由 474 降至 465，两处错移对照均为 472。面积预算内仍未达到目标。[八月到九月的因果复访](research_round_20260925_global/sar_rd_goal_20261201/causal_august_replay/RESULT_ZH.md) · [新分数极有利身份上界](research_round_20260925_global/sar_rd_goal_20261201/rd_low_false_rank/uncertainty/RESULT_ZH.md)。
 
-新增纽瓦克同次 RD 与聚焦实测盲搜，固定前 20 个报警在 120 m 下分别命中 0/5、2/5 艘合格参考。两个丹麦短孔径的近零多普勒集中度未稳定分开船和邻海。[纽瓦克数据入场](research_round_20260925_global/sar_rd_goal_20261201/newark_january_reference/RESULT_ZH.md) · [港区实测](research_round_20260925_global/sar_rd_goal_20261201/newark_january_search/RESULT_ZH.md) · [丹麦双窗物理对照](research_round_20260925_global/sar_rd_goal_20261201/pulse_spectral_fraction/RESULT_ZH.md)。
+纽瓦克 1 月 23 日补齐 NOAA 整日档后，沿用原盲报警，固定前 20 个在 120 m 下 RD／聚焦命中为 1/6、2/6，前缀旧结果为 0/5、2/5。[完整船位档复核](research_round_20260925_global/sar_rd_goal_20261201/newark_january_complete/RESULT_ZH.md)。两个丹麦短孔径的近零多普勒集中度未稳定分开船和邻海。[纽瓦克数据入场](research_round_20260925_global/sar_rd_goal_20261201/newark_january_reference/RESULT_ZH.md) · [港区实测](research_round_20260925_global/sar_rd_goal_20261201/newark_january_search/RESULT_ZH.md) · [丹麦双窗物理对照](research_round_20260925_global/sar_rd_goal_20261201/pulse_spectral_fraction/RESULT_ZH.md)。
 
 低误报成对训练在西非隔离子域的零额外报警下事后最多命中数由 1/32 提到 6/32。固定结合原分后，完整域同检 132 艘的额外报警由 370 减至 355，七月冻结点的额外报警仍增加，工程目标尚未达到。[低误报排序与必要改分幅度](research_round_20260925_global/sar_rd_goal_20261201/rd_low_false_rank/RESULT_ZH.md) · [固定比例回放](research_round_20260925_global/sar_rd_goal_20261201/rd_low_false_rank/blend/RESULT_ZH.md)。萨凡纳补齐完整 NOAA 官方日档，实测短窗的合格船参考未增加。[完整逐报核验](research_round_20260925_global/sar_rd_goal_20261201/savannah_reference_complete/RESULT_ZH.md)。
 
