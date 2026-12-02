@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西非只用双极化回波重建首级，测区由 3,207.90 扩为 3,418.95 km²、165 增至 169 艘参考船。固定逐日 2.5% 小窗仅留 134/169。仅按七月参考锁定共同开窗分数，晚日实际用 97.24 km²（2.84%）保住 146/169，窗内聚焦回放 133 艘、341 次额外。原七月 RD 报警阈直接复算为 139 艘、697 次额外。实际只读回波的局部确认在原配对分母中，真 64 找回 132/165 艘、574 次额外。真 256 与等窗非相干同为 130 艘，分别 522 和 560 次额外。未达到工程目标，三个正式确认未评分。[首级仅回波全域复验](west_echo_only_route/RESULT_ZH.md) · [独立掩膜复算](echo_support_independent/RESULT_ZH.md) · [七月锁点](july_echo_calibration/RESULT_ZH.md) · [实际局部回波确认](echo_focus_guard/RESULT_ZH.md)
+
 西非两晚日用 RD 小方窗圈定 2.5% 有效海面，保留 132/165 艘参考中心，窗内同期聚焦峰按七月阈实际得 121 艘、314 次额外。相比原 RD 同找 132 艘的 370 次，以原高召回阈开窗后再用聚焦分事后达到相同召回，仍需 384 次。两次纽瓦克在 20% 面积下最多覆盖 4/6 和 3/4。相同 600 m 混合路由在丹麦达到八成的事后覆盖需要 76.02% 和 13.20%。另测得西非约 1% 输出地面对应 4.99%/6.64% 的归档距压样本，整行读取为 22.76%/27.53%。实际聚焦处理时间及三次正式确认仍待验证。[西非路由和冻结聚焦回放](west_selective_focus_route/RESULT_ZH.md) · [局部相干处理与真实输入量](local_focus_kernel_feasibility/RESULT_ZH.md) · [纽瓦克裁边路由](newark_route_footprint/RESULT_ZH.md) · [丹麦双采集](denmark_route_footprint/RESULT_ZH.md)
 
 这轮定向查新确认真实机载 RD 船检、真实星载回波船检、距压域专用网络和同链 SLC 标注投影均有先例。当前优先稿件为公开实测下的聚焦 SAR→真实 RD 可迁移性和整海评价。西非连续 CNN 背景的双环尾率未改善相同召回的排序。原锁点，近岸 240 次未关联中 225 次附近无早期记录，外海 199 次明确非船中 133 次有至少两个旧日非船记录。纽瓦克定向背景窗改善一个日期的事后排序，早日零额外锁点跨日仍无命中。三个正式确认未评分。[查新与可成稿条件](PUBLICATION_CASE_ZH.md) · [连续背景上尾](west_dense_clutter_context/RESULT_ZH.md) · [岸区和历史误报](west_negative_source_strata/RESULT_ZH.md) · [双侧候选峰](west_candidate_psf_groups/RESULT_ZH.md) · [纽瓦克独立复验](newark_cross_context/RESULT_ZH.md)
