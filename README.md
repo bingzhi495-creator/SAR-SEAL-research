@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+西非四窗第二高在相同132艘时额外396次，优于同容量中央窗、全长窗及错频，但原分仍为370。纽瓦克同景四段的跨日方向不一致。[西非整域重排](research_round_20260925_global/sar_rd_goal_20261201/west_disjoint_consensus_rank/RESULT_ZH.md) · [23日四窗](research_round_20260925_global/sar_rd_goal_20261201/newark_disjoint_consensus23/RESULT_ZH.md) · [28日四窗](research_round_20260925_global/sar_rd_goal_20261201/newark_subaperture28/RESULT_ZH.md)。
+
 西非30,606个固定候选中29,080可取真实256连续脉冲，全部落在双极化名义照射内的为14,710。用真实128谱短训，冻结原阈时同为136/165、额外631→578，匹配到同样132艘时仍弱于原分与错频对照。[双极化实采覆盖](research_round_20260925_global/sar_rd_goal_20261201/west_nested_rd_observability/RESULT_ZH.md) · [等容量整域回放](research_round_20260925_global/sar_rd_goal_20261201/west_nested_rd_rerank/RESULT_ZH.md)。
 
 纽瓦克两日用真实 64／128／256 脉冲重复固定报警规则，主参考的前 20 命中分别为 1／1／2 和 1／2／1。只加密原 64 脉冲的频格也出现一次单日增益，延长观测尚无稳定跨日收益。[同实测信号的网格控制](research_round_20260925_global/sar_rd_goal_20261201/doppler_grid_interpolation/RESULT_ZH.md) · [23 日真实长窗](research_round_20260925_global/sar_rd_goal_20261201/newark_longer_cpi23/RESULT_ZH.md) · [28 日真实长窗](research_round_20260925_global/sar_rd_goal_20261201/newark_longer_cpi28/RESULT_ZH.md)。

@@ -69,7 +69,13 @@ def choose_crops(day, points, files):
     return selected, geometry
 
 
-def scan_day(data, day):
+def nested_readout(channels, parameters, coord, widths):
+    result = [radar.measure(x, prm, *coord)[0]
+              for x, prm in zip(channels, parameters, strict=True)]
+    return np.stack([np.concatenate([entry[width] for entry in result]) for width in widths])
+
+
+def scan_day(data, day, folder=HERE, widths=WIDTH_ARMS, extract=nested_readout):
     models = calls_for(data, day)
     sites, inverse = np.unique(np.vstack([t[:, 1:] for t in models.values()]).astype(int),
                               axis=0, return_inverse=True)
@@ -78,17 +84,14 @@ def scan_day(data, day):
     by_chip = defaultdict(list)
     for i, (key, triple, nominal) in assignments.items():
         by_chip[key].append((i, triple, nominal))
-    design = np.zeros((len(sites), len(WIDTH_ARMS), 4), dtype=np.float32)
+    design = np.zeros((len(sites), len(widths), 4), dtype=np.float32)
     inside = np.zeros(len(sites), dtype=bool)
     measured = np.zeros(len(sites), dtype=bool)
     for key, points in by_chip.items():
         _, _, vv, vh, _ = files[key]
         channels = [np.load(p, mmap_mode="r", allow_pickle=False) for p in (vv, vh)]
         for i, xyz, nominal in points:
-            result = [radar.measure(x, prm, *xyz)[0]
-                      for x, prm in zip(channels, geometry[key], strict=True)]
-            for j, width in enumerate(WIDTH_ARMS):
-                design[i, j] = np.concatenate([entry[width] for entry in result])
+            design[i] = extract(channels, geometry[key], xyz, widths)
             inside[i] = nominal
             measured[i] = True
     assert len(assignments) == measured.sum()
@@ -104,7 +107,8 @@ def scan_day(data, day):
         receipt[scope] = dict(total=len(bank), measured=int(measured[index].sum()),
                               chosen_crop_also_nominal=int(inside[index].sum()))
         start += len(bank)
-    np.savez_compressed(data / HERE.name / f"{day}_features.npz", **arrays)
+    np.savez_compressed(data / folder.name / f"{day}_features.npz", **arrays)
+    model.prior.HERE = folder
     model.prior.put(f"geometry_{day}.json", dict(source=source, fixed_scopes=receipt,
         reference_labels_used=False, domain_rule="same selected crop for all widths; maximum crop boundary margin"))
     print(day, receipt, flush=True)
