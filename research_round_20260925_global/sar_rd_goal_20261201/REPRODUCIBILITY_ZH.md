@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+[同期聚焦极化对照](west_grd_polar_contrast/RESULT_ZH.md) 复用四日普通公开 GRD 资产和跨块真实采样。通过 extract_polar.py 构造 VV VH 共支持特征与 VV 镜像，再用 cal_centers.py 只访问官方 LUT，加上中心噪声条件对照。拟合和门槛使用七月，晚日回放和复跑用 study_polar.py 的 replay、verify。释放逐候选中间缓存，正式确认无评分。
+
 [当期 GRD 跨块补测](west_grd_tile_recovery/RESULT_ZH.md) 用 extract_edge.py 在同一清单中计算原三像素、单块一像素和跨块有效三个输入。按 study_edge.py calibrate/replay/verify 重现原锁点与新臂，capacity.py 与 monotone.py 分别复算支持与两分数排序的上界。实际裁片及临时逐候选结果按原发布范围处理，确认数据继续留出。
 
 [单期聚焦支持](west_current_grd_support/RESULT_ZH.md) 复用 [三期公开资产](west_grd_novelty/sources.json)，对同次 VH GRD 和旧三期共同采样分别核查。通过确定性区间清单一次请求每个缺块，影像只在内存中解码。按 extract_current.py、study_current.py 的 calibrate/replay/verify 与 ceiling_current.py 的顺序运行。小头只用 7 月 24 日训练区，两个七月校准区域锁点后才能晚日回放。旧三期和名录合用分支重现，三个正式确认未评分。
