@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`west_azimuth_ambiguity/geometry.py` 从普通上游 SAFE 估原候选的一阶方位位移，`sample.py` 比较相同支持的 200 m 母点圆，`experiment.py` 先校准再回放、可复算，`raw_diagnostic.py` 检查原始亮度。`west_burst_dual_look` 独立检查时分突发，`west_dated_fixed_catalog` 保留在线设施服务器查询和匿名计数。[复算详情](west_azimuth_ambiguity/RESULT_ZH.md)
+
 `west_early_extreme_rank/may_maps.py` 从已有普通全归档流读小范围真实双极化窗口。`may_admission.py` 用球面与 WGS84 独立核对身份。`evaluate.py` 按七月锁阈、晚日回放并重复验证，`may_holdout.py` 只评价留出日已知对象。记录同口径无界改分与地理隔离域，逐候选派生物保持在发布范围之外。[复算入口](west_early_extreme_rank/RESULT_ZH.md)
 
 在 `west_paired_identity_distill` 通过普通聚焦及 RD 20 m 地面格提取 9×9 同址教师窗。`experiment.py calibrate` 与 `replay` 先锁后评，`verify` 重新拟合并检查匿名汇总。学生只读原双极化 5×5 RD 派生及掩膜。`decrement_bound.py` 独立算有限分数区间的理想端点。[训练和工程边界](west_paired_identity_distill/RESULT_ZH.md)
