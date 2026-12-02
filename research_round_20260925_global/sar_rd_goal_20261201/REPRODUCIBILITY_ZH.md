@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+萨凡纳设备实读和匿名历史关联由两个独立流程完成。`public_xband_phase_history/admit.py` 核查同次 CPHD 与 SICD，`reference.py` 筛出公开历史广播；`associate.py` 锁定面积与历史时钟后复核已封存候选，`verify.py` 重算一对一匹配。`phase_history_rd/multiview.py` 在五个固定矢量百分位重算独立时窗，`water.py` 对一个中窗与五窗均值分别锁定报警，`multi_associate.py` 再读取现场统计。丹麦十月附加的速度解释见 `october_motion_diagnostic/physical.py`、`diagnose.py` 和 `verify.py`，原位置与表观位置的历史评分并存。[萨凡纳来源与核验](public_xband_phase_history/RESULT_ZH.md) · [丹麦运行规则](october_motion_diagnostic/PROTOCOL_ZH.md)
+
 X 波段的可重复码使用厂商同一公开源目录下的 CPHD、SICD 与 GEC。依次运行 `phase_history_rd/sample.py`、`plane.py`、`water.py`，前两个从 CPHD 指定字节区间读取真实信号，聚焦地理栅格采用原作者 TIFF 的概览层。`water.py` 还读 2024 Area Water 的两县官方档案，固定水面背景与盲报警。源 URL、范围和格式见 [实测报告](phase_history_rd/RESULT_ZH.md)。 复算需要 NumPy、SciPy、Rasterio、pyproj、Shapely、requests 与 PyShp。数据阵列和位置缓存均保持本机。斯堪的纳维亚的固定候选排名与双支并集分别由各目录的 `rank_pool.py` 和 `materialize.py` 构造，先锁定位置，再读公开历史参考。[排名实验](scandinavia_candidate_context/RESULT_ZH.md) · [候选并集](scandinavia_candidate_union/RESULT_ZH.md)
 
 芬兰整域先按 `finnish_full_water/PROTOCOL_ZH.md` 及 `PHYSICAL_ZH.md` 生成 14 个独立实际海格和逐段时刻。运行 `score_water.py PROJECT DATA` 锁定主域和短段敏感域，再用 `match_water.py PROJECT DATA` 加入公开参考。逐值重算见 `independent_public_coastal_pairs/full_verify.py`，按官方聚焦坐标反核核心格准入见 `reference_funnel.py`。双输出源域模型按 `coarse_three_class/fit_hierarchy.py PROJECT DATA` 运行，接着对 `norway` 与 `finland` 分别运行 `scan_hierarchy.py` 和 `assess_hierarchy.py`。挪威从同一回波校正二次相位的流程见该模块的`drift.py`、`scan_drift.py`。[芬兰整域评分](finnish_full_water/RESULT_ZH.md) · [源训练配方](coarse_three_class/PROTOCOL_ZH.md) · [地面频率补偿](norway_doppler_drift/PROTOCOL_ZH.md)
