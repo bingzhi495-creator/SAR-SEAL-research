@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+用 `west_seed_consensus/infer.py` 重跑两个已训练双极化模型的四日普通共格，`score.py calibrate` 只从七月公开参考重建口径选阈，`score.py replay` 读取阈值回放晚日，`origin_sensitivity.py` 验证局部坐标扰动。覆盖、阈值来源和剩余准入差异详见[复现入口](west_seed_consensus/RESULT_ZH.md)。
+
 在 `west_budget_recovery` 运行 `replay.py DATA PROJECT OUTPUT` 对固定双极化候选复算双门、原 3／0 次预算逐船去留和候选原因。`proposals.py DATA PROJECT OUTPUT` 用相同地面参考核对既有学生与种子提议的复合覆盖。普通派生分数只读取，输出无坐标和逐船标识。[复现入口](west_budget_recovery/RESULT_ZH.md)
 
 从两次历史开发过境的普通数据用 `focused_teacher_hard_pairs/study.py DATA PROJECT OUTPUT` 复算固定 RD 候选的一对一难例配对、真实聚焦和投影 RD 的固定格读出，以及原真实聚焦峰。全窗、部分环、稀疏峰的支持分别记录。七月参考的普通副本重建未达到原未决口径，未评分。[规则与结果](focused_teacher_hard_pairs/RESULT_ZH.md)
