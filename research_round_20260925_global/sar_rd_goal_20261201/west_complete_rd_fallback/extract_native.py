@@ -19,9 +19,9 @@ SHORT, LONG = 64, 256
 BATCH = 256
 
 
-def choose_native_crops(day, points, files):
+def choose_native_crops(day, points, files, *, locate=physical_locations):
     """Prefer a fully measured long window, then use the established crop margin."""
-    xy, lon, lat, forward = physical_locations(day, points)
+    xy, lon, lat, forward = locate(day, points)
     tree = cKDTree(xy)
     best_width = np.zeros(len(xy), dtype=int)
     best_margin = np.full(len(xy), -np.inf)

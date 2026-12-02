@@ -44,20 +44,27 @@ def setup(project):
     return train_scan, common, inverse_bilinear, ChipGeometry
 
 
-def project_echo(day, project, common, invert, geometry):
-    obs,_,_,sea,grid,dims,forward,inverse = common(day)
+def ordinary_charts(day, project, obs):
     ids = sorted(read(obs/"selection.json")["chart_ids"],key=int)
     shapes = read(obs/"native_shapes.json")
     assert len(ids)=={"20200824":187,"20200910":301}[day] and set(ids)==set(shapes)
     vvfolder = project/"later_polar_transfer"/"private"/day/"vv"
+    for key in ids:
+        yield (obs/"native"/f"DB_OPENSAR_VD_{key}.xml",shapes[key],
+               obs/"images"/(key+".npy"),vvfolder/(key+".npy"))
+
+
+def project_echo(day, project, common, invert, geometry, charts=None):
+    obs,_,_,_,grid,dims,forward,inverse = common(day)
+    source = list(ordinary_charts(day,project,obs) if charts is None else charts)
     target = np.zeros((*dims,3),dtype=np.int16)
     native_rows,native_cols = np.indices((512,512))
     visits, used, changes, maxima = 0,0,0,[]
-    for key in ids:
-        meta = ET.parse(obs/"native"/f"DB_OPENSAR_VD_{key}.xml").getroot()
-        geo = geometry.from_metadata(meta,project/"engineering_local/safe_annotations",shapes[key])
-        vh = np.load(obs/"images"/(key+".npy"),allow_pickle=False)
-        vv = np.load(vvfolder/(key+".npy"),allow_pickle=False)
+    for header, shape, vh_path, vv_path in source:
+        meta = ET.parse(header).getroot()
+        geo = geometry.from_metadata(meta,project/"engineering_local/safe_annotations",shape)
+        vh = np.load(vh_path,allow_pickle=False)
+        vv = np.load(vv_path,allow_pickle=False)
         assert vh.shape==vv.shape==(512,512) and np.isfinite(vh).all() and np.isfinite(vv).all()
         native = valid_native(geo.valid(geo.pulse(native_rows),native_cols),vh,vv)
         if not native.any():
@@ -87,7 +94,7 @@ def project_echo(day, project, common, invert, geometry):
         visits+=len(r)
         used+=1
     assert max(maxima)<.01
-    return target, dict(registered_charts=len(ids),projected_charts=used,source_visits=visits,
+    return target, dict(registered_charts=len(source),projected_charts=used,source_visits=visits,
                        selected_updates=changes,max_residual_10m_pixels=max(maxima))
 
 
@@ -114,19 +121,32 @@ def suppress(base, parts):
 
 def radar_scan(day, data, project, evaluate):
     import shapely
-    from shapely.prepared import prep
 
     base,common,invert,geo=setup(project)
-    _,_,sea_shape,sea,grid,dims,_,_=common(day)
+    _,_,_,sea,grid,dims,_,_=common(day)
+    target, qa = project_echo(day,project,common,invert,geo)
+    isolated=shapely.from_wkb((data/"multidate_dense_control"/f"{day}_subdomain.wkb").read_bytes())
+    banks, full, separate = scan_projected(base, sea, grid, dims, target, evaluate, isolated)
+    cache=data/HERE.name
+    cache.mkdir(exist_ok=True)
+    np.savez_compressed(cache/f"{day}_echo.npz",full_mask=full,sub_mask=separate,**banks)
+    save(f"scan_{day}.json",dict(qa,valid_20m_cells=int(full.sum()),isolated_cells=int(separate.sum()),
+                                proposals={k:len(v) for k,v in banks.items()},
+                                focused_measurements_read_during_projection=False,
+                                fixed_detector_seeds=base.SEEDS))
+    print(day,int(full.sum()),int(separate.sum()),{k:len(v) for k,v in banks.items()},flush=True)
+
+
+def scan_projected(base, sea, grid, dims, target, evaluate, isolated=None):
+    from shapely.prepared import prep
+
     Affine,_,geometry_mask,box,*_=base.scan.geolibs()
     h,w=np.array(dims)//2
-    target, qa = project_echo(day,project,common,invert,geo)
     size = (h,w)
     full=np.zeros(size,bool)
     separate=np.zeros(size,bool)
     area=prep(sea)
-    isolated=shapely.from_wkb((data/"multidate_dense_control"/f"{day}_subdomain.wkb").read_bytes())
-    isolated_prepared=prep(isolated)
+    isolated_prepared=prep(isolated) if isolated is not None else None
     Aff20=grid*Affine.scale(2)
     output = defaultdict(list)
     from dense import normalize
@@ -153,7 +173,7 @@ def radar_scan(day, data, project, evaluate):
             if not mask[core].any():
                 continue
             isolate=np.zeros(mask[core].shape,bool)
-            if isolated_prepared.intersects(core_geo):
+            if isolated_prepared is not None and isolated_prepared.intersects(core_geo):
                 polygon=isolated.intersection(core_geo)
                 if polygon.area:
                     isolate = mask[core]&geometry_mask([polygon],isolate.shape,
@@ -168,18 +188,11 @@ def radar_scan(day, data, project, evaluate):
             output["full"].append(proposals)
             output["sub"].append(proposals[isolate[rr+r0-row,cc+c0-col]])
 
-    cache=data/HERE.name
-    cache.mkdir(exist_ok=True)
     banks={scope:suppress(base,output[scope]) for scope in ("full","sub")}
     for scope,grid_mask in (("full",full),("sub",separate)):
         r,c=banks[scope][:,1:].astype(int).T
         assert grid_mask[r,c].all()
-    np.savez_compressed(cache/f"{day}_echo.npz",full_mask=full,sub_mask=separate,**banks)
-    save(f"scan_{day}.json",dict(qa,valid_20m_cells=int(full.sum()),isolated_cells=int(separate.sum()),
-                                proposals={k:len(v) for k,v in banks.items()},
-                                focused_measurements_read_during_projection=False,
-                                fixed_detector_seeds=base.SEEDS))
-    print(day,int(full.sum()),int(separate.sum()),{k:len(v) for k,v in banks.items()},flush=True)
+    return banks,full,separate
 
 
 if __name__=="__main__":

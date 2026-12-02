@@ -57,7 +57,7 @@ def probes(data, day, original_cut):
     return probe_calls(day, ordinary[ordinary[:, 0] >= original_cut])
 
 
-def probe_calls(day, calls, observe=None):
+def probe_calls(day, calls, observe=None, *, sources=None, locate=None):
     sys.path.insert(0, str(PUBLIC / "west_complete_rd_fallback"))
     from extract_native import choose_native_crops, physical_locations, radar
 
@@ -66,9 +66,10 @@ def probe_calls(day, calls, observe=None):
 
     points = calls[:, 1:].astype(int)
     assert np.all(np.diff(calls[:, 0]) <= 0)
-    source, inventory = radar.raw_paths(day)
-    chosen, prms = choose_native_crops(day, points, source)
-    _, lon, lat, _ = physical_locations(day, (points[:, None, :] + np.asarray(CORE + RING)).reshape(-1, 2))
+    source, inventory = radar.raw_paths(day) if sources is None else sources
+    location = physical_locations if locate is None else locate
+    chosen, prms = choose_native_crops(day, points, source, locate=location)
+    _, lon, lat, _ = location(day, (points[:, None, :] + np.asarray(CORE + RING)).reshape(-1, 2))
     pieces = defaultdict(list)
     complete = np.zeros(len(calls), bool)
     nominal = np.zeros(len(calls), bool)
@@ -115,7 +116,7 @@ def probe_calls(day, calls, observe=None):
                 assigned_center_256=int(sum(v[2] == 256 for v in chosen.values())),
                 common_single_chip_256=int(complete.sum()),
                 all_points_also_nominal_256=int(nominal.sum()),
-                scalar_arithmetic_checks=len(errors), maximum_relative_scalar_error=max(errors))
+                scalar_arithmetic_checks=len(errors), maximum_relative_scalar_error=max(errors,default=None))
     return calls, feature, complete, nominal, beams, info
 
 
