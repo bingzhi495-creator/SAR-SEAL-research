@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+长滩 2025-01-25 新过境用真实 64 脉冲和同次聚焦图锁定六路。官方整日 AIS 核验 7,182,735 行，精确实测共水域 12.47053 km²。前 20 报警真 RD／GEC 对主 60 秒各为 1/1，对宽 120 秒为 2/7、1/7，对全发射期直接组为 1/2、2/2。休斯敦航道、巴尔的摩另核实匿名同链数据，但手头子档的严格参考只有 0、1 艘。三个正式确认未评分。[长滩测量](research_round_20260925_global/sar_rd_goal_20261201/long_beach_jan25_replay/RESULT_ZH.md)
+
 七月补齐双极化 RD 的逐种子盲推理，基线三个原工作点复现。619 七月严格口径为 7 艘、0 次额外，晚日为 20/165 艘、28 次额外。逐格双种子较小值为 0／1。按七月尺度归一的均值保住原 136 艘，额外 631→616，隔离域 59→57。局部坐标 25 种扰动下各严格和高召回阈值相同，逐参考准入仍留证据边界。工程目标未达到，三个正式确认未评分。[逐种子锁点](research_round_20260925_global/sar_rd_goal_20261201/west_seed_consensus/RESULT_ZH.md)
 
 西非固定早日高召回双门保住同一批 136/165 艘，基准额外 631→613，非邻接块对照为 628。3 次预算的事后邻块排序保住原 3 艘并新增 4 艘。并入两个 RD 学生和两种子的独立提议，几何上限从 153/165 扩到 162/165，3 次预算事后仅 8 艘，单种子 619 可复现，271 为零。工程目标仍未达到，三个正式确认未评分。[逐船去留及提议](research_round_20260925_global/sar_rd_goal_20261201/west_budget_recovery/RESULT_ZH.md)
