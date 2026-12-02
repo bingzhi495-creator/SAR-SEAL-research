@@ -207,9 +207,9 @@ def acquire_pair(scorer, entry, route, state, auxiliary_group):
     return folds, diagnostics, known
 
 
-def compare_pools(scorer, entry, route, state):
+def compare_pools(scorer, entry, route, state, requested_groups=SETS):
     fitted = state["models"]
-    groups = [s for s in SETS if all(f"{a}_{s}" in fitted for a in INPUTS)]
+    groups = [s for s in requested_groups if all(f"{a}_{s}" in fitted for a in INPUTS)]
     first = groups[0] if groups else "july"
     rows, diagnostics, known = acquire_pair(scorer, entry, route, state, first)
     for study in groups[1:]:

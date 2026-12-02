@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+同类标签按日期等权，恢复了跨日反转的两个特征方向，固定整海为 133 艘、411 次基准额外。逐日剔除和几何匹配将反转主要定位在 5 月 14 日的已知候选。现有低误报预算下仍最多匹配 5 艘，三个正式确认未评分。[日期加权和配对诊断](research_round_20260925_global/sar_rd_goal_20261201/early_native_date_weighting/RESULT_ZH.md)
+
 从公开归档恢复 669 份 VV 并完成四次早期双极化盲扫，实际入模 160 船、54 明确非船。五日期合并拟合晚日为 127 艘、461 次基准额外，旧七月两特征对照 134/419，原单相位基准 137/415。相位特征方向跨日反转，三个正式确认仍未评分。[四早日盲扫与训练对照](research_round_20260925_global/sar_rd_goal_20261201/early_native_candidate_pool/RESULT_ZH.md)
 
 本轮对照进一步核实了同次真实回波与聚焦图直接训练、聚焦标签投影、选择性成像和硬件端到端计时的先例。先形成真实二维 RD 迁移和整海误报警的实证稿。工程筛查稿保留固定准确性和端到端成本两项条件。双极化真共位、同一七月候选池下探均未解决额外报警。三个正式确认未评分。[论文定位](research_round_20260925_global/sar_rd_goal_20261201/PUBLICATION_CASE_ZH.md) · [双极化共位](research_round_20260925_global/sar_rd_goal_20261201/west_coherent_polar_overlap/RESULT_ZH.md) · [候选下探](research_round_20260925_global/sar_rd_goal_20261201/west_early_coherent_pool/REPORT_ZH.md) · [早期双极化归档](research_round_20260925_global/sar_rd_goal_20261201/early_raw_training_inventory/RESULT_ZH.md)

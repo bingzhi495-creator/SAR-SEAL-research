@@ -26,12 +26,21 @@ def inputs(rd, contrast, z, i, available):
     return np.column_stack((rd[available,0],contrast[available],local))
 
 
-def train_gate(x,y):
-    center=np.median(x,axis=0)
-    q1,q3=np.quantile(x,[.25,.75],axis=0)
+def train_gate(x,y,*,weights=None, pairs=None, scale_reference=None):
+    reference=x if scale_reference is None else scale_reference
+    center=np.median(reference,axis=0)
+    q1,q3=np.quantile(reference,[.25,.75],axis=0)
     scale=np.maximum(q3-q1,.05)
     normalized=np.clip((x-center)/scale,-4,4)
-    weights=np.where(y,.5/y.sum(),.5/(~y).sum())
+    if pairs is not None:
+        ship,nonship=pairs.T
+        assert len(pairs) and y[ship].all() and not y[nonship].any()
+        differences=normalized[ship]-normalized[nonship]
+        normalized=np.concatenate((differences,-differences))
+        y=np.repeat([True,False],len(pairs))
+    if weights is None:
+        weights=np.where(y,.5/y.sum(),.5/(~y).sum())
+    assert weights.shape==y.shape and (weights>=0).all() and np.isclose(weights.sum(),1.)
 
     def loss(theta):
         b, *coeffs=theta
