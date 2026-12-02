@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+对实测候选加入相近邻居的双极化特征差。整海名录预锁为 135 艘／504 次额外，单名录 135／479。统一幅度 1 同检 132 艘为真实 258、远置 253；隔离域 3 个混合组均缺该输入。收紧到唯一 120 m 船参照，全域名录固定报警的最大匹配为 126 艘，即使移除全部额外仍差 6；逐对象复核还需看原本不含额外的组。七月相邻脉冲漂移不增身份判别。长滩 2025-12-19 实际独立搜域 8.962 km²，主双侧 60 秒仅 1 艘，各路前 20 为 0/1；完整孔径直接报位 2 艘，静止、同速及反速 120 m 均 1/2。工程验收未达，三个正式确认留出。[邻域实测](west_rd_peer_contrast/RESULT_ZH.md) · [关联公差](west_alarm_match_tolerance/RESULT_ZH.md) · [短窗相位](west_july_lag_phase_transfer/RESULT_ZH.md) · [长滩新回放](long_beach_dec19_motion/RESULT_ZH.md)
+
 西非既存名录锁点的 135 艘／479 次额外，在 400 m 同日整组操作可做到的上界为 128 艘，至少 4 个混合组必须逐对象辨识，现成资料未核实未关联身份。实测海杂波指数尾在隔离半环更接近名义概率，整海同找 132 艘反增额外，七月锁点选择零扣分。七月 135 条已知候选的跨极化首模式未改善实测分类。悉尼公开雷达可按范围读取且已对齐时钟，州图水域交集 10.303 km²，同期 AIS 在孔径与前后 60 秒均无匹配网格记录。验收未达，三个正式确认留出。[误警空间边界](west_alarm_group_resolution/RESULT_ZH.md) · [尾部复测](west_rd_pareto_tail/RESULT_ZH.md) · [跨极化复测](west_crosspol_first_mode_july/RESULT_ZH.md) · [悉尼公开资料](sydney_public_phase_reference/RESULT_ZH.md) · [悉尼水面](sydney_water_footprint/RESULT_ZH.md)
 
 固定原 RD 阈值的八槽有界校正直接训练明确非船计数。七月 1.75 分上限必留至少 7 个训练非船。扩大到 3.5 分后，真实物理头在 0.05 分边距和至多 3 个训练明确非船下可行 39 艘、上界 83，离 96 仍远；移除边距后的训练放松上界为 99。晚日与既存名录合用，七月锁点 135 艘／452 次额外，名录 135／479；同 132 艘时 235 对 230，隔离域 27／59。工程验收未达且三个正式确认留出。[直接工作点训练](west_rd_budget_integer/RESULT_ZH.md) · [跨半窗模式](west_crosspol_second_mode/RESULT_ZH.md) · [协方差白化](west_rd_covariance_whitening/RESULT_ZH.md) · [新公开参考接入](new_public_reference_intake/RESULT_ZH.md)
