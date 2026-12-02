@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+新增萨凡纳公开独立过境，一艘货船在完整实际发射区间直接广播，另一艘拖带类在两侧60秒内可核对。限定公开源前缀只支持下限，雷达实搜尚未评分。[原始回波与同期民船](research_round_20260925_global/sar_rd_goal_20261201/independent_us_port_reference/RESULT_ZH.md)。
+
 亚得里亚海固定设施的冻结 RD 模型判断有 6/17 和 9/17 判船。西非 12 条整海排序把所有未知报警都按真船给足信用，3 次明确非船预算下最高乐观召回仍只为 6.67%，再加查准率门槛仅 1.82%。[固定设施直接复验](research_round_20260925_global/sar_rd_goal_20261201/adriatic_conditional_cnn/RESULT_ZH.md) · [西非全阈值上界](research_round_20260925_global/sar_rd_goal_20261201/rd_label_uncertainty_frontier/RESULT_ZH.md)。
 
 亚得里亚海过境未获同时民船正例。新增同日可核独立系泊浮标参考，未测其雷达响应。[民船归档与浮标](research_round_20260925_global/sar_rd_goal_20261201/adriatic_vessel_reference/RESULT_ZH.md)。
