@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+在 `west_budget_recovery` 运行 `replay.py DATA PROJECT OUTPUT` 对固定双极化候选复算双门、原 3／0 次预算逐船去留和候选原因。`proposals.py DATA PROJECT OUTPUT` 用相同地面参考核对既有学生与种子提议的复合覆盖。普通派生分数只读取，输出无坐标和逐船标识。[复现入口](west_budget_recovery/RESULT_ZH.md)
+
 从两次历史开发过境的普通数据用 `focused_teacher_hard_pairs/study.py DATA PROJECT OUTPUT` 复算固定 RD 候选的一对一难例配对、真实聚焦和投影 RD 的固定格读出，以及原真实聚焦峰。全窗、部分环、稀疏峰的支持分别记录。七月参考的普通副本重建未达到原未决口径，未评分。[规则与结果](focused_teacher_hard_pairs/RESULT_ZH.md)
 
 从普通 `newark_january_search`、`newark_jan28_search`、`savannah_time_alignment` 的公共数据派生图，按 `newark_focus_background/study.py lock`、`score`、`verify` 顺序得到背景两折和既有 AIS 分母的复核。西非同范围随机分组从 `range_band_randomized_control/audit.py --project PROJECT --data DATA --output PATH` 复算，可核对五种子、两个区域及原一对一各个整数见证。[背景复现](newark_focus_background/RESULT_ZH.md) · [西非复现](range_band_randomized_control/RESULT_ZH.md)
