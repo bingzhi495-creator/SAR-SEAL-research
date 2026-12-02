@@ -53,9 +53,9 @@ def predict(x,model):
     return y@np.asarray(w)+b
 
 
-def calibrate(data,project):
+def calibrate(data,project,*,directory=HERE,arms=ARMS,measure=enrich,design=inputs):
     s,old,first,_=base.prepare(data,project)
-    cache=data/HERE.name
+    cache=data/directory.name
     cache.mkdir(exist_ok=True)
     import torch
     torch.set_num_threads(6)
@@ -66,7 +66,7 @@ def calibrate(data,project):
     measured=base.raw_entry(day,values,first,True)
     legacy_fit,legacy_counts=base.fit_early(measured,s)
     legacy=legacy_fit["phase256"]["gate"]
-    entry,z,available,checks=enrich(day,measured)
+    entry,z,available,checks=measure(day,measured)
     rd,refs,area,aff,inv,x,support,_,_,_=entry
     roles=np.asarray([k for _,k in s.mark(rd,refs,aff,inv)])
     old_pass=(~support)|(x[:,1]>=legacy)
@@ -76,8 +76,8 @@ def calibrate(data,project):
     assert 0<target<=y.sum() and (~y).any()
     learned={}
     details={}
-    for i,arm in enumerate(ARMS):
-        matrix=inputs(rd,x[:,1],z,i,admitted)
+    for i,arm in enumerate(arms):
+        matrix=design(rd,x[:,1],z,i,admitted)
         model=train_gate(matrix,y)
         score=predict(matrix,model)
         cut=float(np.sort(score[y])[-target])
@@ -85,18 +85,18 @@ def calibrate(data,project):
         learned[arm]=model
         details[arm]=dict(iterations=model["iterations"],target=target,kept_ship=int((score[y]>=cut).sum()),
                           kept_explicit_nonship=int((score[~y]>=cut).sum()))
-    data_out=dict(used_date=day,shared_fitted_inputs=7,
+    data_out=dict(used_date=day,shared_fitted_inputs=matrix.shape[1],
         reference_ships=sum(k=="ship" for k,_ in refs),area_km2=area,
         earlier_confirmation=legacy_counts,measurement=checks,
         complete_case_explicit_reference_roles=Counter(roles[admitted]),
         late_dates_used_for_fit=False,branches=details)
     base.save(cache/"shape_parameters.json",dict(legacy=legacy,branches=learned,route=first))
-    base.save(HERE/"calibration.json",data_out)
+    base.save(directory/"calibration.json",data_out)
     print(data_out,flush=True)
 
 
-def outcomes(s,data,day,values,first,state):
-    e,z,available,checks=enrich(day,base.raw_entry(day,values,first,True))
+def outcomes(s,day,values,first,state,arms,measure,design):
+    e,z,available,checks=measure(day,base.raw_entry(day,values,first,True))
     rd,refs,area,aff,inv,x,support,_,beams,_=e
     legacy=(~support)|(x[:,1]>=state["legacy"])
     rows={}
@@ -114,9 +114,9 @@ def outcomes(s,data,day,values,first,state):
         baseline[eligible]=roles
         pairs=phase.pairs(baseline,known,beams,rd[:,0])
         joint={}
-        for i,arm in enumerate(ARMS):
+        for i,arm in enumerate(arms):
             model=state["branches"][arm]
-            v=predict(inputs(rd,x[:,1],z,i,common),model)
+            v=predict(design(rd,x[:,1],z,i,common),model)
             passed=legacy.copy()
             passed[common]=v>=model["cutoff"]
             result[arm]=s.mark(rd[eligible&passed],refs,aff,inv)
@@ -132,11 +132,11 @@ def outcomes(s,data,day,values,first,state):
     return rows,report
 
 
-def evaluate(data,project):
+def evaluate(data,project,*,directory=HERE,arms=ARMS,measure=enrich,design=inputs):
     s,_,first,_=base.prepare(data,project)
-    cache=data/HERE.name
+    cache=data/directory.name
     local=cache/"shape_parameters.json"
-    lock=HERE/"calibration.json"
+    lock=directory/"calibration.json"
     check0=hashlib.sha256(local.read_bytes()).hexdigest()
     check1=hashlib.sha256(lock.read_bytes()).hexdigest()
     state=base.get(local)
@@ -147,7 +147,7 @@ def evaluate(data,project):
     for day in base.DAYS:
         reports[day]={}
         for scope,values in base.mask_banks(day,data):
-            keep[scope][day],reports[day][scope]=outcomes(s,data,day,values,first,state)
+            keep[scope][day],reports[day][scope]=outcomes(s,day,values,first,state,arms,measure,design)
             for group in first:
                 old=prior["daily"][day][scope][group]["fixed_old_first_stage"]["gate_phase256"]
                 assert reports[day][scope][group]["fixed_roles"]["legacy"]==old
@@ -166,7 +166,7 @@ def evaluate(data,project):
             combined[scope][group]=dict(reference_ships=n,area_km2=area,values=ranks)
     assert hashlib.sha256(local.read_bytes()).hexdigest()==check0
     assert hashlib.sha256(lock.read_bytes()).hexdigest()==check1
-    base.save(HERE/"results.json",dict(calibration_sha256=check1,daily=reports,pooled=combined,
+    base.save(directory/"results.json",dict(calibration_sha256=check1,daily=reports,pooled=combined,
                    none_of_formal_confirmation_scored=True))
 
 
