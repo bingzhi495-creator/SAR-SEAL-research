@@ -28,6 +28,10 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+直接围绕原七月高召回阈值训练，较强保护组找回 132/165 艘、额外 575 次，原分为 136 艘、631 次。同等找回 132 艘的事后排序仍为该组 572 对原分 370。原分达到 132 艘前已有 204 次不同明确非船报警。[固定阈训练](research_round_20260925_global/sar_rd_goal_20261201/rd_locked_cutoff_suppression/RESULT_ZH.md) · [近分配对](research_round_20260925_global/sar_rd_goal_20261201/rd_score_matched_suppression/RESULT_ZH.md) · [非船冲突复核](research_round_20260925_global/sar_rd_goal_20261201/rd_false_collision_audit/RESULT_ZH.md)。
+
+纽瓦克短孔径 RD 海面对比沿等斜距相关更强，等面积方向匹配收益两日不稳定。官方航标可作非船地点核对，直接删除近航标报警在一日漏掉一艘船。[匹配方向对照](research_round_20260925_global/sar_rd_goal_20261201/newark_axis_tolerance/RESULT_ZH.md) · [固定灯塔与系泊浮标](research_round_20260925_global/sar_rd_goal_20261201/newark_charted_aids/RESULT_ZH.md)。
+
 纽瓦克 1 月 28 日新增独立采集，实读 64 脉冲和完整 NOAA 日档。在 9.40 km² 的实搜域，前 20 个报警按 120 m 匹配，RD／聚焦为 1/4 对 0/4。旧固定标准分下 RD 无报警。[新时相参考来源](research_round_20260925_global/sar_rd_goal_20261201/newark_jan28_reference/RESULT_ZH.md) · [同次盲搜与复核](research_round_20260925_global/sar_rd_goal_20261201/newark_jan28_search/RESULT_ZH.md)。
 
 合用七月、八月同地历史增至九月 1,094.27 km²，两个日期都能查为 89.65 km²。最近历史合库在两日 3 次额外预算内的事后最多命中为 14/165，基准查准至少 90% 时为 11/165。旧高召回锁点少找 3 艘、多期仍未过线。[多期回放、错移对照与独立复核](research_round_20260925_global/sar_rd_goal_20261201/revisit_history_fusion/RESULT_ZH.md)。

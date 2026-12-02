@@ -1,0 +1,123 @@
+{
+  "training_by_date": {
+    "20200719": {
+      "1": 53,
+      "0": 2,
+      "2": 55
+    },
+    "20200724": {
+      "1": 69,
+      "0": 66,
+      "2": 135
+    }
+  },
+  "features": 25,
+  "known_object_pairing": {
+    "20200719": {
+      "pair_count": 6,
+      "same_pairs": 0,
+      "matched": {
+        "mean": 0.0431872196495533,
+        "median_p90_max": [
+          0.04095005989074707,
+          0.06836932897567749,
+          0.07983267307281494
+        ],
+        "within_quarter_logit": 6
+      },
+      "permuted": {
+        "mean": 0.48336267471313477,
+        "median_p90_max": [
+          0.6602631211280823,
+          0.7488747239112854,
+          0.7840194702148438
+        ],
+        "within_quarter_logit": 2
+      }
+    },
+    "20200724": {
+      "pair_count": 198,
+      "same_pairs": 4,
+      "matched": {
+        "mean": 0.02537805587053299,
+        "median_p90_max": [
+          0.012934297323226929,
+          0.05282864570617679,
+          0.3894989490509033
+        ],
+        "within_quarter_logit": 194
+      },
+      "permuted": {
+        "mean": 0.441713809967041,
+        "median_p90_max": [
+          0.3097848892211914,
+          0.9340090990066536,
+          2.096118927001953
+        ],
+        "within_quarter_logit": 83
+      }
+    }
+  },
+  "updates": 160,
+  "seeds": [
+    71,
+    137,
+    223
+  ],
+  "architecture": {
+    "pointwise": {
+      "71": {
+        "initial_loss": 1.0205379724502563,
+        "final_update_loss": 0.9970176815986633,
+        "parameters": 433
+      },
+      "137": {
+        "initial_loss": 1.0205379724502563,
+        "final_update_loss": 0.997016966342926,
+        "parameters": 433
+      },
+      "223": {
+        "initial_loss": 1.0205379724502563,
+        "final_update_loss": 0.9969998598098755,
+        "parameters": 433
+      }
+    },
+    "matched": {
+      "71": {
+        "initial_loss": 0.7047528624534607,
+        "final_update_loss": 0.38101083040237427,
+        "parameters": 433
+      },
+      "137": {
+        "initial_loss": 0.7047528624534607,
+        "final_update_loss": 0.3832946717739105,
+        "parameters": 433
+      },
+      "223": {
+        "initial_loss": 0.7047528624534607,
+        "final_update_loss": 0.3899078369140625,
+        "parameters": 433
+      }
+    },
+    "permuted": {
+      "71": {
+        "initial_loss": 0.7491280436515808,
+        "final_update_loss": 0.39985543489456177,
+        "parameters": 433
+      },
+      "137": {
+        "initial_loss": 0.7491280436515808,
+        "final_update_loss": 0.40528348088264465,
+        "parameters": 433
+      },
+      "223": {
+        "initial_loss": 0.7491280436515808,
+        "final_update_loss": 0.40570515394210815,
+        "parameters": 433
+      }
+    }
+  },
+  "initial_penalty": 0.05,
+  "maximum_penalty": 2.5,
+  "batch": "complete"
+}
