@@ -1,0 +1,1085 @@
+{
+  "historical_acquisitions": 1,
+  "additional_independent_passes": 0,
+  "supported_wakes": 3,
+  "total_author_chips_in_matched_scenes": 20,
+  "supplied_interpolated_anchor": true,
+  "input_to_model_training": false,
+  "blind_detection_score": null,
+  "complete_sea_precision": null,
+  "evidence": "Single previously seen acquisition. Same published wake contour and anchor provided for all template comparisons. Adjacent cells are not independent.",
+  "rule": "Primary sign on common eligible cells, local paired difference of dB powers, rotated forward counterpart and dual equal-range water controls.",
+  "primary": {
+    "valid_shared_tests": 1,
+    "rd_and_focused_both_darker_against_both": 0,
+    "rd_alone_darker_against_both": 0,
+    "focused_alone_darker_against_both": 0
+  },
+  "frames": [
+    {
+      "fine_grid_shape": [
+        128,
+        128
+      ],
+      "measured_centers": 16384,
+      "wake_centers": 584,
+      "radial_240m_excluded_wake_centers": 49,
+      "available_away_wake_centers": 535,
+      "available_away_wake_area_km2": 0.4727702762850226,
+      "center_representation_as_percent_of_author_wake_area": 100.13639227505276,
+      "east_west_grid_m": [
+        22.063049324564908,
+        22.089979529949673
+      ],
+      "north_south_grid_m": [
+        40.0148565167068,
+        40.01564935154252
+      ],
+      "source_reference_to_polygon_centroid_m": 1465.1194573660848,
+      "author_mask_principal_axis_aspect": 16.9826108699422,
+      "author_mask_principal_axis_vs_anchor_centroid_acute_deg": 3.996603011281094,
+      "slant_model_rmse_m": 0.16740079715115266,
+      "planimetric_nearest_radius_m_max": 24.853908325366763,
+      "equal_range_max_allowed_slant_diff_m": 40.01564935154252,
+      "equal_range_admission": {
+        "source_centers": 535,
+        "both_shifts_inside_measured_chip": 466,
+        "both_shifts_also_outside_all_authored_wakes": 18,
+        "both_sides_also_meet_slant_distance": 18
+      },
+      "equal_range_side_actual_absolute_slant_diff_m": {
+        "n": 36,
+        "median": 4.28908146196045,
+        "max": 4.296337430248968
+      },
+      "paired": {
+        "reverse": {
+          "cells": 503,
+          "cell_area_km2": 0.44448472256441585,
+          "area_fraction": 0.9401706174447524,
+          "qualified": true,
+          "channels": {
+            "rd": {
+              "median_paired_db": -0.18667911447943134,
+              "mean_power_ratio_db": -0.47143332557063145,
+              "fraction_lower": 0.6441231390218284
+            },
+            "focused": {
+              "median_paired_db": -0.12297794739128645,
+              "mean_power_ratio_db": -1.4248245111657851,
+              "fraction_lower": 0.5149012838005905
+            },
+            "halfshift": {
+              "median_paired_db": 0.0629289158164805,
+              "mean_power_ratio_db": 0.030944393981244718,
+              "fraction_lower": 0.44931095861852816
+            },
+            "edge": {
+              "median_paired_db": -0.08332576378405873,
+              "mean_power_ratio_db": -0.09907510403946092,
+              "fraction_lower": 0.5865040553983076
+            },
+            "nyquist": {
+              "median_paired_db": -0.07580242889814794,
+              "mean_power_ratio_db": -0.08761230515692758,
+              "fraction_lower": 0.5606519253169818
+            }
+          }
+        },
+        "equal_range_sides": {
+          "cells": 18,
+          "cell_area_km2": 0.015903818067520357,
+          "area_fraction": 0.03363963190006535,
+          "qualified": false,
+          "channels": {}
+        },
+        "common_reverse": {
+          "cells": 18,
+          "cell_area_km2": 0.015903818067520357,
+          "area_fraction": 0.03363963190006535,
+          "qualified": false,
+          "channels": {}
+        },
+        "common_sides": {
+          "cells": 18,
+          "cell_area_km2": 0.015903818067520357,
+          "area_fraction": 0.03363963190006535,
+          "qualified": false,
+          "channels": {}
+        }
+      },
+      "direction_8": {
+        "cells": 230,
+        "cell_area_km2": 0.20321266061346202,
+        "area_fraction": 0.42983383433130573,
+        "qualified": true,
+        "channels": {
+          "rd": {
+            "correct_minimum_rank": 2,
+            "correct_maximum_rank": 2,
+            "ties_for_lowest": 1,
+            "scores_relative_to_correct_db": [
+              0.0,
+              0.07194296911708786,
+              0.030559327441692652,
+              0.10597497774662035,
+              0.19909534120285155,
+              -0.023013211951815826,
+              0.01779322105687875,
+              0.029746043730635385
+            ],
+            "darkest_offset_from_registered_direction_deg": 135.0,
+            "correct_minus_reverse_db": -0.19909534120285155
+          },
+          "focused": {
+            "correct_minimum_rank": 7,
+            "correct_maximum_rank": 7,
+            "ties_for_lowest": 1,
+            "scores_relative_to_correct_db": [
+              0.0,
+              -0.00028676160317431254,
+              -0.05754555482654666,
+              -0.08119007803426115,
+              0.3809044368304981,
+              -0.014887843614999952,
+              -0.08949296063713064,
+              -0.06317123610624975
+            ],
+            "darkest_offset_from_registered_direction_deg": 90.0,
+            "correct_minus_reverse_db": -0.3809044368304981
+          },
+          "halfshift": {
+            "correct_minimum_rank": 5,
+            "correct_maximum_rank": 5,
+            "ties_for_lowest": 1,
+            "scores_relative_to_correct_db": [
+              0.0,
+              -0.07496446271173074,
+              0.06810984994907177,
+              0.014714857054164199,
+              -0.04166568147185856,
+              1.2340022204071488e-06,
+              -0.04615297706113264,
+              -0.03215661406869241
+            ],
+            "darkest_offset_from_registered_direction_deg": 45.0,
+            "correct_minus_reverse_db": 0.04166568147185856
+          },
+          "edge": {
+            "correct_minimum_rank": 7,
+            "correct_maximum_rank": 7,
+            "ties_for_lowest": 1,
+            "scores_relative_to_correct_db": [
+              0.0,
+              -0.07507928332116531,
+              0.024981770063265074,
+              -0.026105769636984633,
+              -0.09735982908950991,
+              -0.061098789127869146,
+              -0.10492793753932972,
+              -0.09946299384596813
+            ],
+            "darkest_offset_from_registered_direction_deg": 90.0,
+            "correct_minus_reverse_db": 0.09735982908950991
+          },
+          "nyquist": {
+            "correct_minimum_rank": 6,
+            "correct_maximum_rank": 6,
+            "ties_for_lowest": 1,
+            "scores_relative_to_correct_db": [
+              0.0,
+              -0.013873911790086346,
+              0.08712257391157952,
+              0.03885439015461589,
+              -0.0412427912839366,
+              -0.026043759092070573,
+              -0.046358488147593135,
+              -0.08303741588967473
+            ],
+            "darkest_offset_from_registered_direction_deg": 45.0,
+            "correct_minus_reverse_db": 0.0412427912839366
+          }
+        },
+        "rd_focused_darkest_separation_deg": 45.0,
+        "template_steps_deg": [
+          0,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315
+        ]
+      },
+      "position_9": {
+        "cells": 391,
+        "cell_area_km2": 0.34549313045240554,
+        "area_fraction": 0.730784374109246,
+        "qualified": true,
+        "channels": {
+          "rd": {
+            "correct_minimum_rank": 6,
+            "correct_maximum_rank": 6,
+            "ties_for_lowest": 1,
+            "scores_relative_to_correct_db": [
+              0.15737071326177876,
+              0.034936939356936314,
+              -0.006362780279694391,
+              -0.0399559695365328,
+              0.0,
+              0.008454628048166768,
+              -0.06734078601896787,
+              -0.054653897492096704,
+              -0.05596219511009792
+            ],
+            "darkest_offset_distance_from_registered_m": 452.54833995939043
+          },
+          "focused": {
+            "correct_minimum_rank": 3,
+            "correct_maximum_rank": 3,
+            "ties_for_lowest": 1,
+            "scores_relative_to_correct_db": [
+              0.42217983123694225,
+              0.19386449395257088,
+              0.12184598920252654,
+              0.0922895155697745,
+              0.0,
+              -0.01866117996975447,
+              -0.0973960606549511,
+              0.032057377014780286,
+              0.16854519431853632
+            ],
+            "darkest_offset_distance_from_registered_m": 452.54833995939043
+          },
+          "halfshift": {
+            "correct_minimum_rank": 7,
+            "correct_maximum_rank": 7,
+            "ties_for_lowest": 1,
+            "scores_relative_to_correct_db": [
+              -0.002811264902735644,
+              -0.022358114115433203,
+              -0.05774322938802179,
+              -0.033905800589626445,
+              0.0,
+              0.021805068930322413,
+              -0.08713709007683157,
+              -0.0505680274398328,
+              0.017177299141470925
+            ],
+            "darkest_offset_distance_from_registered_m": 452.54833995939043
+          },
+          "edge": {
+            "correct_minimum_rank": 6,
+            "correct_maximum_rank": 6,
+            "ties_for_lowest": 1,
+            "scores_relative_to_correct_db": [
+              0.08980659772118926,
+              0.08843852114459594,
+              0.0823268773332737,
+              -0.0025844839652853224,
+              0.0,
+              -0.0034398172925156345,
+              -0.0669469862227201,
+              -0.06589905308376931,
+              -0.047251553138973
+            ],
+            "darkest_offset_distance_from_registered_m": 452.54833995939043
+          },
+          "nyquist": {
+            "correct_minimum_rank": 4,
+            "correct_maximum_rank": 4,
+            "ties_for_lowest": 1,
+            "scores_relative_to_correct_db": [
+              0.11779587917557421,
+              0.10865126161821248,
+              0.09250335424592837,
+              0.023145125707831227,
+              0.0,
+              0.0041450102337483585,
+              -0.035995966926894774,
+              -0.019469812470696013,
+              -0.019469812470696013
+            ],
+            "darkest_offset_distance_from_registered_m": 452.54833995939043
+          }
+        },
+        "rd_focused_darkest_separation_m": 0.0,
+        "offset_steps_range_and_tangent": [
+          [
+            -1,
+            -1
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "fine_grid_shape": [
+        128,
+        128
+      ],
+      "measured_centers": 16384,
+      "wake_centers": 668,
+      "radial_240m_excluded_wake_centers": 48,
+      "available_away_wake_centers": 620,
+      "available_away_wake_area_km2": 0.54553113655558,
+      "center_representation_as_percent_of_author_wake_area": 99.34039166565657,
+      "east_west_grid_m": [
+        21.966904402942955,
+        21.99386501466931
+      ],
+      "north_south_grid_m": [
+        40.01413456695688,
+        40.01490266950883
+      ],
+      "source_reference_to_polygon_centroid_m": 1219.4162743186612,
+      "author_mask_principal_axis_aspect": 7.153394078328969,
+      "author_mask_principal_axis_vs_anchor_centroid_acute_deg": 0.19745748547945421,
+      "slant_model_rmse_m": 0.11367008754204735,
+      "planimetric_nearest_radius_m_max": 24.830392898652075,
+      "equal_range_max_allowed_slant_diff_m": 40.01490266950883,
+      "equal_range_admission": {
+        "source_centers": 620,
+        "both_shifts_inside_measured_chip": 495,
+        "both_shifts_also_outside_all_authored_wakes": 27,
+        "both_sides_also_meet_slant_distance": 27
+      },
+      "equal_range_side_actual_absolute_slant_diff_m": {
+        "n": 54,
+        "median": 4.775778701994568,
+        "max": 4.816143008181825
+      },
+      "paired": {
+        "reverse": {
+          "cells": 620,
+          "cell_area_km2": 0.54553113655558,
+          "area_fraction": 1.0,
+          "qualified": true,
+          "channels": {
+            "rd": {
+              "median_paired_db": 0.0006895961372332478,
+              "mean_power_ratio_db": -0.37201034516168097,
+              "fraction_lower": 0.49999936041212495
+            },
+            "focused": {
+              "median_paired_db": -0.07629281265580991,
+              "mean_power_ratio_db": -0.9880427890894593,
+              "fraction_lower": 0.5306433644565917
+            },
+            "halfshift": {
+              "median_paired_db": 0.018129356027405053,
+              "mean_power_ratio_db": 3.8112719354170744e-05,
+              "fraction_lower": 0.4887099220299018
+            },
+            "edge": {
+              "median_paired_db": 0.029598967665673062,
+              "mean_power_ratio_db": 0.05776048789795954,
+              "fraction_lower": 0.45966878005077566
+            },
+            "nyquist": {
+              "median_paired_db": 0.03306459595046342,
+              "mean_power_ratio_db": 0.034493731248093344,
+              "fraction_lower": 0.47902439808441727
+            }
+          }
+        },
+        "equal_range_sides": {
+          "cells": 27,
+          "cell_area_km2": 0.023753762167791213,
+          "area_fraction": 0.043542449873291734,
+          "qualified": false,
+          "channels": {}
+        },
+        "common_reverse": {
+          "cells": 27,
+          "cell_area_km2": 0.023753762167791213,
+          "area_fraction": 0.043542449873291734,
+          "qualified": false,
+          "channels": {}
+        },
+        "common_sides": {
+          "cells": 27,
+          "cell_area_km2": 0.023753762167791213,
+          "area_fraction": 0.043542449873291734,
+          "qualified": false,
+          "channels": {}
+        }
+      },
+      "direction_8": {
+        "cells": 341,
+        "cell_area_km2": 0.3000138088938985,
+        "area_fraction": 0.5499480942337236,
+        "qualified": true,
+        "channels": {
+          "rd": {
+            "correct_minimum_rank": 7,
+            "correct_maximum_rank": 7,
+            "ties_for_lowest": 1,
+            "scores_relative_to_correct_db": [
+              0.0,
+              -0.0806297440786885,
+              -0.18359521928219813,
+              -0.07061590272647322,
+              0.013732431805429712,
+              -0.07279863240515372,
+              -0.09145323652484638,
+              -0.028281187281945286
+            ],
+            "darkest_offset_from_registered_direction_deg": 90.0,
+            "correct_minus_reverse_db": -0.013732431805429712
+          },
+          "focused": {
+            "correct_minimum_rank": 7,
+            "correct_maximum_rank": 7,
+            "ties_for_lowest": 1,
+            "scores_relative_to_correct_db": [
+              0.0,
+              -0.11611091656001449,
+              -0.5846129062177639,
+              -0.2044342664373957,
+              0.07902689836708987,
+              -0.10228513966719532,
+              -0.14267498543146218,
+              -0.10975653774900351
+            ],
+            "darkest_offset_from_registered_direction_deg": 90.0,
+            "correct_minus_reverse_db": -0.07902689836708987
+          },
+          "halfshift": {
+            "correct_minimum_rank": 7,
+            "correct_maximum_rank": 7,
+            "ties_for_lowest": 1,
+            "scores_relative_to_correct_db": [
+              0.0,
+              0.003248369013507002,
+              -0.07766482877543801,
+              -0.005983695666209599,
+              -0.028706560240068235,
+              -0.10582557901482748,
+              -0.005010524272234029,
+              -0.016348737957682324
+            ],
+            "darkest_offset_from_registered_direction_deg": 135.0,
+            "correct_minus_reverse_db": 0.028706560240068235
+          },
+          "edge": {
+            "correct_minimum_rank": 6,
+            "correct_maximum_rank": 6,
+            "ties_for_lowest": 1,
+            "scores_relative_to_correct_db": [
+              0.0,
+              -0.10508859961459294,
+              -0.0657472445293088,
+              0.02841196044115435,
+              0.005333891963771542,
+              -0.13037798476539653,
+              -0.11713540840051628,
+              -0.0035422532549622687
+            ],
+            "darkest_offset_from_registered_direction_deg": 135.0,
+            "correct_minus_reverse_db": -0.005333891963771542
+          },
+          "nyquist": {
+            "correct_minimum_rank": 6,
+            "correct_maximum_rank": 6,
+            "ties_for_lowest": 1,
+            "scores_relative_to_correct_db": [
+              0.0,
+              -0.07555809910251732,
+              -0.0724920329576193,
+              0.01654987899115934,
+              0.01792669582659112,
+              -0.16298202672170703,
+              -0.18641901098934888,
+              -0.0051927728793952355
+            ],
+            "darkest_offset_from_registered_direction_deg": 90.0,
+            "correct_minus_reverse_db": -0.01792669582659112
+          }
+        },
+        "rd_focused_darkest_separation_deg": 0.0,
+        "template_steps_deg": [
+          0,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315
+        ]
+      },
+      "position_9": {
+        "cells": 479,
+        "cell_area_km2": 0.4214475390710134,
+        "area_fraction": 0.7725453431164058,
+        "qualified": true,
+        "channels": {
+          "rd": {
+            "correct_minimum_rank": 8,
+            "correct_maximum_rank": 8,
+            "ties_for_lowest": 1,
+            "scores_relative_to_correct_db": [
+              -0.0651614753058336,
+              -0.07297135748767847,
+              -0.03424553240140682,
+              0.020261858288180612,
+              0.0,
+              -0.06709563876132574,
+              -0.042407366533333324,
+              -0.07333029450797479,
+              -0.03891706239057857
+            ],
+            "darkest_offset_distance_from_registered_m": 319.99999999999994
+          },
+          "focused": {
+            "correct_minimum_rank": 7,
+            "correct_maximum_rank": 7,
+            "ties_for_lowest": 1,
+            "scores_relative_to_correct_db": [
+              -0.23612399885782054,
+              -0.06647499484263264,
+              0.057651195519518694,
+              0.11311966335129853,
+              0.0,
+              -0.3264981724152243,
+              -0.03556167282813405,
+              -0.251903313989839,
+              -0.2832887785414542
+            ],
+            "darkest_offset_distance_from_registered_m": 319.99999999999994
+          },
+          "halfshift": {
+            "correct_minimum_rank": 6,
+            "correct_maximum_rank": 6,
+            "ties_for_lowest": 1,
+            "scores_relative_to_correct_db": [
+              0.012522628034748351,
+              -0.02664191620066525,
+              -0.036472961361466716,
+              -0.01514907767950735,
+              0.0,
+              0.004241024211429689,
+              0.003061233667085439,
+              -0.024293357876263855,
+              -0.04289433228447859
+            ],
+            "darkest_offset_distance_from_registered_m": 452.54833995939043
+          },
+          "edge": {
+            "correct_minimum_rank": 4,
+            "correct_maximum_rank": 4,
+            "ties_for_lowest": 1,
+            "scores_relative_to_correct_db": [
+              -0.07808051277984074,
+              -0.06136176063381793,
+              -0.05738540894318778,
+              0.002220988090328113,
+              0.0,
+              0.00640734464411441,
+              0.00851621921252832,
+              0.012359217434359415,
+              0.017908828244302732
+            ],
+            "darkest_offset_distance_from_registered_m": 452.54833995939043
+          },
+          "nyquist": {
+            "correct_minimum_rank": 4,
+            "correct_maximum_rank": 4,
+            "ties_for_lowest": 1,
+            "scores_relative_to_correct_db": [
+              -0.04760572480508252,
+              -0.04759996212671602,
+              -0.048852574413182026,
+              0.005288216258675149,
+              0.0,
+              0.006824685107903683,
+              0.056562678308011094,
+              0.0477699382049126,
+              0.05160414459709628
+            ],
+            "darkest_offset_distance_from_registered_m": 452.54833995939043
+          }
+        },
+        "rd_focused_darkest_separation_m": 452.5483399593904,
+        "offset_steps_range_and_tangent": [
+          [
+            -1,
+            -1
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "fine_grid_shape": [
+        128,
+        128
+      ],
+      "measured_centers": 16384,
+      "wake_centers": 675,
+      "radial_240m_excluded_wake_centers": 93,
+      "available_away_wake_centers": 582,
+      "available_away_wake_area_km2": 0.5183956634557695,
+      "center_representation_as_percent_of_author_wake_area": 99.77142534912342,
+      "east_west_grid_m": [
+        22.256581294144546,
+        22.28337046401112
+      ],
+      "north_south_grid_m": [
+        40.00867741106718,
+        40.00942621267246
+      ],
+      "source_reference_to_polygon_centroid_m": 813.2687686185159,
+      "author_mask_principal_axis_aspect": 3.79153268735145,
+      "author_mask_principal_axis_vs_anchor_centroid_acute_deg": 3.6760638588825216,
+      "slant_model_rmse_m": 0.04827041204003819,
+      "planimetric_nearest_radius_m_max": 24.898072939456583,
+      "equal_range_max_allowed_slant_diff_m": 40.00942621267246,
+      "equal_range_admission": {
+        "source_centers": 582,
+        "both_shifts_inside_measured_chip": 582,
+        "both_shifts_also_outside_all_authored_wakes": 204,
+        "both_sides_also_meet_slant_distance": 204
+      },
+      "equal_range_side_actual_absolute_slant_diff_m": {
+        "n": 408,
+        "median": 5.485496804874856,
+        "max": 5.5044099772349
+      },
+      "paired": {
+        "reverse": {
+          "cells": 582,
+          "cell_area_km2": 0.5183956634557695,
+          "area_fraction": 1.0,
+          "qualified": true,
+          "channels": {
+            "rd": {
+              "median_paired_db": 0.3936789963072274,
+              "mean_power_ratio_db": 0.39152133652428567,
+              "fraction_lower": 0.4501752126157616
+            },
+            "focused": {
+              "median_paired_db": 0.03662911687537479,
+              "mean_power_ratio_db": -0.07973654179846268,
+              "fraction_lower": 0.4914089563167086
+            },
+            "halfshift": {
+              "median_paired_db": 0.4460435236144542,
+              "mean_power_ratio_db": 0.43379532706373597,
+              "fraction_lower": 0.4158104419487564
+            },
+            "edge": {
+              "median_paired_db": 0.38674612461854363,
+              "mean_power_ratio_db": 0.37871259452490025,
+              "fraction_lower": 0.40206385953767426
+            },
+            "nyquist": {
+              "median_paired_db": 0.37782014593704893,
+              "mean_power_ratio_db": 0.3564777611492004,
+              "fraction_lower": 0.4054997392748153
+            }
+          }
+        },
+        "equal_range_sides": {
+          "cells": 204,
+          "cell_area_km2": 0.18171216832813042,
+          "area_fraction": 0.35052794831806,
+          "qualified": true,
+          "channels": {
+            "rd": {
+              "median_paired_db": 0.029811783361965268,
+              "mean_power_ratio_db": 0.04999735210426106,
+              "fraction_lower": 0.46078173924016064
+            },
+            "focused": {
+              "median_paired_db": 0.3530686237767708,
+              "mean_power_ratio_db": 0.19788421313261584,
+              "fraction_lower": 0.4362713945422529
+            },
+            "halfshift": {
+              "median_paired_db": -0.06611418134742027,
+              "mean_power_ratio_db": -0.05366921481536769,
+              "fraction_lower": 0.5784313701851322
+            },
+            "edge": {
+              "median_paired_db": 0.0021515056954508013,
+              "mean_power_ratio_db": -0.0007418716183158848,
+              "fraction_lower": 0.49509769253070873
+            },
+            "nyquist": {
+              "median_paired_db": -0.02054446203121709,
+              "mean_power_ratio_db": -0.0010292006193721617,
+              "fraction_lower": 0.5392147617634278
+            }
+          }
+        },
+        "common_reverse": {
+          "cells": 204,
+          "cell_area_km2": 0.18171216832813042,
+          "area_fraction": 0.35052794831806,
+          "qualified": true,
+          "channels": {
+            "rd": {
+              "median_paired_db": 0.10736170317593595,
+              "mean_power_ratio_db": 0.11594217148954547,
+              "fraction_lower": 0.4656832291884017
+            },
+            "focused": {
+              "median_paired_db": 0.05784585202493187,
+              "mean_power_ratio_db": -0.24584345874934413,
+              "fraction_lower": 0.480392880736148
+            },
+            "halfshift": {
+              "median_paired_db": 0.2635587998761183,
+              "mean_power_ratio_db": 0.09147704939688166,
+              "fraction_lower": 0.42156743085557113
+            },
+            "edge": {
+              "median_paired_db": 0.3354157604482445,
+              "mean_power_ratio_db": 0.08017197136321132,
+              "fraction_lower": 0.3725465897134824
+            },
+            "nyquist": {
+              "median_paired_db": 0.31626693542276985,
+              "mean_power_ratio_db": 0.10618599392980801,
+              "fraction_lower": 0.377447558357777
+            }
+          }
+        },
+        "common_sides": {
+          "cells": 204,
+          "cell_area_km2": 0.18171216832813042,
+          "area_fraction": 0.35052794831806,
+          "qualified": true,
+          "channels": {
+            "rd": {
+              "median_paired_db": 0.029811783361965268,
+              "mean_power_ratio_db": 0.04999735210426106,
+              "fraction_lower": 0.46078173924016064
+            },
+            "focused": {
+              "median_paired_db": 0.3530686237767708,
+              "mean_power_ratio_db": 0.19788421313261584,
+              "fraction_lower": 0.4362713945422529
+            },
+            "halfshift": {
+              "median_paired_db": -0.06611418134742027,
+              "mean_power_ratio_db": -0.05366921481536769,
+              "fraction_lower": 0.5784313701851322
+            },
+            "edge": {
+              "median_paired_db": 0.0021515056954508013,
+              "mean_power_ratio_db": -0.0007418716183158848,
+              "fraction_lower": 0.49509769253070873
+            },
+            "nyquist": {
+              "median_paired_db": -0.02054446203121709,
+              "mean_power_ratio_db": -0.0010292006193721617,
+              "fraction_lower": 0.5392147617634278
+            }
+          }
+        }
+      },
+      "direction_8": {
+        "cells": 533,
+        "cell_area_km2": 0.4747551173009736,
+        "area_fraction": 0.9158161434764406,
+        "qualified": true,
+        "channels": {
+          "rd": {
+            "correct_minimum_rank": 8,
+            "correct_maximum_rank": 8,
+            "ties_for_lowest": 1,
+            "scores_relative_to_correct_db": [
+              0.0,
+              -0.037388376014376945,
+              -0.13681248890298825,
+              -0.20170026112747053,
+              -0.07061933123548236,
+              -0.2965605282507191,
+              -0.37734299571464547,
+              -0.4305465922797751
+            ],
+            "darkest_offset_from_registered_direction_deg": 45.0,
+            "correct_minus_reverse_db": 0.07061933123548236
+          },
+          "focused": {
+            "correct_minimum_rank": 7,
+            "correct_maximum_rank": 7,
+            "ties_for_lowest": 1,
+            "scores_relative_to_correct_db": [
+              0.0,
+              -0.19821797061768365,
+              -0.32870404603844605,
+              0.6290212244983238,
+              -0.07215758534054473,
+              -0.2982619307980521,
+              -0.059759757058696295,
+              -0.32609868171213563
+            ],
+            "darkest_offset_from_registered_direction_deg": 90.0,
+            "correct_minus_reverse_db": 0.07215758534054473
+          },
+          "halfshift": {
+            "correct_minimum_rank": 6,
+            "correct_maximum_rank": 6,
+            "ties_for_lowest": 1,
+            "scores_relative_to_correct_db": [
+              0.0,
+              0.1541355827560551,
+              -0.0794297779858848,
+              -0.5264153529782014,
+              0.04589315103790703,
+              -0.1285871784702035,
+              -0.09620418535097208,
+              -0.24157340927097692
+            ],
+            "darkest_offset_from_registered_direction_deg": 135.0,
+            "correct_minus_reverse_db": -0.04589315103790703
+          },
+          "edge": {
+            "correct_minimum_rank": 7,
+            "correct_maximum_rank": 7,
+            "ties_for_lowest": 1,
+            "scores_relative_to_correct_db": [
+              0.0,
+              0.0660729524601642,
+              -0.05067701655367607,
+              -0.6191044117138418,
+              -0.005903206453785614,
+              -0.2247841911131765,
+              -0.21537141336457566,
+              -0.3119526203561378
+            ],
+            "darkest_offset_from_registered_direction_deg": 135.0,
+            "correct_minus_reverse_db": 0.005903206453785614
+          },
+          "nyquist": {
+            "correct_minimum_rank": 7,
+            "correct_maximum_rank": 7,
+            "ties_for_lowest": 1,
+            "scores_relative_to_correct_db": [
+              0.0,
+              0.09125799956846947,
+              -0.08520397449510497,
+              -0.666690348243856,
+              -0.05515975371418946,
+              -0.25840464507896144,
+              -0.28305254824839565,
+              -0.3312787673095823
+            ],
+            "darkest_offset_from_registered_direction_deg": 135.0,
+            "correct_minus_reverse_db": 0.05515975371418946
+          }
+        },
+        "rd_focused_darkest_separation_deg": 135.0,
+        "template_steps_deg": [
+          0,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315
+        ]
+      },
+      "position_9": {
+        "cells": 487,
+        "cell_area_km2": 0.4337821230995443,
+        "area_fraction": 0.8367780706494189,
+        "qualified": true,
+        "channels": {
+          "rd": {
+            "correct_minimum_rank": 6,
+            "correct_maximum_rank": 6,
+            "ties_for_lowest": 1,
+            "scores_relative_to_correct_db": [
+              -0.22502328132292426,
+              -0.1336066895519714,
+              -0.021727931093275643,
+              -0.014796268304241522,
+              0.0,
+              -0.06487632080468586,
+              0.4602233186509803,
+              0.45648230316273697,
+              0.3769888338126641
+            ],
+            "darkest_offset_distance_from_registered_m": 452.54833995939043
+          },
+          "focused": {
+            "correct_minimum_rank": 7,
+            "correct_maximum_rank": 7,
+            "ties_for_lowest": 1,
+            "scores_relative_to_correct_db": [
+              -0.15549867757647107,
+              0.03905135422465733,
+              0.18741077323823419,
+              -0.11432127298339978,
+              0.0,
+              -0.24915975729075868,
+              -0.048912313912673255,
+              -0.08763967391828231,
+              -0.2860673013170647
+            ],
+            "darkest_offset_distance_from_registered_m": 452.54833995939043
+          },
+          "halfshift": {
+            "correct_minimum_rank": 4,
+            "correct_maximum_rank": 4,
+            "ties_for_lowest": 1,
+            "scores_relative_to_correct_db": [
+              -0.06167121484163829,
+              -0.1266320856933394,
+              -0.13871711383064778,
+              0.05722510165184147,
+              0.0,
+              0.05292864024074895,
+              0.5728270927604413,
+              0.577320601346134,
+              0.5423237157717704
+            ],
+            "darkest_offset_distance_from_registered_m": 452.54833995939043
+          },
+          "edge": {
+            "correct_minimum_rank": 4,
+            "correct_maximum_rank": 4,
+            "ties_for_lowest": 1,
+            "scores_relative_to_correct_db": [
+              -0.1449247853714528,
+              -0.11792393611647434,
+              -0.13045874702833693,
+              0.015557155725925753,
+              0.0,
+              0.006794173954737914,
+              0.415384961857427,
+              0.36473227980823,
+              0.3852658949817016
+            ],
+            "darkest_offset_distance_from_registered_m": 452.54833995939043
+          },
+          "nyquist": {
+            "correct_minimum_rank": 4,
+            "correct_maximum_rank": 4,
+            "ties_for_lowest": 1,
+            "scores_relative_to_correct_db": [
+              -0.17245245755383998,
+              -0.17037010392145113,
+              -0.1478198102301267,
+              0.026081622401495252,
+              0.0,
+              0.02468133545659157,
+              0.41295292645228976,
+              0.3880902441796099,
+              0.3864676204305546
+            ],
+            "darkest_offset_distance_from_registered_m": 452.54833995939043
+          }
+        },
+        "rd_focused_darkest_separation_m": 905.0966799187809,
+        "offset_steps_range_and_tangent": [
+          [
+            -1,
+            -1
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "acquisition": "Sentinel-1A, 2024-04-03, VH",
+  "grid": "128 by 128 in georeferenced author frame; grid center is at 2+4k. Four subpoints at +/-1 author source pixels along each axis.",
+  "input": "Archive measured complex range-compressed VH. A 64-pulse Hann window and a 16-pulse hop produce 85 local spectra with 64 bins. The original packet times, precise orbit and nominal range origin define each static ground prediction.",
+  "support": "All four subpoints lie inside the same earlier observed sea-core polygon and matching official focused-burst footprint. All 85 local spectra and all four GRD inputs per subpoint are required. Earliest fully supported burst wins overlap.",
+  "rd": "Linear interpolation in predicted cyclic Doppler and slant range, then average over the 85 windows and four subpoints.",
+  "halfshift": "Identical interpolation with a cyclic shift of 32 out of 64 Doppler bins.",
+  "nyquist": "Fixed fftshift index 0, which denotes -PRF/2. No Doppler interpolation; range and all averaging weights are shared.",
+  "edge": "Mean of fftshift index 0 and index 63, at -PRF/2 and +PRF/2-PRF/64, with shared range interpolation.",
+  "focused": "Original non-rendered official VH GRD full-resolution digital number squared before bilinear interpolation, followed by four-subpoint averaging. Uncalibrated power.",
+  "slant_range_m": "Official two-way slantRangeTime interpolated on the parent GRD radar tie grid, multiplied by c/2, averaged over the same four subpoints. Geometry remains available outside the power mask when supported by GRD ties.",
+  "grid_crs": "EPSG:32633",
+  "author_rgb_used_for_power": false,
+  "vessel_records_accessed": false,
+  "independence": "One historical acquisition and three previously selected annotation frames. A fine ground sampling lattice does not imply independent scatterers or finer intrinsic azimuth resolution.",
+  "native_power_qa": {
+    "groups": 10,
+    "raw_pulses_per_group": 1410,
+    "native_valid_fast_time_samples": 17218,
+    "raw_fast_time_samples": 19722,
+    "rd_windows_per_group": 85,
+    "doppler_cells": 64,
+    "trailing_unwindowed_pulses": 2,
+    "independently_recomputed_spectral_values": 15360,
+    "max_peak_normalized_spectral_error": 0.0,
+    "per_burst_first_to_last_packet_s": [
+      0.835784912109375,
+      0.8358001708984375
+    ],
+    "per_burst_actual_and_official_overlap_s": [
+      0.835784912109375,
+      0.8358001708984375
+    ],
+    "max_reconstructed_window_centre_error_s": 0.0,
+    "min_fraction_raw_interval_intersecting_official_burst": 0.9999854518650709
+  },
+  "crops": [
+    {
+      "crop": 1,
+      "original_wake_area_utm_m2": 515353.3600481199,
+      "common_cells": 16384,
+      "overlap_candidate_cells_skipped": 199,
+      "groups_kept": {
+        "16": 16384
+      },
+      "original_grd_product_suffix": "F83B",
+      "official_grd_shape": [
+        16668,
+        26574
+      ],
+      "native_grd_pixel_spacing_m": [
+        10.0,
+        10.0
+      ],
+      "official_grd_full_resolution_tiles_read": 2,
+      "official_tie_inverse_forward_max_error_degrees": 2.847716647714797e-14,
+      "slant_range_plane_finite_cells": 16384,
+      "image_lattice_column_step_m_minmax": [
+        22.063049324564908,
+        22.089979529949673
+      ],
+      "image_lattice_row_step_m_minmax": [
+        40.0148565167068,
+        40.01564935154252
+      ],
+      "independent_native_spectral_bins": 768,
+      "independent_spectral_max_error_relative_to_peak": 1.7471727471208543e-07
+    },
+    {
+      "crop": 2,
+      "original_wake_area_utm_m2": 591656.8473887488,
+      "common_cells": 16384,
+      "overlap_candidate_cells_skipped": 0,
+      "groups_kept": {
+        "13": 16384
+      },
+      "original_grd_product_suffix": "F83B",
+      "official_grd_shape": [
+        16668,
+        26574
+      ],
+      "native_grd_pixel_spacing_m": [
+        10.0,
+        10.0
+      ],
+      "official_grd_full_resolution_tiles_read": 2,
+      "official_tie_inverse_forward_max_error_degrees": 3.592459381734991e-14,
+      "slant_range_plane_finite_cells": 16384,
+      "image_lattice_column_step_m_minmax": [
+        21.966904402942955,
+        21.99386501466931
+      ],
+      "image_lattice_row_step_m_minmax": [
+        40.01413456695688,
+        40.01490266950883
+      ],
+      "independent_native_spectral_bins": 768,
+      "independent_spectral_max_error_relative_to_peak": 1.4047154109184605e-07
+    },
+    {
+      "crop": 3,
+      "original_wake_area_utm_m2": 602620.267530573,
+      "common_cells": 16384,
+      "overlap_candidate_cells_skipped": 0,
+      "groups_kept": {
+        "22": 16384
+      },
+      "original_grd_product_suffix": "F83B",
+      "official_grd_shape": [
+        16668,
+        26574
+      ],
+      "native_grd_pixel_spacing_m": [
+        10.0,
+        10.0
+      ],
+      "official_grd_full_resolution_tiles_read": 2,
+      "official_tie_inverse_forward_max_error_degrees": 2.1390168887322673e-14,
+      "slant_range_plane_finite_cells": 16384,
+      "image_lattice_column_step_m_minmax": [
+        22.256581294144546,
+        22.28337046401112
+      ],
+      "image_lattice_row_step_m_minmax": [
+        40.00867741106718,
+        40.00942621267246
+      ],
+      "independent_native_spectral_bins": 768,
+      "independent_spectral_max_error_relative_to_peak": 1.287424450979155e-07
+    }
+  ],
+  "direct_source_integrated_power_qa": {
+    "ground_cells": 9,
+    "subpoints": 36,
+    "local_spectra": 3060,
+    "selected_by": "Three predetermined interior index pairs per anonymous crop; all four source quadrature locations.",
+    "independent": "Direct complex exponential sums of raw range-compressed samples, explicit native adjacent range columns. Re-read the corresponding source GRD tile pixels for focused.",
+    "maximum_relative_error_by_channel": {
+      "focused": 0.0,
+      "rd": 4.3514602365846144e-08,
+      "halfshift": 4.6982551848984144e-08,
+      "nyquist": 2.2721273640335937e-08,
+      "edge": 2.3364150170124276e-08
+    }
+  }
+}
