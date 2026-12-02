@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+在西非，把斜距与正确多普勒频带的能量交集扣除两轴各自的聚集后，在同样找回 132/165 艘时须报 541 次额外，原 RD 分数为 370。对固定候选的原 RD 分数与同期聚焦 SAR VH 分数，任意随两路分数递增的组合在 3 次额外预算下的乐观上界为 28/165 艘，允许逐日重调也至多 36/165。即使先只计明确非船，上界仍为 46/165。纽瓦克两日的分半频率复核与反号对照表现相同，西非跨极化包络同步在两个日期方向相反。三个正式确认仍未评分。[斜距与频带交集](west_range_frequency_interaction/RESULT_ZH.md) · [两路分数的联合上界](west_joint_threshold_ceiling/RESULT_ZH.md) · [纽瓦克分半频率复核](newark_split_doppler/RESULT_ZH.md) · [跨极化包络同步](west_spectral_synchrony/RESULT_ZH.md)
+
 西非双极化局部联合尾测量覆盖 30,604/30,606。原中心门槛下，原阈真联合 136/621，原分136/631，只读原分头136/615。降低候选对背景的比较门槛后，原阈上 788 个候选的近环零超越由295变为89。真联合在35/100个近原分已知配对中排序正确22/82，乱配21/74；同找132艘的整域额外仍为517，对乱配507和原分370。扇区方向实际同分收益分日反转，严格完整扇区会损失23艘原阈命中。纽瓦克两地同候选验证经验局部尾部比例不能直接当成面积告警概率。三次正式确认仍未评分。[真实联合](west_local_joint_tail/RESULT_ZH.md) · [放宽门槛](west_relaxed_joint_tail/RESULT_ZH.md) · [背景方向约束](west_annulus_sector_audit/RESULT_ZH.md) · [纽瓦克独立复验](newark_local_empirical_tail/RESULT_ZH.md)
 
 西非直接训练召回分位及明确非船上尾后，短训连明确非船的三次代理也未达到。只降低分数并用七月校准确认至少 71/88 艘后，原阈仍匹配 136 艘，额外 631→588，其中明确非船少2、未关联少41。事后同找132艘需375次，原分370，预算内仍最多3艘。将训练阈上弱背景从110个扩到870个，等容量只降分在原阈仍同为601次，同132的额外从更广的等数量组402变为408，未超越原分。独立纽瓦克零次整数预算跨日复验无正匹配。三个正式确认仍未评分。[召回及上尾实测](west_budget_tail_training/RESULT_ZH.md) · [扩大弱背景](west_matched_weak_tail/RESULT_ZH.md) · [弱样本代表性](west_tail_support_audit/RESULT_ZH.md) · [纽瓦克跨日锁点](newark_cross_day_tail/RESULT_ZH.md)
