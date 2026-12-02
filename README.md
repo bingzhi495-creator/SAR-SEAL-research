@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+三期真实 Sentinel-1 VH 同址变化在七月高召锁点选择零幅度。统一幅度同找 132 艘时真实变化额外 456 次，镜像 443。已阅单支结果后将本次聚焦弱峰与两日历史名录合用，开发回放 134 艘／385 次，同找 132 艘由名录 230 次降到 219 次。沿用现有候选及测量支持，即使理想降分仍至少 33 次，预算为 3。另核验 NISAR 的同次回波与聚焦图配对及官方 AIS 可用日期，当前未开展跨传感器信号实验。三个正式确认未评分。[三期验证](research_round_20260925_global/sar_rd_goal_20261201/west_grd_novelty/RESULT_ZH.md) · [NISAR 配对](research_round_20260925_global/sar_rd_goal_20261201/nisar_public_transfer/INTAKE_ZH.md)
+
 把每个候选的真实双极化回波分为两个不重叠半窗后，同极化斜距—多普勒有向统计在两个后日近分对中分别把船排在前面 23/37、21/35 次，换后半窗对照为 12/37、17/35。七月高召锁点上真实统计保留原 136 艘，额外报警从 631 到 591，错频对照为 580。同 132 艘回看，真实 387、原分 370。整景未达验收，三个正式确认未评分。[实测、对照与核验](research_round_20260925_global/sar_rd_goal_20261201/west_range_tilt_repeat/RESULT_ZH.md)
 
 独立 Landsat 年度与细岸线同判干的固定幅度诊断保住原 136 艘、631→573 次额外，七月无联合干地，锁点幅度为零。原理想剩余 144 次未关联中 20 个中心有光学干与细图陆共证，理想扩宽到陆地和距岸 1 km 仍有 72 次额外。三景正式确认未评分。[残余近岸实测与上界](research_round_20260925_global/sar_rd_goal_20261201/west_residual_coast/RESULT_ZH.md)
