@@ -1,5 +1,7 @@
 # 成像前 SAR 船检的直接先例与论文路线
 
+四期复访与旋转对照共用测区和局部强度，固定幅度与同阈下验证了适量补充抑制，两期与四期接近。各自锁点和隔离域限制整体工程效用。按实际可改区域做最有利分配，仍超原预算。热红外火炬在已有公开年度表中提供局部独立观测，但距离直接门控跨日收益很小并漏船。复访应定位为可查的上下文增量。正式确认仍留出。[同阈指标与界限](west_prejuly_persistent_sites/RESULT_ZH.md) · [热源对照](west_thermal_flare_history/RESULT_ZH.md)
+
 新运动证据分为三个层次。精轨支持多秒窗具备有限的单分量速度可辨识性。纽瓦克小样本的回波运动模板在非水域对照可产生相当或更多增益。新港区盲测用真实不同脉冲支持了共用地面坐标的速度及反向对照，严格评分分母稀疏，现有结果无法提供工程性能。对于福尔雄还可报告独立轨道校时以及官方限量 AIS 前缀的时间回跳和覆盖边界。[三窗实测与证据限制](public_motion_rd_transfer/RESULT_ZH.md) · [复数留出](motion_heldout_pilot/RESULT_ZH.md)
 
 候选中心的暗条带经同支持东、西位移及同幅对照后，未形成稳定的身份排序增量。半孔径母散射体的复数前向拟合也未在下一半稳定降低候选中心残差（8 个候选，VV/VH）。固定局部检测图的径向响应并置换环内位置，真实连通在统一幅度下未获整海增益。三项均可据实报告所检验的机制、对照和适用范围。[RD 响应连通](west_rd_basin_topology/RESULT_ZH.md)。NISAR 的正式和暂定配对已在目录确认，匿名取样未取得实测信号。[西非暗条带](west_grd_wake_context/RESULT_ZH.md) · [前向预测](west_parent_echo_residual/RESULT_ZH.md) · [访问核验](nisar_public_transfer/RANGE_ACCESS_ZH.md)

@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+[四期固定地点](west_prejuly_persistent_sites/RESULT_ZH.md) 先由 prepare_sources.py 核验官方 COG；extract_sites.py 为四个历史开发日分开取同次 VH 和四期过去位置。sites_bank.py 守住候选与同支持，study.py 依次锁定、回放、复核，capacity_sites.py 重算已触达位置的有限与无限压分界限。另保留[热红外火炬旁证](west_thermal_flare_history/RESULT_ZH.md) 的只读年度工作簿、匿名覆盖和固定七月阈值回放的复现工具，工作簿及候选坐标不发布。
+
 [三窗验证](public_motion_rd_transfer/RESULT_ZH.md) 用 measure.py 读取三个独立公开 CPHD 范围，保存固定地面域和临时候选后独立读选定 AIS 日分区。休斯敦首轮和重跑一致，支持回退是事后诊断。福尔雄先以[公开轨道代码](physical_motion_data_access/verify_port_fourchon.py) 复核绝对时间，再按逐速度支持锁定域，运行 score_fourchon.py 只读官方日档规定前缀。并行的[实际 PVP 几何](motion_reference_uncertainty_extension/RESULT_ZH.md) 与[纽瓦克复回波留出](motion_heldout_pilot/RESULT_ZH.md) 分别保留无身份几何与小样本实测界限。
 
 [候选暗条带](west_grd_wake_context/RESULT_ZH.md) 使用 extract_wake.py 重建四日 120–400 m 双极化三线取样，训练与两个平移对照采用共同支持。eval_wake.py 依次完成校准、历史回放和逐字节复算。各路均用原 RD 提案及评分口径。独立的[母散射体物理试验](west_parent_echo_residual/RESULT_ZH.md) 流式读取同一八月普通公开归档，并比较互不重叠半窗的复数残差。[RD 响应局部连通对照](west_rd_basin_topology/RESULT_ZH.md) 重新计算原两种子连续响应并验证与原候选中心分数一致。study_topology.py 固定已登记七月的同一空间分割、共同支持的环内置换和晚日历史工作点。[NISAR 匿名测量入口](nisar_public_transfer/RANGE_ACCESS_ZH.md) 记录实际范围 GET 结果。

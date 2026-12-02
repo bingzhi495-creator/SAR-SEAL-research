@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+四期严格早于七月的同轨 VH 在晚日原高分 781/788 处共测。固定幅度 0.5 与同一七月基线阈，四期同址保留原 134 艘，额外 365→334，旋转 354、两期 332。各自七月高召锁点四期 136／430，单期 134／367；四期可触达位置即使不限幅理想压分，同 132 艘仍至少 92 次额外。另有 2017/18 年历史热红外旁证，750 m 硬门晚日 133／610，原 RD 为 136／631。工程目标未达，三个正式确认留出。[历史多观察](west_prejuly_persistent_sites/RESULT_ZH.md) · [热红外独立观测](west_thermal_flare_history/RESULT_ZH.md)
+
 三窗速度确认新增休斯敦和福尔雄港实测。休斯敦严格共同支持 0.460 km²、无合格参考，事后支持回退至 1.274 km²、1 艘孔径内直接报位，各路前 20 为 0/1。福尔雄 CPHD 相对官方聚焦轨道修正 −27.636983 秒，独立冻结 14.131 km²，NOAA 限量全国档前缀提供 1 艘附加民船，各路前 20 为 0/1。纽瓦克长时段几何有一维速度信息，实测运动模板留出 4/8 胜静止，静态控制 5/8。正式确认未评分，工程目标仍未达到。[三窗盲测](public_motion_rd_transfer/RESULT_ZH.md) · [纽瓦克留出](motion_heldout_pilot/RESULT_ZH.md) · [几何与可辨识性](motion_reference_uncertainty_extension/RESULT_ZH.md) · [福尔雄时标](physical_motion_data_access/RESULT_ZH.md) · [参考入口](port_fourchon_ais_intake/RESULT_ZH.md)
 
 同次聚焦暗条带在晚日原高分 779/788 处与两种平移控制共同可测。加入真实位置暗带并沿用七月预锁规则为 135 艘／407 次额外，原特征为 135／405。锁幅回看同 132 艘为 205 对 210，固定幅度 1 则为 203 对 189。地理隔离域同 26 艘各 35 次额外，工程目标仍未达到。另用 8 条同次 VV/VH 候选实测母点预测，独立半窗未稳定降低中心残差。NISAR 五个科学对象匿名 GET 均为 HTTP 401。RD 响应局部连通结构的七月高召点选择零改分，晚日仍 136 艘／631 次额外，固定幅度 0.5 同 132 艘从原分 370 到 389。三个正式确认未评分。[RD 连通结构](west_rd_basin_topology/RESULT_ZH.md) · [暗条带](west_grd_wake_context/RESULT_ZH.md) · [母点预测](west_parent_echo_residual/RESULT_ZH.md) · [NISAR 入口](nisar_public_transfer/RANGE_ACCESS_ZH.md)
