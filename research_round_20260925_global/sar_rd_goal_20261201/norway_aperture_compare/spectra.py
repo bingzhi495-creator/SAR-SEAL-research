@@ -16,7 +16,7 @@ def save(name,obj):
     old.write(HERE/name,obj)
 
 
-def compute(g):
+def measured_range_compression(g):
     cache=old.CACHE/str(g)
     packet=read(cache/"headers.json")["attributes"]["metadata"]
     p=packet[0];nrow=len(packet);ncol=p["samples_per_line"]
@@ -40,7 +40,14 @@ def compute(g):
     rc=np.empty((nrow,ncol-npulse+1),dtype="c8")
     for i in range(0,nrow,64):
         rc[i:i+64]=fftconvolve(raw[i:i+64],pulse[::-1].conj()[None,:],mode="valid",axes=1)/norm
-    del raw
+    return rc,packet
+
+
+def compute(g):
+    rc,packet=measured_range_compression(g)
+    cache=old.CACHE/str(g)
+    p=packet[0]
+    nrow=len(packet)
     orig=np.load(cache/"power.npy",mmap_mode="r",allow_pickle=False)
     starts=np.arange(0,nrow-127,16)
     assert len(starts)==81 and (np.arange(0,nrow-63,16)[2:-2]==starts+32).all()

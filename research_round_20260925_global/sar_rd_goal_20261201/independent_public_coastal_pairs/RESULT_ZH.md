@@ -36,8 +36,48 @@
 
 8 个登记设施实际共用一个 IW2 原始回波段，另有两处亦落在下一段的名义范围内。只用共用段，按照传感器的 IW2 波束指向和静止地物几何固定同一段 96 脉冲，核验 8 个点的有效斜距。对每点的同一中心及附近 104 个背景格做测量，正确多普勒方向的中心功率在 6/8 处高于局部背景，中位升高 2.56 dB；反号为 8/8、1.53 dB，频率平均为 6/8、0.53 dB。逐点比较，正确方向只在 4/8 处高于反号。该聚焦源上的明显设施亮点，在 65.45 ms 的实测短孔径 RD 中表现得更弱。设施和岛体各自的散射贡献、单个原生 RD 像素的身份仍未解决。[实测回波与负对照](partial_static_rd.json)
 
+波束参数由同一产品绑定的 AUX_INS 仪器资料核对。IW2 正确指向速率为 0.979863325°/s，多波束合并 GRD 的标量 1.590368784°/s 对应 IW1。保留误用标量的初读结果，其逐点正确方向高于反号的数目为 6/8。独立复算采用双精度、频域线性卷积与显式 96 点离散傅里叶矩阵。两版的全部八组统计分别与原程序相差至多 0.00000170 和 0.00000365 dB。[独立数值核验](partial_static_verification.json)
+
+4 艘已知民船的位置用相同 96 脉冲谱检验，按每个原始突发共用一个事先由几何选定的短时窗。实际读取 17 个不同的基线回波块，共 3.57 MB。保留位于水域及对应突发内的 32–104 个背景格，正确方向在 4/4 处高于局部背景，中位 +7.76 dB；反号 1/4、中位 −2.87 dB；频率平均 3/4、中位 +0.63 dB。正确方向的中心对比在 4 个位置都高于反号。若统一使用全部 104 个邻域格，三者中位变为 +6.32、−2.78、+0.60 dB。另按个体几何选择的时窗使水域内背景对比变为 +12.22 dB，在完整 104 格背景下仍为 +6.32 dB。时窗效果依赖背景定义。直接复数 DFT 校验的最大相对差为 3.50×10⁻¹⁴。这里验证的是已知位置附近的雷达强度，还无法确定每个强散射格的物理身份。四例分布于同一天，类别与背景条件均有限。[民船原生回波抽查](partial_civilian_rd.json)
+
 ## 独立盲段的空参考
 
 原预案选完整 IW3，按登记要求没有合格水域。附加选区在查看逐段广播前锁定，选择有正海面、至少 1,000 个脉冲且面积最大的全波束段。第 3 组为 IW1。用该段实测首末脉冲中点回放，四种时钟及夹持组合下均无合格广播，8 个母景设施也均在该段外。31 个盲方法与工作点的 240 m 设施匹配、设施与已知民船共用报警数均为零。与独立主评分核对的 744 项计数全部相同。主要工作点的 3 个报警身份未明，真实查准率和虚警密度留空。[原预案与附加选区](../finnish_independent_sea/extension.json) · [冻结报警复核](locked_association.json)
 
+## 扩展整片搜索的可评价对象
+
+随后预定覆盖全部与芬兰水面相交的 14 段，同时分别保留 13 个完整段的主评价。复核时逐组重新运行冻结峰值模型，独立完成跨段 240 m 去重、范围并集、参考键去重和同段一对一匹配。两个区域、四种时间条件、31 种工作点、三个匹配半径的 744 个组合全部一致。[独立复核](full_verification.json)
+
+| 范围 | 名义突发水域中已知民船 | 四子点均为水域且有双源功率 | 3×3 邻域合格、实际核心内民船 | 核心内已知设施 | 净搜索面积 |
+|---|---:|---:|---:|---:|---:|
+| 13 个完整段 | 3 | 2 | 0 | 6 | 5,726.36 km² |
+| 完整段加第 0 短段 | 4 | 3 | 1 | 6 | 7,115.52 km² |
+
+进到各自名义范围的民船都落在同图幅同波束和保存的格网范围内。每种范围各有 1 艘因四个子采样点未能全部落在指定水域而退出，随后各有 2 艘因中心周围八邻格缺少有效支持而退出。再要求 13×13 减 5×5 环内至少有 100 个有效格，人数未变。8 个设施在两种范围均有双源像元；八邻格规则下各剩 6 个。重合的段内面积分别扣除了 682.52 与 924.20 km²。该结果说明上述 4 处局部信号证据不能转算为 4 个整域检出。[逐层参考变化](reference_funnel.json)
+
+原源域阈值下，海面背景训练的 RD 模型在两种范围分别发出 165 和 175 个报警，均未对应已知船或设施。完整段范围没有可评价广播。含短段的范围内有 1 艘可评价货船，工作点放宽至 355 个报警时能对应这艘船；直接使用同次聚焦强度及已锁严格阈值则发出 3 个报警，也能对应这艘船。其余报警的实际身份仍未确认，1 艘也不足以估计检测召回的稳定性。[冻结工作点与匿名对应](full_verification.json)
+
 完整回波、聚焦影像块、广播记录、设施位置和对象窗保存在本地普通数据区。公开内容仅含通用程序、数据获取入口和匿名统计。
+
+原始观测来自 Copernicus Sentinel-1。ESA Φ-lab 将 RFInject-v1-L0 发布资料标为 CC0-1.0，本次仅解析其基线复数 `echo`；聚焦窗读取同次官方 VV GRD 的实际测量。历史 AIS 引用 Bhattacharya、Haq、Vicencio 和 Lafond 的芬兰资料，设施引用 HELCOM HOLAS 3 Dataset (2023)。[发布方说明](https://huggingface.co/buckets/ESA-philab/RFInject-v1-L0/tree/README.md?code=true) · [RFInject 授权文本](https://huggingface.co/buckets/ESA-philab/RFInject-v1-L0/tree/LICENSE) · [芬兰 AIS 来源](https://doi.org/10.5281/zenodo.8112336)
+
+## 复算顺序
+
+以下命令从本目录运行。`$project` 指向含 `independent_pass_inventory` 的研究根，`$data` 指向普通公开资料缓存根。先在相邻的 `finnish_independent_sea` 模块生成本日仪器目录、官方注记及选区。第二次运行时可复用校验过的公开数据副本。
+
+```powershell
+python -B screen.py $project $data
+python -B fixed_reference.py $project $data
+python -B finland.py $project $data --bursts (Join-Path $data "independent_public_coastal_pairs/matched.geojson")
+python -B focused_fixed.py $project $data
+python -B focused_civilian.py $data
+python -B partial_static_rd.py $project $data
+python -B verify_partial.py $project $data
+python -B partial_civilian_rd.py $project $data
+python -B atlantic.py $project $data
+python -B locked_association.py $project $data
+python -B full_verify.py $project $data
+python -B reference_funnel.py $project $data
+```
+
+单段复算使用 `finnish_independent_sea/blind.json`，全域复算使用 `finnish_full_water/blind.json` 及该模块已完成的评分文件。复算程序在对接历史身份之前核验本地盲报警及实搜边界的 SHA-256。匹配匿名输出保留每个工作点实际报警数、民船与设施的一对一命中，以及两类参考能否指向同一报警。
