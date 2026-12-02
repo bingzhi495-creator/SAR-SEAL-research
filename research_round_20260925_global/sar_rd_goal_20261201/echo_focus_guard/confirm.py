@@ -49,16 +49,19 @@ def strength(raw, coordinates, prm, radar, established):
 
 
 def probes(data, day, original_cut):
+    # Only the frozen ordinary branch is loaded from the prior call archive.
+    with np.load(data / "paired_dense_teacher" / f"{day}_calls.npz", allow_pickle=False) as archive:
+        ordinary = archive["ordinary"]
+    return probe_calls(day, ordinary[ordinary[:, 0] >= original_cut])
+
+
+def probe_calls(day, calls):
     sys.path.insert(0, str(PUBLIC / "west_complete_rd_fallback"))
     from extract_native import choose_native_crops, physical_locations, radar
 
     sys.path.insert(0, str(PUBLIC / "local_focus_kernel_feasibility"))
     import footprint as established
 
-    # Only the frozen ordinary branch is loaded from the prior call archive.
-    with np.load(data / "paired_dense_teacher" / f"{day}_calls.npz", allow_pickle=False) as archive:
-        ordinary = archive["ordinary"]
-    calls = ordinary[ordinary[:, 0] >= original_cut]
     points = calls[:, 1:].astype(int)
     assert np.all(np.diff(calls[:, 0]) <= 0)
     source, inventory = radar.raw_paths(day)
