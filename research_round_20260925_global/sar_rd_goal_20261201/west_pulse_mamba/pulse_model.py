@@ -67,16 +67,20 @@ def reorder(x, calls):
     return np.take_along_axis(x, PERMUTATIONS[lookup, :, None], axis=1)
 
 
-def load_labeled_rows(data):
+def ordered_inputs(arm, pulses, calls):
+    return reorder(pulses, calls) if arm == "mamba_shuffled" else pulses
+
+
+def load_labeled_rows(data, folder=HERE):
     path = HERE.parent / "west_nested_rd_rerank" / "rank.py"
     spec = importlib.util.spec_from_file_location("baseline_anchors", path)
     rank = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(rank)
-    return rank.labeled_rows(data, HERE)
+    return rank.labeled_rows(data, folder)
 
 
-def fit(data, cutoff):
-    calls, pulses, role, initial = load_labeled_rows(data)
+def fit(data, cutoff, folder=HERE, arms=ARMS, transform=ordered_inputs, norm_arm="mamba"):
+    calls, pulses, role, initial = load_labeled_rows(data, folder)
     score = torch.from_numpy(calls[:, 0].astype("f4"))
     boats = torch.from_numpy(role == 1)
     nonships = torch.from_numpy(role == 0)
@@ -84,16 +88,19 @@ def fit(data, cutoff):
     active_boats, active_nonships = boats & (score >= cutoff), nonships & (score >= cutoff)
     assert active_boats.any() and active_nonships.any() and weak.any()
     buffer = torch.minimum((score[active_boats]-cutoff)/2, torch.full_like(score[active_boats], .1))
-    center = pulses.mean(axis=(0, 1))
-    scale = np.maximum(pulses.std(axis=(0, 1)), .1)
+    for_scale = transform(norm_arm, pulses, calls)
+    center = for_scale.mean(axis=(0, 1))
+    scale = np.maximum(for_scale.std(axis=(0, 1)), .1)
     s_center = float(score.mean())
     s_scale = max(float(score.std(unbiased=False)), .1)
     orig = ((score-s_center)/s_scale).clamp(-5, 5)
     values = np.clip((pulses-center)/scale, -5, 5).astype("f4")
     records = {}
     saved = {}
-    for arm in ARMS:
-        current = torch.from_numpy(reorder(values, calls) if arm == "mamba_shuffled" else values)
+    lengths = {}
+    for arm in arms:
+        current = torch.from_numpy(transform(arm, values, calls))
+        lengths[arm] = current.shape[1]
         records[arm] = {}
         for seed in model.SEEDS:
             begin = time.perf_counter()
@@ -118,20 +125,21 @@ def fit(data, cutoff):
                 initial_loss=trace[0], final_update_loss=trace[-1],
                 training_seconds=round(time.perf_counter()-begin, 3))
             print(arm, seed, records[arm][str(seed)], flush=True)
-    cache = data / HERE.name
+    cache = data / folder.name
     np.savez(cache/"scales.npz", center=center, scale=scale, s_center=s_center, s_scale=s_scale)
     torch.save(saved, cache/"weights.pt")
     model.prior.put("training.json", dict(source_date="20200724", original_roles=initial,
         trained_roles=Counter(role.tolist()), active_boats=int(active_boats.sum()),
         active_nonships=int(active_nonships.sum()), reference_threshold=cutoff,
         seeds=model.SEEDS, updates=model.UPDATES, architectures=records, transformers="4.48.3",
-        torch=torch.__version__, time_steps=32, input_features=6, cpu_threads=torch.get_num_threads()))
+        torch=torch.__version__, time_steps=pulses.shape[1], input_features=6,
+        time_steps_by_arm=lengths, scale_computed_from_arm=norm_arm, cpu_threads=torch.get_num_threads()))
 
 
-def prepare_models(cache):
+def prepare_models(cache, arms=ARMS):
     stored = torch.load(cache/"weights.pt", map_location="cpu", weights_only=True)
     result = {}
-    for arm in ARMS:
+    for arm in arms:
         result[arm] = []
         for seed in model.SEEDS:
             net = PulseHead(arm)
@@ -140,8 +148,8 @@ def prepare_models(cache):
     return result
 
 
-def replay(data, day, nets):
-    cache = data / HERE.name
+def replay(data, day, nets, folder=HERE, transform=ordered_inputs):
+    cache = data / folder.name
     scopes = ("full",) if day in model.prior.EARLY else ("full", "sub")
     stats = {}
     for scope in scopes:
@@ -150,13 +158,18 @@ def replay(data, day, nets):
         support = np.zeros(len(calls), bool)
         wall = {}
         if day == "20200719":
-            outputs.update({k: calls for k in ARMS})
+            outputs.update({k: calls for k in nets})
         else:
             with (np.load(cache/f"{day}_features.npz", allow_pickle=False) as view,
                   np.load(cache/"scales.npz", allow_pickle=False) as scales,
                   np.load(data/"west_range_doppler_joint"/f"{day}_features.npz", allow_pickle=False) as axis):
-                for tail in ("calls", "measured", "nominal"):
-                    np.testing.assert_array_equal(view[scope+"_"+tail], axis[scope+"_"+tail])
+                np.testing.assert_array_equal(view[scope+"_calls"], axis[scope+"_calls"])
+                for tail in ("measured", "nominal"):
+                    current, previous = view[scope+"_"+tail], axis[scope+"_"+tail]
+                    if folder == HERE:
+                        np.testing.assert_array_equal(current, previous)
+                    else:
+                        assert np.all(current <= previous)
                 np.testing.assert_array_equal(view[scope+"_calls"], calls)
                 support = view[scope+"_measured"]
                 v = view[scope+"_features"][support]
@@ -164,9 +177,9 @@ def replay(data, day, nets):
                 init = (calls[support, 0]-scales["s_center"])/scales["s_scale"]
                 init = torch.from_numpy(np.clip(init, -5, 5).astype("f4"))
                 ordered_calls = calls[support]
-            for arm in ARMS:
+            for arm in nets:
                 begin = time.perf_counter()
-                tensor = torch.from_numpy(reorder(v, ordered_calls) if arm == "mamba_shuffled" else v)
+                tensor = torch.from_numpy(transform(arm, v, ordered_calls))
                 with torch.inference_mode():
                     penalty = np.concatenate([torch.stack(
                         [net(tensor[i:i+512], init[i:i+512]) for net in nets[arm]]).mean(dim=0).numpy()
@@ -187,30 +200,31 @@ def replay(data, day, nets):
     model.prior.put(f"scan_{day}.json", dict(older, pulse_sequence_support=stats))
 
 
-def run(data, deps, stage):
+def run(data, deps, stage, folder=HERE, arms=ARMS,
+        transform=ordered_inputs, norm_arm="mamba"):
     if deps:
         sys.path.insert(0, str(deps))
     torch.set_num_threads(2)
     torch.use_deterministic_algorithms(True)
-    model.SCORE.HERE = model.prior.HERE = HERE
+    model.SCORE.HERE = model.prior.HERE = folder
     if stage == "calibrate":
         lock = model.prior.get(HERE.parent/"dense_polar_channels"/"thresholds.json")
         cutoff = lock["locks"]["aligned"]["cal_recall80"]
-        fit(data, cutoff)
-        nets = prepare_models(data/HERE.name)
+        fit(data, cutoff, folder, arms, transform, norm_arm)
+        nets = prepare_models(data/folder.name, arms)
         for day in model.prior.EARLY:
-            replay(data, day, nets)
+            replay(data, day, nets, folder, transform)
         model.SCORE.calibrate(data)
         return
-    locks = HERE/"thresholds.json"
+    locks = folder/"thresholds.json"
     digest = hashlib.sha256(locks.read_bytes()).hexdigest()
     assert model.prior.get(locks)["ships"] == 88
-    nets = prepare_models(data/HERE.name)
+    nets = prepare_models(data/folder.name, arms)
     for day in model.prior.LATER:
-        replay(data, day, nets)
+        replay(data, day, nets, folder, transform)
     model.SCORE.evaluate(data)
     assert hashlib.sha256(locks.read_bytes()).hexdigest() == digest
-    new = model.prior.get(HERE/"pooled.json")
+    new = model.prior.get(folder/"pooled.json")
     old = model.prior.get(HERE.parent/"west_range_doppler_joint"/"pooled.json")
     assert all(new[k]["models"]["ordinary"] == v["models"]["ordinary"] for k, v in old.items())
 

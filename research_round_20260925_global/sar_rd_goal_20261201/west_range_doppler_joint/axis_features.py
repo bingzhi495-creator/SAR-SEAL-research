@@ -33,12 +33,13 @@ def summarize(traces, taper=TAPER):
     return np.concatenate((contrast[..., None], share), axis=-1)
 
 
-def tracks(raw, prm, coords, offsets, readout=summarize, readout_shape=(2, 3)):
+def tracks(raw, prm, coords, offsets, readout=summarize, readout_shape=(2, 3), pulse_count=64):
     time_center, row, col = coords.T
     geo = prm[0]
     centers = col[:, None] + np.column_stack((np.zeros(len(col)), offsets))
     target = centers[:, :, None] + TAPS
-    times = time_center.astype(int)[:, None] + np.arange(-32, 32)
+    half = pulse_count // 2
+    times = time_center.astype(int)[:, None] + np.arange(-half, half)
     bins, _, _ = radar.phase_coordinates(prm, times[:, None, :, None], row[:, None, None, None],
                                           target[:, :, None, :])
     valid = np.all((bins >= 0) & (bins < 511), axis=(1, 2, 3))
@@ -74,7 +75,10 @@ def make_arms(first, second):
 
 
 def scan(data, day, folder=HERE, feature_shape=(len(ARMS), 4), readout=summarize,
-         readout_shape=(2, 3), combine=make_arms, write_audit=True):
+         readout_shape=(2, 3), combine=make_arms, write_audit=True, pulse_count=64):
+    if pulse_count <= 0 or pulse_count % 2:
+        raise ValueError("The centered aperture must contain a positive, even pulse count")
+    batch_size = max(1, 64 * 64 // pulse_count)
     calls = calls_for(data, day)
     sites, inverse = np.unique(np.vstack([t[:, 1:] for t in calls.values()]).astype(int), axis=0,
                                return_inverse=True)
@@ -92,11 +96,11 @@ def scan(data, day, folder=HERE, feature_shape=(len(ARMS), 4), readout=summarize
     for key, queue in queues.items():
         _, _, vv, vh, _ = files[key]
         channels = [np.load(path, mmap_mode="r", allow_pickle=False) for path in (vv, vh)]
-        for start in range(0, len(queue), 64):
-            indexes, coords, nominal = zip(*queue[start:start+64])
+        for start in range(0, len(queue), batch_size):
+            indexes, coords, nominal = zip(*queue[start:start+batch_size])
             idx, ps = np.array(indexes), np.array(coords)
             offset = np.where((sites[idx, 0] ^ sites[idx, 1]) & 1, 72, -72)
-            rec = [tracks(raw, sensor, ps, offset, readout, readout_shape) for raw, sensor in
+            rec = [tracks(raw, sensor, ps, offset, readout, readout_shape, pulse_count) for raw, sensor in
                    zip(channels, geometry[key], strict=True)]
             accepted = rec[0][1] & rec[1][1]
             design[idx[accepted]] = combine(rec[0][0], rec[1][0])[accepted]

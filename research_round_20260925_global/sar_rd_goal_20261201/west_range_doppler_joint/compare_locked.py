@@ -63,7 +63,7 @@ def run(data, folder):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("data", type=Path)
-    cli.add_argument("--study", choices=(HERE.name, "west_pulse_mamba"), default=HERE.name)
+    cli.add_argument("--study", choices=(HERE.name, "west_pulse_mamba", "west_long_pulse_mamba"), default=HERE.name)
     args = cli.parse_args()
     run(args.data, HERE.parent/args.study)
 

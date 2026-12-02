@@ -14,7 +14,7 @@ from axis_features import CLOSE, FAR, scan
 def tokens(corrected):
     """One relative-strength and two lag-correlation values per pulse pair."""
     center = corrected[:, 0]
-    grouping = center.reshape(len(center), 32, 2, 9)
+    grouping = center.reshape(len(center), center.shape[1] // 2, 2, 9)
     power = (np.abs(grouping) ** 2).mean(axis=2)
     a, b = power[..., CLOSE].mean(axis=-1), power[..., FAR].mean(axis=-1)
     log_power = np.log10((a + 1e-30) / (b + 1e-30))
