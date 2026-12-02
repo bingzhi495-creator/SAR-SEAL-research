@@ -35,11 +35,13 @@ def numerical_contrasts(values):
     return 10 * np.log10(center / surround)
 
 
-def strength(raw, coordinates, prm, radar, established):
+def strength(raw, coordinates, prm, radar, established, observe=None):
     t, left, fraction, cycles = established.traces(radar.phase_coordinates, prm, coordinates)
     assert (t >= 0).all() and (t < len(raw)).all()
     assert (left >= 0).all() and (left + 1 < raw.shape[1]).all()
     samples = raw[t, left] * (1 - fraction) + raw[t, left + 1] * fraction
+    if observe is not None:
+        observe(samples, cycles)
     weights = np.hanning(samples.shape[-1]) ** 2
     incoherent = np.abs(samples) ** 2 @ (weights / weights.sum())
     result = np.column_stack((established.energy(samples, cycles), incoherent))

@@ -53,14 +53,15 @@ def computed(pointwise):
     return np.stack([morph(x) for x in (true,pointwise[:,:,:,2],pointwise[:,:,:,3],radial)],axis=1)
 
 
-def patches(day, calls, known, reference):
+def patches(day, calls, known, reference, *, render=phase.strength,
+            summarize=computed, feature_shape=(4,5)):
     sys.path.insert(0,str(PUBLIC/"west_complete_rd_fallback"))
     from extract_native import choose_native_crops, physical_locations, radar
     sys.path.insert(0,str(PUBLIC/"local_focus_kernel_feasibility"))
     import footprint as local
     n=len(calls)
     found=np.zeros(n,bool)
-    features=np.full((n,4,5),np.nan)
+    features=np.full((n,*feature_shape),np.nan)
     if not known.any():
         return features,found,dict(accepted_13_points=0,complete_81_points=0)
     anchor=calls[:,1:].astype(int)
@@ -92,18 +93,18 @@ def patches(day, calls, known, reference):
         xyz=np.concatenate([c for _,c,_ in chosen])
         for path,prm in zip((vv,vh),prms[name]):
             raw=np.load(path,mmap_mode="r",allow_pickle=False)
-            response,closed=phase.strength(raw,xyz,prm,radar,local)
+            response,closed=render(raw,xyz,prm,radar,local)
             assert closed<1e-8
-            with_pol.append(response.reshape(len(chosen),81,4))
+            with_pol.append(response.reshape(len(chosen),81,-1))
             distinct+=1
         values=np.stack(with_pol,axis=1)
         ids=np.array([i for i,_,_ in chosen])
-        block=values[:,:,np.r_[CORE,RING],:].reshape(-1,13,4)
+        block=values[:,:,np.r_[CORE,RING],:4].reshape(-1,13,4)
         verify=phase.numerical_contrasts(block).reshape(len(ids),2,4).mean(1)
         rate=float(np.max(np.abs(verify-reference[ids])))
         max_error=max(max_error,rate)
         assert np.all(np.isfinite(values)) and (values>0).all() and rate<1e-10
-        features[ids]=computed(values)
+        features[ids]=summarize(values)
         found[ids]=True
         num_nominal+=sum(x[2] for x in chosen)
     return features,found,dict(accepted_13_points=int(known.sum()),complete_81_points=int(found.sum()),
