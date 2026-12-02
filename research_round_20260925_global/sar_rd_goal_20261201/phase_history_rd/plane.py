@@ -1,5 +1,6 @@
 """Compare a short CPHD aperture and its companion GEC on the same nominal reference plane."""
 import argparse
+from datetime import datetime,timedelta
 from pathlib import Path
 import json
 
@@ -124,7 +125,14 @@ def main(args):
         assert yes.sum()>=100
         summary={k:float(spearmanr(q[yes],f[checked][yes]).statistic)
                  for k,q in g.items() if k in {"rd","opposite_rd","frequency_shift_rd","short_aperture","inverse_phase_aperture"}}
+        epoch=datetime.fromisoformat(meta[1].findtext("Global/Timeline/CollectionStart").replace("Z","+00:00"))
+        first,last=map(float,p["TxTime"][[0,-1]])
+        times=[(epoch+timedelta(seconds=t)).isoformat() for t in (first,(first+last)/2,last)]
         report=dict(gec=from_gec,spacing_m=args.spacing,input_pulses=len(x),compensated_range_support=bool(yes.any()),
+             first_vector_index=start,first_mid_last_transmit_utc=times,
+             phase_and_timing=v["aq"],spectrum_shape=list(v["power"].shape),
+             relative_range_spacing_m=float(np.diff(v["relative_range_m"])[0]),
+             doppler_spacing_hz=float(np.diff(v["doppler_hz"])[0]),
              proposed_plane_cells=int(active.sum()),companion_positive_cells=int(checked.sum()),
              physical_common_cells=int(yes.sum()),rank_correlation_to_companion_gec=summary,
              signed_slope_endpoint_vs_linear_hz_quantiles=np.quantile(g["slope_endpoint_difference"][yes],[.5,.95]).tolist(),

@@ -24,11 +24,11 @@ SHORE="https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/"
 CHANNELS=("rd","opposite_rd","frequency_shift_rd","short_aperture","inverse_phase_aperture","focused")
 
 
-def water_mask(cache):
+def water_mask(cache,counties):
     parts=[];data={}
     with requests.Session() as s:
         s.auth=lambda r:r
-        for c in ("13051","45053"):
+        for c in counties:
             base=f"tl_2024_{c}_areawater"
             name=cache/(base+".zip")
             if not name.exists():
@@ -60,8 +60,9 @@ def lock(args):
         fields={k:z[k] for k in CHANNELS}
         xyz=z["xyz"];basis=z["basis"];step=float(z["spacing"])
         valid=z["active"]&np.logical_and.reduce([np.isfinite(a)&(a>0) for a in fields.values()])
-    cache=args.plane.parent
-    polygon,source=water_mask(args.water_cache or cache)
+    cache=args.output_dir or args.plane.parent
+    cache.mkdir(parents=True,exist_ok=True)
+    polygon,source=water_mask(args.water_cache or args.plane.parent,args.counties)
     ll=Transformer.from_crs(4978,4269,always_xy=True)
     flags=[]
     for va in (-1,1):
@@ -72,7 +73,7 @@ def lock(args):
     wet=valid&np.logical_and.reduce(flags)
     dry=valid&~np.logical_or.reduce(flags)
     classes={"water":wet,"outside_water_polygons":dry,"mixed":valid&~(wet|dry)}
-    point=Transformer.from_crs(4978,32617,always_xy=True)
+    point=Transformer.from_crs(4978,args.epsg,always_xy=True)
     x,y,_=point.transform(*np.moveaxis(xyz,-1,0))
     summary={};masks={}
     for name,mask in classes.items():
@@ -110,11 +111,15 @@ def lock(args):
     np.savez_compressed(cache/"water_domain.npz",center_x=x,center_y=y,water=wet,scoreable=main)
     result=dict(census_archives=source,classes=summary,conservative_water_four_quarters=True,
          n_water_centres_with_36_background=int(main.sum()),water_area_from_eligible_cells_km2=float(main.sum()*step*step/1e6),
-         frozen_no_labels=True,alarms=alarms,positions_sha256=sha256(path.read_bytes()).hexdigest(),coordinate_projection="EPSG:32617")
+         frozen_no_labels=True,alarms=alarms,positions_sha256=sha256(path.read_bytes()).hexdigest(),
+         coordinate_projection=f"EPSG:{args.epsg}")
     args.out.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n",encoding="utf8")
     print(json.dumps(result,indent=2,allow_nan=False))
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("plane",type=Path);p.add_argument("out",type=Path)
     p.add_argument("--water-cache",type=Path)
+    p.add_argument("--counties",nargs="+",default=("13051","45053"))
+    p.add_argument("--epsg",type=int,default=32617)
+    p.add_argument("--output-dir",type=Path)
     lock(p.parse_args())
