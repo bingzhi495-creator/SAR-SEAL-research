@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+在 `port_historical_rd_clutter` 依次运行 `lock.py`、`score.py`、`verify.py`。严格复用原海面候选。纽瓦克 1 月 23 日的普通 NOAA 整日档结合 CPHD 几何和 TIGER 水面重建，另外两景使用旧匿名参照。`enc_overlap.py` 可独立读取 NOAA 当前海图快照。[复现入口](port_historical_rd_clutter/RESULT_ZH.md)
+
 长滩 1 月 25 日用 `long_beach_jan25_replay/study.py` 先 `lock` 后 `score`。重用准确范围读取、官方聚焦概览和两县水面。`verify.py` 重做匿名报警锁与水域，核验冻结时序、整档及 270 个关联表项。普通临时资料与 AIS 原始内容不入发布。[复现入口](long_beach_jan25_replay/RESULT_ZH.md)
 
 用 `west_seed_consensus/infer.py` 重跑两个已训练双极化模型的四日普通共格，`score.py calibrate` 只从七月公开参考重建口径选阈，`score.py replay` 读取阈值回放晚日，`origin_sensitivity.py` 验证局部坐标扰动。覆盖、阈值来源和剩余准入差异详见[复现入口](west_seed_consensus/RESULT_ZH.md)。
