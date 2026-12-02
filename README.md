@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+两次早期五月过境新增 178 个实测训练对象，127 船、51 明确非船。扩充合并头在晚日七月预锁点为 123 艘／2,543 次额外，七月单训 122／6,742，原 RD 136／631。无硬限改分跨度已超过理论必要幅度，三次预算内仍无正命中；正式确认未评分。[跨过境实测与排序检验](research_round_20260925_global/sar_rd_goal_20261201/west_early_extreme_rank/RESULT_ZH.md)
+
 两日七月训练块的 21,330 个同址聚焦残差只在训练时监督 RD 学生。两晚日三头均检出同一 139/165 艘，真配／错配／标签额外 968／809／882，原 RD 为 136／631。固定候选最多降 0.5 的联合乐观上界为 54/165 与隔离域 16/32，正式确认未评分。[聚焦残差监督和有限降分边界](research_round_20260925_global/sar_rd_goal_20261201/west_paired_identity_distill/RESULT_ZH.md)
 
 西非同轨实测 128 脉冲覆盖原阈的 788/788 条报警，补齐 52 条缺长窗候选。原阈仅补窗少 11 次额外；各自七月高召阈下虽仍命中同一 136 艘，旧四窗 590 次额外、只补窗 641、统一真实 128 为 680，均超 3 次。只改缺长窗的事后联合上界为 4/165 艘，三个正式确认未评分。[实测短窗与覆盖上界](research_round_20260925_global/sar_rd_goal_20261201/west_native_window_transfer/RESULT_ZH.md)
