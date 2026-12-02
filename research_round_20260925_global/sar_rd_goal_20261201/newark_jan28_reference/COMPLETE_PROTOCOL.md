@@ -1,0 +1,3 @@
+# Whole-day amendment before unlocking radar/reference association
+
+After the 32 MiB prefix provided zero local records, the authorized ceiling was extended to 240 MiB for this acquisition, including the short radar aperture. Complete the same 2025-01-28 official NOAA object, reusing its verified prefix, without substituting another sensor date. Require global publisher MD5, expected source size, stable ETag, Zstandard frame checksum and complete rows. Reference timing, civilian categories, search domain and all detector scoring rules remain as registered. No reference-dependent radar changes.
