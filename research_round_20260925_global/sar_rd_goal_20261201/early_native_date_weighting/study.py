@@ -122,12 +122,14 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def evaluate(data, project):
+def evaluate(data, project, *, directory=HERE, groups=GROUPS, reference=None,
+             controls=("rd", "legacy", "phase_july", "reverse_july", "phase_combined", "reverse_combined")):
     scorer, _, route, _ = native.prepare(data, project)
-    fit = data / HERE.name / "private_fit.json"
-    stamps = (digest(LOCK), digest(fit))
+    lock = directory / "calibration.json"
+    fit = data / directory.name / "private_fit.json"
+    stamps = (digest(lock), digest(fit))
     state = native.get(fit)
-    prior = native.get(PREVIOUS / "compare_results.json")
+    prior = native.get(PREVIOUS / "compare_results.json" if reference is None else reference)
     assert state["route"] == route
     records = defaultdict(dict)
     known = defaultdict(lambda: defaultdict(list))
@@ -136,10 +138,10 @@ def evaluate(data, project):
         reports[day] = {}
         for scope, values in native.mask_banks(day, data):
             entry = native.raw_entry(day, values, route, True)
-            rows, checks, identities = earlier.compare_pools(scorer, entry, route, state, GROUPS)
+            rows, checks, identities = earlier.compare_pools(scorer, entry, route, state, groups)
             for group in route:
                 previous = prior["daily"][day][scope][group]
-                for model in ("rd", "legacy", "phase_july", "reverse_july", "phase_combined", "reverse_combined"):
+                for model in controls:
                     assert checks[group]["all_at_fixed_lock"][model] == previous["all_at_fixed_lock"][model]
                     assert checks[group]["diagnostics"][model] == previous["diagnostics"][model]
                 known[scope][group].append(identities[group])
@@ -148,11 +150,11 @@ def evaluate(data, project):
         print(day, "replayed", flush=True)
     pooled = earlier.pool_historical(scorer, records, known, reports)
     assert set(reports) == set(native.DAYS)
-    assert (digest(LOCK), digest(fit)) == stamps
+    assert (digest(lock), digest(fit)) == stamps
     result = dict(calibration_sha256=stamps[0], early_calibration_locked=True,
                   prior_controls_equivalent_per_date_scope=True, pooled=pooled, daily=reports,
                   formal_confirmation_scored=False)
-    (HERE / "results.json").write_text(
+    (directory / "results.json").write_text(
         json.dumps(result, indent=2, allow_nan=False, sort_keys=True) + "\n", encoding="utf-8")
 
 

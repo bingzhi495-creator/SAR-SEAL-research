@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+核查四个早期过境的非船粗类标签与公开设施目录，按参考来源和距岸加权后依旧为 133 船、411 次额外的量级。原单相位即使完美去掉 203 个明确非船，仍有 212 个未关联或重复报警。三个正式确认未评分。[非船参考与锁点回放](research_round_20260925_global/sar_rd_goal_20261201/early_nonship_subtypes/RESULT_ZH.md)
+
 同类标签按日期等权，恢复了跨日反转的两个特征方向，固定整海为 133 艘、411 次基准额外。逐日剔除和几何匹配将反转主要定位在 5 月 14 日的已知候选。现有低误报预算下仍最多匹配 5 艘，三个正式确认未评分。[日期加权和配对诊断](research_round_20260925_global/sar_rd_goal_20261201/early_native_date_weighting/RESULT_ZH.md)
 
 从公开归档恢复 669 份 VV 并完成四次早期双极化盲扫，实际入模 160 船、54 明确非船。五日期合并拟合晚日为 127 艘、461 次基准额外，旧七月两特征对照 134/419，原单相位基准 137/415。相位特征方向跨日反转，三个正式确认仍未评分。[四早日盲扫与训练对照](research_round_20260925_global/sar_rd_goal_20261201/early_native_candidate_pool/RESULT_ZH.md)
