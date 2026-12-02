@@ -29,13 +29,12 @@ def neural_peaks(field,core,xy,models,prior,part,group,channel):
         yield arm,[(arm,float(score[r,c]),group,part,int(r),int(c),*xy[r,c]) for r,c in zip(*np.nonzero(selected))]
 
 
-def run(project,data):
+def frozen_models(project,data):
     os.environ["SAR_RD_RESEARCH_ROOT"]=str(project)
     os.environ["SAR_RD_DATA_ROOT"]=str(data)
     sys.path.insert(0,str(HERE.parent/"coarse_sea_training"))
     from train import MODES,prior,get_network
     sys.path.insert(0,str(project/"denmark_rd_blind_search"))
-    from search import search_tile,suppress
     torch.set_num_threads(2)
     nets={m:[get_network(m,s) for s in prior.SEEDS] for m in MODES}
     source=read(HERE.parent/"coarse_sea_training/source.json")["modes"]
@@ -44,10 +43,12 @@ def run(project,data):
     for c in ("rd","focused","permuted_rd","constant"):
         t=classical["focused" if c=="focused" else "rd"]
         thresholds["classical_"+c]={"z4":4,"vv_strict":t["strict"]}
-    group=read(HERE/"extension.json")["selection"]["group"]
-    manifest=read(HERE/f"grid_{group}.json")
+    return prior,nets,thresholds
+
+
+def search_group(group,manifest,pm,prior,nets):
+    from search import search_tile
     assert manifest["used_references"] is False
-    pm=data/HERE.name/"private"
     areas=[];peaks=defaultdict(list);cells=0
     for pi,s in enumerate(sorted(manifest["parts"],key=lambda s:s["suffix"])):
         path=pm/str(group)/("sea_"+s["suffix"]+".npz")
@@ -59,11 +60,17 @@ def run(project,data):
         with np.load(path,allow_pickle=False) as z:
             core=z["core"];mask=z["mask"];xy=np.full(mask.shape+(2,),np.nan);xy[mask]=z["xy"]
             assert np.isfinite(xy[core]).all() and core.sum()==s["search_core"]
+            if not core.any():
+                continue
             for ch,key in (("rd","power"),("focused","reference")):
                 for mode,rows in neural_peaks(z[key],core,xy,nets,prior,pi,group,ch):peaks[mode].extend(rows)
-    area=unary_union(areas);assert area.is_valid and area.area>0
-    km=area.area/1e6
-    (pm/f"domain_{group}.wkb").write_bytes(area.wkb)
+    domain=unary_union(areas)
+    assert domain.is_valid
+    return domain,cells,peaks
+
+
+def apply_rules(km,peaks,thresholds):
+    from search import suppress
     counts={};arrays={}
     for arm,cutoffs in thresholds.items():
         ordered=suppress(peaks[arm])
@@ -74,6 +81,18 @@ def run(project,data):
         for mode,rows in sets.items():
             arrays[arm+"__"+mode]=np.array([[a[2],a[1],*a[-2:]] for a in rows],dtype=float).reshape(-1,4)
             counts[arm]["detected"][mode]=len(rows)
+    return counts,arrays
+
+
+def run(project,data):
+    prior,nets,thresholds=frozen_models(project,data)
+    group=read(HERE/"extension.json")["selection"]["group"]
+    pm=data/HERE.name/"private"
+    domain,cells,peaks=search_group(group,read(HERE/f"grid_{group}.json"),pm,prior,nets)
+    km=domain.area/1e6
+    assert km>0
+    (pm/f"domain_{group}.wkb").write_bytes(domain.wkb)
+    counts,arrays=apply_rules(km,peaks,thresholds)
     dest=pm/"blind.npz"
     np.savez_compressed(dest.with_suffix(".partial.npz"),**arrays)
     dest.with_suffix(".partial.npz").replace(dest)

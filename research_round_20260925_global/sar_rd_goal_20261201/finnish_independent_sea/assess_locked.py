@@ -35,7 +35,7 @@ def score(detected,all_ref,radius,reference_function):
     assert len(ids)==hits and abs(sum(d)-distance[row[selected],col[selected]].sum())<1e-6
     return dict(reference_count=n,alarms=m,hits=hits,reference_without_match=n-hits,
                 alarms_without_matched_reference=m-hits,matched_by_category=groups,
-                hits_over_known=n and hits/n if n else None)
+                hits_over_known=hits/n if n else None)
 
 
 def run(project,data):

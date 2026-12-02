@@ -1,0 +1,688 @@
+{
+  "training_scenes": 9,
+  "source_known_ships": 286,
+  "source_explicit_nonships": 216,
+  "source_weak_sea": 576,
+  "calibration_days": [
+    "20200427",
+    "20200527"
+  ],
+  "held_source_day": "20200620",
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "steps": 192,
+  "batch": 32,
+  "parameters": 98,
+  "uses_target_for_training": false,
+  "inputs_identical_across_arms": true,
+  "schedules": {
+    "11": {
+      "presentations": {
+        "positive": 3510,
+        "negative_slots": 2634,
+        "explicit_nonship": 1317,
+        "weak_background": 1317
+      },
+      "shuffled_negative_slots": 1348,
+      "common_initial_sha256": "7f362f568c10ab2723a607c58aa0dc1ae2188f3caa9167136f03c2791607520d",
+      "mean_loss_last_16": {
+        "hierarchical": 0.8703740574419498,
+        "merged": 0.6703849583864212,
+        "shuffled_negative_types": 0.9667692892253399
+      }
+    },
+    "29": {
+      "presentations": {
+        "negative_slots": 2655,
+        "explicit_nonship": 1328,
+        "positive": 3489,
+        "weak_background": 1327
+      },
+      "shuffled_negative_slots": 1376,
+      "common_initial_sha256": "9fa6f5145513156fef5f6666bff8670bfa633a2f05dd21fc5a21ecc300809835",
+      "mean_loss_last_16": {
+        "hierarchical": 0.9515303336083889,
+        "merged": 0.6782902218401432,
+        "shuffled_negative_types": 0.993089634925127
+      }
+    },
+    "47": {
+      "presentations": {
+        "positive": 3520,
+        "negative_slots": 2624,
+        "explicit_nonship": 1312,
+        "weak_background": 1312
+      },
+      "shuffled_negative_slots": 1276,
+      "common_initial_sha256": "56079505a0109747f15f4e0e7893e4c12b9f2e965622cf47410b06c525929d8b",
+      "mean_loss_last_16": {
+        "hierarchical": 0.8720689192414284,
+        "merged": 0.6754108294844627,
+        "shuffled_negative_types": 0.9611312076449394
+      }
+    }
+  },
+  "results": {
+    "hierarchical": {
+      "threshold": 0.6160503029823303,
+      "source_calibration": {
+        "ship": 96,
+        "explicit_nonship": 43,
+        "weak_background": 192,
+        "auc": 0.8200354609929077,
+        "ap": 0.6824174409891834,
+        "selected": {
+          "ships": 15,
+          "explicit_nonships": 2,
+          "weak_background": 0
+        }
+      },
+      "final_source_date": {
+        "ship": 32,
+        "explicit_nonship": 32,
+        "weak_background": 64,
+        "auc": 0.6513671874999999,
+        "ap": 0.33504742877818405,
+        "selected": {
+          "ships": 7,
+          "explicit_nonships": 17,
+          "weak_background": 0
+        }
+      },
+      "known_objects": {
+        "ship": 128,
+        "explicit_nonship": 75,
+        "weak_background": 0,
+        "auc": 0.39468749999999997,
+        "ap": 0.556037478099286,
+        "selected": {
+          "ships": 22,
+          "explicit_nonships": 19,
+          "weak_background": 0
+        }
+      },
+      "ship_vs_weak": {
+        "ship": 128,
+        "explicit_nonship": 0,
+        "weak_background": 256,
+        "auc": 0.879119873046875,
+        "ap": 0.8889746377790826,
+        "selected": {
+          "ships": 22,
+          "explicit_nonships": 0,
+          "weak_background": 0
+        }
+      },
+      "by_seed": {
+        "11": {
+          "threshold": 0.6388299465179443,
+          "source_calibration": {
+            "ship": 96,
+            "explicit_nonship": 43,
+            "weak_background": 192,
+            "auc": 0.8294326241134752,
+            "ap": 0.6835344371219514,
+            "selected": {
+              "ships": 15,
+              "explicit_nonships": 2,
+              "weak_background": 0
+            }
+          },
+          "final_source_date": {
+            "ship": 32,
+            "explicit_nonship": 32,
+            "weak_background": 64,
+            "auc": 0.6363932291666667,
+            "ap": 0.32852049279865,
+            "selected": {
+              "ships": 7,
+              "explicit_nonships": 16,
+              "weak_background": 0
+            }
+          },
+          "known_objects": {
+            "ship": 128,
+            "explicit_nonship": 75,
+            "weak_background": 0,
+            "auc": 0.3628125,
+            "ap": 0.5474531410943718,
+            "selected": {
+              "ships": 22,
+              "explicit_nonships": 18,
+              "weak_background": 0
+            }
+          },
+          "ship_vs_weak": {
+            "ship": 128,
+            "explicit_nonship": 0,
+            "weak_background": 256,
+            "auc": 0.8900146484375,
+            "ap": 0.8963809187752725,
+            "selected": {
+              "ships": 22,
+              "explicit_nonships": 0,
+              "weak_background": 0
+            }
+          }
+        },
+        "29": {
+          "threshold": 0.6062187552452087,
+          "source_calibration": {
+            "ship": 96,
+            "explicit_nonship": 43,
+            "weak_background": 192,
+            "auc": 0.7839095744680851,
+            "ap": 0.6635166420349984,
+            "selected": {
+              "ships": 13,
+              "explicit_nonships": 2,
+              "weak_background": 0
+            }
+          },
+          "final_source_date": {
+            "ship": 32,
+            "explicit_nonship": 32,
+            "weak_background": 64,
+            "auc": 0.6761067708333334,
+            "ap": 0.3523141409608376,
+            "selected": {
+              "ships": 7,
+              "explicit_nonships": 16,
+              "weak_background": 0
+            }
+          },
+          "known_objects": {
+            "ship": 128,
+            "explicit_nonship": 75,
+            "weak_background": 0,
+            "auc": 0.4386458333333333,
+            "ap": 0.5693276758180117,
+            "selected": {
+              "ships": 20,
+              "explicit_nonships": 18,
+              "weak_background": 0
+            }
+          },
+          "ship_vs_weak": {
+            "ship": 128,
+            "explicit_nonship": 0,
+            "weak_background": 256,
+            "auc": 0.842315673828125,
+            "ap": 0.8621961449913644,
+            "selected": {
+              "ships": 20,
+              "explicit_nonships": 0,
+              "weak_background": 0
+            }
+          }
+        },
+        "47": {
+          "threshold": 0.588962733745575,
+          "source_calibration": {
+            "ship": 96,
+            "explicit_nonship": 43,
+            "weak_background": 192,
+            "auc": 0.8103723404255321,
+            "ap": 0.7119179624742369,
+            "selected": {
+              "ships": 28,
+              "explicit_nonships": 2,
+              "weak_background": 0
+            }
+          },
+          "final_source_date": {
+            "ship": 32,
+            "explicit_nonship": 32,
+            "weak_background": 64,
+            "auc": 0.6057942708333334,
+            "ap": 0.33928066579496824,
+            "selected": {
+              "ships": 8,
+              "explicit_nonships": 20,
+              "weak_background": 0
+            }
+          },
+          "known_objects": {
+            "ship": 128,
+            "explicit_nonship": 75,
+            "weak_background": 0,
+            "auc": 0.38968749999999996,
+            "ap": 0.5868226727513319,
+            "selected": {
+              "ships": 36,
+              "explicit_nonships": 22,
+              "weak_background": 0
+            }
+          },
+          "ship_vs_weak": {
+            "ship": 128,
+            "explicit_nonship": 0,
+            "weak_background": 256,
+            "auc": 0.856964111328125,
+            "ap": 0.8753508806391099,
+            "selected": {
+              "ships": 36,
+              "explicit_nonships": 0,
+              "weak_background": 0
+            }
+          }
+        }
+      }
+    },
+    "merged": {
+      "threshold": 0.6079766154289246,
+      "source_calibration": {
+        "ship": 96,
+        "explicit_nonship": 43,
+        "weak_background": 192,
+        "auc": 0.8117464539007092,
+        "ap": 0.7057052977034232,
+        "selected": {
+          "ships": 19,
+          "explicit_nonships": 2,
+          "weak_background": 0
+        }
+      },
+      "final_source_date": {
+        "ship": 32,
+        "explicit_nonship": 32,
+        "weak_background": 64,
+        "auc": 0.6682942708333333,
+        "ap": 0.3457419090986201,
+        "selected": {
+          "ships": 8,
+          "explicit_nonships": 17,
+          "weak_background": 0
+        }
+      },
+      "known_objects": {
+        "ship": 128,
+        "explicit_nonship": 75,
+        "weak_background": 0,
+        "auc": 0.44072916666666667,
+        "ap": 0.5758319915049184,
+        "selected": {
+          "ships": 27,
+          "explicit_nonships": 19,
+          "weak_background": 0
+        }
+      },
+      "ship_vs_weak": {
+        "ship": 128,
+        "explicit_nonship": 0,
+        "weak_background": 256,
+        "auc": 0.865234375,
+        "ap": 0.8864609274194503,
+        "selected": {
+          "ships": 27,
+          "explicit_nonships": 0,
+          "weak_background": 0
+        }
+      },
+      "by_seed": {
+        "11": {
+          "threshold": 0.624210000038147,
+          "source_calibration": {
+            "ship": 96,
+            "explicit_nonship": 43,
+            "weak_background": 192,
+            "auc": 0.8269946808510639,
+            "ap": 0.7382590516363271,
+            "selected": {
+              "ships": 26,
+              "explicit_nonships": 2,
+              "weak_background": 0
+            }
+          },
+          "final_source_date": {
+            "ship": 32,
+            "explicit_nonship": 32,
+            "weak_background": 64,
+            "auc": 0.6090494791666666,
+            "ap": 0.3503916165027996,
+            "selected": {
+              "ships": 7,
+              "explicit_nonships": 18,
+              "weak_background": 0
+            }
+          },
+          "known_objects": {
+            "ship": 128,
+            "explicit_nonship": 75,
+            "weak_background": 0,
+            "auc": 0.41083333333333333,
+            "ap": 0.5942791687520794,
+            "selected": {
+              "ships": 33,
+              "explicit_nonships": 20,
+              "weak_background": 0
+            }
+          },
+          "ship_vs_weak": {
+            "ship": 128,
+            "explicit_nonship": 0,
+            "weak_background": 256,
+            "auc": 0.864410400390625,
+            "ap": 0.8779716047885839,
+            "selected": {
+              "ships": 33,
+              "explicit_nonships": 0,
+              "weak_background": 0
+            }
+          }
+        },
+        "29": {
+          "threshold": 0.5988306403160095,
+          "source_calibration": {
+            "ship": 96,
+            "explicit_nonship": 43,
+            "weak_background": 192,
+            "auc": 0.7722517730496453,
+            "ap": 0.6631028305167475,
+            "selected": {
+              "ships": 13,
+              "explicit_nonships": 2,
+              "weak_background": 0
+            }
+          },
+          "final_source_date": {
+            "ship": 32,
+            "explicit_nonship": 32,
+            "weak_background": 64,
+            "auc": 0.6793619791666667,
+            "ap": 0.38086000579785695,
+            "selected": {
+              "ships": 10,
+              "explicit_nonships": 15,
+              "weak_background": 0
+            }
+          },
+          "known_objects": {
+            "ship": 128,
+            "explicit_nonship": 75,
+            "weak_background": 0,
+            "auc": 0.475625,
+            "ap": 0.5919876397699744,
+            "selected": {
+              "ships": 23,
+              "explicit_nonships": 17,
+              "weak_background": 0
+            }
+          },
+          "ship_vs_weak": {
+            "ship": 128,
+            "explicit_nonship": 0,
+            "weak_background": 256,
+            "auc": 0.821044921875,
+            "ap": 0.8457447045109199,
+            "selected": {
+              "ships": 23,
+              "explicit_nonships": 0,
+              "weak_background": 0
+            }
+          }
+        },
+        "47": {
+          "threshold": 0.6077719926834106,
+          "source_calibration": {
+            "ship": 96,
+            "explicit_nonship": 43,
+            "weak_background": 192,
+            "auc": 0.8068705673758866,
+            "ap": 0.7052217992796168,
+            "selected": {
+              "ships": 20,
+              "explicit_nonships": 2,
+              "weak_background": 0
+            }
+          },
+          "final_source_date": {
+            "ship": 32,
+            "explicit_nonship": 32,
+            "weak_background": 64,
+            "auc": 0.6223958333333333,
+            "ap": 0.31528356765352716,
+            "selected": {
+              "ships": 6,
+              "explicit_nonships": 18,
+              "weak_background": 0
+            }
+          },
+          "known_objects": {
+            "ship": 128,
+            "explicit_nonship": 75,
+            "weak_background": 0,
+            "auc": 0.4194791666666667,
+            "ap": 0.5718682073759269,
+            "selected": {
+              "ships": 26,
+              "explicit_nonships": 20,
+              "weak_background": 0
+            }
+          },
+          "ship_vs_weak": {
+            "ship": 128,
+            "explicit_nonship": 0,
+            "weak_background": 256,
+            "auc": 0.85150146484375,
+            "ap": 0.8764573560518796,
+            "selected": {
+              "ships": 26,
+              "explicit_nonships": 0,
+              "weak_background": 0
+            }
+          }
+        }
+      }
+    },
+    "shuffled_negative_types": {
+      "threshold": 0.6021008491516113,
+      "source_calibration": {
+        "ship": 96,
+        "explicit_nonship": 43,
+        "weak_background": 192,
+        "auc": 0.8155585106382979,
+        "ap": 0.7048307176650457,
+        "selected": {
+          "ships": 19,
+          "explicit_nonships": 2,
+          "weak_background": 0
+        }
+      },
+      "final_source_date": {
+        "ship": 32,
+        "explicit_nonship": 32,
+        "weak_background": 64,
+        "auc": 0.6539713541666667,
+        "ap": 0.33822846797931483,
+        "selected": {
+          "ships": 8,
+          "explicit_nonships": 18,
+          "weak_background": 0
+        }
+      },
+      "known_objects": {
+        "ship": 128,
+        "explicit_nonship": 75,
+        "weak_background": 0,
+        "auc": 0.42520833333333335,
+        "ap": 0.5710251684544209,
+        "selected": {
+          "ships": 27,
+          "explicit_nonships": 20,
+          "weak_background": 0
+        }
+      },
+      "ship_vs_weak": {
+        "ship": 128,
+        "explicit_nonship": 0,
+        "weak_background": 256,
+        "auc": 0.868408203125,
+        "ap": 0.886920616430669,
+        "selected": {
+          "ships": 27,
+          "explicit_nonships": 0,
+          "weak_background": 0
+        }
+      },
+      "by_seed": {
+        "11": {
+          "threshold": 0.6242427825927734,
+          "source_calibration": {
+            "ship": 96,
+            "explicit_nonship": 43,
+            "weak_background": 192,
+            "auc": 0.8204343971631206,
+            "ap": 0.7347714927012967,
+            "selected": {
+              "ships": 26,
+              "explicit_nonships": 2,
+              "weak_background": 0
+            }
+          },
+          "final_source_date": {
+            "ship": 32,
+            "explicit_nonship": 32,
+            "weak_background": 64,
+            "auc": 0.5908203125,
+            "ap": 0.34356202685089904,
+            "selected": {
+              "ships": 7,
+              "explicit_nonships": 18,
+              "weak_background": 0
+            }
+          },
+          "known_objects": {
+            "ship": 128,
+            "explicit_nonship": 75,
+            "weak_background": 0,
+            "auc": 0.40968750000000004,
+            "ap": 0.594087291336673,
+            "selected": {
+              "ships": 33,
+              "explicit_nonships": 20,
+              "weak_background": 0
+            }
+          },
+          "ship_vs_weak": {
+            "ship": 128,
+            "explicit_nonship": 0,
+            "weak_background": 256,
+            "auc": 0.853179931640625,
+            "ap": 0.8683232711399524,
+            "selected": {
+              "ships": 33,
+              "explicit_nonships": 0,
+              "weak_background": 0
+            }
+          }
+        },
+        "29": {
+          "threshold": 0.5964370965957642,
+          "source_calibration": {
+            "ship": 96,
+            "explicit_nonship": 43,
+            "weak_background": 192,
+            "auc": 0.7723847517730495,
+            "ap": 0.6622189169110612,
+            "selected": {
+              "ships": 13,
+              "explicit_nonships": 2,
+              "weak_background": 0
+            }
+          },
+          "final_source_date": {
+            "ship": 32,
+            "explicit_nonship": 32,
+            "weak_background": 64,
+            "auc": 0.6767578125,
+            "ap": 0.37894754709379874,
+            "selected": {
+              "ships": 9,
+              "explicit_nonships": 15,
+              "weak_background": 0
+            }
+          },
+          "known_objects": {
+            "ship": 128,
+            "explicit_nonship": 75,
+            "weak_background": 0,
+            "auc": 0.47197916666666667,
+            "ap": 0.5900745046934746,
+            "selected": {
+              "ships": 22,
+              "explicit_nonships": 17,
+              "weak_background": 0
+            }
+          },
+          "ship_vs_weak": {
+            "ship": 128,
+            "explicit_nonship": 0,
+            "weak_background": 256,
+            "auc": 0.8212890625,
+            "ap": 0.8454581769000905,
+            "selected": {
+              "ships": 22,
+              "explicit_nonships": 0,
+              "weak_background": 0
+            }
+          }
+        },
+        "47": {
+          "threshold": 0.6015704870223999,
+          "source_calibration": {
+            "ship": 96,
+            "explicit_nonship": 43,
+            "weak_background": 192,
+            "auc": 0.8165336879432624,
+            "ap": 0.7029415229234887,
+            "selected": {
+              "ships": 20,
+              "explicit_nonships": 2,
+              "weak_background": 0
+            }
+          },
+          "final_source_date": {
+            "ship": 32,
+            "explicit_nonship": 32,
+            "weak_background": 64,
+            "auc": 0.6282552083333333,
+            "ap": 0.31712671684949834,
+            "selected": {
+              "ships": 6,
+              "explicit_nonships": 20,
+              "weak_background": 0
+            }
+          },
+          "known_objects": {
+            "ship": 128,
+            "explicit_nonship": 75,
+            "weak_background": 0,
+            "auc": 0.3913541666666666,
+            "ap": 0.5621106114974974,
+            "selected": {
+              "ships": 26,
+              "explicit_nonships": 22,
+              "weak_background": 0
+            }
+          },
+          "ship_vs_weak": {
+            "ship": 128,
+            "explicit_nonship": 0,
+            "weak_background": 256,
+            "auc": 0.869964599609375,
+            "ap": 0.8851911459550326,
+            "selected": {
+              "ships": 26,
+              "explicit_nonships": 0,
+              "weak_background": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}
