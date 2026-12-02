@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+三个晚日的名义共同斜距带亮度 R² 为 .529／.653／.346。154 个对象的亮度配对找到 112 个，DINOv2 真／错为 93／89，Perception Encoder Tiny 为 105／82，后者距带真遮挡与假遮挡均为 97/152。适用范围为已知窗口，整景工作点仍未达到。[物理距离带](research_round_20260925_global/sar_rd_goal_20261201/rd_modern_mapping/MATCHED_AXIS_ZH.md) · [两个教师、错配与独立复算](research_round_20260925_global/sar_rd_goal_20261201/rd_modern_mapping/RESULT_ZH.md)。
+
 同址检索的背景对照显示，纽瓦克两日的严格外围仍找回 14/56 与 15/56，表明海面位置可携带跨表示线索。[背景隔离与独立复算](research_round_20260925_global/sar_rd_goal_20261201/newark_local_mapping_control/RESULT_ZH.md) · [SAR 专用与通用视觉教师的公开证据](research_round_20260925_global/sar_rd_goal_20261201/rd_modern_teacher_evidence/REVIEW_ZH.md)。
 
 西非四窗第二高在相同132艘时额外396次，优于同容量中央窗、全长窗及错频，但原分仍为370。纽瓦克同景四段的跨日方向不一致。[西非整域重排](research_round_20260925_global/sar_rd_goal_20261201/west_disjoint_consensus_rank/RESULT_ZH.md) · [23日四窗](research_round_20260925_global/sar_rd_goal_20261201/newark_disjoint_consensus23/RESULT_ZH.md) · [28日四窗](research_round_20260925_global/sar_rd_goal_20261201/newark_subaperture28/RESULT_ZH.md)。

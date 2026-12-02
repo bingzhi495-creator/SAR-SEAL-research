@@ -1,0 +1,147 @@
+{
+  "method": "Compared train-only standardization, independent primal SciPy positive-definite ridge solver and direct two-cosine similarities for eight stratifications; per-statistic checks cover n, wins, ties and mean margin. Only published ordinary inputs. Speeds, coordinates and row outputs are omitted.",
+  "early_eligible": 293,
+  "development_queries": 154,
+  "geographic_query": 83,
+  "geographic_both": 54,
+  "geographic_haversine_crosscheck": true,
+  "correct_pair_controls_share_date_swath_role_and_separated": true,
+  "masks": {
+    "author_rc_or_fallback": {
+      "author_rc_local": 153,
+      "unsupported": 1
+    },
+    "object_valid": 153,
+    "both_valid": 152,
+    "both_by_date": {
+      "20200724": 64,
+      "20200824": 31,
+      "20200910": 57
+    },
+    "published_rc_and_focused_distance_bounds_differ_by_exact_1_for_both_endpoints": 153,
+    "rd_conservative_extra_range_column": 12,
+    "sar_conservative_extra_range_column": 11,
+    "rd_target_images_changing_pixels_both_valid": 152,
+    "rd_target_total_changed_pool_pixels_both_valid": 55744,
+    "rd_fake_images_changing_pixels_both_valid": 152,
+    "rd_fake_total_changed_pool_pixels_both_valid": 55744,
+    "sar_target_images_changing_pixels_both_valid": 152,
+    "sar_target_total_changed_pool_pixels_both_valid": 2965,
+    "sar_fake_images_changing_pixels_both_valid": 152,
+    "sar_fake_total_changed_pool_pixels_both_valid": 2964,
+    "rd_largest_extra_columns": 1,
+    "sar_largest_extra_columns": 1
+  },
+  "models": {
+    "dinov2": {
+      "statistics_verified": 216,
+      "max_abs_margin_error": 8.992806499463768e-15,
+      "all_n_wins_ties_equal": true,
+      "aggregate_154": {
+        "feature": {
+          "direct": 100,
+          "paired": 93,
+          "shuffled": 89
+        },
+        "brightness": {
+          "direct": 106,
+          "paired": 112,
+          "shuffled": 73
+        },
+        "residual": {
+          "direct": 99,
+          "paired": 101,
+          "shuffled": 89
+        },
+        "range_order": {
+          "direct": 103,
+          "paired": 96,
+          "shuffled": 87,
+          "reversed_range": 94,
+          "paired_only": 3,
+          "reversed_only": 1
+        }
+      },
+      "by_day": {
+        "feature": {
+          "20200724": {
+            "direct": 44,
+            "paired": 37,
+            "shuffled": 36
+          },
+          "20200824": {
+            "direct": 17,
+            "paired": 17,
+            "shuffled": 21
+          },
+          "20200910": {
+            "direct": 39,
+            "paired": 39,
+            "shuffled": 32
+          }
+        },
+        "range_order": {
+          "20200724": {
+            "direct": 45,
+            "paired": 38,
+            "shuffled": 38,
+            "reversed_range": 38
+          },
+          "20200824": {
+            "direct": 18,
+            "paired": 19,
+            "shuffled": 19,
+            "reversed_range": 19
+          },
+          "20200910": {
+            "direct": 40,
+            "paired": 39,
+            "shuffled": 30,
+            "reversed_range": 37
+          }
+        }
+      }
+    },
+    "pe": {
+      "statistics_verified": 128,
+      "max_abs_margin_error": 1.8318679906315083e-15,
+      "all_n_wins_ties_equal": true,
+      "aggregate_154": {
+        "feature": {
+          "direct": 106,
+          "paired": 105,
+          "shuffled": 82
+        },
+        "brightness": {
+          "direct": 106,
+          "paired": 112,
+          "shuffled": 73
+        },
+        "residual": {
+          "direct": 92,
+          "paired": 93,
+          "shuffled": 82
+        }
+      },
+      "by_day": {
+        "feature": {
+          "20200724": {
+            "direct": 41,
+            "paired": 49,
+            "shuffled": 34
+          },
+          "20200824": {
+            "direct": 25,
+            "paired": 20,
+            "shuffled": 18
+          },
+          "20200910": {
+            "direct": 40,
+            "paired": 36,
+            "shuffled": 30
+          }
+        }
+      }
+    }
+  }
+}

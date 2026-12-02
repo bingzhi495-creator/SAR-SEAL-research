@@ -1,0 +1,38 @@
+{
+  "model": "dinov2",
+  "resize_to": 112,
+  "channels": 3,
+  "resize": "bilinear",
+  "parameters": 22056576,
+  "trainable_parameters": 0,
+  "groups": {
+    "train": {
+      "rows": 298,
+      "embed_width": 384,
+      "range_bins": 8,
+      "views": [
+        "sar",
+        "rd"
+      ],
+      "with_equal_area_real_sham_masks": 297,
+      "feature_archive_sha256": "96f9dc6afa047fd7afa70939886a7ba236b4a813509895e29986198931be092a",
+      "local_seconds": 3.766
+    },
+    "development": {
+      "rows": 154,
+      "embed_width": 384,
+      "range_bins": 8,
+      "views": [
+        "sar",
+        "rd",
+        "sar_target",
+        "sar_fake",
+        "rd_target",
+        "rd_fake"
+      ],
+      "with_equal_area_real_sham_masks": 153,
+      "feature_archive_sha256": "3b944e80e1a1ea3728ae311166ca28181c2d5fcf78b1ac58ff367856fed968a2",
+      "local_seconds": 5.703
+    }
+  }
+}
