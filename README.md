@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+更早的 2020 年 5 月 11 和 14 日共补入 **178 个同次 VV/VH 明确对象**。晚日预锁高召回为 137 艘／439 次额外，七月单训为 135／405。各自幅度回看同 132 艘为 195 对 210，统一幅度则七月单训额外更少。隔离域和整域均未达目标，正式确认仍留出。[五月双极化扩充](research_round_20260925_global/sar_rd_goal_20261201/west_grd_polar_expanded/RESULT_ZH.md)。
+
 同次聚焦 VV/VH 实测，原高分共支持 782/788 条。真实对齐与镜像在各自七月高召锁点为晚日 135 艘／405 与 135 艘／409，晚日同 132 艘均为 210 次额外。固定幅度 1 同召回真实 189、镜像 196，原 VH 弱峰与名录为 215。官方中心热噪声修正未稳定胜过同支持原 DN。整海目标仍未达到，三个正式确认未评分。[双极化响应及同样本对照](research_round_20260925_global/sar_rd_goal_20261201/west_grd_polar_contrast/RESULT_ZH.md)
 
 实测跨块 3×3 将原高分聚焦可测数由 721 提到 782/788。保持原七月阈和同一批 134 艘，本次补测把额外报警从 384 降至 367。按晚日真值理想压分现已可覆盖 132 艘且零额外，但只随 RD 与聚焦峰两个实测分数单调递增的规则在 3 次预算内至多找 72 艘。整海工程目标仍未达到，三个正式确认未评分。[跨块实测与排序边界](research_round_20260925_global/sar_rd_goal_20261201/west_grd_tile_recovery/RESULT_ZH.md) · [新 Sentinel‑1 L0 目录与访问](research_round_20260925_global/sar_rd_goal_20261201/nisar_public_transfer/SENTINEL1_L0_ACCESS_ZH.md)

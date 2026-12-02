@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+[五月同次双极化扩充](west_grd_polar_expanded/RESULT_ZH.md) 固定五月实测来源、候选与语义角色。先运行 extract_expanded.py 的六个注册日期，普通候选中间文件通过同目录空间保存。随后使用 eval_expanded.py 分开七月校准与晚日回放，verify 对逐字节重跑核验。budget.py 明确分开存在性与身份权重，并提供原阈抽样对照。中间缓存按原规则释放。
+
 [同期聚焦极化对照](west_grd_polar_contrast/RESULT_ZH.md) 复用四日普通公开 GRD 资产和跨块真实采样。通过 extract_polar.py 构造 VV VH 共支持特征与 VV 镜像，再用 cal_centers.py 只访问官方 LUT，加上中心噪声条件对照。拟合和门槛使用七月，晚日回放和复跑用 study_polar.py 的 replay、verify。释放逐候选中间缓存，正式确认无评分。
 
 [当期 GRD 跨块补测](west_grd_tile_recovery/RESULT_ZH.md) 用 extract_edge.py 在同一清单中计算原三像素、单块一像素和跨块有效三个输入。按 study_edge.py calibrate/replay/verify 重现原锁点与新臂，capacity.py 与 monotone.py 分别复算支持与两分数排序的上界。实际裁片及临时逐候选结果按原发布范围处理，确认数据继续留出。
