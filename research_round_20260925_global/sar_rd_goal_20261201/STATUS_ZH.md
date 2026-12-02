@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+这轮定向查新确认真实机载 RD 船检、真实星载回波船检、距压域专用网络和同链 SLC 标注投影均有先例。当前优先稿件为公开实测下的聚焦 SAR→真实 RD 可迁移性和整海评价。西非连续 CNN 背景的双环尾率未改善相同召回的排序。原锁点，近岸 240 次未关联中 225 次附近无早期记录，外海 199 次明确非船中 133 次有至少两个旧日非船记录。纽瓦克定向背景窗改善一个日期的事后排序，早日零额外锁点跨日仍无命中。三个正式确认未评分。[查新与可成稿条件](PUBLICATION_CASE_ZH.md) · [连续背景上尾](west_dense_clutter_context/RESULT_ZH.md) · [岸区和历史误报](west_negative_source_strata/RESULT_ZH.md) · [双侧候选峰](west_candidate_psf_groups/RESULT_ZH.md) · [纽瓦克独立复验](newark_cross_context/RESULT_ZH.md)
+
 在西非，把斜距与正确多普勒频带的能量交集扣除两轴各自的聚集后，在同样找回 132/165 艘时须报 541 次额外，原 RD 分数为 370。对固定候选的原 RD 分数与同期聚焦 SAR VH 分数，任意随两路分数递增的组合在 3 次额外预算下的乐观上界为 28/165 艘，允许逐日重调也至多 36/165。即使先只计明确非船，上界仍为 46/165。纽瓦克两日的分半频率复核与反号对照表现相同，西非跨极化包络同步在两个日期方向相反。三个正式确认仍未评分。[斜距与频带交集](west_range_frequency_interaction/RESULT_ZH.md) · [两路分数的联合上界](west_joint_threshold_ceiling/RESULT_ZH.md) · [纽瓦克分半频率复核](newark_split_doppler/RESULT_ZH.md) · [跨极化包络同步](west_spectral_synchrony/RESULT_ZH.md)
 
 西非双极化局部联合尾测量覆盖 30,604/30,606。原中心门槛下，原阈真联合 136/621，原分136/631，只读原分头136/615。降低候选对背景的比较门槛后，原阈上 788 个候选的近环零超越由295变为89。真联合在35/100个近原分已知配对中排序正确22/82，乱配21/74；同找132艘的整域额外仍为517，对乱配507和原分370。扇区方向实际同分收益分日反转，严格完整扇区会损失23艘原阈命中。纽瓦克两地同候选验证经验局部尾部比例不能直接当成面积告警概率。三次正式确认仍未评分。[真实联合](west_local_joint_tail/RESULT_ZH.md) · [放宽门槛](west_relaxed_joint_tail/RESULT_ZH.md) · [背景方向约束](west_annulus_sector_audit/RESULT_ZH.md) · [纽瓦克独立复验](newark_local_empirical_tail/RESULT_ZH.md)

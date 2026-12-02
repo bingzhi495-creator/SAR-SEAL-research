@@ -1,5 +1,7 @@
 # 聚焦 SAR 与成像前 RD 的研究进展及本项目实测
 
+定向查新补充了近期直接先例。Kresse 等在真实 Sentinel‑1 原始和距压输入上对齐 SLC 标注，并提出用成熟成像检测扩大监督。OpenSAR Insight 已公开同链标注映射，以及同为距压域的 YOLO26 教师与学生。YMCNet 已把结构化状态空间模型用于距压船检。直接的研究问题因此是外部聚焦监督在真实短窗多普勒域可迁移多少，以及该收益是否在整海面锁定工作点保持。[查新表及论文路线](PUBLICATION_CASE_ZH.md) · [Kresse 等](https://arxiv.org/html/2508.10712v1) · [OpenSAR Insight 模型卡](https://huggingface.co/opensar-insight/vessel-detection-model) · [YMCNet](https://doi.org/10.1109/IGARSS55030.2025.11243211)
+
 Gupta 等在成对的 RGB、深度等传感数据上检验跨模态监督迁移；Chen 等研究了教师信息怎样用于检测器训练。本项目在真实 SAR 成像链中用同位置聚焦输出监督密集 RD 船中心热图，并对照同一窗内重排教师值。固定初始化、训练样本及预算后，后两日同样找回 132/165 艘时，正确配对和乱序的额外报警为 372、368 次，纯标签为 370 次。这限定了该损失、两种子及所测海域的收益结论。[Gupta 等，CVPR 2016](https://www.cv-foundation.org/openaccess/content_cvpr_2016/html/Gupta_Cross_Modal_Distillation_CVPR_2016_paper.html) · [Chen 等，NeurIPS 2017](https://proceedings.neurips.cc/paper/2017/hash/e1e32e235eee1f970470a3a6658dfdd5-Abstract.html) · [同一成像链与整片海面实测](paired_dense_teacher/RESULT_ZH.md)
 
 公开的海上非船标签覆盖了不同观测方式。Global Fishing Watch 的 30,305 条油气和风电训练记录来自六个月双极化合成图；同一设施可能多次出现。中山大学 DSI-Net 归档的 1,206 张图对应人工浮冰实例与冰水语义图。DLR 的 DeepOWT 将单次聚焦 SAR 汇聚为一维强度剖面，可按观测日期、轨向与设施登记单元关联人工事件。已有 xView3、SARFish 与 OpenSAR 在标签来源上有继承关系，训练资料的份数因此不等于独立判读的次数。[三份归档的实读与使用范围](external_nonship_sources/RESULT_ZH.md) · [GFW 原论文](https://pmc.ncbi.nlm.nih.gov/articles/PMC10764273/) · [DSI-Net 作者发布](https://zenodo.org/records/20233826) · [DeepOWT 作者发布](https://zenodo.org/records/18735421)
@@ -18,7 +20,7 @@ OpenSAR Insight 的 15 个 Sentinel-1 场景同时提供原始、距离压缩、
 
 Hammer 等的 OSSDD 提供聚焦 VV/VH、水平框与旋转框栅格掩膜，发表于 2026 年的预印本评估 Faster R-CNN、FCOS 和 DETR。我们实读作者归档并核对两种框计数，再以小型卷积模型直接迁移到真实 RD。公开聚焦源留出中 112 个船与弱背景窗口均可分开，同一阈值用于 203 个真实 RD 候选时，查准 50.3%、召回 80.8%。在后者的相同位置改看聚焦图，排序也有限。这组数据同时支持两项判断：源域监督可以获得，选什么训练负例会改变所验证的任务。[Hammer 等原文](https://arxiv.org/abs/2608.01963) · [归档与分组复核](ossdd_source/RESULT_ZH.md) · [源模型跨域训练](ossdd_source_transfer/RESULT_ZH.md)
 
-截至 2026 年 12 月 2 日。下表按用户要解决的问题串联原作者工作、可取得的数据和本项目实测。文献覆盖成像前检测、物理配准、跨模态学习、少标注适配和独立海面雷达。检索范围与数据级别见定向综述。[原始文献矩阵及检索范围](../sar_rd_20261130/SOURCES_ZH.md) · [原设计综述](../sar_rd_20261130/REVIEW_AND_DESIGN_ZH.md)
+截至 2026 年 12 月 2 日。下表按用户要解决的问题串联原作者工作、可取得的数据和本项目实测。文献覆盖成像前检测、物理配准、跨模态学习、少标注适配和独立海面雷达。检索范围、直接先例和数据级别见本次定向查新。[直接先例与证据范围](PUBLICATION_CASE_ZH.md)
 
 第二次独立过境补充了同次回波与聚焦图的证据。在十月预登记的 5,615.08 km² 内区中，14 艘有广播，RD 两种源训练卷积模型各报 56 次、各关联 1 艘。退回局部强度选点时，全部 RD 候选只能关联 5/14，同一工作点前 56 项为 0/14。该观测支持分别检验几何对齐、候选覆盖和分类排序，尚无证据证明纯 SAR 源训练能在新 RD 海域满足工程验收。[跨极化盲测](october_reference_scoring/RESULT_ZH.md) · [候选覆盖分析](october_candidate_coverage/RESULT_ZH.md)
 
