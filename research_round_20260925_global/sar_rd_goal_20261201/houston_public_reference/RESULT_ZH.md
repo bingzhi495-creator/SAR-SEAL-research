@@ -1,0 +1,7 @@
+# 休斯敦航道独立采集的公开来源核验
+
+NASA ASF 和 Copernicus 均列出 **2025 年 1 月 2 日** Sentinel‑1A IW 双极化 VV/VH RAW，绝对轨道 057258，数据采集批次 070B29。Copernicus 标记 RAW 在线，目录时间为 UTC 00:18:49.762779 至 00:19:22.162346。对应 SLC 的轨道和采集批次相同，覆盖 UTC 00:18:52.684005 至 00:19:19.737181。该采集提供了西非、纽瓦克和萨凡纳之外的独立公开候选。[ASF RAW 目录](https://api.daac.asf.alaska.edu/services/search/param?granule_list=S1A_IW_RAW__0SDV_20250102T001849_20250102T001922_057258_070B29_056F&processingLevel=RAW&output=geojson) · [Copernicus RAW](https://catalogue.dataspace.copernicus.eu/odata/v1/Products(9f8e6030-2ccd-4354-a634-29890faf92c9)) · [Copernicus SLC](https://catalogue.dataspace.copernicus.eu/odata/v1/Products(f6b6a27d-eeee-4f08-81ca-1a6f7aea09d9))
+
+从 NOAA 2025 年当日 AIS 文件匿名读前 **4 MiB**，HTTP 206，内存解压获得 **148,687 条完整记录**。在固定航道及海湾范围、ASF RAW 与 Copernicus SLC 目录足迹交集内，筛选拖轮及拖带、客船、货船、油轮和渔船共 **100 艘**在 RAW 目录时间直接报位，其中 **85 艘**在较短的 SLC 时间内报位。以 RAW 中点计，前后 30、60、120 秒各自有独立报位的是 0、152、275 艘。NOAA 源为约一分钟采样。计数使用精确目录时间，同一匿名船只保留类别一致的观测，且未外泄任何逐目标记录。[NOAA AIS 元数据](https://www.fisheries.noaa.gov/inport/item/77594) · [当日文件](https://noaaocm.blob.core.windows.net/ais/csv2/csv2025/ais-2025-01-02.csv.zst) · [代码与聚合](probe.py) · [实测回执](receipt.json)
+
+两家官方站点的匿名 128 字节 RAW 请求最终均返回 HTTP 401。ASF 经 Earthdata 重定向，Copernicus 下载接口直接拒绝。目录已核实、AIS 前缀已实读，RAW 回波尚未取得。产品足迹与粗时间覆盖仅供入场，尚未核验 IW 具体子波束、有效水面、目标采样时刻和可见性。后续只有拿到官方原始产品后，才能先固定盲检输出和评价域，再关联 AIS。此候选未加入既有三个正式确认。[ASF 下载说明](https://docs.asf.alaska.edu/api/basics/) · [Copernicus 下载说明](https://documentation.dataspace.copernicus.eu/APIs/OData.html#product-download)

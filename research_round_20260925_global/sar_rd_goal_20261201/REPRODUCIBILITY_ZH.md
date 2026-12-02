@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+分半相位在普通研究数据副本按 `west_half_background_phase/measure.py calibrate DATA PROJECT`、`measure`、`evaluate`、`pairs` 顺序运行。复用西非仅回波的普通 8 月 24 日和 9 月 10 日候选缓存。十二月续作只保留匿名汇总、代码和协议。休斯敦来源检查运行 `houston_public_reference/probe.py`，依赖 requests、Shapely 与 zstandard，读取两个目录和 AIS 4 MiB 前缀到内存后输出匿名计数，原始回波仅做官方匿名字节范围可用性检查。[西非复算回执](west_half_background_phase/verification.json) · [休斯敦来源回执](houston_public_reference/receipt.json)
+
 萨凡纳设备实读和匿名历史关联由两个独立流程完成。`public_xband_phase_history/admit.py` 核查同次 CPHD 与 SICD，`reference.py` 筛出公开历史广播；`associate.py` 锁定面积与历史时钟后复核已封存候选，`verify.py` 重算一对一匹配。`phase_history_rd/multiview.py` 在五个固定矢量百分位重算独立时窗，`water.py` 对一个中窗与五窗均值分别锁定报警，`multi_associate.py` 再读取现场统计。丹麦十月附加的速度解释见 `october_motion_diagnostic/physical.py`、`diagnose.py` 和 `verify.py`，原位置与表观位置的历史评分并存。[萨凡纳来源与核验](public_xband_phase_history/RESULT_ZH.md) · [丹麦运行规则](october_motion_diagnostic/PROTOCOL_ZH.md)
 
 X 波段的可重复码使用厂商同一公开源目录下的 CPHD、SICD 与 GEC。依次运行 `phase_history_rd/sample.py`、`plane.py`、`water.py`，前两个从 CPHD 指定字节区间读取真实信号，聚焦地理栅格采用原作者 TIFF 的概览层。`water.py` 还读 2024 Area Water 的两县官方档案，固定水面背景与盲报警。源 URL、范围和格式见 [实测报告](phase_history_rd/RESULT_ZH.md)。 复算需要 NumPy、SciPy、Rasterio、pyproj、Shapely、requests 与 PyShp。数据阵列和位置缓存均保持本机。斯堪的纳维亚的固定候选排名与双支并集分别由各目录的 `rank_pool.py` 和 `materialize.py` 构造，先锁定位置，再读公开历史参考。[排名实验](scandinavia_candidate_context/RESULT_ZH.md) · [候选并集](scandinavia_candidate_union/RESULT_ZH.md)

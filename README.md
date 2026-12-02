@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+两个 128 脉冲半孔径的真实中环相位在西非历史回放为 137/169 艘、398 次基准额外，错置中环为 137/396，中心相位为 137/393。事后同找 136 艘，旧排序 349 次额外、真实中环 377 次。休斯敦另核实官方同采集 RAW、SLC 及 NOAA AIS 前缀，100 艘在 RAW 时间报位，匿名回波下载仍需登录。三个正式确认未评分。[分半回波实测](research_round_20260925_global/sar_rd_goal_20261201/west_half_background_phase/RESULT_ZH.md) · [休斯敦公开数据](research_round_20260925_global/sar_rd_goal_20261201/houston_public_reference/RESULT_ZH.md)
+
 对原生双极化回波实测 240 m 与 420 m 中环，紧路由检出 137 艘、404 次基准额外。仅覆盖率和错置背景都是 137/401。加入中环分档的事后预算仍远离工程目标，三个正式确认未评分。[实测中环及对照](research_round_20260925_global/sar_rd_goal_20261201/west_background_ranking/RESULT_ZH.md)
 
 同期聚焦距离和峰分的软筛查在七月预锁规则下为 136 艘、405 次额外。事后同召回仍多于原分排序，单纯分距离和日期选 RD 门槛也远离 3 次额外预算。三个正式确认未评分。[软排序和候选上界](research_round_20260925_global/sar_rd_goal_20261201/west_soft_focus_ranking/RESULT_ZH.md)

@@ -31,7 +31,8 @@ def water_region(day):
     return common(day)[2]
 
 
-def chamber(day, calls, supported):
+def chamber(day, calls, supported, *, read_strength=native.phase.strength,
+            output_count=len(native.phase.ARMS)):
     import shapely
 
     sys.path.insert(0, str(PUBLIC / "west_complete_rd_fallback"))
@@ -65,7 +66,7 @@ def chamber(day, calls, supported):
         measured[NEAR_N:] &= sea[index, NEAR_N:]
         beams[i]=catalogue[chip][0]
         pieces[chip].append((i, np.column_stack((t,row,col)), measured, nominal[:,-1]))
-    heat = np.full((len(calls),2,len(OFFSETS),len(native.phase.ARMS)), np.nan)
+    heat = np.full((len(calls),2,len(OFFSETS),output_count), np.nan)
     nominal = np.zeros((len(calls),len(OFFSETS)),bool)
     for chip, group in pieces.items():
         _,_,vv,vh,_ = catalogue[chip]
@@ -76,7 +77,7 @@ def chamber(day, calls, supported):
             raw = np.load(path,mmap_mode="r",allow_pickle=False)
             values = []
             for first in range(0,len(traces),256):
-                block, error = native.phase.strength(raw,traces[first:first+256],prm,radar,kernel)
+                block, error = read_strength(raw,traces[first:first+256],prm,radar,kernel)
                 assert error<1e-8
                 values.append(block)
             sub=heat[idx,band]
