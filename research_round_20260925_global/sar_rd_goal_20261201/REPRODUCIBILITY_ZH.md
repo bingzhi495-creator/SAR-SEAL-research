@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+长滩 1 月 9 日原封存后运行 `long_beach_first_blind/score.py` 已复算官方整档，发布整件 MD5、字节范围和流解压回执。1 月 28 日先运行 `long_beach_clock_check/verify_clock.py` 复算 PVP 时钟，`measure.py` 读取实际回波、锁定同域后可运行 `score.py` 复用 1 月 28 日 NOAA 官方日档。完整档由此前 `newark_jan28_reference` 通过官方来源校验，长滩复用时不复制文件。坐标和回波仍通过普通本机数据提供。[1 月 9 日官方回执](long_beach_first_blind/archive.json) · [1 月 28 日预检](long_beach_clock_check/CLOCK_ZH.md)
+
 长滩独立过境先复用 `independent_us_port_reference` 的同次数据入场，再运行 `long_beach_first_blind/measure.py`，只读公开 CPHD 范围、官方 GEC 概览和两县水域档。锁定后用 `score_selected.py` 复放货船／油轮的分段 ZIP 验证，用 `score.py` 读取完整 NOAA 日档并单独输出。后者依赖 requests、zstandard，前者另需 pandas、PyArrow。几何依赖 NumPy、rasterio、SciPy、pyproj、Shapely 和 PyShp。两档的参照计数和状态分别记录。[盲检和来源口径](long_beach_first_blind/PROTOCOL_ZH.md)
 
 分半相位在普通研究数据副本按 `west_half_background_phase/measure.py calibrate DATA PROJECT`、`measure`、`evaluate`、`pairs` 顺序运行。复用西非仅回波的普通 8 月 24 日和 9 月 10 日候选缓存。十二月续作只保留匿名汇总、代码和协议。休斯敦来源检查运行 `houston_public_reference/probe.py`，依赖 requests、Shapely 与 zstandard，读取两个目录和 AIS 4 MiB 前缀到内存后输出匿名计数，原始回波仅做官方匿名字节范围可用性检查。[西非复算回执](west_half_background_phase/verification.json) · [休斯敦来源回执](houston_public_reference/receipt.json)
