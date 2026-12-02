@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+设施目录与两日历史联合在锁定高召回点检出 132/165 艘、432 次额外，原分 136／631；同检 132 艘时，联合 267 次，单独历史 230 次。即使理想调整设施邻域与历史位置仍至少有 169 次额外。同期目录属于回顾性测量，三个正式确认未评分。[设施邻域锁点评估](research_round_20260925_global/sar_rd_goal_20261201/west_facility_conditional/RESULT_ZH.md)
+
 西非方位模糊母点以同支持 90° 对照。共测明确非船里预计方向较亮 67/130、旋转 69/130，原始亮度也无稳定身份增量。现有裁片同子波束相邻突发的双覆盖为零。日期覆盖设施 50 米内聚集 127 次明确非船、15 次未关联和 4 个船命中。正式确认未评分。[三个误报来源核查](research_round_20260925_global/sar_rd_goal_20261201/west_azimuth_ambiguity/RESULT_ZH.md)
 
 两次早期五月过境新增 178 个实测训练对象，127 船、51 明确非船。扩充合并头在晚日七月预锁点为 123 艘／2,543 次额外，七月单训 122／6,742，原 RD 136／631。无硬限改分跨度已超过理论必要幅度，三次预算内仍无正命中；正式确认未评分。[跨过境实测与排序检验](research_round_20260925_global/sar_rd_goal_20261201/west_early_extreme_rank/RESULT_ZH.md)
