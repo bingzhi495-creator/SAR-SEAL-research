@@ -1,0 +1,1501 @@
+{
+  "strip_columns": 8,
+  "strip_rows": 64,
+  "train_charts": 285,
+  "train_ship_charts": 232,
+  "unused_calibration_charts": 79,
+  "development_charts": 154,
+  "development_charts_with_nominal_box": 153,
+  "early_paired_train_same_date_swath_class_and_geography": true,
+  "teachers_use_early_focused_sar_only_with_cross_fitting": true,
+  "train_ridge": 0.05,
+  "max_optimizer_steps": 100,
+  "student_soft_teacher_weight": 0.5,
+  "solver": "L-BFGS-B with zero initialization and analytic gradient",
+  "formal_confirmation": "unscored",
+  "teacher_fit": {
+    "20200407": {
+      "heldout_charts": 58,
+      "complete": {
+        "parameters": 9,
+        "iterations": 17,
+        "maximum_gradient": 2.089030693439367e-09
+      },
+      "brightness": {
+        "parameters": 3,
+        "iterations": 9,
+        "maximum_gradient": 8.114666534206338e-11
+      }
+    },
+    "20200421": {
+      "heldout_charts": 32,
+      "complete": {
+        "parameters": 9,
+        "iterations": 18,
+        "maximum_gradient": 7.643091960544968e-09
+      },
+      "brightness": {
+        "parameters": 3,
+        "iterations": 8,
+        "maximum_gradient": 4.118992230628393e-10
+      }
+    },
+    "20200511": {
+      "heldout_charts": 44,
+      "complete": {
+        "parameters": 9,
+        "iterations": 21,
+        "maximum_gradient": 1.0658824582069487e-08
+      },
+      "brightness": {
+        "parameters": 3,
+        "iterations": 8,
+        "maximum_gradient": 2.795232925331681e-10
+      }
+    },
+    "20200514": {
+      "heldout_charts": 94,
+      "complete": {
+        "parameters": 9,
+        "iterations": 17,
+        "maximum_gradient": 3.407899237459211e-08
+      },
+      "brightness": {
+        "parameters": 3,
+        "iterations": 8,
+        "maximum_gradient": 5.029637123454833e-11
+      }
+    },
+    "20200630": {
+      "heldout_charts": 57,
+      "complete": {
+        "parameters": 9,
+        "iterations": 19,
+        "maximum_gradient": 3.7069524404936827e-08
+      },
+      "brightness": {
+        "parameters": 3,
+        "iterations": 8,
+        "maximum_gradient": 3.969399396414747e-09
+      }
+    }
+  },
+  "source_oof": {
+    "structure": {
+      "ship_target_vs_own_far": {
+        "n": 232,
+        "wins": 179,
+        "ties": 0,
+        "mean_margin": 0.610168920186892
+      },
+      "nonship_target_vs_own_far": {
+        "n": 53,
+        "wins": 40,
+        "ties": 0,
+        "mean_margin": 0.6840480201345737
+      }
+    },
+    "brightness": {
+      "ship_target_vs_own_far": {
+        "n": 232,
+        "wins": 173,
+        "ties": 0,
+        "mean_margin": 0.4023878632627533
+      },
+      "nonship_target_vs_own_far": {
+        "n": 53,
+        "wins": 41,
+        "ties": 0,
+        "mean_margin": 0.25690959190599744
+      }
+    },
+    "logit_difference": {
+      "ship_target_vs_own_far": {
+        "n": 232,
+        "wins": 178,
+        "ties": 0,
+        "mean_margin": 0.20778105692413865
+      },
+      "nonship_target_vs_own_far": {
+        "n": 53,
+        "wins": 39,
+        "ties": 0,
+        "mean_margin": 0.4271384282285761
+      }
+    }
+  },
+  "student_fit": {
+    "brightness_supervised": {
+      "parameters": 3,
+      "iterations": 8,
+      "maximum_gradient": 3.4464212234942837e-09
+    },
+    "structure_supervised": {
+      "parameters": 9,
+      "iterations": 16,
+      "maximum_gradient": 2.984002857916307e-08
+    },
+    "true_teacher": {
+      "parameters": 9,
+      "iterations": 17,
+      "maximum_gradient": 2.7863116260420928e-08
+    },
+    "shuffled_teacher": {
+      "parameters": 9,
+      "iterations": 19,
+      "maximum_gradient": 4.5028174184072456e-08
+    },
+    "true_brightness_teacher": {
+      "parameters": 9,
+      "iterations": 19,
+      "maximum_gradient": 8.418711646990956e-08
+    },
+    "shuffled_brightness_teacher": {
+      "parameters": 9,
+      "iterations": 19,
+      "maximum_gradient": 2.0772033457877592e-08
+    },
+    "true_brightness_residual_teacher": {
+      "parameters": 9,
+      "iterations": 18,
+      "maximum_gradient": 2.525500834371988e-08
+    },
+    "shuffled_brightness_residual_teacher": {
+      "parameters": 9,
+      "iterations": 19,
+      "maximum_gradient": 3.450964116856123e-08
+    }
+  },
+  "results": {
+    "all": {
+      "brightness_supervised": {
+        "ship_target_vs_equal_area_far": {
+          "n": 102,
+          "wins": 71,
+          "ties": 0,
+          "mean_margin": 0.5281110086747421
+        },
+        "nonship_target_vs_own_far": {
+          "n": 51,
+          "wins": 35,
+          "ties": 0,
+          "mean_margin": 0.17604637527299105
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 102,
+          "wins": 72,
+          "ties": 0,
+          "mean_margin": 0.5281110086747421
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 59,
+          "wins": 32,
+          "ties": 0,
+          "mean_margin": 0.03563315302733603
+        },
+        "brightness_matched_nonship_unique": 31,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 102,
+          "n_nonships": 51,
+          "ship_scores_at_or_above_zero": 33,
+          "nonship_scores_at_or_above_zero": 12
+        }
+      },
+      "structure_supervised": {
+        "ship_target_vs_equal_area_far": {
+          "n": 102,
+          "wins": 68,
+          "ties": 0,
+          "mean_margin": 0.653599561165493
+        },
+        "nonship_target_vs_own_far": {
+          "n": 51,
+          "wins": 37,
+          "ties": 0,
+          "mean_margin": 0.3261458675052991
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 102,
+          "wins": 66,
+          "ties": 0,
+          "mean_margin": 0.653599561165493
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 59,
+          "wins": 36,
+          "ties": 0,
+          "mean_margin": 0.023616110902735077
+        },
+        "brightness_matched_nonship_unique": 31,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 102,
+          "n_nonships": 51,
+          "ship_scores_at_or_above_zero": 42,
+          "nonship_scores_at_or_above_zero": 12
+        }
+      },
+      "true_teacher": {
+        "ship_target_vs_equal_area_far": {
+          "n": 102,
+          "wins": 68,
+          "ties": 0,
+          "mean_margin": 0.5479082066999222
+        },
+        "nonship_target_vs_own_far": {
+          "n": 51,
+          "wins": 37,
+          "ties": 0,
+          "mean_margin": 0.28291020499909414
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 102,
+          "wins": 66,
+          "ties": 0,
+          "mean_margin": 0.5479082066999222
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 59,
+          "wins": 35,
+          "ties": 0,
+          "mean_margin": 0.02877536936365774
+        },
+        "brightness_matched_nonship_unique": 31,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 102,
+          "n_nonships": 51,
+          "ship_scores_at_or_above_zero": 43,
+          "nonship_scores_at_or_above_zero": 12
+        }
+      },
+      "shuffled_teacher": {
+        "ship_target_vs_equal_area_far": {
+          "n": 102,
+          "wins": 69,
+          "ties": 0,
+          "mean_margin": 0.33470709483095407
+        },
+        "nonship_target_vs_own_far": {
+          "n": 51,
+          "wins": 37,
+          "ties": 0,
+          "mean_margin": 0.17532048650377918
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 102,
+          "wins": 67,
+          "ties": 0,
+          "mean_margin": 0.3347070948309542
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 59,
+          "wins": 36,
+          "ties": 0,
+          "mean_margin": 0.012192338401462463
+        },
+        "brightness_matched_nonship_unique": 31,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 102,
+          "n_nonships": 51,
+          "ship_scores_at_or_above_zero": 41,
+          "nonship_scores_at_or_above_zero": 12
+        }
+      },
+      "true_brightness_teacher": {
+        "ship_target_vs_equal_area_far": {
+          "n": 102,
+          "wins": 68,
+          "ties": 0,
+          "mean_margin": 0.4191689153403756
+        },
+        "nonship_target_vs_own_far": {
+          "n": 51,
+          "wins": 38,
+          "ties": 0,
+          "mean_margin": 0.20818684459529338
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 102,
+          "wins": 68,
+          "ties": 0,
+          "mean_margin": 0.4191689153403753
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 59,
+          "wins": 36,
+          "ties": 0,
+          "mean_margin": 0.018342495203984264
+        },
+        "brightness_matched_nonship_unique": 31,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 102,
+          "n_nonships": 51,
+          "ship_scores_at_or_above_zero": 41,
+          "nonship_scores_at_or_above_zero": 12
+        }
+      },
+      "shuffled_brightness_teacher": {
+        "ship_target_vs_equal_area_far": {
+          "n": 102,
+          "wins": 69,
+          "ties": 0,
+          "mean_margin": 0.2960796475156965
+        },
+        "nonship_target_vs_own_far": {
+          "n": 51,
+          "wins": 37,
+          "ties": 0,
+          "mean_margin": 0.15573506639881785
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 102,
+          "wins": 66,
+          "ties": 0,
+          "mean_margin": 0.2960796475156964
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 59,
+          "wins": 36,
+          "ties": 0,
+          "mean_margin": 0.00935086553110225
+        },
+        "brightness_matched_nonship_unique": 31,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 102,
+          "n_nonships": 51,
+          "ship_scores_at_or_above_zero": 41,
+          "nonship_scores_at_or_above_zero": 12
+        }
+      },
+      "true_brightness_residual_teacher": {
+        "ship_target_vs_equal_area_far": {
+          "n": 102,
+          "wins": 68,
+          "ties": 0,
+          "mean_margin": 0.4264416864147286
+        },
+        "nonship_target_vs_own_far": {
+          "n": 51,
+          "wins": 37,
+          "ties": 0,
+          "mean_margin": 0.22877435907370836
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 102,
+          "wins": 66,
+          "ties": 0,
+          "mean_margin": 0.42644168641472857
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 59,
+          "wins": 35,
+          "ties": 0,
+          "mean_margin": 0.024177113141112278
+        },
+        "brightness_matched_nonship_unique": 31,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 102,
+          "n_nonships": 51,
+          "ship_scores_at_or_above_zero": 45,
+          "nonship_scores_at_or_above_zero": 12
+        }
+      },
+      "shuffled_brightness_residual_teacher": {
+        "ship_target_vs_equal_area_far": {
+          "n": 102,
+          "wins": 68,
+          "ties": 0,
+          "mean_margin": 0.3076054033005528
+        },
+        "nonship_target_vs_own_far": {
+          "n": 51,
+          "wins": 37,
+          "ties": 0,
+          "mean_margin": 0.15931506910251694
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 102,
+          "wins": 67,
+          "ties": 0,
+          "mean_margin": 0.3076054033005528
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 59,
+          "wins": 35,
+          "ties": 0,
+          "mean_margin": 0.012954310903547582
+        },
+        "brightness_matched_nonship_unique": 31,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 102,
+          "n_nonships": 51,
+          "ship_scores_at_or_above_zero": 42,
+          "nonship_scores_at_or_above_zero": 12
+        }
+      }
+    },
+    "geographic_centers": {
+      "brightness_supervised": {
+        "ship_target_vs_equal_area_far": {
+          "n": 70,
+          "wins": 49,
+          "ties": 0,
+          "mean_margin": 0.384897437376307
+        },
+        "nonship_target_vs_own_far": {
+          "n": 13,
+          "wins": 10,
+          "ties": 0,
+          "mean_margin": 0.18982574872073193
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 47,
+          "wins": 30,
+          "ties": 0,
+          "mean_margin": 0.31082936367577124
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 38,
+          "wins": 22,
+          "ties": 0,
+          "mean_margin": 0.08457780046043897
+        },
+        "brightness_matched_nonship_unique": 11,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 70,
+          "n_nonships": 13,
+          "ship_scores_at_or_above_zero": 16,
+          "nonship_scores_at_or_above_zero": 4
+        }
+      },
+      "structure_supervised": {
+        "ship_target_vs_equal_area_far": {
+          "n": 70,
+          "wins": 44,
+          "ties": 0,
+          "mean_margin": 0.5344753871865066
+        },
+        "nonship_target_vs_own_far": {
+          "n": 13,
+          "wins": 7,
+          "ties": 0,
+          "mean_margin": 0.3555647537009128
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 47,
+          "wins": 31,
+          "ties": 0,
+          "mean_margin": 0.38840456715308697
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 38,
+          "wins": 20,
+          "ties": 0,
+          "mean_margin": 0.1488496352403305
+        },
+        "brightness_matched_nonship_unique": 11,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 70,
+          "n_nonships": 13,
+          "ship_scores_at_or_above_zero": 24,
+          "nonship_scores_at_or_above_zero": 4
+        }
+      },
+      "true_teacher": {
+        "ship_target_vs_equal_area_far": {
+          "n": 70,
+          "wins": 45,
+          "ties": 0,
+          "mean_margin": 0.4542205820527918
+        },
+        "nonship_target_vs_own_far": {
+          "n": 13,
+          "wins": 7,
+          "ties": 0,
+          "mean_margin": 0.2820283708828782
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 47,
+          "wins": 30,
+          "ties": 0,
+          "mean_margin": 0.34405702824480744
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 38,
+          "wins": 20,
+          "ties": 0,
+          "mean_margin": 0.1265805601180828
+        },
+        "brightness_matched_nonship_unique": 11,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 70,
+          "n_nonships": 13,
+          "ship_scores_at_or_above_zero": 25,
+          "nonship_scores_at_or_above_zero": 4
+        }
+      },
+      "shuffled_teacher": {
+        "ship_target_vs_equal_area_far": {
+          "n": 70,
+          "wins": 45,
+          "ties": 0,
+          "mean_margin": 0.2792852156381128
+        },
+        "nonship_target_vs_own_far": {
+          "n": 13,
+          "wins": 7,
+          "ties": 0,
+          "mean_margin": 0.17669043981677052
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 47,
+          "wins": 32,
+          "ties": 0,
+          "mean_margin": 0.20791858230984733
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 38,
+          "wins": 20,
+          "ties": 0,
+          "mean_margin": 0.07878105120553015
+        },
+        "brightness_matched_nonship_unique": 11,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 70,
+          "n_nonships": 13,
+          "ship_scores_at_or_above_zero": 23,
+          "nonship_scores_at_or_above_zero": 4
+        }
+      },
+      "true_brightness_teacher": {
+        "ship_target_vs_equal_area_far": {
+          "n": 70,
+          "wins": 45,
+          "ties": 0,
+          "mean_margin": 0.34382150407959167
+        },
+        "nonship_target_vs_own_far": {
+          "n": 13,
+          "wins": 7,
+          "ties": 0,
+          "mean_margin": 0.20722815443017503
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 47,
+          "wins": 31,
+          "ties": 0,
+          "mean_margin": 0.26245694201661557
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 38,
+          "wins": 20,
+          "ties": 0,
+          "mean_margin": 0.08945719670515126
+        },
+        "brightness_matched_nonship_unique": 11,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 70,
+          "n_nonships": 13,
+          "ship_scores_at_or_above_zero": 23,
+          "nonship_scores_at_or_above_zero": 4
+        }
+      },
+      "shuffled_brightness_teacher": {
+        "ship_target_vs_equal_area_far": {
+          "n": 70,
+          "wins": 45,
+          "ties": 0,
+          "mean_margin": 0.24752397175540766
+        },
+        "nonship_target_vs_own_far": {
+          "n": 13,
+          "wins": 7,
+          "ties": 0,
+          "mean_margin": 0.15485823173772642
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 47,
+          "wins": 31,
+          "ties": 0,
+          "mean_margin": 0.18535092551860116
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 38,
+          "wins": 21,
+          "ties": 0,
+          "mean_margin": 0.06999563498682297
+        },
+        "brightness_matched_nonship_unique": 11,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 70,
+          "n_nonships": 13,
+          "ship_scores_at_or_above_zero": 23,
+          "nonship_scores_at_or_above_zero": 4
+        }
+      },
+      "true_brightness_residual_teacher": {
+        "ship_target_vs_equal_area_far": {
+          "n": 70,
+          "wins": 44,
+          "ties": 0,
+          "mean_margin": 0.35781403664051986
+        },
+        "nonship_target_vs_own_far": {
+          "n": 13,
+          "wins": 7,
+          "ties": 0,
+          "mean_margin": 0.22799933040736084
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 47,
+          "wins": 30,
+          "ties": 0,
+          "mean_margin": 0.2683385377480797
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 38,
+          "wins": 21,
+          "ties": 0,
+          "mean_margin": 0.10707079469060958
+        },
+        "brightness_matched_nonship_unique": 11,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 70,
+          "n_nonships": 13,
+          "ship_scores_at_or_above_zero": 25,
+          "nonship_scores_at_or_above_zero": 4
+        }
+      },
+      "shuffled_brightness_residual_teacher": {
+        "ship_target_vs_equal_area_far": {
+          "n": 70,
+          "wins": 44,
+          "ties": 0,
+          "mean_margin": 0.2556028001447143
+        },
+        "nonship_target_vs_own_far": {
+          "n": 13,
+          "wins": 7,
+          "ties": 0,
+          "mean_margin": 0.16188364680732464
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 47,
+          "wins": 31,
+          "ties": 0,
+          "mean_margin": 0.19027569076555045
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 38,
+          "wins": 20,
+          "ties": 0,
+          "mean_margin": 0.07219672777365738
+        },
+        "brightness_matched_nonship_unique": 11,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 70,
+          "n_nonships": 13,
+          "ship_scores_at_or_above_zero": 24,
+          "nonship_scores_at_or_above_zero": 4
+        }
+      }
+    },
+    "20200724": {
+      "brightness_supervised": {
+        "ship_target_vs_equal_area_far": {
+          "n": 46,
+          "wins": 35,
+          "ties": 0,
+          "mean_margin": 0.45393291063525687
+        },
+        "nonship_target_vs_own_far": {
+          "n": 18,
+          "wins": 12,
+          "ties": 0,
+          "mean_margin": 0.16513599389398032
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 46,
+          "wins": 31,
+          "ties": 0,
+          "mean_margin": 0.45393291063525687
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 25,
+          "wins": 12,
+          "ties": 0,
+          "mean_margin": -0.0018946280510065306
+        },
+        "brightness_matched_nonship_unique": 12,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 46,
+          "n_nonships": 18,
+          "ship_scores_at_or_above_zero": 15,
+          "nonship_scores_at_or_above_zero": 4
+        }
+      },
+      "structure_supervised": {
+        "ship_target_vs_equal_area_far": {
+          "n": 46,
+          "wins": 33,
+          "ties": 0,
+          "mean_margin": 0.5206241070237708
+        },
+        "nonship_target_vs_own_far": {
+          "n": 18,
+          "wins": 15,
+          "ties": 0,
+          "mean_margin": 0.3050511681091463
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 46,
+          "wins": 30,
+          "ties": 0,
+          "mean_margin": 0.520624107023771
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 25,
+          "wins": 14,
+          "ties": 0,
+          "mean_margin": -0.01963859983378284
+        },
+        "brightness_matched_nonship_unique": 12,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 46,
+          "n_nonships": 18,
+          "ship_scores_at_or_above_zero": 18,
+          "nonship_scores_at_or_above_zero": 4
+        }
+      },
+      "true_teacher": {
+        "ship_target_vs_equal_area_far": {
+          "n": 46,
+          "wins": 33,
+          "ties": 0,
+          "mean_margin": 0.4670533179426035
+        },
+        "nonship_target_vs_own_far": {
+          "n": 18,
+          "wins": 15,
+          "ties": 0,
+          "mean_margin": 0.278483532174702
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 46,
+          "wins": 30,
+          "ties": 0,
+          "mean_margin": 0.4670533179426035
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 25,
+          "wins": 14,
+          "ties": 0,
+          "mean_margin": -0.004972403743734252
+        },
+        "brightness_matched_nonship_unique": 12,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 46,
+          "n_nonships": 18,
+          "ship_scores_at_or_above_zero": 19,
+          "nonship_scores_at_or_above_zero": 4
+        }
+      },
+      "shuffled_teacher": {
+        "ship_target_vs_equal_area_far": {
+          "n": 46,
+          "wins": 33,
+          "ties": 0,
+          "mean_margin": 0.2767924174636734
+        },
+        "nonship_target_vs_own_far": {
+          "n": 18,
+          "wins": 15,
+          "ties": 0,
+          "mean_margin": 0.16883071882497644
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 46,
+          "wins": 31,
+          "ties": 0,
+          "mean_margin": 0.27679241746367345
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 25,
+          "wins": 14,
+          "ties": 0,
+          "mean_margin": -0.009664214790662562
+        },
+        "brightness_matched_nonship_unique": 12,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 46,
+          "n_nonships": 18,
+          "ship_scores_at_or_above_zero": 17,
+          "nonship_scores_at_or_above_zero": 4
+        }
+      },
+      "true_brightness_teacher": {
+        "ship_target_vs_equal_area_far": {
+          "n": 46,
+          "wins": 33,
+          "ties": 0,
+          "mean_margin": 0.3628575759026017
+        },
+        "nonship_target_vs_own_far": {
+          "n": 18,
+          "wins": 15,
+          "ties": 0,
+          "mean_margin": 0.20354906111222162
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 46,
+          "wins": 31,
+          "ties": 0,
+          "mean_margin": 0.3628575759026017
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 25,
+          "wins": 15,
+          "ties": 0,
+          "mean_margin": -0.0067405065835426355
+        },
+        "brightness_matched_nonship_unique": 12,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 46,
+          "n_nonships": 18,
+          "ship_scores_at_or_above_zero": 18,
+          "nonship_scores_at_or_above_zero": 4
+        }
+      },
+      "shuffled_brightness_teacher": {
+        "ship_target_vs_equal_area_far": {
+          "n": 46,
+          "wins": 33,
+          "ties": 0,
+          "mean_margin": 0.24245222431893457
+        },
+        "nonship_target_vs_own_far": {
+          "n": 18,
+          "wins": 15,
+          "ties": 0,
+          "mean_margin": 0.14934438797519506
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 46,
+          "wins": 31,
+          "ties": 0,
+          "mean_margin": 0.24245222431893457
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 25,
+          "wins": 14,
+          "ties": 0,
+          "mean_margin": -0.010948109153757341
+        },
+        "brightness_matched_nonship_unique": 12,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 46,
+          "n_nonships": 18,
+          "ship_scores_at_or_above_zero": 17,
+          "nonship_scores_at_or_above_zero": 4
+        }
+      },
+      "true_brightness_residual_teacher": {
+        "ship_target_vs_equal_area_far": {
+          "n": 46,
+          "wins": 33,
+          "ties": 0,
+          "mean_margin": 0.3551181607662311
+        },
+        "nonship_target_vs_own_far": {
+          "n": 18,
+          "wins": 15,
+          "ties": 0,
+          "mean_margin": 0.22576302454486197
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 46,
+          "wins": 30,
+          "ties": 0,
+          "mean_margin": 0.3551181607662311
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 25,
+          "wins": 14,
+          "ties": 0,
+          "mean_margin": -0.003468547396802635
+        },
+        "brightness_matched_nonship_unique": 12,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 46,
+          "n_nonships": 18,
+          "ship_scores_at_or_above_zero": 20,
+          "nonship_scores_at_or_above_zero": 4
+        }
+      },
+      "shuffled_brightness_residual_teacher": {
+        "ship_target_vs_equal_area_far": {
+          "n": 46,
+          "wins": 33,
+          "ties": 0,
+          "mean_margin": 0.25627695538483697
+        },
+        "nonship_target_vs_own_far": {
+          "n": 18,
+          "wins": 15,
+          "ties": 0,
+          "mean_margin": 0.15426332730604797
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 46,
+          "wins": 30,
+          "ties": 0,
+          "mean_margin": 0.2562769553848369
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 25,
+          "wins": 14,
+          "ties": 0,
+          "mean_margin": -0.006589515553212356
+        },
+        "brightness_matched_nonship_unique": 12,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 46,
+          "n_nonships": 18,
+          "ship_scores_at_or_above_zero": 18,
+          "nonship_scores_at_or_above_zero": 4
+        }
+      }
+    },
+    "20200824": {
+      "brightness_supervised": {
+        "ship_target_vs_equal_area_far": {
+          "n": 17,
+          "wins": 11,
+          "ties": 0,
+          "mean_margin": 0.28016325837103356
+        },
+        "nonship_target_vs_own_far": {
+          "n": 14,
+          "wins": 10,
+          "ties": 0,
+          "mean_margin": 0.19470581145410293
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 17,
+          "wins": 11,
+          "ties": 0,
+          "mean_margin": 0.28016325837103356
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 17,
+          "wins": 11,
+          "ties": 0,
+          "mean_margin": 0.07737420936958675
+        },
+        "brightness_matched_nonship_unique": 10,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 17,
+          "n_nonships": 14,
+          "ship_scores_at_or_above_zero": 2,
+          "nonship_scores_at_or_above_zero": 3
+        }
+      },
+      "structure_supervised": {
+        "ship_target_vs_equal_area_far": {
+          "n": 17,
+          "wins": 8,
+          "ties": 0,
+          "mean_margin": 0.2911302652315149
+        },
+        "nonship_target_vs_own_far": {
+          "n": 14,
+          "wins": 8,
+          "ties": 0,
+          "mean_margin": 0.38695958842567185
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 17,
+          "wins": 8,
+          "ties": 0,
+          "mean_margin": 0.29113026523151486
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 17,
+          "wins": 11,
+          "ties": 0,
+          "mean_margin": -0.04315512710640807
+        },
+        "brightness_matched_nonship_unique": 10,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 17,
+          "n_nonships": 14,
+          "ship_scores_at_or_above_zero": 4,
+          "nonship_scores_at_or_above_zero": 4
+        }
+      },
+      "true_teacher": {
+        "ship_target_vs_equal_area_far": {
+          "n": 17,
+          "wins": 9,
+          "ties": 0,
+          "mean_margin": 0.24313021474104812
+        },
+        "nonship_target_vs_own_far": {
+          "n": 14,
+          "wins": 8,
+          "ties": 0,
+          "mean_margin": 0.30377154831300407
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 17,
+          "wins": 8,
+          "ties": 0,
+          "mean_margin": 0.24313021474104807
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 17,
+          "wins": 10,
+          "ties": 0,
+          "mean_margin": -0.024792172040571384
+        },
+        "brightness_matched_nonship_unique": 10,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 17,
+          "n_nonships": 14,
+          "ship_scores_at_or_above_zero": 4,
+          "nonship_scores_at_or_above_zero": 4
+        }
+      },
+      "shuffled_teacher": {
+        "ship_target_vs_equal_area_far": {
+          "n": 17,
+          "wins": 9,
+          "ties": 0,
+          "mean_margin": 0.15010397058283229
+        },
+        "nonship_target_vs_own_far": {
+          "n": 14,
+          "wins": 8,
+          "ties": 0,
+          "mean_margin": 0.19523048931198578
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 17,
+          "wins": 8,
+          "ties": 0,
+          "mean_margin": 0.1501039705828323
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 17,
+          "wins": 10,
+          "ties": 0,
+          "mean_margin": -0.023848651598564967
+        },
+        "brightness_matched_nonship_unique": 10,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 17,
+          "n_nonships": 14,
+          "ship_scores_at_or_above_zero": 4,
+          "nonship_scores_at_or_above_zero": 4
+        }
+      },
+      "true_brightness_teacher": {
+        "ship_target_vs_equal_area_far": {
+          "n": 17,
+          "wins": 9,
+          "ties": 0,
+          "mean_margin": 0.19436584505414886
+        },
+        "nonship_target_vs_own_far": {
+          "n": 14,
+          "wins": 8,
+          "ties": 0,
+          "mean_margin": 0.22411438355920207
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 17,
+          "wins": 8,
+          "ties": 0,
+          "mean_margin": 0.19436584505414883
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 17,
+          "wins": 10,
+          "ties": 0,
+          "mean_margin": -0.012533491785681717
+        },
+        "brightness_matched_nonship_unique": 10,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 17,
+          "n_nonships": 14,
+          "ship_scores_at_or_above_zero": 4,
+          "nonship_scores_at_or_above_zero": 4
+        }
+      },
+      "shuffled_brightness_teacher": {
+        "ship_target_vs_equal_area_far": {
+          "n": 17,
+          "wins": 9,
+          "ties": 0,
+          "mean_margin": 0.13324481834044755
+        },
+        "nonship_target_vs_own_far": {
+          "n": 14,
+          "wins": 8,
+          "ties": 0,
+          "mean_margin": 0.17247832978274996
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 17,
+          "wins": 7,
+          "ties": 0,
+          "mean_margin": 0.13324481834044757
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 17,
+          "wins": 10,
+          "ties": 0,
+          "mean_margin": -0.02302849304790766
+        },
+        "brightness_matched_nonship_unique": 10,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 17,
+          "n_nonships": 14,
+          "ship_scores_at_or_above_zero": 4,
+          "nonship_scores_at_or_above_zero": 4
+        }
+      },
+      "true_brightness_residual_teacher": {
+        "ship_target_vs_equal_area_far": {
+          "n": 17,
+          "wins": 8,
+          "ties": 0,
+          "mean_margin": 0.18061074519108655
+        },
+        "nonship_target_vs_own_far": {
+          "n": 14,
+          "wins": 8,
+          "ties": 0,
+          "mean_margin": 0.2463106695326654
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 17,
+          "wins": 8,
+          "ties": 0,
+          "mean_margin": 0.18061074519108655
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 17,
+          "wins": 10,
+          "ties": 0,
+          "mean_margin": -0.027190399140652615
+        },
+        "brightness_matched_nonship_unique": 10,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 17,
+          "n_nonships": 14,
+          "ship_scores_at_or_above_zero": 4,
+          "nonship_scores_at_or_above_zero": 4
+        }
+      },
+      "shuffled_brightness_residual_teacher": {
+        "ship_target_vs_equal_area_far": {
+          "n": 17,
+          "wins": 8,
+          "ties": 0,
+          "mean_margin": 0.13692996841490898
+        },
+        "nonship_target_vs_own_far": {
+          "n": 14,
+          "wins": 8,
+          "ties": 0,
+          "mean_margin": 0.1770825851388267
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 17,
+          "wins": 8,
+          "ties": 0,
+          "mean_margin": 0.13692996841490898
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 17,
+          "wins": 10,
+          "ties": 0,
+          "mean_margin": -0.01826044776957944
+        },
+        "brightness_matched_nonship_unique": 10,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 17,
+          "n_nonships": 14,
+          "ship_scores_at_or_above_zero": 4,
+          "nonship_scores_at_or_above_zero": 4
+        }
+      }
+    },
+    "20200910": {
+      "brightness_supervised": {
+        "ship_target_vs_equal_area_far": {
+          "n": 39,
+          "wins": 25,
+          "ties": 0,
+          "mean_margin": 0.7236829129049821
+        },
+        "nonship_target_vs_own_far": {
+          "n": 19,
+          "wins": 13,
+          "ties": 0,
+          "mean_margin": 0.17263346781439246
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 39,
+          "wins": 30,
+          "ties": 0,
+          "mean_margin": 0.7236829129049821
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 17,
+          "wins": 9,
+          "ties": 0,
+          "mean_margin": 0.04908001003558906
+        },
+        "brightness_matched_nonship_unique": 9,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 39,
+          "n_nonships": 19,
+          "ship_scores_at_or_above_zero": 16,
+          "nonship_scores_at_or_above_zero": 5
+        }
+      },
+      "structure_supervised": {
+        "ship_target_vs_equal_area_far": {
+          "n": 39,
+          "wins": 27,
+          "ties": 0,
+          "mean_margin": 0.9684418412013094
+        },
+        "nonship_target_vs_own_far": {
+          "n": 19,
+          "wins": 14,
+          "ties": 0,
+          "mean_margin": 0.30132020941295873
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 39,
+          "wins": 28,
+          "ties": 0,
+          "mean_margin": 0.9684418412013093
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 17,
+          "wins": 11,
+          "ties": 0,
+          "mean_margin": 0.15399721764205165
+        },
+        "brightness_matched_nonship_unique": 9,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 39,
+          "n_nonships": 19,
+          "ship_scores_at_or_above_zero": 20,
+          "nonship_scores_at_or_above_zero": 4
+        }
+      },
+      "true_teacher": {
+        "ship_target_vs_equal_area_far": {
+          "n": 39,
+          "wins": 26,
+          "ties": 0,
+          "mean_margin": 0.7761274566008841
+        },
+        "nonship_target_vs_own_far": {
+          "n": 19,
+          "wins": 14,
+          "ties": 0,
+          "mean_margin": 0.27173237891721636
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 39,
+          "wins": 28,
+          "ties": 0,
+          "mean_margin": 0.776127456600884
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 17,
+          "wins": 11,
+          "ties": 0,
+          "mean_margin": 0.13197198886699274
+        },
+        "brightness_matched_nonship_unique": 9,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 39,
+          "n_nonships": 19,
+          "ship_scores_at_or_above_zero": 20,
+          "nonship_scores_at_or_above_zero": 4
+        }
+      },
+      "shuffled_teacher": {
+        "ship_target_vs_equal_area_far": {
+          "n": 39,
+          "wins": 27,
+          "ties": 0,
+          "mean_margin": 0.48348474280820997
+        },
+        "nonship_target_vs_own_far": {
+          "n": 19,
+          "wins": 14,
+          "ties": 0,
+          "mean_margin": 0.16679815907765055
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 39,
+          "wins": 28,
+          "ties": 0,
+          "mean_margin": 0.4834847428082101
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 17,
+          "wins": 12,
+          "ties": 0,
+          "mean_margin": 0.08037531838990904
+        },
+        "brightness_matched_nonship_unique": 9,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 39,
+          "n_nonships": 19,
+          "ship_scores_at_or_above_zero": 20,
+          "nonship_scores_at_or_above_zero": 4
+        }
+      },
+      "true_brightness_teacher": {
+        "ship_target_vs_equal_area_far": {
+          "n": 39,
+          "wins": 26,
+          "ties": 0,
+          "mean_margin": 0.5835785001866175
+        },
+        "nonship_target_vs_own_far": {
+          "n": 19,
+          "wins": 15,
+          "ties": 0,
+          "mean_margin": 0.20084445286900757
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 39,
+          "wins": 29,
+          "ties": 0,
+          "mean_margin": 0.5835785001866173
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 17,
+          "wins": 11,
+          "ties": 0,
+          "mean_margin": 0.08610524952824863
+        },
+        "brightness_matched_nonship_unique": 9,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 39,
+          "n_nonships": 19,
+          "ship_scores_at_or_above_zero": 19,
+          "nonship_scores_at_or_above_zero": 4
+        }
+      },
+      "shuffled_brightness_teacher": {
+        "ship_target_vs_equal_area_far": {
+          "n": 39,
+          "wins": 27,
+          "ties": 0,
+          "mean_margin": 0.43031179015749854
+        },
+        "nonship_target_vs_own_far": {
+          "n": 19,
+          "wins": 14,
+          "ties": 0,
+          "mean_margin": 0.14945225188566838
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 39,
+          "wins": 28,
+          "ties": 0,
+          "mean_margin": 0.43031179015749843
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 17,
+          "wins": 12,
+          "ties": 0,
+          "mean_margin": 0.0715816574701998
+        },
+        "brightness_matched_nonship_unique": 9,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 39,
+          "n_nonships": 19,
+          "ship_scores_at_or_above_zero": 20,
+          "nonship_scores_at_or_above_zero": 4
+        }
+      },
+      "true_brightness_residual_teacher": {
+        "ship_target_vs_equal_area_far": {
+          "n": 39,
+          "wins": 27,
+          "ties": 0,
+          "mean_margin": 0.6177239474565953
+        },
+        "nonship_target_vs_own_far": {
+          "n": 19,
+          "wins": 14,
+          "ties": 0,
+          "mean_margin": 0.21870571039443645
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 39,
+          "wins": 28,
+          "ties": 0,
+          "mean_margin": 0.6177239474565953
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 17,
+          "wins": 11,
+          "ties": 0,
+          "mean_margin": 0.1162000085668697
+        },
+        "brightness_matched_nonship_unique": 9,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 39,
+          "n_nonships": 19,
+          "ship_scores_at_or_above_zero": 21,
+          "nonship_scores_at_or_above_zero": 4
+        }
+      },
+      "shuffled_brightness_residual_teacher": {
+        "ship_target_vs_equal_area_far": {
+          "n": 39,
+          "wins": 27,
+          "ties": 0,
+          "mean_margin": 0.4425436339974469
+        },
+        "nonship_target_vs_own_far": {
+          "n": 19,
+          "wins": 14,
+          "ties": 0,
+          "mean_margin": 0.15100907583031203
+        },
+        "ship_target_vs_same_day_same_class_wrong_far": {
+          "n": 39,
+          "wins": 29,
+          "ties": 0,
+          "mean_margin": 0.4425436339974469
+        },
+        "ship_target_vs_brightness_matched_nonship_target": {
+          "n": 17,
+          "wins": 11,
+          "ties": 0,
+          "mean_margin": 0.0729099908366157
+        },
+        "brightness_matched_nonship_unique": 9,
+        "nominal_target_binary_at_0p5": {
+          "n_ships": 39,
+          "n_nonships": 19,
+          "ship_scores_at_or_above_zero": 20,
+          "nonship_scores_at_or_above_zero": 4
+        }
+      }
+    }
+  }
+}
