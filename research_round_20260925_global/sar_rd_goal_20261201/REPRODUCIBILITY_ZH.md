@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+长滩 1 月 28 日以 `range_transport.py probe` 复核同对象的严格字节分段，`range_transport.py measure` 进入原三窗锁点，`score.py` 使用已核验 NOAA 整日档，`verify_results.py` 重算报警与固定参照。可用 `gec_transport.py` 有界重读相同官方概览，核对三窗用的聚焦格。临时回波分段只用于拼装，发布内容限于公共配方、匿名统计与校验摘要。[运行范围](long_beach_clock_check/RESULT_ZH.md) · [独立复算](long_beach_clock_check/verification.json)
+
 长滩 1 月 9 日原封存后运行 `long_beach_first_blind/score.py` 已复算官方整档，发布整件 MD5、字节范围和流解压回执。1 月 28 日先运行 `long_beach_clock_check/verify_clock.py` 复算 PVP 时钟，`measure.py` 读取实际回波、锁定同域后可运行 `score.py` 复用 1 月 28 日 NOAA 官方日档。完整档由此前 `newark_jan28_reference` 通过官方来源校验，长滩复用时不复制文件。坐标和回波仍通过普通本机数据提供。[1 月 9 日官方回执](long_beach_first_blind/archive.json) · [1 月 28 日预检](long_beach_clock_check/CLOCK_ZH.md)
 
 长滩独立过境先复用 `independent_us_port_reference` 的同次数据入场，再运行 `long_beach_first_blind/measure.py`，只读公开 CPHD 范围、官方 GEC 概览和两县水域档。锁定后用 `score_selected.py` 复放货船／油轮的分段 ZIP 验证，用 `score.py` 读取完整 NOAA 日档并单独输出。后者依赖 requests、zstandard，前者另需 pandas、PyArrow。几何依赖 NumPy、rasterio、SciPy、pyproj、Shapely 和 PyShp。两档的参照计数和状态分别记录。[盲检和来源口径](long_beach_first_blind/PROTOCOL_ZH.md)
