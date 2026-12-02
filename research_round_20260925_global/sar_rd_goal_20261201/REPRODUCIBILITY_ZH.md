@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+在 `west_residual_coast` 以 `coast.py` 复核 GSHHG 与 Natural Earth 有符号岸距，`optical_water.py` 仅读普通公开 Landsat 年度清晰计数影像区段，`rd_template.py` 做同观测位置的外圈预测。`workpoints.py` 先预锁七月再评晚日，`hard_joint.py` 复算固定组合，`residual_audit.py` 独立恢复前一设施及历史理想并集的 144 条未关联。所有输出的逐候选坐标保持在发布范围外。[岸线和光学复算](west_residual_coast/RESULT_ZH.md)
+
 `west_facility_conditional/catalog.py` 获取当前公开目录并与固定原候选及可测水面配准。`experiment.py` 只用七月锁阈，`history_combo.py` 核验旧历史对照和联合，`ceiling_study.py` 精确遍历受影响候选的理想降分。`test_model.py` 核验掩膜和信号方向。逐设施和候选文件仍在发布范围外。[设施复算流程](west_facility_conditional/RESULT_ZH.md)
 
 `west_azimuth_ambiguity/geometry.py` 从普通上游 SAFE 估原候选的一阶方位位移，`sample.py` 比较相同支持的 200 m 母点圆，`experiment.py` 先校准再回放、可复算，`raw_diagnostic.py` 检查原始亮度。`west_burst_dual_look` 独立检查时分突发，`west_dated_fixed_catalog` 保留在线设施服务器查询和匿名计数。[复算详情](west_azimuth_ambiguity/RESULT_ZH.md)
