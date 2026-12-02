@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+另一次四月公开过境中，运动表观参考在固定96报警使经典由7/33增到10/33，CNN由2/33增到6/33。十月复数相干全海对照尚无稳定的真实地面定位收益；用已知速度对真实复回波显式试配，仅2/14严格胜过全部对照模板。[四月独立过境](research_round_20260925_global/sar_rd_goal_20261201/april_motion_diagnostic/RESULT_ZH.md) · [AIS误差](research_round_20260925_global/sar_rd_goal_20261201/ais_motion_uncertainty/RESULT_ZH.md) · [同海域复数重建](research_round_20260925_global/sar_rd_goal_20261201/october_coherent_rd/RESULT_ZH.md) · [实测相位诊断](research_round_20260925_global/sar_rd_goal_20261201/observed_motion_phase/RESULT_ZH.md)。
+
 在十月真实轨道与脉冲时标上，和匀速船有同一瞬时距离/距离率的静止位置偏移中位 406 m；64 个脉冲内两者最大双程距离差中位 0.010 mm。[可辨识性检查](research_round_20260925_global/sar_rd_goal_20261201/single_pass_motion_identifiability/RESULT_ZH.md)。
 
 十月丹麦原 56 个报警，以历史航迹的地面位置匹配 1/14；使用外部实测速度与精轨预测的静像表观位置后为 11/14，反号为 0/14。萨凡纳公开相位历史五窗平均提高水面局部对比相关，固定 RD 报警对两个可评分广播仍为 0/2。[运动位移诊断](research_round_20260925_global/sar_rd_goal_20261201/october_motion_diagnostic/RESULT_ZH.md) · [X 波段时间、参照和复算](research_round_20260925_global/sar_rd_goal_20261201/public_xband_phase_history/RESULT_ZH.md)。
