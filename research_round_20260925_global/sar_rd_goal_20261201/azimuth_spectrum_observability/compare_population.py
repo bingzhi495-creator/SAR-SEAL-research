@@ -69,7 +69,7 @@ def water(day,data):
     return result,ledger
 
 
-def measure(day,data):
+def measure(day,data,module=None):
     rows,forward=refs(day,data);other,ledger=water(day,data);rows.extend(other)
     lookup=cKDTree([[r['x'],r['y']] for r in rows])
     files,folder=prepare_path(day);shapes=read(folder/'native_shapes.json')
@@ -87,7 +87,8 @@ def measure(day,data):
         b=np.clip(np.rint((cc-2)/4).astype(int),0,len(GRID)-1)
         lat,lon=geom.geo(GRID[a],GRID[b]);xx,yy=forward.transform(lon,lat)
         dis=np.hypot(np.array([p['x'] for p in subset])-xx,np.array([p['y'] for p in subset])-yy)
-        with np.load(data/HERE.name/day/(key+'.npz')) as f:values=f['values'][:,a,b]
+        map_dir=data/(module or HERE.name)/day
+        with np.load(map_dir/(key+'.npz')) as f:values=f['values'][:4,a,b]
         margin=np.minimum.reduce((rr,cc,511-rr,511-cc))
         for j in np.flatnonzero(interp&(dis<=60)):
             p=subset[j]
