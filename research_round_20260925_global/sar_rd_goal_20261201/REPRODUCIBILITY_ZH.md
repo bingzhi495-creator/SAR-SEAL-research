@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+在 `port_peak_correspondence` 运行 `replay_long_beach.py` 可按原闭合回执重建三个普通长滩短窗，再按 `study.py lock`、`score`、`verify` 运行。另两处从普通萨凡纳和纽瓦克缓存复用。经锁定的水面、全部锚位和参照通过既有公式计算，公开保留各臂匿名结果、全扫点数和回执，临时信号与峰位置仅用于本机。西非错位残差说明列出可复算数组、原锁点与置换规则。[跨窗复现](port_peak_correspondence/RESULT_ZH.md) · [西非复核](west_range_doppler_joint/RESIDUAL_READOUT_ZH.md)
+
 长滩 1 月 28 日以 `range_transport.py probe` 复核同对象的严格字节分段，`range_transport.py measure` 进入原三窗锁点，`score.py` 使用已核验 NOAA 整日档，`verify_results.py` 重算报警与固定参照。可用 `gec_transport.py` 有界重读相同官方概览，核对三窗用的聚焦格。临时回波分段只用于拼装，发布内容限于公共配方、匿名统计与校验摘要。[运行范围](long_beach_clock_check/RESULT_ZH.md) · [独立复算](long_beach_clock_check/verification.json)
 
 长滩 1 月 9 日原封存后运行 `long_beach_first_blind/score.py` 已复算官方整档，发布整件 MD5、字节范围和流解压回执。1 月 28 日先运行 `long_beach_clock_check/verify_clock.py` 复算 PVP 时钟，`measure.py` 读取实际回波、锁定同域后可运行 `score.py` 复用 1 月 28 日 NOAA 官方日档。完整档由此前 `newark_jan28_reference` 通过官方来源校验，长滩复用时不复制文件。坐标和回波仍通过普通本机数据提供。[1 月 9 日官方回执](long_beach_first_blind/archive.json) · [1 月 28 日预检](long_beach_clock_check/CLOCK_ZH.md)
