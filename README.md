@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+西非四窗候选的物体存在／条件身份分解已与同容量三类头对比。原七月高召回阈使四臂只允许零扣分；固定0.5补校后，实测分解保住同一批136艘，额外631→590，三类头597，只读原分582。真分在八、九月的近分船判别为20/34、65/90，移频为22/34、61/90。三次正式确认未评分。[二任务分解](research_round_20260925_global/sar_rd_goal_20261201/west_object_identity_factorization/RESULT_ZH.md)
+
 纽瓦克与萨凡纳三次历史回放共 774 个现日 RD 候选，649 个可查历史，479 个满足等支持错位。固定联合历史 RD/GEC 把纽瓦克 1 月 28 日主组前 20 从 1/4 提到 2/4，直接组从 1/2 降为 0/2。三景 z≥4 仍报 1／0／1。辅助 ENC 当前快照中，两日四个≤120 m重复 RD 对均未靠近同一早日期固定条目。三个正式确认未评分。[历史同址回放](research_round_20260925_global/sar_rd_goal_20261201/port_historical_rd_clutter/RESULT_ZH.md)
 
 长滩 2025-01-25 新过境用真实 64 脉冲和同次聚焦图锁定六路。官方整日 AIS 核验 7,182,735 行，精确实测共水域 12.47053 km²。前 20 报警真 RD／GEC 对主 60 秒各为 1/1，对宽 120 秒为 2/7、1/7，对全发射期直接组为 1/2、2/2。休斯敦航道、巴尔的摩另核实匿名同链数据，但手头子档的严格参考只有 0、1 艘。三个正式确认未评分。[长滩测量](research_round_20260925_global/sar_rd_goal_20261201/long_beach_jan25_replay/RESULT_ZH.md)
