@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+新谱峰二级筛选逐项重现双 CPU 线程、三种子既有短窗训练回执，并验证七月和两晚日真实候选支持。跨半窗预测复核相同 64／128 个原生短窗和身份回执。共享预算把纯侧轨物理标量与同支撑、功率及错位对照分别比较。三项独立重跑均逐字节一致。[短窗训练复验](west_spectral_proposal_cascade/verification.json) · [跨半窗复验](west_native_peak_guard_prediction/verification.json) · [预算复验](west_sync_guard_budget_closure/verification.json)
+
 同量重排序逐景核对原始分数多重集，验证隔离域复用同一位点；原生谱峰的七月锁在晚日评价前完成，记录真实、扰相、功率等查询对照。同步侧轨以两个 32 脉冲半窗互作留出预测。前三项匿名回执逐字节复算。Savannah 复读同一公开 1 MiB 并重现原盲筛候选库指纹，AIS 及临时数组清理完毕。[重排序](west_preserved_score_distribution/verification.json) · [原生提议](west_native_spectral_proposals/verification.json) · [侧轨验证](west_short_vh_guard_iq_prediction/verification.json) · [Savannah 复核](savannah_oct08_reference_neighborhood/reproduction.json)
 
 Savannah Oct08 的 64 个已注册精确区间及 CI4 格式获得完整验证，读入总 1,048,576 字节。独立 AIS 在排名锁定以后另行复读，完整 CRC 通过。无波形入库，派生候选库和专用临时输入已清除。[盲锁](savannah_oct08_capella_pilot/blind_lock.json) · [匿名得分](savannah_oct08_capella_pilot/score.json)
