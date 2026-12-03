@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 的工程可用性评估
 
+局部 RD 既有冻结点为 136/165 艘和 559 次额外。在同一锁定最终阈值以七月选择全局六轴只降分，仍为 136 艘并降到 538 次额外，留 207 次明确非船、330 次未关联和 1 次重复。基准查准率约 20.2%，该点仍离每千平方公里一次预算很远。[固定阈值只降分实测](west_rd_confirm_only_demote/RESULT_ZH.md)
+
 新完成的波罗的海匿名采集入口已实际生成 32×512 的 Sentinel‑1A VV 原生 RD，并核对同次 SLC 突发时钟。约 14,378 km² 是既有名义波兰海面交集。该候选仍缺实际搜索面积、VH 和同期独立船位。[回波实读](independent_anonymous_raw_routes/RESULT_ZH.md) · [同期 AIS 来源核定](baltic_july_ais_alternatives/RESULT_ZH.md)
 
 独立面积试验的两个备选现已定位到休斯敦同采集 Sentinel‑1A RAW／SLC 与 2011 年 7 月美国西北海域的加拿大官方 RADARSAT‑1 RAW 档。均需实际官方取得的普通原始产品、搜索海面与独立身份参考，不能以目录覆盖作为工程分母。[独立采集候选核验](independent_large_area_options/RESULT_ZH.md)

@@ -130,6 +130,8 @@ A matched schedule comparison trained RD-only, co-registered SAR-teacher, and wi
 
 A frozen July ranker comparison held the same six-axis support, candidate positions, class-balanced objective and inference calibration. At a fixed residual amplitude of 0.5 and a retrospectively matched 132 vessels, the aligned six-axis model had 340 extra reports, the three common axes had 349, and three models trained and evaluated with joint displaced triplets had 352, 357 and 390. The nine differences between the aligned and three-axis scores were unmatched reports, with the same 194 explicit nonships. All high-recall July operating-point selections retained the original score. This historical comparison supports a limited association-specific ranking gain under the frozen model family and supplies no independent operational acceptance. [Learned alignment control](../west_guard_learned_alignment/RESULT_ZH.md)
 
+A follow-up low-quartile confirmation stage could only lower candidate scores and preserved the published local RD threshold. The width was selected from July spatial calibration while retaining baseline vessel counts on each calibration day. The later development point retained 136 of 165 vessels and reduced extra alerts from 559 to 538. The 21 differences were unmatched reports, with 207 explicit nonships retained. At the three-alert area budget the best retrospective local score matched five vessels, so the operating point still does not meet engineering acceptance. [Fixed-threshold confirmation](../west_rd_confirm_only_demote/RESULT_ZH.md)
+
 ## Figure 1
 
 ![Matched-ship counts and extra-alert counts on common candidate support](candidate_operating_points.svg)

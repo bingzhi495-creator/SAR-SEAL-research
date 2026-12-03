@@ -1,5 +1,9 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+在原有局部 RD 七月锁点追加只降分复核，两个晚日保持 136/165 艘，额外报警由 559 降至 538。21 次减量均为未关联，207 次明确非船不变。冻结工作点未达到联合工程验收。
+
+[固定阈值只降分实测](west_rd_confirm_only_demote/RESULT_ZH.md)
+
 查尔斯顿 8 月 26 日 18:20 的四个全船型行组已复核直接和近时报位，共同足迹内为零，跨组插值仍未确认。波罗的海同日丹麦官方 AIS 连续解压至 00:53:21 UTC，未达到 05:00 过境窗口。
 
 [查尔斯顿投影与定向续查](charleston_all_ais_aug26_projected/TARGETED_RESULT_ZH.md) · [波罗的海实读前缀](baltic_july_ais_actual_prefix/RESULT_ZH.md)
