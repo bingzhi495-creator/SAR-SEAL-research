@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`independent_open_pair_novel/sf_pair.py` 复核同次原始相位历史、聚焦产品和目录共同足迹及同期 AIS。`independent_open_pair_novel/boston_pair.py` 保留 NOAA 前缀尚未覆盖目标时窗的证据，不据此估计船数。
+
 `west_early_shared_guard/guard_admission.py` 用同定义 64×17 原生 VH 读数复算三个辅助日期，供应 133 艘船与 50 个明确非船。`west_early_guard_expansion/expansion.py PROJECT DATA` 在 2,088 步/种子比较等容量监督及置换。`--verify` 复核三个匿名聚合。
 
 `baltic_full64_signal_validation/validate_bursts.py` 复算完整 RFInject VV 两组回波的长脉冲序列和所有滚动 64 脉冲变换，`clock_geometry.py` 对照更新后的时间容差和名义覆盖。两个程序均不生成正式独立评分。

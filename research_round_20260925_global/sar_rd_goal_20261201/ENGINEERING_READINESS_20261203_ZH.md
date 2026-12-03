@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 的工程可用性评估
 
+新核验的旧金山湾两景在三方共同足迹内分别有 8 艘、5 艘同期民船，均实读同产品原始相位历史样本。各景约 24–25 km²，共同可搜水域和正式评分尚待验证。 [独立港区入场证据](independent_open_pair_novel/RESULT_ZH.md)
+
 波罗的海计划的两组原生 VV 回波 81,558,617 B 已完整实读，2,820 条脉冲和 46,385,292 个重叠窗口–距离组合均数值有效。按 30 µs 容差重新核验，名义 TOPS 几何仍为 3,100.75 km²。实际可评分海面与独立船位待核验。早期确认非船加入现有 RD 第二级训练仍得相同高召冻结点；47 个明确非船在原最终阈以上且不可由当前三项 VH 读数降分。[完整回波与几何](baltic_full64_signal_validation/RESULT_ZH.md) · [扩样复验](west_early_guard_expansion/RESULT_ZH.md)
 
 查尔斯顿四景已完成 NOAA 全船型足迹参照核验，严格上限分别为 0、0、3、0 均低于每景 4 个的入场门槛。波罗的海名义波束检查建议先实测 64 脉冲全场有效性；128 脉冲只验证了两个局部实读短窗。新挪威 VH 候选已建立公开回波目录与配套档案访问边界。[查尔斯顿第四景](charleston_aug26_first_complete/RESULT_ZH.md) · [波罗的海方位诊断](baltic_azimuth_support/RESULT_ZH.md) · [区域参考与挪威](baltic_july_regional_access/RESULT_ZH.md)
