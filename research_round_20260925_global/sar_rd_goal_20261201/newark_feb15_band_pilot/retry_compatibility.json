@@ -1,0 +1,21 @@
+{
+  "corrected_io": "HTTPResponse.read(number_of_bytes, decode_content=False)",
+  "initial_retry_program_sha256": "4ba1cd538c68a047c8836350fb3a28eae2a0718097f933870c5fb6b0b12b4fc3",
+  "initial_retry_receipt": "retry_terminal.json",
+  "missing_dependency_method": "urllib3.response.HTTPResponse.read1",
+  "observed_primary_runtime_reason": "TimeoutError surfaced by a concurrent cancellation path; underlying runtime exception was not persisted",
+  "offline_corrected_mock": {
+    "passed": true,
+    "preserved_bytes_before_simulated_timeout": 4096,
+    "registered_rows": 2,
+    "resumed_from_last_received_byte_plus_one": true,
+    "simulated_requests": 3,
+    "unique_bytes_verified": 32768
+  },
+  "offline_failure_reproduction": "AttributeError on the absent HTTPResponse.read1 using installed urllib3 and synthetic body",
+  "phase_body_bytes": 0,
+  "raw_runtime_result_unmodified": true,
+  "status": "invalid attempt caused by local client compatibility problem",
+  "supplier_availability_conclusion": false,
+  "urllib3_version": "1.26.18"
+}
