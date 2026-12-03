@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+共用非船预算的精确枚举用最大一对一匹配，120 个小例与穷举一致。复现既有 100／300 轮拟合，实际锁和全域两级聚合逐字节相同。另复算共测海面及双向唯一报警配对，保存合成子带校准误差及实测合法窗口数。Long Beach 公开 ZIP 日成员核对精确 206 长度和 CRC，只留同期支持计数。[预算](west_budget_score_closure/verification.json) · [重复地点](west_common_water_nonship_recurrence/verification.json) · [窗口准入](west_static_range_band_rigidity/verification.json) · [独立资料](independent_ais_day_recovery/RESULT_ZH.md)
+
 独立采集预检记录 NOAA 与第三方筛查档的读数边界、三景预计共同支持和官方 GEC 小图元数据。航迹参照只发布准入聚合，无波形与像素。[数据准入](unscored_short_cphd_reference/RESULT_ZH.md)
 
 原生短窗中心隔离控制使用同一原始窗与 100／300 轮、同批次种子的两支独立训练模型，分别指定中心段与固定侧向段。使用锁定的七月阈值重放两次开发过境。[位置试验协议](west_short_cnn_range_isolation/PROTOCOL_ZH.md) · [结果](west_short_cnn_range_isolation/RESULT_ZH.md)
