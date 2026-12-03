@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+从普通训练数据精确重现两档短窗 CNN 的既有拟合核查，再从既有配对逻辑匿名重构两个理想删除组。原两级分数联合范围与预算逐项复现。两次独立运行的锁及删除汇总逐字节相同。[检验锁](west_recurrent_budget_closure/lock.json) · [重复计算](west_recurrent_budget_closure/verification.json)
+
 新增时间顺序的 50 m 双向唯一规则、27／35 对理想删除与跨极化坐标试验。过去一景只读取候选和支持，固定阈和身份计分于当前日。三类聚合结果各自逐字节复算。普通缓存及正式确认保持独立，未保存候选数组。[过滤重算](west_causal_unique_revisit/verification.json) · [配对移除重算](west_recurring_nonship_removal/verification.json) · [坐标试验重算](west_crosspol_static_coordinate/verification.json)
 
 共用非船预算的精确枚举用最大一对一匹配，120 个小例与穷举一致。复现既有 100／300 轮拟合，实际锁和全域两级聚合逐字节相同。另复算共测海面及双向唯一报警配对，保存合成子带校准误差及实测合法窗口数。Long Beach 公开 ZIP 日成员核对精确 206 长度和 CRC，只留同期支持计数。[预算](west_budget_score_closure/verification.json) · [重复地点](west_common_water_nonship_recurrence/verification.json) · [窗口准入](west_static_range_band_rigidity/verification.json) · [独立资料](independent_ais_day_recovery/RESULT_ZH.md)

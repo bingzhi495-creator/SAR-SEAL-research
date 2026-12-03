@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+完美移除 27 对有明确参考的复现非船后，三次共同预算的两级上界只由 115／94 提高至 118／97，仍低于 132。 [两级预算复算](research_round_20260925_global/sar_rd_goal_20261201/west_recurrent_budget_closure/RESULT_ZH.md)
+
 只靠早一期 RD 候选，双向唯一规则在七月固定点将 631 次额外降至 624 次。用两期已知身份理想去除 27 对非船，同检 132 个船观测仍有 317 次额外。 [时间复算](research_round_20260925_global/sar_rd_goal_20261201/west_causal_unique_revisit/RESULT_ZH.md) · [理想删除](research_round_20260925_global/sar_rd_goal_20261201/west_recurring_nonship_removal/RESULT_ZH.md) · [跨极化位置检验](research_round_20260925_global/sar_rd_goal_20261201/west_crosspol_static_coordinate/RESULT_ZH.md)
 
 整域共同三次预算只计明确非船最多 115/165，同时计未关联至多 94/165。共有海面实测发现 27 对有对应参照的重复非船报警。Long Beach 同日 AIS 已取回验证，仅 1 艘较紧同期参照，仍未入场。 [预算上界](research_round_20260925_global/sar_rd_goal_20261201/west_budget_score_closure/RESULT_ZH.md) · [地点复现](research_round_20260925_global/sar_rd_goal_20261201/west_common_water_nonship_recurrence/RESULT_ZH.md) · [独立资料](research_round_20260925_global/sar_rd_goal_20261201/independent_ais_day_recovery/RESULT_ZH.md)

@@ -100,6 +100,8 @@ The same two development dates shared 328.9196 square kilometers of measured wat
 
 Only the preceding date's measured candidates were used for a temporal replay, with no earlier identity labels in the penalty. Requiring mutually unique 50 m support reduced the locked high-recall total from 631 to 624 extra reports at 136 matches, and gave 336 extras at a retrospective operating point with 132 matches. The fixed 200 m historical peak comparator gave 620 at the locked point and 326 at the equal-hit point, against 370 for the original ranking at 132 matches. Removing both already labeled reports at each of the 27 recurring sites from the original ranking left 317 extras at 132 matches. These stages measure chronological rules and retrospective ideal removal separately. [Chronological replay](../west_causal_unique_revisit/RESULT_ZH.md) · [Ideal recurrent-alert removal](../west_recurring_nonship_removal/RESULT_ZH.md)
 
+A retrospective perfect removal of both reports from each one of the 27 tightly corroborated recurrence pairs increased the most permissive shared-budget match limit from 115 to 118 when only explicit nonships were charged, and from 94 to 97 when unmatched proposals were also charged. Removing 35 geographically recurring pairs raised these limits to 119 and 98. The reference count was 165. Even ideal treatment of these particular repeated alerts leaves the tested two-tier score family below the 132-reference recall criterion with a common allowance of three alerts. [Shared-budget oracle sensitivity](../west_recurrent_budget_closure/RESULT_ZH.md)
+
 ## Figure 1
 
 ![Matched-ship counts and extra-alert counts on common candidate support](candidate_operating_points.svg)
