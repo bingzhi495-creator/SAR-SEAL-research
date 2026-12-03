@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+直布罗陀 LS‑SSDD 第 15 景从 56 张作者 VV 裁片和官方 VV 建立像素映射。四个原生留出窗口的整数峰支持左右翻转和像素中心缩放。248 个作者框有 234 个的中心及四角在原始名义足迹内。原始波形仍未取得，正式独立工程计分未开始。Umbra 论文高雄 D 的旧对象匹配八个孔径网格，尚无完整民用船舶参照。 [配准与名义覆盖](ls_ssdd_gibraltar_registration/RESULT_ZH.md) · [公开入口](ls_ssdd_8d3a_and_kaohsiung_reference/RESULT_ZH.md) · [高雄对象](umbra_thesis_taiwan_match/RESULT_ZH.md)
+
 LS‑SSDD 第 14 景的手册编号实际覆盖阿曼湾而论文标为加的斯湾。第 15 景与直布罗陀相符，公开 GRD 头部和 210 个定位点已实读，作者 JPEG 无同格变换。另核实三处 Umbra 公开候选可复现 KTH 孔径网格，独立光学目录的 79 个受限查询无同期候选，均未新增正式参照。 [GRD 源几何](ls_ssdd_test_grd_source_geometry/RESULT_ZH.md) · [Umbra 孔径指纹](umbra_thesis_scene_match/RESULT_ZH.md) · [非雷达目录](non_sar_catalogue_coastal_screen/RESULT_ZH.md)
 
 LS‑SSDD 手册所列的 15 个 GRDH 编号均找到同次 Level‑0 产品，五幅作者测试景的 2,378 个船框已实读统计，原始回波匿名读取未通过。十月四窗经典前 56 个报警在 120 m 内与 12 艘表观位置关联，固定船与报警后只保留 1 条地面关联，切向误差中位 438.8→30.4 m。正式独立过境仍未评分。 [整景数据](ls_ssdd_whole_scene_l0_admission/RESULT_ZH.md) · [固定报警定位](october_fixed_alarm_motion/RESULT_ZH.md)
