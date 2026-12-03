@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+十月丹麦官方 AIS 配准到实际接收段时钟与实测格，合格参考为 14 艘／16 次段接触，复现原参考总数。仅 7 艘也满足名义母足迹，455,333 个实测格中心中 301,612 个在母足迹内。四月逐段匹配得到 32 艘、36 次段接触，28 艘也满足名义足迹。两日按面积折成 9、5 条的经典候选前缀分别只匹配 3、0 艘。原 56 报警中 CNN 与等额融合各命中 1 艘，完整候选并集的事后上限为 10 艘，均不足八成。四月三座名义范围内投运风场实际均无测格或低预算报警，无法支持误警标签。三个正式确认组仍未评分。[实测格与报位](denmark_measured_center_ais/RESULT_ZH.md) · [逐段包头](denmark_public_burst_geometry/timing_20241026.json) · [十月官方时窗](denmark_official_october_window/RESULT_ZH.md) · [参考完备性](denmark_reference_completeness/RESULT_ZH.md)
+
 扩到所有局部可测候选后，纯 RD 七月锁点在西非两晚日保持 136 艘，额外报警由 631 降至 559，查准率约 19.6%。同支持的原分和覆盖率对照为 135 艘及 568 次。真实长短孔径交互在同找 132 艘时需 408 次，错频 404、错对象 403、纯局部 354。实测 RD 与聚焦三环亮格对身份排序无增益。一处西非通告设施有三期早于训练的独立光学证据，八、九月实际支持内各有一次预锁报警位于 50 m 内，报警身份仍未确认。丹麦官方 AIS 在一次公开 Level‑0 名义产品足迹与采集时段内核实 123 艘分类民船报位，实际搜域仍待配准。工程验收未达，三个正式确认留出。[RD 联合与局部对照](west_rd_aperture_scale_coupling/RESULT_ZH.md) · [同景尾值](west_cross_stream_energy_probe/RESULT_ZH.md) · [历史设施](west_public_clutter_corroboration/RESULT_ZH.md) · [官方 AIS 接入](west_independent_reference_followup/RESULT_ZH.md)
 
 西非同期两路候选在七月锁点下实测联合回放。第二级去重为 240 m 时，公开名录联合为 135 艘及 447 次额外，RD 单路名录为 135 艘及 479 次。统一检出 132 艘后，联合为 256 次额外，单路为 230 次。第二级去重 120 m 的后续开发回放锁点为 137 艘及 465 次额外，严格唯一匹配 130 艘。同样检出 132 艘时仍有 225 次额外，超过 3 次预算。墨尔本 2025-10-11 原始雷达主窗中心与光学首行相差 15.623 秒，约 5.23 km² 晴水共同支持，盲判无达到共识的船体参考。正式确认组留出，工程验收未达。[联合回放](west_rd_focused_fusion/RESULT_ZH.md) · [双阈值门控](west_joint_proposal_gate/RESULT_ZH.md) · [轴向可辨性](west_focused_rd_core_axis/RESULT_ZH.md) · [光学试配](melbourne_optical_radar_pilot/RESULT_ZH.md)
