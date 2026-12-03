@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+瓦伦西亚同次生产斜距零点需调 97.405 m，两处旧窗逐地物相干改善中位 +5.82 和 +4.24 dB。独立目录核验同次九段原生首包最大差 11 μs。旧金山两景取得岸线实读和独立船位的海面交集，12 月 5 日五个民用船参照通过已读 FX 窗的名义距离和多普勒支持筛查。正式独立过境仍未评分。 [物理时标实测](valencia_physical_timing/RESULT_ZH.md) · [生产时标](valencia_slc_burst_time_reference/RESULT_ZH.md) · [旧金山海面参照](sf_authoritative_water_pair/RESULT_ZH.md) [旧金山短窗支持](sf_dec05_supported_refs/RESULT_ZH.md)
+
 实测短脉冲原序 Mamba 同检 132 艘的额外报警随 100、160、300 轮从 1,043 降到 728 和 651，原检测为 370。300 轮在七月锁定高召点检出 137 艘、计费 1,162 次。正式独立采集仍未评分。 [训练长度实测](west_mamba_length_profile/RESULT_ZH.md)
 
 后续 RD 学生采用 300 等效轮主档、500 轮延长档，同时报告实际更新数和独立对象数。瓦伦西亚同次生产 AUX 实读与回波包头支持两窗相对方位变化，查表俯仰增益相差约 0.006 dB，绝对方位仍待校准。 [训练预算依据](PEER_TRAINING_BUDGET_ZH.md) · [同次波束核验](valencia_electronic_beam/RESULT_ZH.md)

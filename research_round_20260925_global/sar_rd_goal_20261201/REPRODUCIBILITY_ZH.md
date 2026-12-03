@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`valencia_physical_timing/physical_timing.py` 在两处已锁定的固定地物上复算生产距离零点和双程光程，并用 `--verify` 核验数字结果。`valencia_slc_burst_time_reference` 内两程序独立重建公开突发时标和同次生产 PP1。`sf_authoritative_water_pair/water_pair.py` 复取官方岸线及独立船位，核验公开 FX 采集的潜在参照集合。 `sf_dec05_supported_refs/check_support.py` 复核其中 12 月 5 日五个参照的 64 脉冲共同几何入场。
+
 `west_mamba_length_profile/duration.py DATA` 以相同三种子和 204 个候选全批复算 100、160、300 轮。先为所有分支锁定七月阈值，再跑两个历史晚日。`--verify` 对照锁和匿名聚合的完整字节，临时权重和候选级缓存自动清理。 [实测和复算](west_mamba_length_profile/RESULT_ZH.md)
 
 [公开训练长度口径](PEER_TRAINING_BUDGET_ZH.md)汇总近期各层级 SAR 船检的公开配方、更新数证据和项目的主训练档。`valencia_electronic_beam/probe.py` 可匿名复取同次生产清单、历史 AUX 和实际包头，复查相对方位代码及俯仰图样。

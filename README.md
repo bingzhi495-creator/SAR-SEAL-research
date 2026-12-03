@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+瓦伦西亚同次生产斜距零点统一修正 97.405 m，两处旧窗口逐地物相干改善中位分别 +5.82 和 +4.24 dB。九个同次突发段的原生首包与公开目录最大差 11 μs。旧金山独立船位与已读 Umbra FX 窗有名义几何支持，正式独立过境仍未评分。 [瓦伦西亚实测](research_round_20260925_global/sar_rd_goal_20261201/valencia_physical_timing/RESULT_ZH.md) · [生产时标](research_round_20260925_global/sar_rd_goal_20261201/valencia_slc_burst_time_reference/RESULT_ZH.md) · [旧金山海面参照](research_round_20260925_global/sar_rd_goal_20261201/sf_authoritative_water_pair/RESULT_ZH.md) · [旧金山短窗支持](research_round_20260925_global/sar_rd_goal_20261201/sf_dec05_supported_refs/RESULT_ZH.md)
+
 实测短脉冲 Mamba 完成 100、160、300 轮对照。同检 132 艘时，原序 300 轮额外 651 次，160 轮 728 次，原检测 370 次。七月锁定的高召点未改善。正式独立过境仍未评分。 [训练长度实测](research_round_20260925_global/sar_rd_goal_20261201/west_mamba_length_profile/RESULT_ZH.md)
 
 训练预算按 ESA 距压蒸馏的 300 轮为主、聚焦 SAR 的 500 轮为延长档。另核验瓦伦西亚同次生产用仪器辅助数据，两个历史定位窗的查表俯仰增益差约 0.006 dB，绝对方位指向仍无激励系数表可验证。 [训练预算依据](research_round_20260925_global/sar_rd_goal_20261201/PEER_TRAINING_BUDGET_ZH.md) · [瓦伦西亚同次波束核验](research_round_20260925_global/sar_rd_goal_20261201/valencia_electronic_beam/RESULT_ZH.md)
