@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+Capella 的官方相位历史 PVP 时钟独立用轨迹匹配，四景均按预登记范围验证 NOAA 派生完整日成员。滤除默认名义时段与实测发射时段偏差。发布匿名聚合及复查代码，信号实读待单独执行。[Capella 入场回执](adjacent_maritime_admission/capella_receipt.json)
+
 按官方目录校核 ASAR 和 ERS 准入及官方原始对象的匿名响应头。两景 Newark ASAR 复查一致。对 NOAA 只读同月 ZIP 中央目录并严格核对 206 区间，无航迹和原始回波数据落盘。[精确核验](legacy_asar_public_intake/verification.json)
 
 新增共享三次报警上界先逐项复现原 CNN 和新的同分档模型拟合，再在公共候选支撑上分别加入缺测分层和实测值。拥挤次峰从普通 RD 图重新局部运行原网络，核验原锚点得分，再比较真实双半窗和频移对照。沿轨条带保留与 90° 共测的精确支撑。三项均独立重跑逐字节一致。[共享预算](west_score_conditional_budget_closure/verification.json) · [次峰](west_crowded_second_peak/verification.json) · [沿轨](west_rd_fringe_continuity/verification.json)

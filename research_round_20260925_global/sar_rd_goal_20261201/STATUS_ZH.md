@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+四景真正新增 Capella 完成原生时钟、相位历史布局、建模共同水域与独立 AIS 日档核验。较紧参照为 0、1、0、3，Savannah 2025-10-08 是最充足的一景，有 10.1969 km² 建模水域。两次已有长滩过境只作重新筛选。挪威公开目录和 AIS 检查另留访问凭证。[新增独立资料准入](adjacent_maritime_admission/RESULT_ZH.md)
+
 ESA 历史 Envisat ASAR 和 ERS SAR 原始目录已核验三个美国港区。Newark 有两景 2010-07-26 Envisat HH 原始对象，其交付均重定向 ESA 登录。NOAA 同月区 18 的 ZIP 目录已精确读取，存档约 509 MB，未解压位置资料。[旧卫星公开入场](legacy_asar_public_intake/RESULT_ZH.md)
 
 在同一晚日候选池和共计 3 次额外报警预算下，旧计分族的事后匹配上限为 115／94（只计明确非船／再计未关联）。加入同分档反差有效性后为 122／98；加入两个实测条件分数后为 129／105，仍小于 132。双半窗拥挤次峰在七月 64 对无合格项；定向原次峰晚日补 1 艘且额外 +7。沿轨条带共测仅 106/788 高分点，固定同权同 132 艘额外 387（90° 对照 380、原分 370）。[共享预算上界](west_score_conditional_budget_closure/RESULT_ZH.md) · [拥挤次峰](west_crowded_second_peak/RESULT_ZH.md) · [沿轨条带](west_rd_fringe_continuity/RESULT_ZH.md)
