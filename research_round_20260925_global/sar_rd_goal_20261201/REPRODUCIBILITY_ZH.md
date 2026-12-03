@@ -1,5 +1,9 @@
 # 两条 SAR–RD 路线的复现入口
 
+## 2026-12-03 公开北海原生单窗与固定设施来源复核
+
+北海公开 CI4 FX 产品读取 2,986,391 B，先锁候选排序与共同面积，再评分无坐标公开的独立一处静态参考。PVP 与 STAC 时间原点差异单列，无绝对钟值或运动结论。西非历史峰聚合按原候选 0.01 m 容差匹配，真实双峰与同支持 180 度旋转对照都重做一对一关联。 [盲筛代码](north_sea_anchored_case/blind.py) · [独立关联](north_sea_anchored_case/association.json) · [严格点重放](west_strict_facility_attribution/attribute_strict.py)
+
 ## 2026-12-03 条件二维结构与逐频经验位置复算
 
 共用原生双极化采集及范围支持。四窗试验在去除两轴边际后，计算两个互斥脉冲组的二维结构内积，使用错频与错距对照。逐频试验以另一半窗的 30 个同数供体作经验尾部读数，比较真实、错频、宽带和几何相位，七月固定工作点。两组代码与晚日结果复算逐文件一致。 [四窗复核](rd_native_joint_recurrence/verification.json) · [逐频复核](rd_native_empirical_doppler_cfar/verification.json)
