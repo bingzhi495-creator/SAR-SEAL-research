@@ -1,0 +1,44 @@
+{
+  "center_source": "UKHO NP1 No 26, week 42/2021, same location used by GRD test",
+  "landsat": {
+    "metadata_url_prefix": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/",
+    "qa_documentation": "https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands",
+    "access_documentation": "https://planetarycomputer.microsoft.com/docs/concepts/sas/",
+    "pixel_resolution_m": 30,
+    "source_qa": "QA_PIXEL bits 0 through 5 must be zero for a clear pixel; background water additionally requires bit 7.",
+    "ring_m": [100, 220],
+    "search_radius_m": 60,
+    "control_distance_m": 350,
+    "central_and_control_clear_disk_fraction_required": 1.0,
+    "minimum_clear_water_background_fraction": 0.9,
+    "minimum_eligible_controls": 5,
+    "minimum_standardized_peak": 8.0,
+    "total_body_bytes": 257188,
+    "scenes": [
+      {"item": "LC08_L2SP_190056_20200723_02_T1", "utc": "2020-07-23T09:57:04.254632Z", "total_body_bytes": 25127, "center_ring_clear_water_fraction": 0.0, "center_disk_clear_fraction": 0.0, "eligible_controls": 0, "nir_read": false},
+      {"item": "LC08_L2SP_190056_20200808_02_T1", "utc": "2020-08-08T09:57:07.594613Z", "total_body_bytes": 206860, "qa_body_bytes": 8169, "center_ring_clear_water_fraction": 1.0, "center_disk_clear_fraction": 1.0, "eligible_controls": 8, "nir_read": true, "central_score": 8.400516411833204, "maximum_control_score": 2.5077220544642644, "peak_distance_to_chart_location_m": 33.34333811684742, "passes_contrast": true},
+      {"item": "LC08_L2SP_190056_20200824_02_T1", "utc": "2020-08-24T09:57:15.101945Z", "total_body_bytes": 8448, "center_ring_clear_water_fraction": 0.0, "center_disk_clear_fraction": 0.0, "eligible_controls": 0, "nir_read": false},
+      {"item": "LC08_L2SP_190056_20200909_02_T2", "utc": "2020-09-09T09:57:22.163725Z", "total_body_bytes": 16753, "center_ring_clear_water_fraction": 0.0, "center_disk_clear_fraction": 0.0, "eligible_controls": 0, "nir_read": false}
+    ]
+  },
+  "sentinel2_same_days_second_asset": {
+    "preceding_first_asset_scl_receipt": "../west_2020_chart_independent_reference/source_receipt.json",
+    "item_url_prefix": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/",
+    "total_scl_body_bytes": 121083,
+    "dates_passed_scl": 0,
+    "scenes": [
+      {"item": "S2A_31NGG_20200721_1_L2A", "scl_body_bytes": 19102, "center_water_fraction": 0.0, "eligible_controls": 0},
+      {"item": "S2B_31NGG_20200726_1_L2A", "scl_body_bytes": 24029, "center_water_fraction": 0.0, "eligible_controls": 0},
+      {"item": "S2A_31NGG_20200820_1_L2A", "scl_body_bytes": 5297, "center_water_fraction": 0.0, "eligible_controls": 0},
+      {"item": "S2B_31NGG_20200825_1_L2A", "scl_body_bytes": 20582, "center_water_fraction": 0.0, "eligible_controls": 0},
+      {"item": "S2A_31NGG_20200830_1_L2A", "scl_body_bytes": 25469, "center_water_fraction": 0.0, "eligible_controls": 0},
+      {"item": "S2B_31NGG_20200904_1_L2A", "scl_body_bytes": 16134, "center_water_fraction": 0.5993, "eligible_controls": 4},
+      {"item": "S2A_31NGG_20200909_1_L2A", "scl_body_bytes": 5689, "center_water_fraction": 0.0, "eligible_controls": 0},
+      {"item": "S2B_31NGG_20200914_1_L2A", "scl_body_bytes": 4781, "center_water_fraction": 0.0, "eligible_controls": 0}
+    ]
+  },
+  "cross_sensor_peak_to_peak_distance_measured": false,
+  "scene_or_point_arrays_persisted": false,
+  "candidate_identity_read": false,
+  "formal_confirmation_scored": false
+}

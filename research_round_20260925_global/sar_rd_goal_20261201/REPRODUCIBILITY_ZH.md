@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`norway_beam_window_gate/gate.py` 按实际经验中心复算 16 窗与等量 PRF 对照，`--verify` 独立反复检查输出。`valencia_grd_static_alignment/align_static.py` 复算分区建筑与局部邻窗。`west_chart_grd_tiepoint/measure_tiepoint.py` 复算五期公开 GRD 固定点。`us_2024_iw_point_admission` 记录真实 NOAA 投影组与 ESA 目录足迹。
+
 `inland_missouri_july08_iw/probe.py` 复核 NOAA 日期档的定量读取边界，`probe_support.py` 复核公开 VV 数组元数据和 USGS 局部水文地图。
 
 `west_rd_update_count_anchor/update_count.py` 复用固定训练对象、种子、候选输入和七月锁点规则，复算 42,800 次更新。加 `--reference esa` 复算 7,800 次，加 `--verify` 独立重训并核对匿名回执。 [训练预算说明](west_rd_update_count_anchor/RESULT_ZH.md)
