@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+发布的短窗候选训练入口使用 7 月 24 日空间训练分区，验证与当日校准区候选中心不交叉。原生 VH 64×17 与独立覆盖计数相符，实际训练按三种子固定批量、更新步和学习率复算。独立执行两次，校准阈值和整域汇总逐字节一致。[读取核验](west_short_cnn_scene/READER_ZH.md) · [训练入口](west_short_cnn_scene/scene_train.py) · [复验记录](west_short_cnn_scene/verification.json)
+
 新训练预算研究在相同五母采集留一折外及四留出采集上运行。原 180 步聚合与旧稿完全一致，三种子复跑的预算锁与结果逐字节匹配。短窗逐频 Q75、等边际联合结构正反对照、分支独立阈值和 CFAR 尾部训练时长也均完成复核。独立的 Savannah 限量原生回波满足物理评分规则，仅一个有效宽时间关联参照，继续按弱证据记录。 [训练复算](native_rd_cnn_training_budget/RESULT_ZH.md) · [相同边际](west_short_rd_joint_shape/RESULT_ZH.md) · [真实 CPHD 入场](independent_cphd_band_preflight/RESULT_ZH.md)
 
 春季相干只为七月拟合读取五张公开瓦片，学生推理仅使用真实单次 RD 和既有原分。公开代码可直接读取相干源或用普通临时缓存，其冻结锁和评分已逐字节重放。按原高分候选明确定义 64 脉冲可测／97 格 CFAR 缺测的子组并报告已知角色。 [试验说明](west_coherence_teacher_rd/RESULT_ZH.md) · [复算核验](west_coherence_teacher_rd/verification.json)

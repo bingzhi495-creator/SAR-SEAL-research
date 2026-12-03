@@ -88,6 +88,8 @@ A separate real acquisition over Savannah (2025-08-03) used 64 recorded phase hi
 
 
 
+We next tested scheduled sample exposure on the historical detector's actual proposal locations rather than on reference-centered windows. One spatial training split contained 113 verifiable short VH windows (55 vessel and 58 explicit negatives), so 100- and 300-epoch-equivalent exposures corresponded to 471 and 1,413 updates at batch size 24. Of 30,606 proposals on the later two development dates, 25,437 had valid measured 64 × 17 windows. Reducing the learning rate from 0.002 to 0.0005 at 100-epoch-equivalent exposure raised the AUROC from 0.734 to 0.738 on the 123 vessel and 163 explicit-negative proposals retained by the original high-score threshold. Tripling exposure at the lower learning rate further reduced fitting loss but reduced that AUROC to 0.730. The July high-recall constraint selected the unmodified original score for every tested branch, giving 136 detections and 631 extra reports in the full later domain. At the early-locked strict thresholds the low-rate 100- and 300-epoch-equivalent settings gave 58 detections and 42 extra reports and 55 detections and 40 extra reports, respectively. Under the 3-extra and 90%-precision criteria, the best retrospective configuration retained 6 of 165 references. This comparison supports a conditional benefit of the short-window CNN on explicit objects, with no cross-date improvement at the high-recall operating point. [Proposal-centered exposure and replay](../west_short_cnn_scene/RESULT_ZH.md)
+
 ## Figure 1
 
 ![Matched-ship counts and extra-alert counts on common candidate support](candidate_operating_points.svg)
