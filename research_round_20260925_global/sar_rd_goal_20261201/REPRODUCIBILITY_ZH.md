@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+候选联合使用四个 10.24 km 地理折与 300 m 标签缓冲，按七月选择有界伴随特征，晚日作开发回放。真实与打乱伴随特征使用同容量，补做二级 120 m 去重。两种锁及各锁点均精确复算。墨尔本 64 脉冲窗口及 GEC 对照仅读公开对象必要字节，六路输出在看光学前冻结。两位光学读者的 40 m 匹配及共同晴水复算一致，输出不存在合格船体分母。[候选联合复现](west_rd_focused_fusion/RESULT_ZH.md) · [光学锁和复算](melbourne_optical_radar_pilot/verification.json)
+
 中心精修仅改变已去重候选的坐标，使用七月训练配对拟合四系数，从真实支持选格，阈与名录留在原锚点。聚合锁与晚日匹配重复逐字节一致。使用保守 120 m 关联严格保持原候选参照唯一性。五月例因 150 MiB 原预算在读取科学脉冲前固定三个 48 脉冲窗，通用接口仍保留 64 脉冲默认。按原生时钟锁后才取独立 AIS 日成员。同域 32 倍 GEC 小体积读出和逐前缀关联均可复算，为事后诊断。[位置复算](west_rd_center_refine/RESULT_ZH.md) · [新长滩运行入口](long_beach_may02_motion/RESULT_ZH.md) · [关联备选验证](west_alternate_proposal_headroom/RESULT_ZH.md)
 
 邻域模型只用普通两极化候选缓存，把分数与邻居数分档后远置中位数作同槽对照，三项解析检查、七月重拟合和全域晚日计分完成，阈和结果逐字节一致。支持边界逐组穷举核对。长滩新例先读取原生首末时标再锁三窗及搜域，之后有限区间读取货船／油轮日成员，重复完整匹配结果逐字节一致。未在新例估计无覆盖的误警率。[配对读出入口](west_rd_peer_contrast/RESULT_ZH.md) · [匹配容差复算](west_alarm_match_tolerance/RESULT_ZH.md) · [独立源核验](bounded_umbra_ais_intake/RESULT_ZH.md) · [长滩锁与复算](long_beach_dec19_motion/RESULT_ZH.md)

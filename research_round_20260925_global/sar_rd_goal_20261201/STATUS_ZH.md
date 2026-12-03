@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西非同期两路候选在七月锁点下实测联合回放。第二级去重为 240 m 时，公开名录联合为 135 艘及 447 次额外，RD 单路名录为 135 艘及 479 次。统一检出 132 艘后，联合为 256 次额外，单路为 230 次。第二级去重 120 m 的后续开发回放锁点为 137 艘及 465 次额外，严格唯一匹配 130 艘。同样检出 132 艘时仍有 225 次额外，超过 3 次预算。墨尔本 2025-10-11 原始雷达主窗中心与光学首行相差 15.623 秒，约 5.23 km² 晴水共同支持，盲判无达到共识的船体参考。正式确认组留出，工程验收未达。[联合回放](west_rd_focused_fusion/RESULT_ZH.md) · [双阈值门控](west_joint_proposal_gate/RESULT_ZH.md) · [轴向可辨性](west_focused_rd_core_axis/RESULT_ZH.md) · [光学试配](melbourne_optical_radar_pilot/RESULT_ZH.md)
+
 双极化软权质心精修的 40 m 可测位移在晚日保守 120 m 下实际仍 126 艘，最有利选格上界 128。同期聚焦锁点的备选可使几何上界恰为 132，在 3 次额度下至少需核实 6 个新候选并逐对象处理 6 个旧组。长滩 2025-05-02 的三窗独立回放实测 12.040 km²，主 60 秒组仅 1 艘，中央 RD 第 188、静止三窗第 36、同次聚焦事后对照第 14 才匹配。整海工程验收未达到，三个正式确认留出。[中心精修](west_rd_center_refine/RESULT_ZH.md) · [备选提议边界](west_alternate_proposal_headroom/RESULT_ZH.md) · [长滩五月回放](long_beach_may02_motion/RESULT_ZH.md) · [相位与振幅控制](west_july_amplitude_concordance/RESULT_ZH.md) · [独立源读取边界](ais_read_budget_and_flight_archive/RESULT_ZH.md)
 
 对实测候选加入相近邻居的双极化特征差。整海名录预锁为 135 艘／504 次额外，单名录 135／479。统一幅度 1 同检 132 艘为真实 258、远置 253；隔离域 3 个混合组均缺该输入。收紧到唯一 120 m 船参照，全域名录固定报警的最大匹配为 126 艘，即使移除全部额外仍差 6；逐对象复核还需看原本不含额外的组。七月相邻脉冲漂移不增身份判别。长滩 2025-12-19 实际独立搜域 8.962 km²，主双侧 60 秒仅 1 艘，各路前 20 为 0/1；完整孔径直接报位 2 艘，静止、同速及反速 120 m 均 1/2。工程验收未达，三个正式确认留出。[邻域实测](west_rd_peer_contrast/RESULT_ZH.md) · [关联公差](west_alarm_match_tolerance/RESULT_ZH.md) · [短窗相位](west_july_lag_phase_transfer/RESULT_ZH.md) · [长滩新回放](long_beach_dec19_motion/RESULT_ZH.md)
