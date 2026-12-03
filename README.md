@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+三套独立标定坐标目录与 RFInject 的 145 个公开母景均未相交。Wettzell 的独立光学与测量文献仍未定位降轨反射器相心，保留为待标定采集。 [独立坐标核验](research_round_20260925_global/sar_rd_goal_20261201/independent_reflector_crosscheck/RESULT_ZH.md)
+
 旧金山同一频带把真实孔径延至 256 脉冲。两半窗重复排序找回四艘由 30 个报警降至 12 个，但预锁门槛仍无报警。静态 256 脉冲按预锁门槛报 3 次、匹配 1 艘，所属 Umbra 单景历史诊断。 [64／256 脉冲复算](research_round_20260925_global/sar_rd_goal_20261201/sf_dec05_aperture_length/RESULT_ZH.md)
 
 Wettzell 已取得同次 Sentinel-1A IW2 独立标定候选的生产时标和两个小窗目录，固定公式给出 94.77 m 距离零点修正。公开站点级坐标已确认，具体反射器相心仍待验证。 [Wettzell 标定入场](research_round_20260925_global/sar_rd_goal_20261201/wettzell_calibration_admission/RESULT_ZH.md)

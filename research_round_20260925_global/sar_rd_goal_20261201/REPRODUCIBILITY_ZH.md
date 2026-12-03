@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`independent_reflector_crosscheck/probe.py` 验证澳大利亚、CEOS 和 BGS 标定参考点与公开原始母景的空间交集，并复查 Wettzell 独立正射影像及坐标证据。 [反射器坐标检查](independent_reflector_crosscheck/RESULT_ZH.md)
+
 `sf_dec05_aperture_length/compare_aperture.py` 在同一 2,048 频率样本下重建 Umbra 的 64／256 脉冲孔径对照，并复查中间 64 个脉冲的复数值摘要。`--verify` 逐字节核验锁与评分。 [孔径对照](sf_dec05_aperture_length/RESULT_ZH.md)
 
 `wettzell_calibration_admission/probe.py` 可重建另一公开 IW2 过境的突发匹配、同次生产时标，以及两组三十二脉冲的有限波形区间目录。结果是标定入场证据。 [Wettzell 报告](wettzell_calibration_admission/RESULT_ZH.md)
