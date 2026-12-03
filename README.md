@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+新增可实读的 Charleston／Savannah 民用 CPHD 和轨道时钟核对。Charleston 下午名义 CPHD 足迹的公开 AIS 有 1 艘近时直接报位和 3 艘宽时双侧插值候选，待按实际搜索域复验。 [公开参照入口与源码](research_round_20260925_global/sar_rd_goal_20261201/capella_civil_ais_intake/RESULT_ZH.md)
+
 苏伊士从公开脉冲参数复核，256 脉冲真与反号的共同第 1 名在同一个网格，仅相差 0.196 原生频格。此处反号不是独立的检出反证。 [几何诊断与源码](research_round_20260925_global/sar_rd_goal_20261201/suez_directional_alias/RESULT_ZH.md)
 
 苏伊士长孔径使真和反号在 200 m 内同到第 1 且过固定分数，窄口径仍无有效近邻。西非双极化空间相位与支撑边界的小训练在七月保护召回时均选零扣分。 [苏伊士孔径](research_round_20260925_global/sar_rd_goal_20261201/suez_nested_civil_rd/RESULT_ZH.md) · [空间相位](research_round_20260925_global/sar_rd_goal_20261201/west_rd_crosspol_spatial_phase/RESULT_ZH.md) · [支撑掩膜](research_round_20260925_global/sar_rd_goal_20261201/west_support_boundary_topology/RESULT_ZH.md)
