@@ -60,13 +60,11 @@ def measure(r, project, data, day, calls):
     return measure_at(r, BASE.source_dir(project, day), day, xy, lon, lat, zone)
 
 
-def measure_at(r, source_dir, day, xy, lon, lat, zone, *, expected_product=None):
-    """Apply the fixed VH window and guard readouts to registered ground positions."""
+def chip_centers(r, source_dir, day, xy, lon, lat, zone, *, expected_product=None):
+    """Yield geometry-aligned chip centers before window admission."""
     tree = cKDTree(xy)
     radar = r.native.radar
     pattern = re.compile(radar.PATTERN.pattern.replace("(s1a)", "(s1[ab])"))
-    best = np.full(len(xy), -np.inf)
-    result = np.full((len(xy), 3), np.nan)
     for path in sorted(source_dir.glob("*-vh-*-VD_*_rescaled.npy")):
         key = pattern.fullmatch(path.name)
         assert key is not None
@@ -92,9 +90,18 @@ def measure_at(r, source_dir, day, xy, lon, lat, zone, *, expected_product=None)
             continue
         center = np.rint(geo.pulse(row) + .5).astype(int)
         x = np.rint(radar.phase_coordinates(parameters, center - .5, row, col)[0]).astype(int)
+        yield raw, geo, ids, row, center, x
+
+
+def measure_at(r, source_dir, day, xy, lon, lat, zone, *, expected_product=None, aperture=window_parts):
+    """Apply the fixed VH window and guard readouts to registered ground positions."""
+    best = np.full(len(xy), -np.inf)
+    result = np.full((len(xy), 3), np.nan)
+    for raw, geo, ids, row, center, x in chip_centers(
+            r, source_dir, day, xy, lon, lat, zone, expected_product=expected_product):
         valid = geo.valid(center, x)
         ids, row, center, x = ids[valid], row[valid], center[valid], x[valid]
-        tt, xx, _, _, present = window_parts(geo, center, x, 64, 17)
+        tt, xx, _, _, present = aperture(geo, center, x, 64, 17)
         room = np.minimum.reduce((row, 511 - row, center - 32, len(raw) - center - 32, x - 8, 503 - x))
         keep = np.flatnonzero(present & (room > best[ids]))
         for start in range(0, len(keep), 64):

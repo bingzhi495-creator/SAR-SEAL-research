@@ -72,10 +72,10 @@ def shuffle_auxiliary(x, days, auxiliary, *, seed):
     return out
 
 
-def fit_models(x, y, days, auxiliary):
+def fit_models(x, y, days, auxiliary, *, arms=ARMS):
     labels = torch.from_numpy(y.astype(np.float32))
     results = dict()
-    for name, (policy, view) in ARMS.items():
+    for name, (policy, view) in arms.items():
         models, losses, samples = [], [], []
         for seed in SEEDS:
             selected = batches(y, days, auxiliary, seed=seed, policy=policy)

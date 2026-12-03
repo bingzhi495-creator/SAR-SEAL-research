@@ -1,5 +1,9 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+父级 SAFE 逐格核验补回 23 个明确非船位置，七月高召冻结点仍为 136 艘和 538 次额外。波罗的海 52 格位置相关的公开回波盲算及官方 IW3 仪器参数已核验。 当前名义波束下的盲算未取得一致相位判别，独立整景评分仍待核验。
+
+[父级有效区训练对照](west_vh_parent_mask/RESULT_ZH.md) · [缺读原因与范围](west_vh_time_boundary_recovery/RESULT_ZH.md) · [波罗的海数值盲算](baltic_ground_search/RESULT_ZH.md)
+
 旧金山湾 12 月 5 日和 6 日两景已实测原生窄带 RD，USGS 海面交集为 3.7015 和 4.3861 km²。水域向内缩 20 m 后，同期民船参照为 5 和 1。可优先验证 12 月 5 日的港区算法；适用于独立 Umbra 数据诊断，Sentinel‑1 IW 工程评分仍未执行。
 
 [实际窄带 RD](independent_sf_fx64_probe/RESULT_ZH.md) · [USGS 水面与同期参照](sf_federal_water_mask/RESULT_ZH.md)

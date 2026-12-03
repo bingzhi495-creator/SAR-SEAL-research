@@ -1,5 +1,9 @@
 # 两条 SAR–RD 路线的复现入口
 
+`west_vh_time_boundary_recovery/recovery.py` 在既有工作点分解可测范围与不可调阈值界，`raw_axis_audit.py` 核对 47 个明确非船的已记录矩形、裁片边界及 SAFE 注记。`west_vh_parent_mask/parent_mask.py` 训练三路小头并复算七月锁点，`--verify` 核对匿名结果。
+
+`baltic_ground_search/official_auxiliary.py` 核对同版 ESA 公共 AUX_INS，`blind_grid.py` 执行两个 64 脉冲中心窗口的实际地面网格读数。
+
 旧金山湾辅助核验的 USGS 水面及同期 AIS 汇总见 `sf_federal_water_mask/sf_nhd_water.py`，另用 `independent_sf_fx64_probe` 的公开回波读出程序复算双景的测量 RD 窄带。水面地图交集、信号窗口和检测器实际搜索面积使用独立字段。
 
 `independent_open_pair_novel/sf_pair.py` 复核同次原始相位历史、聚焦产品和目录共同足迹及同期 AIS。`independent_open_pair_novel/boston_pair.py` 保留 NOAA 前缀尚未覆盖目标时窗的证据，不据此估计船数。

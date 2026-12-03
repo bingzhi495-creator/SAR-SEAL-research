@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 的工程可用性评估
 
+父级 Sentinel‑1 SAFE 全窗复核在历史高召点新增 73 个候选读数，包括 23 个明确非船。真实护带在固定幅度、回看同检 132 艘时少 11 次额外；冻结高召规则仍选零幅度。波罗的海两组地面盲算的 52 格取得真实读数，当前阶段未计量正式搜索面积或误报率。[训练复验](west_vh_parent_mask/RESULT_ZH.md) · [独立回波盲算](baltic_ground_search/RESULT_ZH.md)
+
 旧金山湾 12 月 5 日和 6 日两景已实测原生窄带 RD，USGS 海面交集为 3.7015 和 4.3861 km²。水域向内缩 20 m 后，同期民船参照为 5 和 1。可优先验证 12 月 5 日的港区算法；适用于独立 Umbra 数据诊断，Sentinel‑1 IW 工程评分仍未执行。 [实际读回波](independent_sf_fx64_probe/RESULT_ZH.md) · [水面与报位核验](sf_federal_water_mask/RESULT_ZH.md)
 
 新核验的旧金山湾两景在三方共同足迹内分别有 8 艘、5 艘同期民船，均实读同产品原始相位历史样本。各景约 24–25 km²，共同可搜水域和正式评分尚待验证。 [独立港区入场证据](independent_open_pair_novel/RESULT_ZH.md)
