@@ -61,14 +61,18 @@ def detector_inputs(r, local, data, project, day, scope, raw, core, models, firs
     return raw, bank, base, ready
 
 
-def fit_students(x, margin, y):
+def fit_students(x, margin, y, *, exposure_rounds=300):
     labels = torch.as_tensor(y, dtype=torch.float32)
     margins = torch.as_tensor(margin, dtype=torch.float32)
-    steps = ceil(300 * len(y) / BATCH)
+    reference_steps = ceil(300 * len(y) / BATCH)
+    steps = ceil(exposure_rounds * len(y) / BATCH)
     models = {name: [] for name in ARMS}
     losses = {name: [] for name in ARMS}
     for seed in SEEDS:
-        batches = balanced_batches(y, seed, steps, BATCH)
+        batches = balanced_batches(y, seed, reference_steps, BATCH)[:steps]
+        if steps > reference_steps:
+            extension = balanced_batches(y, seed + 1000, steps - reference_steps, BATCH)
+            batches = np.vstack((batches, extension))
         for method in ARMS:
             axes = torch.from_numpy(mask_physics(x, method == "margin_without_physics"))
             torch.manual_seed(seed)
@@ -98,7 +102,7 @@ def score(x, models, control):
     return torch.mean(torch.cat([torch.sigmoid(-model(values)) for model in models], dim=1), dim=1).numpy()
 
 
-def run(project, data, output, *, followup=None):
+def run(project, data, output, *, followup=None, exposure_rounds=300):
     os.environ["SAR_RD_RESEARCH_ROOT"] = str(project)
     sys.path[:0] = [str(project / s) for s in ("tools_local", "power_rd_projection", "local_rd_input", "")]
     r = SimpleNamespace(**runpy.run_path(str(PUBLIC / "rd_native_spectral_filter/rd_filter.py")))
@@ -126,7 +130,8 @@ def run(project, data, output, *, followup=None):
     supported = np.concatenate([ready for _, _, _, ready in records])
     keep = supported[indices] & (margins[indices] >= 0.)
     selected = indices[keep]
-    fitted, details = fit_students(full[selected], margins[selected], labels[keep])
+    fitted, details = fit_students(full[selected], margins[selected], labels[keep],
+                                   exposure_rounds=exposure_rounds)
     fit_days = np.concatenate([np.repeat(day, len(raw)) for day, raw in measured])[selected]
     fit = {day: dict(ships=int(labels[keep][fit_days == day].sum()),
                      explicit_nonship=int((~labels[keep][fit_days == day]).sum())) for day in np.unique(fit_days)}
