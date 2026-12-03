@@ -19,4 +19,4 @@
 
 固定率三个学生与原 300 轮课题的折外阈值和留出指标逐项一致。六组学生均使用同一组 137 个拟合身份、三种子、批量 24 和共用采样序列；保留 41,112 个曝光槽位。留出 119 艘船及 37 个明确非船。分数中的 300 是等效曝光轮数。另有固定教师每折 180 步。首次折外拟合与整套回放用时 538.6 秒，含模型预测和聚合，不含输入材料生成。完整拟合与留出预测为 193.8 秒，使用本地 CPU。[锁](lock.json) · [计时](runtime.json) · [旧长度对照](../native_rd_distillation_length/RESULT_ZH.md)
 
-运行 `python -B compare.py PROJECT DATA` 复算，同输入加 `--verify` 核对冻结锁和匿名聚合。正式独立采集未评分，工程指标未达到。[复算代码](compare.py)
+运行 `python -B compare.py PROJECT DATA` 复算，同输入加 `--verify` 核对冻结锁和匿名聚合。正式独立采集未评分，工程指标未达到。[复算代码](compare.py) · [独立二次运行的逐字节核验](verification.json)

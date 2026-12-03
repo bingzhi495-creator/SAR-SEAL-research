@@ -1,5 +1,9 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+300 轮蒸馏锁和匿名结果已独立逐字节复现。查尔斯顿全船型 ZIP 本轮传输未完成，另已核实官方逐点 GeoParquet 与时间裁剪读取成本。休斯敦和普吉特湾的独立大面积候选来源已核查，实际搜索面积和正式评分仍待获得。
+
+[训练复验](native_rd_distillation_schedule/verification.json) · [全船型与按列取件](charleston_all_ais_aug11/RESULT_ZH.md) · [大面积候选](independent_large_area_options/RESULT_ZH.md)
+
 300 等效轮蒸馏完成匹配学习率对照。同检 96 艘时，固定率同址教师误判 26 个明确非船，余弦同址 27 个，固定功率护带 12 个。查尔斯顿 8 月 26 日两景的货船与油轮严格参照上限为 1 和 0，低于每景 4 个的既定入场值。
 
 [300 轮蒸馏比较](native_rd_distillation_schedule/RESULT_ZH.md) · [查尔斯顿 8 月 26 日核验](independent_civil_next_admission/RESULT_ZH.md)

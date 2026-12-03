@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+300 等效轮蒸馏的两次完整运行以 3 和 4 个 CPU 工作进程完成，冻结锁及匿名聚合逐字节一致。`charleston_all_ais_aug11/geoparquet_footer.py` 与 `geoparquet_page_probe.py` 分别验证两件官方逐点日文件的结构、时段预计读取量及缺少文件页级索引。全国 ZIP 只完成已核范围部分传输，没有报位输出。
+
 `native_rd_distillation_schedule/compare.py` 用 300 等效轮、固定与余弦学习率、纯 RD／同址／错配三组，保存匿名锁、聚合和独立计时。已有固定率三臂和护带的冻结点及历史留出聚合精确复现。`independent_civil_next_admission/aug26.py` 两次核验公开货船与油轮日档和两次采集范围。
 
 `west_joint_guard_capacity_placebo/capacity.py` 复算真实三轴与三种匹配置换的整数预算。支持、原分分层、日期和参考匹配图固定。用 `--verify` 核对匿名聚合摘要。
