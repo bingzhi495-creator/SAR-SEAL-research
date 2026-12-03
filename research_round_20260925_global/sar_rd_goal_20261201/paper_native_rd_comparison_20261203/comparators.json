@@ -1,0 +1,133 @@
+{
+  "checked_on": "2026-12-03",
+  "scope": "Civil vessel detection before SAR azimuth focusing, with directly comparable native slant-range x azimuth-Doppler as primary track.",
+  "author_experiments_rerun_in_this_review": false,
+  "new_performance_measured": false,
+  "primary_comparator_order": ["joshi2019", "loran2023", "opensar_insight"],
+  "shared_protocol": {
+    "split_unit": "parent acquisition or acquisition date",
+    "paired_data_policy": "keep overlapping CPIs, neighboring tiles, polarizations and manifestations of the same acquisition in one partition",
+    "input_policy": "hold raw/RC/RD version, CPI length, FFT, sampling support, channels and measured footprint constant in the native RD comparison",
+    "matching_policy": "one-to-one RD box IoU only for valid RD reference boxes; otherwise common ground-center matching with geolocation inputs fixed",
+    "uncertainty_unit": "acquisition",
+    "operational_gate_required_for_manuscript_comparison": false,
+    "unknown_objects_are_confirmed_nonships": false
+  },
+  "comparators": [
+    {
+      "id": "joshi2019",
+      "doi": "10.3390/rs11111270",
+      "primary": "https://elib.dlr.de/127354/2/remotesensing-11-01270-v3.pdf",
+      "input": "measured X-band airborne RC transformed to slant range x azimuth Doppler",
+      "task": "CFAR pixel detection after local Doppler spectrum normalization and sea clutter tail fitting",
+      "data": "F-SAR linear and circular captures; original download not verified",
+      "metrics": "nominal pixel false-alarm probability, CCDF/tail fit, measured examples",
+      "code_status": "original author code not verified; methods sufficient for an explicitly scoped adaptation",
+      "project_adaptation": "../west_joshi_rd_cfar_baseline/PROTOCOL_ZH.md",
+      "ready_for_same_input": "local conditional candidate-stage implementation exists; full-board proposal replication remains pending"
+    },
+    {
+      "id": "loran2023",
+      "doi": "10.1109/LGRS.2022.3229141",
+      "primary": "https://elib.dlr.de/189078/1/Ship_Detection_Based_on_Faster_R-CNN_Using_Range-Compressed_Airborne_Radar_Data.pdf",
+      "input": "measured DLR F-SAR/DBFSAR X-band VV, 128 azimuth samples per CPI, time or azimuth FFT, per-CPI magnitude scaling to [0,255]",
+      "data": {"capture_count": 11, "train_and_validation_captures": 8, "test_captures": 3, "published_split_ratio": [0.7, 0.15, 0.15], "ship_present_cpis": 31306, "AIS_vessels": 57, "public_capture_and_split_asset": "not verified"},
+      "labels": "Joshi CFAR boxes filtered by AIS; ship-free CPIs discarded for training; unknown vessel signals could enter published false positives",
+      "metrics": "per-CPI signal precision, recall and F1; one-CPI GPU-vs-CPU timing experiment",
+      "code_status": "original author code and weights not verified; TorchVision reimplementation supported",
+      "open_reimplementation_entry": "https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.detection.fasterrcnn_resnet50_fpn.html",
+      "ready_for_same_input": "baseline protocol executable once common references exist"
+    },
+    {
+      "id": "de_sousa2024",
+      "doi": "10.1109/JSTARS.2024.3399021",
+      "primary": "https://hal.science/hal-04926404v1/file/De%20Sousa_2024.pdf",
+      "input": "simulated and measured Sentinel-1 stripmap VV raw complex I/Q",
+      "data": "12 real scenes, hand-labeled focused products registered to raw data; public Sentinel archive exists; exact selection, annotations, and author code/weights not verified as released",
+      "metrics": {"loose_object_f1": 0.937, "associated_raw_input_shape": [500, 3000], "matching_basis": "predicted component centroid falls inside ground-truth label"},
+      "ready_for_same_input": "neighboring RAW track only; no original runnable release verified"
+    },
+    {
+      "id": "opensar_insight",
+      "primary": "https://huggingface.co/datasets/opensar-insight/vessel-detection-dataset/tree/e90a0c0465cfb8484b4f356ef968d976054f453a",
+      "input": "paired measured Sentinel-1 IW complex RAW/RC and focused SLC/GRD; public author models act on RC slow time",
+      "dataset_scene_count": 15,
+      "split_status": "author train/validation/test folders and manual quality CSV available; the pinned public script shuffles numeric XML filename IDs at seed 42 with 70/15/15; parent acquisition grouping is absent in this script and actual archive overlap is unverified",
+      "read_filtered_manifest": {"rows": 630, "source_bytes": 20261, "train_rows": 405, "validation_rows": 26, "test_rows": 199, "columns": ["file_name", "split"], "parent_acquisition_field": false},
+      "label_status": "XML and filtered patch manifest available; native Doppler boxes do not follow automatically",
+      "code": {"source": "https://github.com/ESA-PhiLab/OpenSARInsight", "commit": "192ded687391b536180af29d59c07ace9cb0344f", "rc_entry": "backend/dataset_generation_scripts/l0_to_range_compressed/main.py", "split_entry": "backend/dataset_generation_scripts/dataset_splitting/dataset-splitting-vessel.py", "train_and_infer_dir": "backend/pipeline/dvd_use_case/"},
+      "published_weights": {"listing": "https://huggingface.co/opensar-insight/vessel-detection-model/tree/main", "license": "AGPL-3.0", "teacher": "yolo26s-pose_opensar_true_vessel_filtered_dataset_640px_unrestricted.pt", "student": "yolo26n-pose_feature_kd_from_s_640_300ep_feat4_lightweight.pt", "input_size": 640},
+      "ready_for_same_input": "native RD data source; same-acquisition RC neighbor-domain comparator; do not use RC checkpoints as native Doppler models"
+    },
+    {
+      "id": "rcship2024",
+      "doi": "10.1109/LGRS.2024.3366749",
+      "input": "SLC-derived inverse chirp scaling then range compression, azimuth slow time",
+      "data": {"dataset_doi": "10.57760/sciencedb.radars.00056", "author_repository": "https://gitee.com/tan-xiangdong/rcship-1.0", "resolved_public_record": "https://www.scidb.cn/en/detail?dataSetId=fc96a231c9284195bea0fa96d7258277", "author_readme_http": 200, "record_http": 200, "file_member_or_archive_verified": false, "large_scenes": 1580, "crop_shape": [1024, 1024], "train_count": 13689, "validation_count": 1521, "test_count": 3112, "test_source_scenes_reported_by_fm_detr": 580},
+      "ready_for_same_input": "separate reconstructed RC benchmark when official file lists and assets are checked"
+    },
+    {
+      "id": "yolo_rc2024",
+      "doi": "10.1109/JSTARS.2024.3478390",
+      "input": "reconstructed RC magnitude, range x azimuth slow time",
+      "data": "independently constructed 18,672 samples; random 8:1:1 in original paper §IV-A, confirmed by FM-DETR paper §3.1",
+      "metrics": {"original_ap": 0.8409, "original_f1": 0.8378},
+      "code_status": "public YOLOv7-derived adaptation; original authorship and exact match not verified",
+      "public_code": "https://github.com/veastwa/YOLO-RC",
+      "inspected_public_revision": "12d043f44639b074f4d0d98277d54097781a6bf4",
+      "entry_paths": ["train.py", "data/RCship.yaml", "cfg/training/yolo-rc.yaml"],
+      "ready_for_same_input": "rerun only on locked common split"
+    },
+    {
+      "id": "fastrcdet2024",
+      "doi": "10.3390/rs16173284",
+      "primary": "https://www.mdpi.com/2072-4292/16/17/3284",
+      "input": "1024 x 1024 reconstructed RC; 200 epochs with SGD",
+      "data": "18,672 images stated in §5.1; exact file split and correspondence to official 18,322 objects unverified",
+      "metrics": {"original_ap50": 0.7712, "original_ap50_95": 0.397, "original_f1": 0.6881},
+      "code_status": "original implementation and weights not found in verified material",
+      "ready_for_same_input": "paper-inspired reproduction only until code or exact splits are available"
+    },
+    {
+      "id": "ymcnet2025",
+      "doi": "10.1109/IGARSS55030.2025.11243211",
+      "input": "range-compressed SAR, structured state-space along azimuth",
+      "data": "RCShip reported; split and metrics unverified in primary full text",
+      "code_status": "author code and weights not verified",
+      "ready_for_same_input": "prior mechanism reference only"
+    },
+    {
+      "id": "fm_detr2026",
+      "doi": "10.3390/rs18213669",
+      "primary": "https://www.mdpi.com/2072-4292/18/21/3669",
+      "input": "RCShip official split; resized from 1024 x 1024 to 512 x 512; DINOv3-S backbone",
+      "metrics": {"ap50": 0.9014, "precision": 0.8953, "recall": 0.8442, "f1": 0.869, "fixed_backbone_ablation_base_ap50": 0.8614},
+      "comparison_table_caveat": "FastRCDet results copied from original 1024x1024 paper and not a common retrain; YOLO-RC deliberately excluded due to split mismatch",
+      "code_status": "data statement links the dataset only; author implementation and checkpoints not verified",
+      "ready_for_same_input": "literature benchmark on reconstructed RC, generic RT-DETR alternative to rerun"
+    },
+    {
+      "id": "yang2026_worcship",
+      "doi": "10.1109/JSTARS.2026.3655013",
+      "primary": "https://www.researchgate.net/publication/399855641_Ship_Target_Rapid_Detection_and_Signal_Extraction_in_Wide-area_Oceanic_scenes_Based_on_ResNet-ID42_Network_for_Spaceborne_SAR_Range-Compressed_Domain_Data",
+      "input": "measured GF-3/Pujiang-2/Fucheng-1 stripmap RC, slant range x azimuth slow time, then local focusing and YOLOv8",
+      "data": {"samples": 3240, "ship_positive_images": 1674, "ship_instances": 2688, "background_images": 1566, "image_shape": [2048, 4096], "train_validation_ratio": [0.9, 0.1], "published_source_scene_split_manifest_verified": false},
+      "metrics": {"rcd_region_prescreen_recall": 0.9231, "improved_chip_classification_accuracy": 0.951},
+      "code_status": "authors describe self-built WORCship; no dataset archive, model code or checkpoint verified",
+      "ready_for_same_input": "measured RC prior for scene prescreening and processing; no common data currently verified"
+    },
+    {
+      "id": "tan2026_rl",
+      "doi": "10.12000/JR25185",
+      "primary": "https://radars.ac.cn/en/article/doi/10.12000/JR25185",
+      "input": "SAR range-compressed domain",
+      "status": "primary journal entry verified; full experiment, data and code pending"
+    },
+    {
+      "id": "sun2026_saidi",
+      "doi": "10.1109/TGRS.2026.3726170",
+      "input": "raw echo prescreening with subsequent regional imaging and ship detection",
+      "status": "bibliographic and summary lead; original full experiment, data and code pending"
+    }
+  ]
+}

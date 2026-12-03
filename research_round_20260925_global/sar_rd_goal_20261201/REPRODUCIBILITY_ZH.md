@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+新增 Joshi 式预筛距线、按频率海杂波白化和 K 尾部，与 CA／OS、原分和同支持局部头做相同七月锁。Charleston 按 256 个实测脉冲嵌套窗冻结两种几何范围的候选，AIS 与民用航标独立匹配。 [CFAR 源码](west_joshi_rd_cfar_baseline/cfar.py) · [同支持核验](west_joshi_rd_cfar_baseline/compare_local.py) · [Charleston 候选](charleston_native_rd_trial/lock.py) · [独立评分](charleston_native_rd_trial/score.py) · [文献可复现与数据口径](paper_native_rd_comparison_20261203/PRIOR_COMPARATORS_ZH.md)
+
 Charleston AIS 复验接收期按已核验 CPHD 发射 UTC 和 GEC 同次足迹，公开 day member 经 CRC 固定。固定设施以 NOAA ENC 与前后 USCG 年度表轨迹交叉验证，点位仅临时返回。西非实际扫描时刻前后做降水片同址时移对照，预锁门回放至晚日。 [AIS 读出](charleston_civil_ais_reference/ais_reference.py) · [设施读出](charleston_civil_fixed_aids/reference.py) · [NOAA 场验证](west_cmorph_rain_gate/rain.py)
 
 Charleston 下午优先验证景的独立 AIS 已按同采集 CPHD/GEC 交集与轨道修正发射时钟实际重算。固定时间组及缺测日期见聚合表。 [校正复读](capella_civil_ais_intake/registered_reference.py) · [实测计数](capella_civil_ais_intake/screen_observations.json)

@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+论文主线按用户更新为同协议比较和相对提升，工程绝对指标单列。首组西非同支持比较 517 个候选、98 艘可匹配参考；共同七月锁点的晚日原局部学习头 74／136、Joshi 式 K-CFAR 89／143，事后同 86 艘分别额外 154、129。OS 的条件 AP 为 0.697，局部学习为 0.409。独立 Charleston 水域 13.488768 km²，真实 64／128／256 在 200 m 前 20 对 4 艘低速船分别为 2／1／1，真实分支无船位 z≥4。另有 6 处固定航标参照，无穷尽负样本。 [论文比较规则](paper_native_rd_comparison_20261203/BENCHMARK_PROTOCOL_ZH.md) · [同支持直接比较](west_joshi_rd_cfar_baseline/MATCHED_LOCAL_ZH.md) · [独立盲评](charleston_native_rd_trial/RESULT_ZH.md)
+
 Charleston 近时独立报位和宽时双侧插值得到 4 艘不同民船，均有低于 1 kn 的独立速度证据；同一名义共域另核实 6 个固定民用助航设施，USCG 2024／2025 年度位置一致并与 NOAA 海图逐一吻合。Savannah 2024-10-04 真实时钟共同足迹在 ±60秒双侧组有 1 艘。西非 NOAA 13 张实读降水场支持全部 30,606 个候选，晚日原阈 788 条仅 2 条非零，历史名录后只余 1 条未关联。这两天无达到 1 mm/h 的候选，真实降水规则不改变已锁晚日结果。 [Charleston 船位](charleston_civil_ais_reference/RESULT_ZH.md) · [固定设施](charleston_civil_fixed_aids/RESULT_ZH.md) · [降水覆盖](west_cmorph_rain_gate/RESULT_ZH.md)
 
 Charleston 2024-09-06 下午按实际发射时钟和 CPHD/GEC 共同覆盖完成独立 AIS 准入。仍为 1 艘中心 ±30 s 直接报位、3 艘两侧各 ±120 s 可插值；实际发射区间直接报位和两侧各 ±60 s 插值均为零。可用作有限的独立正例，未形成实际检测分母或误报验收。 [实测关联回执](capella_civil_ais_intake/RESULT_ZH.md)

@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+论文采用同数据、同候选及同评分的相对比较。西非 517 个共同候选上新跑的 OS 与 Joshi 式 K 基线优于现有局部学习排序或同召回额外计数。独立 Charleston 原生短窗证据也已锁定评分。 [论文规则](research_round_20260925_global/sar_rd_goal_20261201/paper_native_rd_comparison_20261203/BENCHMARK_PROTOCOL_ZH.md) · [同支持实测](research_round_20260925_global/sar_rd_goal_20261201/west_joshi_rd_cfar_baseline/MATCHED_LOCAL_ZH.md) · [独立港区](research_round_20260925_global/sar_rd_goal_20261201/charleston_native_rd_trial/RESULT_ZH.md)
+
 独立 Charleston 拿到 4 艘不同低速民船和 6 个跨年度位置一致的固定民用助航物。西非实际扫描同期降水在晚日高分报警只覆盖 2 条，名录后仅 1 条未关联，不能解释此批剩余额外报警。 [船位参照](research_round_20260925_global/sar_rd_goal_20261201/charleston_civil_ais_reference/RESULT_ZH.md) · [助航物参照](research_round_20260925_global/sar_rd_goal_20261201/charleston_civil_fixed_aids/RESULT_ZH.md) · [同期降水](research_round_20260925_global/sar_rd_goal_20261201/west_cmorph_rain_gate/RESULT_ZH.md)
 
 Charleston 下午优先景通过实际发射时钟和 CPHD/GEC 共同覆盖的独立 AIS 复核，仍有 1 艘 ±30 秒内直接报位、3 艘两侧各 ±120 秒可插值。 [实测计数、限制与代码](research_round_20260925_global/sar_rd_goal_20261201/capella_civil_ais_intake/RESULT_ZH.md)
