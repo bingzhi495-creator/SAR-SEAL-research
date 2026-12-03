@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 的工程可用性评估
 
+西非同候选支持下原 RD 分的阈值策略超过当前护带交互。给七月两艘损失额度时，晚日合计 134 艘、483 次，而同检出量的真实交互仍有 628 次。较优分支九月仅 79.67% 召回，且远超三次面积预算。新增婆罗洲独立日期观察证实聚焦图中的局部亮点有跨日期稳定性。原生 RD 的跨日期效果和固定身份仍待核验。 [工作点及分项](west_guard_timing_loss_budget/RESULT_ZH.md) · [跨日期控制](borneo_two_date_focused_persistence/RESULT_ZH.md)
+
 婆罗洲 3AED 固定设施具有同次双极化聚焦响应和不重叠原生脉冲复测证据，水面对照的逐船身份及跨日期稳定性仍待获取。西非四个纯剔警模型在七月均找不到保留全部原有船舶身份的有效风险门，晚日原历史工作点仍远超面积误报预算。新奥尔良有真实复数回波与官方同期报位，已读范围内的三艘未构成可评分面分母。 [聚焦复核](borneo_3aed_grd_fixed_crosscheck/RESULT_ZH.md) · [复测](borneo_disjoint_facility_echo/RESULT_ZH.md) · [阈值证据](west_guard_timing_interaction/RESULT_ZH.md) · [独立采集](new_orleans_feb09_official_reference/RESULT_ZH.md)
 
 旧金山 12 月 4 日官方船位六分钟窗已完整复核，紧时序并集的有效制图水域样本为一艘运动民船。对应范围仍需实际 RD 照射和全域评分证据。西非两历史开发日试验显示三窗剔警既少三次计费额外也少三艘，冻结方法仍远超该域的三次预算。 [旧金山参照](sf_dec04_official_projection/RESULT_ZH.md) · [历史实测剔警](west_carrier_envelope_transfer/RESULT_ZH.md)

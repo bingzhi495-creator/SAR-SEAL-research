@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西非允许七月少匹配一艘时，同实测支持的原分剔警，在两晚日为 136／165 艘、554 次计费额外；允许两艘时为 134／165 艘、483 次，真实时序交互为 134／165 艘、628 次。婆罗洲两个新同轨独立日期采用同一登记及对照，五处中四处在两日两极化都强于各自海面对照最高值。新日期未获原生回波，正式独立 Sentinel-1 IW 评分未开始。 [工作点](west_guard_timing_loss_budget/RESULT_ZH.md) · [跨日期聚焦图](borneo_two_date_focused_persistence/RESULT_ZH.md)
+
 婆罗洲真实回波用完全不重叠的脉冲复测同一四处设施与水面，相干功率的设施优势中位 +13.62→+11.73 dB，3／4 两次均为正。同次 42E3 聚焦图在五个登记点的 VV、VH 各有 4 处超过所有匹配海面对照，双极化峰距中位 14.27 m。西非四个规则各 330 个可触发阈均未通过七月保身份条件，其晚日在 136／165 艘、631 次计费额外的工作点零剔除。新奥尔良公有 CPHD 已实读，已读 NOAA 前缀核得 3 艘符合较紧时序的民船，实际 RD 海域及完整水域参照仍待核验。正式验收未评分。 [聚焦证据](borneo_3aed_grd_fixed_crosscheck/RESULT_ZH.md) · [脉冲复测](borneo_disjoint_facility_echo/RESULT_ZH.md) · [西非](west_guard_timing_interaction/RESULT_ZH.md) · [新奥尔良](new_orleans_feb09_official_reference/RESULT_ZH.md)
 
 旧金山 12 月 4 日已完成 NOAA 官方逐点日期档对过境六分钟窗的真实时地、船类与速度筛选。较紧时间口径合并后，三方名义足迹有 3 艘合格民船，20 m 内缩水域只有 1 艘，低于本轮每景 4 艘的参考门槛。西非实测残余多普勒在 23 个可测候选上物理方向 11 胜、反号 12 胜。对历史工作点加剔警同时少 3 艘和 3 次计费额外。正式独立确认未评分。 [官方参照](sf_dec04_official_projection/RESULT_ZH.md) · [西非实测](west_carrier_envelope_transfer/RESULT_ZH.md)
