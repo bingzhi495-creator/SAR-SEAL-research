@@ -1,5 +1,9 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+旧金山湾 12 月 5 日和 6 日两景已实测原生窄带 RD，USGS 海面交集为 3.7015 和 4.3861 km²。水域向内缩 20 m 后，同期民船参照为 5 和 1。可优先验证 12 月 5 日的港区算法；适用于独立 Umbra 数据诊断，Sentinel‑1 IW 工程评分仍未执行。
+
+[实际窄带 RD](independent_sf_fx64_probe/RESULT_ZH.md) · [USGS 水面与同期参照](sf_federal_water_mask/RESULT_ZH.md)
+
 新核验的旧金山湾两景在三方共同足迹内分别有 8 艘、5 艘同期民船，均实读同产品原始相位历史样本。各景约 24–25 km²，共同可搜水域和正式评分尚待验证。
 
 [旧金山湾和波士顿独立采集核验](independent_open_pair_novel/RESULT_ZH.md)

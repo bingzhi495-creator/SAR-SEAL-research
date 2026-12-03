@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+旧金山湾 12 月 5 日和 6 日两景已实测原生窄带 RD，USGS 海面交集为 3.7015 和 4.3861 km²。水域向内缩 20 m 后，同期民船参照为 5 和 1。可优先验证 12 月 5 日的港区算法；适用于独立 Umbra 数据诊断，Sentinel‑1 IW 工程评分仍未执行。 [独立原生 RD 及水面](research_round_20260925_global/sar_rd_goal_20261201/sf_federal_water_mask/RESULT_ZH.md)
+
 新核验的旧金山湾两景在三方共同足迹内分别有 8 艘、5 艘同期民船，均实读同产品原始相位历史样本。各景约 24–25 km²，共同可搜水域和正式评分尚待验证。 [独立港区参照](research_round_20260925_global/sar_rd_goal_20261201/independent_open_pair_novel/RESULT_ZH.md)
 
 扩充早期 VH 监督新增 50 个明确非船，等步数对照仍为 136 艘和 538 次额外。波罗的海两组完整 VV 回波和 64 脉冲窗口已实测，有效搜索面积待核验。 [新增样本对照](research_round_20260925_global/sar_rd_goal_20261201/west_early_guard_expansion/RESULT_ZH.md) · [完整回波](research_round_20260925_global/sar_rd_goal_20261201/baltic_full64_signal_validation/RESULT_ZH.md)

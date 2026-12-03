@@ -27,3 +27,7 @@
 前序的 20 μs 名义时序余量小于第 25 组全脉冲的实测最大偏差。本轮扩大到 30 μs，并在相同距离块、完整海格、800 m 开放水面邻域和名义 TOPS 方位模型下复算。64 脉冲名义海面并集仍为 3,100.75 km²，中心对准零多普勒的几何对照仍为 427.00 km²。实测处理覆盖每组所有可能的 64 脉冲起点和距离列，因此在名义模型认可的每一格内，候选窗的回波和计算输入都具备数值支撑。正式共同搜索区域还依赖本次天线照明、逐格地面投影、有效像元掩膜，以及冻结检测器和背景邻域的实际通过范围。可评分面积尚无测值，本轮未读取 AIS 位置或执行检测评分。[前序方位几何](../baltic_azimuth_support/RESULT_ZH.md) · [30 μs 重算与实测耦合回执](clock_geometry.json)
 
 在本目录运行 `python -B validate_bursts.py --workers 8 --fft-threads 2` 可复算。再运行 `python -B clock_geometry.py /path/to/ocean.geojson` 重算名义几何，使用与前序相同的公开 WGS84 海面文件，最后运行 `python -B clock_geometry.py --combine-with-signal` 核对实测证据。原始回波和 RD 数组只存在于运行内存，默认保存汇总 JSON。
+
+## 同期独立船位的公开入口
+
+丹麦公开船位档已连续实读至 05:09:03 UTC，在母产品名义足迹和已读过境窗口内无记录。格丁尼亚海事局的 AIS‑PL 网络覆盖波兰海岸及海上平台，官网有数据再利用申请说明。目标两组回波足迹和秒级过境时窗的历史船位是否保存或可公开取得，尚未核实。本轮未提交申请。Global Fishing Watch 的全球船位发布使用小时级抽样，不能提供本项目的 30–60 秒船位配对。[丹麦时窗回执](../baltic_ais_resilient_stream/RESULT_ZH.md) · [AIS‑PL 官方系统](https://www.umgdy.gov.pl/bezpieczenstwo-morskie/vts-zatoka-gdanska/systemy-wspomagajace-vts-zatoka-gdanska/) · [波兰海事局流程](https://www.umgdy.gov.pl/prawne-podstawy-dzialania/ponowne-wykorzystywanie-informacji-sektora-publicznego/) · [全船型公开聚合说明](https://globalfishingwatch.org/platform-update/global-ais-vessel-presence-dataset/)

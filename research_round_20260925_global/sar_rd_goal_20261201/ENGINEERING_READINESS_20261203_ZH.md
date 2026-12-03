@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 的工程可用性评估
 
+旧金山湾 12 月 5 日和 6 日两景已实测原生窄带 RD，USGS 海面交集为 3.7015 和 4.3861 km²。水域向内缩 20 m 后，同期民船参照为 5 和 1。可优先验证 12 月 5 日的港区算法；适用于独立 Umbra 数据诊断，Sentinel‑1 IW 工程评分仍未执行。 [实际读回波](independent_sf_fx64_probe/RESULT_ZH.md) · [水面与报位核验](sf_federal_water_mask/RESULT_ZH.md)
+
 新核验的旧金山湾两景在三方共同足迹内分别有 8 艘、5 艘同期民船，均实读同产品原始相位历史样本。各景约 24–25 km²，共同可搜水域和正式评分尚待验证。 [独立港区入场证据](independent_open_pair_novel/RESULT_ZH.md)
 
 波罗的海计划的两组原生 VV 回波 81,558,617 B 已完整实读，2,820 条脉冲和 46,385,292 个重叠窗口–距离组合均数值有效。按 30 µs 容差重新核验，名义 TOPS 几何仍为 3,100.75 km²。实际可评分海面与独立船位待核验。早期确认非船加入现有 RD 第二级训练仍得相同高召冻结点；47 个明确非船在原最终阈以上且不可由当前三项 VH 读数降分。[完整回波与几何](baltic_full64_signal_validation/RESULT_ZH.md) · [扩样复验](west_early_guard_expansion/RESULT_ZH.md)

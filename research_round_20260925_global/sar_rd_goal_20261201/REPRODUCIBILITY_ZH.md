@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+旧金山湾辅助核验的 USGS 水面及同期 AIS 汇总见 `sf_federal_water_mask/sf_nhd_water.py`，另用 `independent_sf_fx64_probe` 的公开回波读出程序复算双景的测量 RD 窄带。水面地图交集、信号窗口和检测器实际搜索面积使用独立字段。
+
 `independent_open_pair_novel/sf_pair.py` 复核同次原始相位历史、聚焦产品和目录共同足迹及同期 AIS。`independent_open_pair_novel/boston_pair.py` 保留 NOAA 前缀尚未覆盖目标时窗的证据，不据此估计船数。
 
 `west_early_shared_guard/guard_admission.py` 用同定义 64×17 原生 VH 读数复算三个辅助日期，供应 133 艘船与 50 个明确非船。`west_early_guard_expansion/expansion.py PROJECT DATA` 在 2,088 步/种子比较等容量监督及置换。`--verify` 复核三个匿名聚合。
