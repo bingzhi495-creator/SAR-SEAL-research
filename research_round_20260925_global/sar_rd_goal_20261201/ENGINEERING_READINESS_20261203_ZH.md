@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 的工程可用性评估
 
+婆罗洲 3AED 固定设施具有同次双极化聚焦响应和不重叠原生脉冲复测证据，水面对照的逐船身份及跨日期稳定性仍待获取。西非四个纯剔警模型在七月均找不到保留全部原有船舶身份的有效风险门，晚日原历史工作点仍远超面积误报预算。新奥尔良有真实复数回波与官方同期报位，已读范围内的三艘未构成可评分面分母。 [聚焦复核](borneo_3aed_grd_fixed_crosscheck/RESULT_ZH.md) · [复测](borneo_disjoint_facility_echo/RESULT_ZH.md) · [阈值证据](west_guard_timing_interaction/RESULT_ZH.md) · [独立采集](new_orleans_feb09_official_reference/RESULT_ZH.md)
+
 旧金山 12 月 4 日官方船位六分钟窗已完整复核，紧时序并集的有效制图水域样本为一艘运动民船。对应范围仍需实际 RD 照射和全域评分证据。西非两历史开发日试验显示三窗剔警既少三次计费额外也少三艘，冻结方法仍远超该域的三次预算。 [旧金山参照](sf_dec04_official_projection/RESULT_ZH.md) · [历史实测剔警](west_carrier_envelope_transfer/RESULT_ZH.md)
 
 在波罗的海同次两组上，折叠频率偏置不能跨组迁移，绝对指向仍待独立确认。实际回波支持约束了相对扫频模型，但现有数据无法用它扩大正式搜索海面。婆罗洲真实固定设施读数中，四处三处强于邻近对照且一处反例，证明强相干响应还须保留设施等非船解释。正式独立工程确认未评分。 [扫频迁移](baltic_clutter_scan_transfer/RESULT_ZH.md) · [设施对照](borneo_3aed_facility_echo/RESULT_ZH.md)

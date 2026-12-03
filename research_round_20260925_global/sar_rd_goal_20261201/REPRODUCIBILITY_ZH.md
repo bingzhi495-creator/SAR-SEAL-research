@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`borneo_3aed_grd_fixed_crosscheck/grd.py` 先锁定公开海图、海域定位点、几何水面对照和公开 COG 范围，随后实读两个极化各三块；独立回放锁和结果逐字节一致。`borneo_disjoint_facility_echo/repeat.py` 保持原对照且加入互不重叠的真实波形。`west_guard_timing_interaction/interaction.py` 重建七月隔离拟合、逐阈锁定和晚日匿名结果。`new_orleans_feb09_official_reference/verify_scene.py` 与同目录地图验证分别核对公开 CPHD、官方 NOAA 船位前缀和公开制图水面。 [GRD](borneo_3aed_grd_fixed_crosscheck/RESULT_ZH.md) · [波形](borneo_disjoint_facility_echo/RESULT_ZH.md) · [剔警](west_guard_timing_interaction/RESULT_ZH.md) · [候选参照](new_orleans_feb09_official_reference/RESULT_ZH.md)
+
 旧金山 `sf_dec04_official_projection` 保留 NOAA 日期档时间全扫描、逐页几何范围和六分钟窗口的公开船类及速度复核收据；原始船位在内存筛选。`west_carrier_envelope_transfer/carrier.py` 按两份事先规定的脉冲长度重建历史数据支持，对真实残余多普勒预测与反号作冻结评估，锁与匿名结果分别复算。 [NOAA 抽取](sf_dec04_official_projection/RESULT_ZH.md) · [残余多普勒对照](west_carrier_envelope_transfer/RESULT_ZH.md)
 
 `borneo_3aed_facility_echo/contrast.py` 先按同次公开姿态代理、地面与方位增益范围锁定两个 64 脉冲窗，再实读对象，以同窗近水、异相和非相干量作对照。`baltic_clutter_scan_transfer/scan.py NEW_RESULT.json` 复算两组真实距压回波，按固定左带偶数块拟合循环频率偏差，保留同组和跨组留出，匿名聚合独立重读字节一致。 [波形对照](borneo_3aed_facility_echo/RESULT_ZH.md) · [扫频复验](baltic_clutter_scan_transfer/RESULT_ZH.md)
