@@ -3,7 +3,7 @@ import unittest
 
 import numpy as np
 
-from replay import C, geometry, local_score
+from replay import C, calculate, geometry, local_score, spectrum_at
 
 
 class GridTest(unittest.TestCase):
@@ -29,6 +29,26 @@ class GridTest(unittest.TestCase):
         high = local_score(power, mask)
         self.assertGreater(high[8, 8], low[8, 8]+2.)
         self.assertTrue(np.isfinite(high[8, 8]))
+
+    def test_generated_cphd_target_peaks_at_geometric_doppler_sign(self):
+        times = np.arange(64) * .00013
+        tx = np.stack((7500 * times, np.zeros_like(times), np.full_like(times, 550000.)), axis=1)
+        point = np.array([[1500., 1000., 0.]])
+        f0, spacing, samples = 9.6e9, 9000., 256
+        fx = f0 + spacing * np.arange(samples)
+        lo, hi = np.full(64, fx[0]), np.full(64, fx[-1])
+        pvp = {"TxTime": times, "TxPos": tx, "RcvPos": tx, "SRPPos": np.zeros_like(tx),
+               "SC0": lo, "SCSS": np.full(64, spacing), "FX1": lo, "FX2": hi,
+               "TOA1": np.full(64, -.001), "TOA2": np.full(64, .001)}
+        delay = (2 * np.linalg.norm(tx - point, axis=1) - 2 * np.linalg.norm(tx, axis=1)) / C
+        for sign in (-1, 1):
+            signal = np.exp(sign * 2j * np.pi * delay[:, None] * fx[None, :])
+            spectrum = calculate(sign, signal, pvp)
+            freq, query, _, _ = geometry(point, pvp, spectrum["centered_carrier_hz"], sign)
+            args = spectrum["doppler_hz"], 2. * spectrum["relative_range_m"] / C
+            correct = spectrum_at(spectrum["power"], freq, query, *args)
+            wrong = spectrum_at(spectrum["power"], -freq, query, *args)
+            self.assertGreater(correct[0], 1000 * wrong[0])
 
 
 if __name__ == "__main__":
