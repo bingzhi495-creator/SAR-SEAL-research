@@ -107,7 +107,7 @@ class CapellaReader(MetadataReader):
             if start+amount>self.limit: raise ValueError("Unexpected overlapping header")
         return block
 
-def assess(port,stem,shore):
+def assess(port,stem,shore,*,staged_input=False):
     epsg=CENSUS[port]
     cp_url=url(stem);gec_url=url(stem.replace("_CPHD_","_GEC_"))
     state=dict(port=port,stem=stem,stac=cp_url,gec_stac=gec_url,waveform_bytes=0)
@@ -130,7 +130,7 @@ def assess(port,stem,shore):
     r=CapellaReader(state["public_cphd"])
     try:
         meta=metadata(r)
-        _,xml,blocks,_,fmt=meta
+        _,xml,blocks,sign,fmt=meta
         assert r.limit==blocks["SIGNAL"][0]
         n=int(xml.findtext("Data/Channel/NumVectors"))
         first=n//2-PULSES//2
@@ -195,7 +195,11 @@ def assess(port,stem,shore):
              planned_signal_bytes=(bins*PULSES*bpc),modeled_water_centers=int(active_water.sum()),
              modeled_water_area_km2=area/1e6,modeled_max_hann_fwhm_m=fwhm,phase_metadata_bytes=r.count,
              census_counties=source)
-        return state,outline,domain,wgs
+        standard=(state,outline,domain,wgs)
+        if staged_input:
+            return standard,dict(xyz=xyz,active=active,wet=wet,basis=basis,offsets=offsets,
+                                 pulses=adjusted,sign=sign,object_bytes=r.size,planned_core=active_water)
+        return standard
     finally:
         r.session.close()
 

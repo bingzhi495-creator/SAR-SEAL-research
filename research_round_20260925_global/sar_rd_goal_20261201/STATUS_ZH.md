@@ -1,6 +1,8 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
-四景真正新增 Capella 完成原生时钟、相位历史布局、建模共同水域与独立 AIS 日档核验。较紧参照为 0、1、0、3，Savannah 2025-10-08 是最充足的一景，有 10.1969 km² 建模水域。两次已有长滩过境只作重新筛选。挪威公开目录和 AIS 检查另留访问凭证。[新增独立资料准入](adjacent_maritime_admission/RESULT_ZH.md)
+Savannah 2024-10-08 独立 Capella 盲测完整读取 1 MiB，锁定 17,717 个共同有效海面格。独立评分中，物理静态符号、反号和移频在 120 m Top-20 对 3 艘 ±30 秒参照均为 0，全部候选为 1／3／2；200 m 的宽窗组只见真实分支一次探索命中。当前独立样本不足以估计工程总体指标。[Savannah 实测盲测](savannah_oct08_capella_pilot/RESULT_ZH.md)
+
+四景真正新增 Capella 完成原生时钟、相位历史布局、建模共同水域与独立 AIS 日档核验。较紧参照为 0、1、0、3，Savannah 2024-10-08 是最充足的一景，有 10.1969 km² 建模水域。两次已有长滩过境只作重新筛选。挪威公开目录和 AIS 检查另留访问凭证。[新增独立资料准入](adjacent_maritime_admission/RESULT_ZH.md)
 
 ESA 历史 Envisat ASAR 和 ERS SAR 原始目录已核验三个美国港区。Newark 有两景 2010-07-26 Envisat HH 原始对象，其交付均重定向 ESA 登录。NOAA 同月区 18 的 ZIP 目录已精确读取，存档约 509 MB，未解压位置资料。[旧卫星公开入场](legacy_asar_public_intake/RESULT_ZH.md)
 

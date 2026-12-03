@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+Savannah Oct08 的 64 个已注册精确区间及 CI4 格式获得完整验证，读入总 1,048,576 字节。独立 AIS 在排名锁定以后另行复读，完整 CRC 通过。无波形入库，派生候选库和专用临时输入已清除。[盲锁](savannah_oct08_capella_pilot/blind_lock.json) · [匿名得分](savannah_oct08_capella_pilot/score.json)
+
 Capella 的官方相位历史 PVP 时钟独立用轨迹匹配，四景均按预登记范围验证 NOAA 派生完整日成员。滤除默认名义时段与实测发射时段偏差。发布匿名聚合及复查代码，信号实读待单独执行。[Capella 入场回执](adjacent_maritime_admission/capella_receipt.json)
 
 按官方目录校核 ASAR 和 ERS 准入及官方原始对象的匿名响应头。两景 Newark ASAR 复查一致。对 NOAA 只读同月 ZIP 中央目录并严格核对 206 区间，无航迹和原始回波数据落盘。[精确核验](legacy_asar_public_intake/verification.json)
