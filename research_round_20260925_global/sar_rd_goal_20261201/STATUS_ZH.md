@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+扩到所有局部可测候选后，纯 RD 七月锁点在西非两晚日保持 136 艘，额外报警由 631 降至 559，查准率约 19.6%。同支持的原分和覆盖率对照为 135 艘及 568 次。真实长短孔径交互在同找 132 艘时需 408 次，错频 404、错对象 403、纯局部 354。实测 RD 与聚焦三环亮格对身份排序无增益。一处西非通告设施有三期早于训练的独立光学证据，八、九月实际支持内各有一次预锁报警位于 50 m 内，报警身份仍未确认。丹麦官方 AIS 在一次公开 Level‑0 名义产品足迹与采集时段内核实 123 艘分类民船报位，实际搜域仍待配准。工程验收未达，三个正式确认留出。[RD 联合与局部对照](west_rd_aperture_scale_coupling/RESULT_ZH.md) · [同景尾值](west_cross_stream_energy_probe/RESULT_ZH.md) · [历史设施](west_public_clutter_corroboration/RESULT_ZH.md) · [官方 AIS 接入](west_independent_reference_followup/RESULT_ZH.md)
+
 西非同期两路候选在七月锁点下实测联合回放。第二级去重为 240 m 时，公开名录联合为 135 艘及 447 次额外，RD 单路名录为 135 艘及 479 次。统一检出 132 艘后，联合为 256 次额外，单路为 230 次。第二级去重 120 m 的后续开发回放锁点为 137 艘及 465 次额外，严格唯一匹配 130 艘。同样检出 132 艘时仍有 225 次额外，超过 3 次预算。墨尔本 2025-10-11 原始雷达主窗中心与光学首行相差 15.623 秒，约 5.23 km² 晴水共同支持，盲判无达到共识的船体参考。正式确认组留出，工程验收未达。[联合回放](west_rd_focused_fusion/RESULT_ZH.md) · [双阈值门控](west_joint_proposal_gate/RESULT_ZH.md) · [轴向可辨性](west_focused_rd_core_axis/RESULT_ZH.md) · [光学试配](melbourne_optical_radar_pilot/RESULT_ZH.md)
 
 双极化软权质心精修的 40 m 可测位移在晚日保守 120 m 下实际仍 126 艘，最有利选格上界 128。同期聚焦锁点的备选可使几何上界恰为 132，在 3 次额度下至少需核实 6 个新候选并逐对象处理 6 个旧组。长滩 2025-05-02 的三窗独立回放实测 12.040 km²，主 60 秒组仅 1 艘，中央 RD 第 188、静止三窗第 36、同次聚焦事后对照第 14 才匹配。整海工程验收未达到，三个正式确认留出。[中心精修](west_rd_center_refine/RESULT_ZH.md) · [备选提议边界](west_alternate_proposal_headroom/RESULT_ZH.md) · [长滩五月回放](long_beach_may02_motion/RESULT_ZH.md) · [相位与振幅控制](west_july_amplitude_concordance/RESULT_ZH.md) · [独立源读取边界](ais_read_budget_and_flight_archive/RESULT_ZH.md)

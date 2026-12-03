@@ -1,5 +1,7 @@
 # 成像前 SAR 船检的直接先例与论文路线
 
+西非局部反差分支在七月冻结工作点减少额外报警，等容量原分及支持度对照也产生接近的减量。相同短预算下，物理孔径交互无跨对照一致收益，公开光学可佐证一处历史固定地点，尚未提供晚日报警身份和整海真值。保留无收益、地图时点限制及独立样本待补状态。[RD 主比较](west_rd_aperture_scale_coupling/RESULT_ZH.md) · [光学设施证据](west_public_clutter_corroboration/RESULT_ZH.md)
+
 同期聚焦候选与 RD 在 120 m 唯一匹配下确有互补，锁点前原两源并集共有 132 艘，求得可执行排序后仍超过允许误报预算。在这批开发数据中，真实伴随特征未稳定优于等容量打乱对照。七月 RD 和聚焦核心轴向在有限观测下未改善地理折验证。墨尔本近同时光学试配因独立参考无共同正例而不产生真实性能估计。[候选阶段归因](west_rd_focused_fusion/stage_attribution.json) · [轴向诊断](west_focused_rd_core_axis/RESULT_ZH.md) · [光学参考接入](sar_optical_reference_intake/RESULT_ZH.md)
 
 保守唯一 120 m 的定位证据与原 200 m 工程指标保持分别计算。实际 40 m 精修未增加可确认船，理想支持也只到 128。同景聚焦补充能在已知答案下恢复几何上限，并暴露联合误警预算对独立核实和组内判别的要求。五月真实配对案例中同次 GEC 与三窗 RD 的排序差异在一受支持船上直接可见。当前已知标签覆盖不足以证明跨传感器总体增益，正式确认留出。[中心证据](west_rd_center_refine/RESULT_ZH.md) · [新增支持边界](west_alternate_proposal_headroom/RESULT_ZH.md) · [真实 RD／GEC 排序](long_beach_may02_motion/RESULT_ZH.md)
