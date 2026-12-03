@@ -1,5 +1,9 @@
 # 两条 SAR–RD 路线的复现入口
 
+## 2026-12-03 工程盘点复算与水面纹理诊断
+
+依实际汇总复核完整及隔离域的固定查准、召回、密度与额外角色。工程盘点分别列纯 RD、辅助输入、固定幅度及扩大域。新纹理试验沿用既有场景、模型及阈值，四窗要求全部有值时无样本。依据仅查看掩膜的覆盖条件追加每窗 90% 的加权规格，同位置的空间重排和方向旋转留作对照。发布聚合、缺测与方向核验和脚本。 [工程评估](ENGINEERING_READINESS_20261203_ZH.md) · [登记](west_water_periodicity/PROTOCOL_ZH.md) 反向资料只读 NASA ASF 元数据，另以小范围读取作者 15 港区的货船油轮参考。无原始雷达文件或逐船记录落盘。 [异轨回执](west_opposite_track_history/catalogue.json) · [美国参考入场](us_port_cphd_reference_screen/RESULT_ZH.md)
+
 ## 2026-12-03 ICEYE 视频的有界复算
 
 时钟核查只读开放元数据和 MP4 时序索引，保留完整采集窗口与条件轨道反演的区分。两港各用 1、7、13、19、25 波段的 4× 概览。Rotterdam 位移复算 TIFF 读取 9,895,937 B，先报告无拟合侧有效样本的首轮，随后仅凭水陆图和有效像元列分布重设岸上分组，水域不改。Durban TIFF 读取 32,314,011 B，沿岸内外缓冲、独立陆面拟合和留出，报告共同支持与固定换序。两套追踪规则都完整保留，各自独立解释。两景未保存原始影像、候选轨迹清单或船位行，汇总及离线核验与源码同目录。 [Rotterdam 脚本](iceye_rotterdam_displacement/evaluate.py) · [Durban 协议](iceye_durban_displacement/PROTOCOL_ZH.md) · [计时回执](iceye_video_timing/availability.json)

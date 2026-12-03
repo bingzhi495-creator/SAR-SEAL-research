@@ -1,5 +1,9 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+## 2026-12-03 工程可用性与联合验收缺口
+
+纯 RD 七月锁点 136/165 艘、559 次额外；同次聚焦与历史名录的可比七月锁点 134/165 艘、367 次额外。联合验收至少 132 艘、最多 3 次，辅助分支需消除 364 次额外，已知船最多净损失 2 艘。实测共享方向纹理无法稳定区分在原分附近的明确船／非船，修正可测范围仍至少余 359 次额外。较窄的独立港区实读支持候选定位，不能核验完整业务性能。三个正式确认未评分。 [工程评估](ENGINEERING_READINESS_20261203_ZH.md) · [纹理实测](west_water_periodicity/RESULT_ZH.md) 同时核到了反向历史升轨母景名义覆盖和七个北美独立候选的有限同期船位。两项均未评分。 [异轨目录](west_opposite_track_history/RESULT_ZH.md) · [独立港区参考](us_port_cphd_reference_screen/RESULT_ZH.md)
+
 ## 2026-12-03 公开子孔径视频、采集日期与静态对照
 
 Rotterdam 于 2024-09-04、Durban 于 2024-03-05 采集，现场窗口分别为 21.223 秒和 23.041 秒。两份 MP4 均播放 25 秒，已按 四个 TIFF 目录、逐产品 JSON 和 MP4 容器核实仍缺可确认的逐帧采集时刻。两景在已查公开光学目录的 ±3 小时范围内均无相交样本，未核到同期逐船报位。Rotterdam 完整水域轨迹 2 条，Durban 10 条，均未通过各自预置线性时间一致性门槛。Durban 的 85 条空间留出陆面轨迹中有 2 条通过一致性与其位移尾部门槛。它们是陆面控制片段，未逐一证实静止。水域结果只限于可追踪子集，没有新增正式评分或更改工程工作点。 [逐帧时间](iceye_video_timing/RESULT_ZH.md) · [独立参考核查](iceye_motion_reference/RESULT_ZH.md) · [Rotterdam](iceye_rotterdam_displacement/RESULT_ZH.md) · [Durban](iceye_durban_displacement/RESULT_ZH.md)
