@@ -106,6 +106,8 @@ A separate Sentinel-1A candidate at Barcelona on 31 December 2024 has independen
 
 We performed a contamination sensitivity study on 870 above-threshold July unassociated proposals, all more than 600 m from existing source-product references. Negative-risk correction used same-day above-threshold known ships as the potential positive component, and known explicit nonships retained 65% of the negative term. The 10% scenario reduced reports from 631 to 598 at the July-locked later high-recall point with 136 matches. All 33 fewer reports were unassociated. Treating the gallery as entirely negative gave 599 extra reports. At a retrospective 132 matches, the 2.5% and 10% scenarios gave 363 and 364 extras, the zero-contamination scenario 373 and the original ranking 370. The gallery composition and transportability of the observed positives are unverified. [Weak-label sensitivity](../west_weak_mixture_risk/RESULT_ZH.md)
 
+An offline Level-0 packet-span tool cross-checks annotation-derived packet sizes against official index offsets and total object length before selecting a UTC interval. On the public ESA A50C metadata fixture, it reconstructed 51,943 packets and 53 anchors and located 168 packets in a 0.1 s interval. The test verified the one-based numbering used by that sample, although offsets in the uncompressed object are zero-based. Only ancillary data were transferred for this check. The Barcelona case still requires its own official ancillary data and waveform access. [Packet-span validation](../s1_l0_packet_span/RESULT_ZH.md)
+
 ## Figure 1
 
 ![Matched-ship counts and extra-alert counts on common candidate support](candidate_operating_points.svg)
