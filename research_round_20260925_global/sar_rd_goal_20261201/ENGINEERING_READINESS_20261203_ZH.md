@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 的工程可用性评估
 
+旧金山 12 月 4 日官方船位六分钟窗已完整复核，紧时序并集的有效制图水域样本为一艘运动民船。对应范围仍需实际 RD 照射和全域评分证据。西非两历史开发日试验显示三窗剔警既少三次计费额外也少三艘，冻结方法仍远超该域的三次预算。 [旧金山参照](sf_dec04_official_projection/RESULT_ZH.md) · [历史实测剔警](west_carrier_envelope_transfer/RESULT_ZH.md)
+
 在波罗的海同次两组上，折叠频率偏置不能跨组迁移，绝对指向仍待独立确认。实际回波支持约束了相对扫频模型，但现有数据无法用它扩大正式搜索海面。婆罗洲真实固定设施读数中，四处三处强于邻近对照且一处反例，证明强相干响应还须保留设施等非船解释。正式独立工程确认未评分。 [扫频迁移](baltic_clutter_scan_transfer/RESULT_ZH.md) · [设施对照](borneo_3aed_facility_echo/RESULT_ZH.md)
 
 婆罗洲当前的静态设施路径中，使用本次 IW2/VH 增益表后，每个假定指向仍有偏零多普勒短窗，三指向共窗的设施数降为零。应先确定实际指向再将短窗纳入设施信号验证。 [生产方向图及角区间](borneo_3aed_fixed_calibrated_pattern/RESULT_ZH.md)

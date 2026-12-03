@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+旧金山 12 月 4 日补齐官方 NOAA 清单的六分钟窗，三个较紧时间口径合并后只有一艘民船落在 20 m 内缩水域。西非残余多普勒与斜距漂移的同一条件对照中，物理符号未优于反号；冻结后期仅少三次计费额外且也少三艘。 [官方船位](research_round_20260925_global/sar_rd_goal_20261201/sf_dec04_official_projection/RESULT_ZH.md) · [残余多普勒检验](research_round_20260925_global/sar_rd_goal_20261201/west_carrier_envelope_transfer/RESULT_ZH.md)
+
 婆罗洲实读固定设施同窗回波，四处中三处在相干补偿后强于各自水面对照。波罗的海实测扫频偏置在第 25 组有留出收益，在同次第 31 组两个独立距离带均未迁移。 [固定设施对照](research_round_20260925_global/sar_rd_goal_20261201/borneo_3aed_facility_echo/RESULT_ZH.md) · [扫频迁移](research_round_20260925_global/sar_rd_goal_20261201/baltic_clutter_scan_transfer/RESULT_ZH.md)
 
 婆罗洲的偏零多普勒候选窗已用本次生产的 IW2/VH 天线标定复核。各假定偏移分别都有 5／4 处设施可选；要求共用一个窗时，两组均为 0 处。 [生产方向图复算](research_round_20260925_global/sar_rd_goal_20261201/borneo_3aed_fixed_calibrated_pattern/RESULT_ZH.md)

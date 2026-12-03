@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+旧金山 `sf_dec04_official_projection` 保留 NOAA 日期档时间全扫描、逐页几何范围和六分钟窗口的公开船类及速度复核收据；原始船位在内存筛选。`west_carrier_envelope_transfer/carrier.py` 按两份事先规定的脉冲长度重建历史数据支持，对真实残余多普勒预测与反号作冻结评估，锁与匿名结果分别复算。 [NOAA 抽取](sf_dec04_official_projection/RESULT_ZH.md) · [残余多普勒对照](west_carrier_envelope_transfer/RESULT_ZH.md)
+
 `borneo_3aed_facility_echo/contrast.py` 先按同次公开姿态代理、地面与方位增益范围锁定两个 64 脉冲窗，再实读对象，以同窗近水、异相和非相干量作对照。`baltic_clutter_scan_transfer/scan.py NEW_RESULT.json` 复算两组真实距压回波，按固定左带偶数块拟合循环频率偏差，保留同组和跨组留出，匿名聚合独立重读字节一致。 [波形对照](borneo_3aed_facility_echo/RESULT_ZH.md) · [扫频复验](baltic_clutter_scan_transfer/RESULT_ZH.md)
 
 `borneo_3aed_fixed_calibrated_pattern/pattern.py` 实读两份同采集生产清单和对应 AUX_CAL，延续首尾包、同次轨道和既有设施几何，独立计算每个轴偏以及同一窗的数量。 [代码和回执](borneo_3aed_fixed_calibrated_pattern/RESULT_ZH.md)
