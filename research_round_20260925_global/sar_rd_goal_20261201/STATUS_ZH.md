@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+Wettzell 2024 年 7 月 3 日同次 IW2 记录与官方反射器标定站一致，已验两个各 32 脉冲的头部和生产参数，预定距离零点修正 94.7715 m。尚未取得用于盲定位评分的单枚反射器精确相心。本轮未读该场复波形。 [Wettzell 入场](wettzell_calibration_admission/RESULT_ZH.md)
+
 旧金山 Umbra 短窗已按固定阈评分。保留 5 艘参照的 3.071808 km² 几何水域，静态 RD 在 z≥4 无报警，前 20 匹配 2 艘，首次匹配 4 艘需 34 个报警。爱尔兰西岸 IW 已核验 60,190 个复数样点，声称的同期公开参照未在景内。Sentinel-1 IW 正式独立评分仍未完成。 [冻结回放](sf_dec05_rd_detection/RESULT_ZH.md) · [波束模型](sf_dec05_beam_mask/RESULT_ZH.md) · [爱尔兰原生入场](ireland_d3c7_reference/RESULT_ZH.md)
 
 挪威西海岸 D14F 匹配了 37 个同次 SLC 时段，并实读首组 64×3,000 原始复数样点。七类 ICES 科考观测在过境近时无合格点，光学晚于或早于门槛，港口记录无实测坐标。该景独立船位缺失，工程评分未开始。 [挪威数据入场](west_norway_d14f_reference/RESULT_ZH.md)

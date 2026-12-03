@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`wettzell_calibration_admission/probe.py` 可重建另一公开 IW2 过境的突发匹配、同次生产时标，以及两组三十二脉冲的有限波形区间目录。结果是标定入场证据。 [Wettzell 报告](wettzell_calibration_admission/RESULT_ZH.md)
+
 `sf_dec05_rd_detection/replay.py` 重读 64 个实测波形脉冲并锁阈后评分，`--verify` 逐字节复算。`sf_dec05_beam_mask/audit_water.py` 独立核验厂商方向图和共同水面。`ireland_d3c7_reference/probe.py` 复算爱尔兰 IW 公共原生块及观测入口。
 
 `west_norway_d14f_reference/probe.py` 读取确切公开 SLC 目录、有限 IW 原生包头与一块复回波，并复核独立科考、光学和港口参照能否用于同次过境。 [挪威入场核验](west_norway_d14f_reference/RESULT_ZH.md)

@@ -1,0 +1,10 @@
+# Wettzell 独立精确距离标定入场
+
+2024 年 7 月 3 日，德国 Wettzell 大地测量观测站的两枚 1.5 m 三面角反射器提供了独立于瓦伦西亚的固定目标测试选项。DLR 的 ETAD 论文记录了小于 5 mm 的陆测精度，给出的经纬度是站点级近似位置。ESA 任务性能中心确认 Sentinel‑1A 降轨 IW2 的两个相邻 burst 反复观测 Wettzell，入射角约 41°。当前已公开核实的 GNSS 和激光测距坐标属于其他仪器。精确反射顶点、坐标参考期及目标身份仍待核实。[DLR ETAD 论文表 III](https://elib.dlr.de/188080/1/The_Extended_Timing_Annotation_Dataset_for_Sentinel-1Product_Description_and_First_Evaluation_Results.pdf#page=9) · [ESA 任务性能中心表 2](https://sentiwiki.copernicus.eu/__attachments/1673968/DI-MPC-TN-0822-Adjustment%20of%20vTEC%20Scaling%20Factor%20for%20S-1%20Orbit%20Altitude-1.0.pdf?inst-v=3e9b5bfb-011a-4db8-82b9-323a01a520ca#page=16)
+
+同次官方 SLC 母景是 `S1A_IW_SLC__1SDV_20240703T051831_20240703T051859_054592_06A51D_4D9A`。匿名 CDSE 元数据的 IW2 VV burst 202687 / 202688 均覆盖站点，RFInject 相应组 8 / 11 的实读首包分别为 05:18:36.122185 与 05:18:38.880455 UTC，同官方成像时刻相差 16 与 9 μs。回波形状均为 1548×24098，存储分块 97×1507。实读同次 GRD 生产清单、注释字节范围和精轨向量，处理轨道号 54592。2023 年 2 月 3 日有一景目录备选，该景原始信号支持仍待实读核验。[ESA Phi-lab RFInject](https://huggingface.co/datasets/RFInject/v1) · [2024 同次 VV GRD 注释](https://sentinel-s1-l1c.s3.eu-central-1.amazonaws.com/GRD/2024/7/3/IW/DV/S1A_IW_GRDH_1SDV_20240703T051832_20240703T051857_054592_06A51D_1DFA/annotation/iw-vv.xml)
+
+生产 AUX_INS `S1A_AUX_INS_V20190228T092500_G20211103T111906` 的 IW2 VV 抑制延迟为 1.06567992548971 μs，SWST 偏差 −0.0082256909 μs。同次 GRD 名义参考副本延迟 0.4416583 μs。沿用瓦伦西亚的锁定公式，距离取样应扣除约 94.77 m（Δτ=0.63224731638971 μs）；发射锁存补偿 1.438696 μs，IW2 官方方位转向速率 0.979863325°/s。以上是生产参数推导。当前状态为独立场景和生产时标准入，精确反射器坐标和实信号迁移效果待验。场景位于内陆，可用于固定目标的物理时标验证。海面探测覆盖和船舶指标维持空值。[实际生产 AUX_INS](https://sar-mpc.eu/download/2828035c-792f-4ded-be74-a4caecb63169/) · [瓦伦西亚锁定公式](../valencia_physical_timing/PROTOCOL_ZH.md)
+
+以站点近似坐标和 600／660／750 m 三个椭球高假设，用同次精轨和名义转向模型预选每组 32 个脉冲。组 8 的实际包索引为 1358–1389，公开存储位置 y14／x10–13，目录记录 970,604 字节。组 11 为 125–156，y1／x11–13，735,845 字节。两组合计 1,706,449 字节，低于 2 MiB。这一预算包含 3,385 样点名义线性调频脉冲接收支持及 ±1,250 m 斜距留量。实际包编号、回波标志和时间均已复核。按两组名义转向计算，所选窗的最大方位角残差约 0.0224°／0.0155°。该残差和范围只用于规划读取。实读 IQ 为 0 字节，等待独立反射器坐标后开展名义、生产修正和反号三支比较。
+
