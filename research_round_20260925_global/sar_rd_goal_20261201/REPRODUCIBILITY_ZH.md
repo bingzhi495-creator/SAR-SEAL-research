@@ -1,5 +1,9 @@
 # 两条 SAR–RD 路线的复现入口
 
+## 2026-12-03 工作点阈值边界
+
+从普通原始候选重建历史名录母集合并复现其逐日角色，使用已发布的多间隔校准分项与风场最大扣分 0.5，推导仅上移共同阈值的最有利容量。按日期做 200 m 一对一最优匹配，完整域和隔离域各自计算。`role_gap.py DATA PROJECT --check` 重算并核验聚合文件，`test_role_gap.py` 检查边界计数与匹配；计算无需重新读取相干影像。 [约定](west_current_reference_gap/PROTOCOL_ZH.md) · [程序](west_current_reference_gap/role_gap.py) · [结果](west_current_reference_gap/results.json)
+
 ## 2026-12-03 多间隔和塞得港的复算边界
 
 四组公开春季 COH 和同源强度原生读取，地理像元边界及零缺测核验。四个重访指标公开读取 31,656,628 B，辅助亮度 40,806,110 B，未留原始图件。七月先锁连续幅度与固定规则，再读晚日角色；同一内存测量的两次重拟合和评分逐字节一致。塞得港计算仅在预定水域有效支持，读取 1,619,712 B 真实相位信号，和同次聚焦图比较，三个 RD 分支共空间。 [计分代码](west_coherence_decay/evaluate_curve.py) · [可复算回执](west_coherence_decay/verification.json) · [塞得港回执](port_said_static_phase_pilot/result.json)
