@@ -124,6 +124,8 @@ An exact retrospective matching optimization of the joint conditional and three 
 
 At a literature-anchored student budget of 300 equivalent exposures, we also compared constant and cosine AdamW learning rates in the compact native RD reranker. Both arms used 1,413 updates with identical batches and initialization for three seeds. The early-locked strict operating points returned 55 vessels with 40 extra alarms and 57 with 42, respectively. The high-recall rule retained the original score in both arms and returned 136 of 165 vessels with 631 extra alarms. This is a historical schedule comparison on the same 113 fit windows. Loran et al. used 60 epochs for their direct airborne RD detector, while the ESA OpenSAR Insight publication reports 300 epochs for its range-compressed distillation student. These are schedule references across distinct inputs and tasks. [Schedule experiment and source links](../west_short_cnn_cosine_300/RESULT_ZH.md)
 
+A capacity placebo retained proposal geometry, support, original-rank quartile and the other score axes and permuted the synchronous, shifted and power scores jointly within each stratum. Two of three seeds improved both retrospective endpoints over the physical triplets. One seed matched 133 vessels with zero charged alerts, while the physical triplets matched 123 at zero. The 132-match minimum was four for the physical triplets and zero, two or six for the controls. This capacity comparison chooses from flexible monotone rules using development identities and establishes no frozen operating point. [Capacity placebo](../west_joint_guard_capacity_placebo/RESULT_ZH.md)
+
 ## Figure 1
 
 ![Matched-ship counts and extra-alert counts on common candidate support](candidate_operating_points.svg)
