@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+同一北海锚泊参照用三个固定原生窗复核，实际共同海面 67.2549 km²，120 m 内真实 RD 最优排名 1293/2276，错向 1112/2269，错频 1131/2270，前 20 均未命中。两个独立盲筛重算一致，临时坐标文件已删。 [三窗复测](research_round_20260925_global/sar_rd_goal_20261201/north_sea_anchored_multiwindow/RESULT_ZH.md)
+
 北海独立锚泊参考实际落在 89.43 km² 共测海面内，真实 RD 最近峰 38.7 m、120 m 内最佳为 2166/2485，前 20 无命中。西非早期名录严格点的 8 次明确非船均有两次近位历史峰，6 次邻近已登记设施，事后合取筛查仍为 23 艘/5 次额外。 [北海盲筛](research_round_20260925_global/sar_rd_goal_20261201/north_sea_anchored_case/RESULT_ZH.md) · [设施核验](research_round_20260925_global/sar_rd_goal_20261201/west_strict_facility_attribution/RESULT_ZH.md)
 
 四个原生脉冲窗经过边际抵消后，真实扫描校正与错距的后日同检 132 艘均为 373 次额外，原分 370。另一个逐频经验尾秩在七月锁定严格点为 10 艘及 5 次额外，4 次明确非船超出预算。两个试验逐字节复算一致。 [四窗结构](research_round_20260925_global/sar_rd_goal_20261201/rd_native_joint_recurrence/RESULT_ZH.md) · [逐频尾秩](research_round_20260925_global/sar_rd_goal_20261201/rd_native_empirical_doppler_cfar/RESULT_ZH.md)

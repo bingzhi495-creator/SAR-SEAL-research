@@ -1,5 +1,9 @@
 # 两条 SAR–RD 路线的复现入口
 
+## 2026-12-03 北海三窗公开字节范围复算
+
+固定三处序位各读 64 个脉冲，源对象版本与中央单窗一致，实取 8,918,919 B。先锁共同位置和排行，再用独立公开航海通告的锚泊位置评分。日期、相位、网格、排序、控制与外部评分记录分别可查，仅发布匿名聚合和代码。 [三窗盲筛源码](north_sea_anchored_multiwindow/blind_three.py) · [判定源码](north_sea_anchored_multiwindow/score_three.py) · [结果](north_sea_anchored_multiwindow/association.json)
+
 ## 2026-12-03 公开北海原生单窗与固定设施来源复核
 
 北海公开 CI4 FX 产品读取 2,986,391 B，先锁候选排序与共同面积，再评分无坐标公开的独立一处静态参考。PVP 与 STAC 时间原点差异单列，无绝对钟值或运动结论。西非历史峰聚合按原候选 0.01 m 容差匹配，真实双峰与同支持 180 度旋转对照都重做一对一关联。 [盲筛代码](north_sea_anchored_case/blind.py) · [独立关联](north_sea_anchored_case/association.json) · [严格点重放](west_strict_facility_attribution/attribute_strict.py)
