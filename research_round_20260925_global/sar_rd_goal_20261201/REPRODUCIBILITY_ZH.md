@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+第 10 段固定五个公开短窗，中心窗选同一距离偏置，另四窗分别相干累积后比较幅度时间形状。包头精确时标采用分开存的 UTC 秒和秒内数，核对短窗 PRI 时标量化级。独立普通 GRD 使用真实块读取而非名义代替。第 25 段按预设最小可分陆地样本方案选取，按同样窗和空间分折检验。公开扫描元数据和真实回波回执分列。[幅度预设](denmark_october_illumination/PROTOCOL_ZH.md) · [跨段检验登记](denmark_october_illumination/TRANSFER_ZH.md) · [聚焦数据](denmark_october_focus_control/RESULT_ZH.md)
+
 丹麦两次开发批的候选位置与测格来自已完成的普通候选并集缓存。按实接收包头求每段中点，官方 AIS 双侧唯一报位插值，局部实测三角和最近中心两个口径分列。十月结果字节级复算，最大匹配由两算法核对。四月十段的实际时钟可由公开射频档案头尾范围独立复查，无需回波样本。固定风场的 WFS 与已完成普通格直接比对，潮位与光学仅作记录范围核查。[配准协议](denmark_measured_center_ais/PROTOCOL_ZH.md) · [十月复算](denmark_measured_center_ais/verification_20241026.json) · [四月计时](denmark_public_burst_geometry/timing_20240403.json)
 
 孔径和局部尺度联合试验各臂共用 19 槽、67 艘及 61 个明确非船，7 月 24 日训练和校准候选最近相隔 1,300 m。独立的七月校准分母 88 艘，先锁高召与严格点再回放。主试验、扩局部支持与三环共同尾值均复算一致。官方设施用 SCL 入场及八个偏移对照，在三期早期资料复核一个位置，面积和报警身份不由名义足迹确定。[RD 锁点](west_rd_aperture_scale_coupling/verification.json) · [局部支持扩展](west_rd_aperture_scale_coupling/local_support/verification.json) · [同址尾值](west_cross_stream_energy_probe/results.json) · [光学设施测量](west_public_clutter_corroboration/measurement.json)

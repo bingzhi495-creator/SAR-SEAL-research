@@ -1,5 +1,7 @@
 # 成像前 SAR 船检的直接先例与论文路线
 
+十月短窗回波与同次 GRD 已完成匿名重建，实测静态位置信息仍取决于观测强度、地理支持和可确认的线索。位置与速度在同一相位链下可出现近退化，尾迹检测的旋转对照必须保留。这里的开发结果不支持宣称运动船定位或全海工程验收已通过。[幅度对照](denmark_october_illumination/RESULT_ZH.md) · [运动条件](denmark_motion_identifiability/RESULT_ZH.md)
+
 丹麦公开 Level‑0 目录足迹只能筛选参考源，不能代替实际 RD 灰度图或船舶可评区域。十月母足迹遗漏实测格局部三角形合格船的 7/14。公开 AIS 支持附条件的船位召回，并不穷尽海域目标。公开风场、潮位和不同时光学不能把未关联报警变成有身份的误报。[丹麦实测支持](denmark_measured_center_ais/RESULT_ZH.md) · [独立参考覆盖](denmark_reference_completeness/RESULT_ZH.md)
 
 西非局部反差分支在七月冻结工作点减少额外报警，等容量原分及支持度对照也产生接近的减量。相同短预算下，物理孔径交互无跨对照一致收益，公开光学可佐证一处历史固定地点，尚未提供晚日报警身份和整海真值。保留无收益、地图时点限制及独立样本待补状态。[RD 主比较](west_rd_aperture_scale_coupling/RESULT_ZH.md) · [光学设施证据](west_public_clutter_corroboration/RESULT_ZH.md)
