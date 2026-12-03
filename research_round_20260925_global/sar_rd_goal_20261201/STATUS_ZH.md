@@ -1,5 +1,9 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+七月训练的六轴模型在事后同检 132 艘时将额外报警由 370 降至 340，七月冻结的高召回规则仍选用原分。另一个原生候选多样性对照未提高历史漏检发现率。查尔斯顿两个八月裁片在货船和油轮档案的时空窗口内无保留报位，全国全船型档案已核实入口，独立评估仍待完成。
+
+[六轴模型](west_guard_monotone_prototypes/RESULT_ZH.md) · [原生候选等额对照](west_native_union_diversity/RESULT_ZH.md) · [查尔斯顿覆盖](charleston_capella_august_admission/RESULT_ZH.md) · [全船型入口](noaa_full_ais_access/RESULT_ZH.md)
+
 精确联合排序上界在整域 3 次共享计费时为 131 艘；匹配 132 艘最少计费 4 次，一个可行最优组为 2 个明确非船和 2 个未关联。疑似剩余报警身份未独立核实，面积验收仍未达到。另在相同真实谱峰位置对照，外侧同 24 次查询的原谱、真实减同位扰相和错位作差均为 2 艘／22 次额外，七月严格规则仍无新增。 [联合预算](west_joint_guard_target_budget/RESULT_ZH.md) · [同位扰相](west_paired_phase_peak_gate/RESULT_ZH.md)
 
 萨凡纳 2024-08-11 的新独立实测用相同 1 MiB 信号比较均值／标准差和中位数／MAD。物理静态 Top-20 在 120 m 均未命中 3 艘，后者新增 9 个 Z≥4 报警且均未关联。查尔斯顿 NOAA 海图字典路线与 USGS 48 个水域面的备选均已核验，尚未完成四景与船参照的共同范围评分。[独立实测](savannah_aug11_robust_guard/RESULT_ZH.md) · [六景入场](capella_august_cross_port_intake/RESULT_ZH.md) · [USGS 备选](charleston_usgs_water_access/RESULT_ZH.md)

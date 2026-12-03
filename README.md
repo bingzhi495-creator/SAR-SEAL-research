@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+七月训练的六轴模型在事后同检 132 艘时将额外报警由 370 降至 340，七月冻结的高召回规则仍选用原分。另一个原生候选多样性对照未提高历史漏检发现率。查尔斯顿两个八月裁片在货船和油轮档案的时空窗口内无保留报位，全国全船型档案已核实入口，独立评估仍待完成。
+
 联合事后排序在 3 次共享计费下最多匹配 131 艘，132 艘需至少 4 次。同处真实减扰相的等量排序仍为 2 船／22 次额外，与真实谱和错位差分相同。
 
 萨凡纳 2024-08-11 独立实测 1 MiB。均值／标准差和中位数／MAD 在 120 m 前 20 对 3 艘均无命中；后者多出 9 个 Z≥4 未关联候选。查尔斯顿两条水域数据入口已核验。

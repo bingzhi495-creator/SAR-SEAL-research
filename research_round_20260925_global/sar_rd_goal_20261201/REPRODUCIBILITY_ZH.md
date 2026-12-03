@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+新增公开复算包括七月六轴单调模型的三种比较、等量原生候选空间多样性、查尔斯顿四幅采集覆盖核定及 NOAA 全船型报位目录检查。全船型日档仅校验 ZIP 尾部，月度轨迹仅校验 Parquet 元数据。本轮未提取这些档案的报位行。
+
 联合匹配精确求解将同依赖的报警组按实际数量加权，逐项复查原计费并集与唯一船匹配，重现早拟合与 0–3 预算，新增结果两次运行逐字节一致。原生谱峰增加同位真实功率与扰相读数回调，旧调用锁和成绩完全复现，新调用也独立复算。[匹配复验](west_joint_guard_target_budget/verification.json) · [新同位读数复验](west_paired_phase_peak_gate/verification.json) · [原调用复验](west_native_spectral_proposals/verification.json)
 
 萨凡纳 Aug11 以同一 64 个精确原生范围校验 CI4，重现既有均值标准差排序，再用完全相同的 144 格环带比较中位数／MAD。六套分数盲锁后才复读完整 AIS 日成员。USGS 官方 48 个水域对象与面积两次独立查询完全相同，未存原始几何。专用临时候选库、海图解码依赖均已清理。[实测盲锁](savannah_aug11_robust_guard/blind_lock.json) · [USGS 核验](charleston_usgs_water_access/verification.json)
