@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+波罗的海第二套公开船位在既有 5,615.08 km² 实搜区只找到一条可用航迹，与官方 14 个键中的一个重叠，两套资料的段中点位置相差 105.43 m。西非固定海图点的原生覆盖在两期最多为 60 和 10 脉冲，均缺原方案的完整 64 脉冲。 [波罗的海双源复核](baltic_2024_aisstream_points/RESULT_ZH.md) · [西非原生窗覆盖](west_chart_native_rd_tiepoint/RESULT_ZH.md)
+
 挪威两段实测 641.60 km² 上，TOPS 选窗在固定 240 m 历史匹配下从 0／4 到 2／4，原局部阈值报警从 75 到 12；120 m 仍为零。瓦伦西亚同次建筑空间留出 6／8 点超过预定邻窗。西非固定海图点出现五期 GRD 与独立 Landsat 实测复现。萨凡纳新增同期 NOAA 实点，独立 Sentinel-1 原始测量仍需登录，主验收未评分。 [挪威选窗](norway_beam_window_gate/RESULT_ZH.md) · [瓦伦西亚定位留出](valencia_grd_static_alignment/RESULT_ZH.md) · [西非固定点](west_chart_grd_tiepoint/RESULT_ZH.md) · [美国逐点准入](us_2024_iw_point_admission/RESULT_ZH.md)
 
 内河辅助核验实读密苏里河一景公开 IW 第 0 组的复回波数组元数据。USGS 局部核查确认 13.87 km² 地图水面，NOAA 4 MiB 日档前缀时间不单调，未形成同期逐船参照。 [密苏里河资料准入](inland_missouri_july08_iw/RESULT_ZH.md)

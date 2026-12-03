@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`baltic_2024_aisstream_points/probe.py --verify --compare-dma` 复读第二套 AIS 并与本地普通官方档做匿名重叠核验。`west_chart_native_rd_tiepoint/measure_native.py` 与 `pulse_ceiling.py` 复核海图位置的原生完整窗与连续脉冲上限。
+
 `norway_beam_window_gate/gate.py` 按实际经验中心复算 16 窗与等量 PRF 对照，`--verify` 独立反复检查输出。`valencia_grd_static_alignment/align_static.py` 复算分区建筑与局部邻窗。`west_chart_grd_tiepoint/measure_tiepoint.py` 复算五期公开 GRD 固定点。`us_2024_iw_point_admission` 记录真实 NOAA 投影组与 ESA 目录足迹。
 
 `inland_missouri_july08_iw/probe.py` 复核 NOAA 日期档的定量读取边界，`probe_support.py` 复核公开 VV 数组元数据和 USGS 局部水文地图。
