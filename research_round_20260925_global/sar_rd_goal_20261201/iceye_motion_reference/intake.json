@@ -1,0 +1,66 @@
+{
+  "status": "FIXED_CONTROL_AVAILABLE_NO_SYNCHRONOUS_VESSEL_REFERENCE",
+  "scope": "ordinary development source screening, no detection scoring",
+  "optical_catalogue": "https://earth-search.aws.element84.com/v1/search",
+  "optical_collections": ["sentinel-2-l2a", "landsat-c2-l2"],
+  "radar": {
+    "Rotterdam": {
+      "stac": "https://iceye-open-data-catalog.s3.us-west-2.amazonaws.com/stac-items/2024/09/ICEYE_U14ZW3_20240904T003536Z_4228243_X38_SLEDP.json",
+      "vid_sidecar": "https://iceye-open-data-catalog.s3.amazonaws.com/data/dwell-precise/ICEYE_U14ZW3_20240904T003536Z_4228243_X38_SLEDP/ICEYE_U14ZW3_20240904T003536Z_4228243_X38_SLEDP_VID.json",
+      "utc_start": "2024-09-04T00:35:36.213Z",
+      "utc_center": "2024-09-04T00:35:46.824Z",
+      "utc_stop": "2024-09-04T00:35:57.436Z",
+      "native_width_height": [3483, 21007],
+      "vid_sidecar_affine_max_axis_degree_vs_stac_bbox": 0.000013509919121190705,
+      "optical_exact_intersections": {"plus_minus_30_min": 0, "plus_minus_3_h": 0, "plus_minus_24_h": 3},
+      "optical_24h_pages_and_received_bytes": [2, 72330],
+      "nearest_optical": {"id": "LC09_L2SP_198024_20240904_02_T2", "utc": "2024-09-04T10:33:33.636546Z", "scene_cloud_pct_rounded": 98.5},
+      "official_port_ais_archive_metadata_file_count": 1,
+      "official_port_ais_archive_only_file_bytes": 783,
+      "official_port_ais_archive": "https://zenodo.org/records/19091478"
+    },
+    "Durban": {
+      "stac": "https://iceye-open-data-catalog.s3.us-west-2.amazonaws.com/stac-items/2024/03/ICEYE_KDWN1B_20240305T105517Z_3521349_X23_SLEDF.json",
+      "vid_sidecar": "https://iceye-open-data-catalog.s3.amazonaws.com/data/dwell-fine/ICEYE_KDWN1B_20240305T105517Z_3521349_X23_SLEDF/ICEYE_KDWN1B_20240305T105517Z_3521349_X23_SLEDF_VID.json",
+      "utc_start": "2024-03-05T10:55:17.300Z",
+      "utc_center": "2024-03-05T10:55:28.820Z",
+      "utc_stop": "2024-03-05T10:55:40.341Z",
+      "native_width_height": [4204, 7318],
+      "vid_sidecar_affine_max_axis_degree_vs_stac_bbox": 0.00002110940045341181,
+      "optical_exact_intersections": {"plus_minus_30_min": 0, "plus_minus_3_h": 0, "plus_minus_24_h": 0},
+      "optical_24h_pages_and_received_bytes": [1, 273],
+      "pre_acquisition_official_port_map_issue": "2023-10-24",
+      "geo_service_probe_status": {"ethekwini_tls": "CERTIFICATE_VERIFICATION_FAILURE", "public_osm_overpass_1": 406, "public_osm_overpass_2": 429}
+    }
+  },
+  "rotterdam_fixed_control": {
+    "independent_bgt_catalogue": "https://api.pdok.nl/kadaster/bgt/ogc/v1/",
+    "bgt_datetime": "2024-09-04T00:35:46Z",
+    "bgt_footprint_intersection_projected_epsg": 28992,
+    "iceye_nominal_km2": 24.996524,
+    "waterinrichtingselement_lijn": {"returned": 104, "intersecting": 98, "pages": 1, "bytes": 130001},
+    "overbruggingsdeel": {"returned": 192, "intersecting": 100, "pages": 1, "bytes": 888759, "union_intersection_km2": 0.023286},
+    "kunstwerkdeel_vlak": {"returned": 404, "intersecting": 243, "pages": 2, "bytes": 758564, "union_intersection_km2": 0.071645},
+    "waterdeel": {"returned_partial": 600, "intersecting_partial": 340, "pages": 15, "has_next": true, "bytes": 4759838, "observed_union_intersection_lower_bound_km2": 9.047054},
+    "ortho_wms": "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0",
+    "ortho_layer": "2024_orthoHR",
+    "ortho_request_crs": "EPSG:3857",
+    "ortho_request_shape": [512, 512],
+    "ortho_transparent_pixels": 0,
+    "ortho_response_bytes": 95538,
+    "gate_trial_date": "2024-09-21",
+    "gate_trial_source": "https://www.rijkswaterstaat.nl/nieuws/archief/2024/09/geslaagde-functioneringssluiting-maeslantkering"
+  },
+  "prior_art": {
+    "url": "https://lps25.esa.int/lps25-presentations/presentations/1304/_1304.pdf",
+    "durban_slide": 14,
+    "rotterdam_slide": 23,
+    "exact_public_product_identity_verified": false,
+    "independent_vessel_ground_position_rows_available_for_either_clock": false
+  },
+  "raw_vessel_positions_read": false,
+  "radar_samples_read": false,
+  "source_map_geometry_written": false,
+  "optical_imagery_written": false,
+  "ground_truth_coverage_qualified": false
+}

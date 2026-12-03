@@ -1,5 +1,9 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+## 2026-12-03 公开子孔径视频、采集日期与静态对照
+
+Rotterdam 于 2024-09-04、Durban 于 2024-03-05 采集，现场窗口分别为 21.223 秒和 23.041 秒。两份 MP4 均播放 25 秒，已按 四个 TIFF 目录、逐产品 JSON 和 MP4 容器核实仍缺可确认的逐帧采集时刻。两景在已查公开光学目录的 ±3 小时范围内均无相交样本，未核到同期逐船报位。Rotterdam 完整水域轨迹 2 条，Durban 10 条，均未通过各自预置线性时间一致性门槛。Durban 的 85 条空间留出陆面轨迹中有 2 条通过一致性与其位移尾部门槛。它们是陆面控制片段，未逐一证实静止。水域结果只限于可追踪子集，没有新增正式评分或更改工程工作点。 [逐帧时间](iceye_video_timing/RESULT_ZH.md) · [独立参考核查](iceye_motion_reference/RESULT_ZH.md) · [Rotterdam](iceye_rotterdam_displacement/RESULT_ZH.md) · [Durban](iceye_durban_displacement/RESULT_ZH.md)
+
 西非平衡配对训练的原七月高召锁点为 136 艘及 566 次额外，原分 136／631。同检 132 艘时 358 至 360 对原 370，但 3 次预算下新头最多检出 1 艘，原分 3 艘；按非船样本重新给日期定权未恢复相同工作点收益。巴尔的摩双星 RD 在共同水域 16.739 km² 上预锁，公开 NOAA 两位读者的固定船体相差 38.67 m。单 UMBRA‑08 前 20 的峰距共识 17 m，双路最小分最近 117 m；同钟水平视线只差 0.554°。三个正式确认仍未评分。[西非配对](west_balanced_pair_rank/RESULT_ZH.md) · [巴尔的摩](baltimore_two_look_static/RESULT_ZH.md) · [同钟与独立源](independent_look_availability/RESULT_ZH.md)
 
 十月第 10 段公开原始回波的五个 64 脉冲窗已独立距压。17 个地图陆地锚点有 15 个实际可测，只有两个空间块。相干幅度前后反差与沿轨方向的同向配对为 43/62 和 0/3。第 25 段独立新增五个实测窗，2,373 个陆地锚点空间留出时，真实幅度的沿轨误差中位 3,450 m，距离与平均幅度控制为 3,387 m，仅 50 个在 120 m 内。盲查 14 个原同段报警，仅 3 个满足中段与旋转共同支持，没有方向特异的聚焦线迹。相同斜距的几何反例表明单路距离和相位不保证真实沿轨位置可辨。三个正式确认组继续留出，工程验收未达。[多窗幅度](denmark_october_illumination/RESULT_ZH.md) · [原生回波复算](denmark_october_public_signal/RESULT_ZH.md) · [聚焦线迹](denmark_october_wake_probe/RESULT_ZH.md) · [可辨识性](denmark_motion_identifiability/RESULT_ZH.md)

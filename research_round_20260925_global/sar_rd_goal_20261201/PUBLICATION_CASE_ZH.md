@@ -1,5 +1,9 @@
 # 成像前 SAR 船检的直接先例与论文路线
 
+## 2026-12-03 子孔径位移证据的适用范围
+
+Rotterdam 和 Durban 的视频可提供子孔径表观位移和陆面控制，对真实船速、船舶身份及整景误警均缺少独立现场参考。公开文件实际缺逐帧时间，播放器的 1 s 间隔不可用于速度换算。ESA Living Planet Symposium 已有同日期同港的相关重聚焦与配准示例，现有资料未确认两份文件逐项匹配。可发表主张应以受控的复现、同期真值和独立整景工作点为条件。此轮没有更改既有训练、划分或验收规则。 [先例及真值核查](iceye_motion_reference/RESULT_ZH.md) · [时钟核查](iceye_video_timing/RESULT_ZH.md)
+
 平衡候选配对可能略改善西非八成召回附近的排序，各臂未改进三次误警额度区间。岸线 2 km 局部处理后至少留 365 个原额外报警的结论限固定外部工作点。公开双星巴尔的摩真正同窗只给近共视的静态核验，未证实双路融合改善或速度测定。无需凭未关联身份补计真实误警。另核实长驻留的 Rotterdam 和 Durban 实际视频与复数资产，逐帧时钟和独立真值待核。[配对与预算](west_balanced_pair_rank/RESULT_ZH.md) · [双星与长驻留](independent_look_availability/RESULT_ZH.md)
 
 十月短窗回波与同次 GRD 已完成匿名重建，实测静态位置信息仍取决于观测强度、地理支持和可确认的线索。位置与速度在同一相位链下可出现近退化，尾迹检测的旋转对照必须保留。这里的开发结果不支持宣称运动船定位或全海工程验收已通过。[幅度对照](denmark_october_illumination/RESULT_ZH.md) · [运动条件](denmark_motion_identifiability/RESULT_ZH.md)
