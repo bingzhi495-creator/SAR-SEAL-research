@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+查尔斯顿 8 月 26 日 18:20 的四个全船型行组已复核直接和近时报位，共同足迹内为零，跨组插值仍未确认。波罗的海同日丹麦官方 AIS 连续解压至 00:53:21 UTC，未达到 05:00 过境窗口。
+
 波罗的海 2025 年 7 月 24 日已匿名实读 32 个连续 Sentinel‑1A VV 脉冲，生成 32×512 原生 RD，并独立复读一致。同轨聚焦突发时钟已经核对。实际搜索面积和 05:00 UTC 同期船位尚未验得；丹麦日档实读起始前缀只到 00:01:07。
 
 同一七月学习与晚日回放中，固定同检 132 艘时三轴真实对应为 340 次额外，三基础轴为 349，错位重训为 352、357、390。相对基础轴的 9 次减量均为未关联；冻结高召回点各臂都保留原分。

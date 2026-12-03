@@ -1,5 +1,9 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+查尔斯顿 8 月 26 日 18:20 的四个全船型行组已复核直接和近时报位，共同足迹内为零，跨组插值仍未确认。波罗的海同日丹麦官方 AIS 连续解压至 00:53:21 UTC，未达到 05:00 过境窗口。
+
+[查尔斯顿投影与定向续查](charleston_all_ais_aug26_projected/TARGETED_RESULT_ZH.md) · [波罗的海实读前缀](baltic_july_ais_actual_prefix/RESULT_ZH.md)
+
 波罗的海 2025 年 7 月 24 日已匿名实读 32 个连续 Sentinel‑1A VV 脉冲，生成 32×512 原生 RD，并独立复读一致。同轨聚焦突发时钟已经核对。实际搜索面积和 05:00 UTC 同期船位尚未验得；丹麦日档实读起始前缀只到 00:01:07。
 
 [真实回波、原生 RD 与复读](independent_anonymous_raw_routes/RESULT_ZH.md) · [波罗的海同期 AIS 准入](baltic_july_ais_alternatives/RESULT_ZH.md)

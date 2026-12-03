@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+查尔斯顿 18:20 的两个读取阶段复核四个官方 GeoParquet 组，补查的 8／9 组只读时间、位置、身份与类型。两阶段共同足迹与直接及近时报位为零，跨行组插值保留未知。丹麦压缩档前缀和失败区间的 64 KiB 子范围核验均保留计数。
+
 `independent_anonymous_raw_routes/check_baltic_echo.py` 两次匿名取件得到相同的 VV 复数小窗计算汇总，直接复数相关和 DFT 校验一致。`baltic_july_ais_alternatives/access.py` 实读丹麦官方同日日档的有界字节前缀，仅说明文件可读和首段时序，不用于卫星 05:00 过境参照。
 
 `west_guard_learned_alignment/alignment.py PROJECT DATA` 基于共同七月分区和相同七参数排序器检验三轴原位、置零与匹配错位。`--verify` 独立复现锁、匿名聚合和共同支持三个文件。既有原分与六轴的工作点选择和计数一致，跨版本阈值浮点尾差不超过 4.45×10⁻¹⁶。
