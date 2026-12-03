@@ -1,5 +1,11 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+在 870 个阈上未匹配候选上，加入按日期扣除假设正样本的弱风险。10% 污染假设的七月高召锁下，在后期 136 艘时额外由 631→598，33 次均为未关联，明确非船仍是 210。事后同找 132 时 2.5%／10% 为 363／364，原分 370、零污染 373，原标签仍未独立复核。[污染敏感性](west_weak_mixture_risk/RESULT_ZH.md)
+
+另行实测两种改变候选排序的读数。真实 5×5 功率连通路径在固定同权后同检 132 时为 384 次额外，真实边界 376、同半径置换 373、原分 370。水面测量探针与固定散射体的双干扰似然，同检 132 为 379、合并干扰 386；已知非船少 2 次，未关联多 11 次。[路径机制](west_rd_path_prominence/RESULT_ZH.md) · [干扰似然](west_physical_nuisance_likelihood/RESULT_ZH.md)
+
+Barcelona 的 CREODIAS 位置指回同一个 Copernicus 对象；CDSE 及 CloudFerro 匿名分文件交付 403。精确目录验证了 1.37 MB 的 VV 注记、包索引与清单组合，尚无此景已取得的正式原始数据对象。[多档案交付](barcelona_raw_access_audit/RESULT_ZH.md)
+
 新增 Barcelona 2024-12-31 市港独立候选。同次 Sentinel‑1A L0 与 IW1 VV 子孔径的目录港区，06:01:50–53 UTC 有 7 艘民船直接报告，较紧时间并集 41 艘，其中 3 艘有运动证据。已核验完整公开 AIS 日成员和真实产品节点。CDSE 匿名目录可查，原始产品交付返回 HTTP 401，未读取回波，实际可搜索海面和独立工程评分仍待确认。[Barcelona 准入](expanded_independent_barcelona/RESULT_ZH.md)
 
 将已知复现非船的理想删除接入两级共享预算。27 对删除后，最宽松联合规则的三误报上界从 115／94 变为 118／97（分别只计明确非船、再计未关联）；35 对的上界为 119／98。几何可达到 153，但 132 目标仍不在该分数族范围内。[删除与共同预算](west_recurrent_budget_closure/RESULT_ZH.md)

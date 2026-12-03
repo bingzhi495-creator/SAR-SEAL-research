@@ -104,6 +104,8 @@ A retrospective perfect removal of both reports from each one of the 27 tightly 
 
 A separate Sentinel-1A candidate at Barcelona on 31 December 2024 has independent terrestrial AIS from the UPC archive. The matched Level-0 datatake and IW1 VV catalogue footprint provide 41 distinct vessels in the prespecified tight temporal union within the port subregion for the 06:01:50–06:01:53 UTC catalogue interval. Seven have an AIS report during that interval and three have evidence of at least one knot. The CDSE SAFE node tree was verified, but anonymous product delivery returned HTTP 401. No received echo was scored, and the physically searchable RD coverage and completeness of the vessel reference remain unverified. [Independent Barcelona admission](../expanded_independent_barcelona/RESULT_ZH.md)
 
+We performed a contamination sensitivity study on 870 above-threshold July unassociated proposals, all more than 600 m from existing source-product references. Negative-risk correction used same-day above-threshold known ships as the potential positive component, and known explicit nonships retained 65% of the negative term. The 10% scenario reduced reports from 631 to 598 at the July-locked later high-recall point with 136 matches. All 33 fewer reports were unassociated. Treating the gallery as entirely negative gave 599 extra reports. At a retrospective 132 matches, the 2.5% and 10% scenarios gave 363 and 364 extras, the zero-contamination scenario 373 and the original ranking 370. The gallery composition and transportability of the observed positives are unverified. [Weak-label sensitivity](../west_weak_mixture_risk/RESULT_ZH.md)
+
 ## Figure 1
 
 ![Matched-ship counts and extra-alert counts on common candidate support](candidate_operating_points.svg)

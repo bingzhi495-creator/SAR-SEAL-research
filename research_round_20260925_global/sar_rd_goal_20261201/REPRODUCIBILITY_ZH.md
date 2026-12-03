@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+三组新的普通开发分支均先用七月模型或规则冻结，再读八、九月参考；弱风险、局部功率路径、双干扰似然三项分别独立复算。巴塞罗那匿名访问按同一官方对象逐条核对目录与分文件响应，只保存元数据。[弱风险](west_weak_mixture_risk/verification.json) · [功率路径](west_rd_path_prominence/verification.json) · [干扰似然](west_physical_nuisance_likelihood/verification.json) · [访问审计](barcelona_raw_access_audit/RESULT_ZH.md)
+
 Barcelona 独立资料核验链接同次 RAW/SLC 的绝对轨道与采集号，完整 UPC AIS 日成员由精确 206 区间与 CRC 确认。在内存关联合船类与定位并转换 UTC，发布逐子孔径匿名总数。CDSE 产品树另复核真实 VV/VH 对象、附属包索引与匿名交付拒绝，全程无雷达数据存储。[数据准入及交付复核](expanded_independent_barcelona/RESULT_ZH.md)
 
 从普通训练数据精确重现两档短窗 CNN 的既有拟合核查，再从既有配对逻辑匿名重构两个理想删除组。原两级分数联合范围与预算逐项复现。两次独立运行的锁及删除汇总逐字节相同。[检验锁](west_recurrent_budget_closure/lock.json) · [重复计算](west_recurrent_budget_closure/verification.json)

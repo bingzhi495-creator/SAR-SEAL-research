@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+弱风险的 10% 污染假设在七月锁点保留 136 艘，额外从 631→598，明确非船仍是 210；其他两项物理读数未改善全域同召排序。 [弱风险对照](research_round_20260925_global/sar_rd_goal_20261201/west_weak_mixture_risk/RESULT_ZH.md) · [匿名交付审计](research_round_20260925_global/sar_rd_goal_20261201/barcelona_raw_access_audit/RESULT_ZH.md)
+
 Barcelona 同次 Sentinel‑1A RAW 和 IW1 VV 港区目录已核验。公开 AIS 归并得到 41 艘较紧参照，7 艘直接报位，3 艘有运动证据。匿名原始包交付为 HTTP 401，仍待实际观测。 [独立配对和官方节点](research_round_20260925_global/sar_rd_goal_20261201/expanded_independent_barcelona/RESULT_ZH.md)
 
 完美移除 27 对有明确参考的复现非船后，三次共同预算的两级上界只由 115／94 提高至 118／97，仍低于 132。 [两级预算复算](research_round_20260925_global/sar_rd_goal_20261201/west_recurrent_budget_closure/RESULT_ZH.md)
