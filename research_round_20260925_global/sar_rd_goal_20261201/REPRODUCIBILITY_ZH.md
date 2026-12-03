@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+复验了 64／48 脉冲短窗与旧 CFAR 的四支撑层及低分晋升上界。经典六输入的二次尾部训练仅用七月 24 日隔离拟合区，冻结规则和结果逐字节复算。Newark 保留有界终止回执，开窗和打分都未完成。 [身份分层复算](west_union_stratified_limits/RESULT_ZH.md) · [非线性训练复验](west_cfar_nonlinear_confirmed_tail/verification.json) · [终止证据](newark_march19_bounded_rd/terminal.json)
+
 支持并集角色以固定原高分的稳定索引逐项核验，且明确非船候选没有可重新关联的船参考。并集 K、短窗和两路优先排序的七月锁与晚日汇总逐字节重放。Newark 保留已经实际读取的元数据、水面支持和预定盲筛入口，尚无该采集的评分产物。 [固定回退复核](west_short_vh_support/FALLBACK_ROLES_ZH.md) · [并集排序复验](west_joint_measured_rd_rerank/verification.json) · [独立入场](newark_march19_bounded_rd/INTAKE_ZH.md)
 
 新增短窗完整真实样本的独立容量计算及同候选冻结高召、严格点排序。使用旧 200 m 去重角色和同面积。新支持、阈值锁与评分重播一致。六分数支配审计使用固定既有高分候选，放宽位置匹配和未知报警以给出有利上界。 [容量和实读](west_short_vh_support/RESULT_ZH.md) · [排序复验](west_guard_aperture_adaptation/verification.json) · [支配审计复验](west_confirmed_nonship_score_dominance/verification.json)

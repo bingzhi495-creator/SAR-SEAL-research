@@ -62,6 +62,14 @@ An independent audit found that 36 documented nonships in the original high-scor
 
 A support union combined the original high-score proposals with 97-cell dual-polarization CFAR measurements and any existing proposal with a genuine 64-pulse, 17-range-cell VH measurement. The resulting 25,513 proposals could reach 148 references, including 132 references among original high-score proposals. Applying the original threshold and requiring the support union reduced the result from 136 matches with 631 extra alerts to 132 with 567. The change removed 21 documented nonship alerts and 43 unmatched alerts. At the same matched count of 132, a classical K correction reduced extra alerts within the support union from 465 to 384 using the strict-calibration score. The corresponding retrospective count from the whole original candidate bank was 370. The coverage recovery therefore does not establish an area-based operating point. [Union support and scoring](../west_joint_measured_rd_rerank/RESULT_ZH.md)
 
+## Nonlinear tail calibration and measurement-regime requirements
+
+For the same six recorded classical RD score axes, a small quadratic model with training-time emphasis on the most difficult confirmed nonships reduced their paired fitting loss from 1.161 to 0.742 relative to the ordinary quadratic model. The new model retained seven of the 165 reference ships with three extra alerts at the July-locked strict point in the two West African development acquisitions. That meets the area count but yields 70% reference precision and 4.2% recall. At a retrospective matched count of 132 ships, confirmed nonship alerts decreased from 204 to 161 while unmatched alerts increased from 165 to 376. The modification therefore did not reduce the total alert burden at that count. [Nonlinear tail comparison](../west_cfar_nonlinear_confirmed_tail/RESULT_ZH.md)
+
+A separate support-regime audit allowed perfect identity discrimination on both conventional CFAR support and original high-score proposals without either measurement. After admitting geometrically eligible lower-score proposals, that optimistic rule could reach at most 130 of 165 ships and 25 of 32 ships in the isolated domain. This establishes that the existing proposal bank still needs correct decisions from candidates with short-window VH measurements alone. The corresponding stratum already contributed 21 matched ships and 15 confirmed nonships at the original high-score threshold under the 64-pulse input. These counts support evaluating identity in the stratum separately from aggregate ranking. [Support-regime limits](../west_union_stratified_limits/RESULT_ZH.md)
+
+
+
 ## Figure 1
 
 ![Matched-ship counts and extra-alert counts on common candidate support](candidate_operating_points.svg)

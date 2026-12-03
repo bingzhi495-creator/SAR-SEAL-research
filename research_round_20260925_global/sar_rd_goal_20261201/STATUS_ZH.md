@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+新增原 97 格 CFAR 缺测、短 VH 可测的身份需求分层。即使已知前者可测层和原高分两路都缺测层的所有身份，完整域、隔离域最多匹配 130、25 艘，短窗独有层仍需提供身份判别。二次非线性尾部排序的七月锁定严格点为 7 艘、3 次额外，查准 70%，召回 4.2%。Newark 单次限量读取已终止，无完整波形与评分。 [分层上界](west_union_stratified_limits/RESULT_ZH.md) · [非线性尾部](west_cfar_nonlinear_confirmed_tail/RESULT_ZH.md) · [独立执行终止](newark_march19_bounded_rd/EXECUTION_ZH.md)
+
 异构实测支持并集宽于单路。旧 CFAR 加 64 脉冲时，若保留缺测原高分候选，至少仍发出 21 次明确非船；原阈值拒绝两路均缺测后，晚日由 136/631 变为 132/567，其中明确非船 210→189。仅支持并集排序的严格分数在面积预算内事后最多 10 艘，冻结严格均超预算。独立 Newark 仅确认元数据及约 8.867 km² 地图水面入场，在此次记录时等待一次限量回波返回。 [并集排序](west_joint_measured_rd_rerank/RESULT_ZH.md) · [缺测身份](west_short_vh_support/FALLBACK_ROLES_ZH.md) · [独立执行](newark_march19_bounded_rd/EXECUTION_ZH.md)
 
 新增真实短窗整域复核。全部提案的最优覆盖随 128×33、96×25、64×17 为 116、129、140 艘，而 64 短窗在原高分提案上只有 124。冻结高召同列两半融合保留 136 艘、额外 631→597，明确非船仅减 2；回看同 132 艘原分仍少 20 次额外。旧双极化 97 格 CFAR 回退层单独有 36 次明确非船。给回退先知身份后，当前高候选六分数任意单调组合下至多 96/165 艘。 [真实短窗覆盖](west_short_vh_support/RESULT_ZH.md) · [锁阈实测](west_guard_aperture_adaptation/RESULT_ZH.md) · [明确非船上界](west_confirmed_nonship_score_dominance/RESULT_ZH.md)
