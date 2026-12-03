@@ -1,5 +1,9 @@
 # 两条 SAR–RD 路线的复现入口
 
+## 2026-12-03 季节相干、同源亮度与风场复算
+
+季节相干与同源 γ⁰ 在同有效支持取中心和 1 km 对照，零编码缺测。历史非船名录和固定 0.60 重配使用原 200 m 规则。风场读真实作者 XML，四角和各日投影带独立核对，候选共享真实与同日同波束远处矢量测量资格，两个七月训练区与空间留出各有回执。组合完成独立复算。原始图和逐候选数据不发布。 [亮度和配对](west_repeat_pass_coherence/AMPLITUDE_ZH.md) · [七月小头](west_wind_conditioned_tail/verification.json) · [组合回执](west_repeat_pass_coherence/FUSION_VERIFY.json)
+
 ## 2026-12-03 长滩中央频带和真实共同支持
 
 完整频带读取超时后，在接入精确位置和执行候选评估前登记固定三个短窗的中央 16,384 频格恢复策略，实际读取 25,165,824 B 复数信号。候选和共测域保存锁之后才读同一日的独立公开货船/油轮小档。记录 17,575 个共同支持中心及剪裁水面，档案和弱参考与正式评估分开。 [实验预锁](long_beach_aug16_blind_rd/PROTOCOL_ZH.md) · [读数与峰锁](long_beach_aug16_blind_rd/lock.json)

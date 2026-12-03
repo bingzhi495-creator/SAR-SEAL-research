@@ -1,0 +1,61 @@
+{
+  "scope": "Public civilian prospecting. RFInject Denmark edge and alternative Capella commercial-port cases. Zero independently scored ship references.",
+  "capella": {
+    "source": "https://registry.opendata.aws/capella_opendata/",
+    "license": "CC BY 4.0",
+    "maritime_collection": "https://capella-open-data.s3.us-west-2.amazonaws.com/stac/capella-open-data-by-use-case/capella-open-data-maritime/collection.json",
+    "listed_items": 201,
+    "listed_cphd_items": 33,
+    "acquisition_keys_with_one_footprint_read": 40,
+    "same_acquisition_key": "platform, imaging mode, polarization, encoded start and end",
+    "cases": [
+      {"port": "Port Said", "name": "CAPELLA_C03_SM_CPHD_HH_20210329185145_20210329185152", "nominal_utc": ["2021-03-29T18:51:45Z", "2021-03-29T18:51:52Z"], "xml_origin_plus_cphd_pvp_utc": ["2021-03-29T18:51:52Z", "2021-03-29T18:51:58.831429Z"], "cphd_shape": [70160, 6327], "signal_format": "CI4", "cphd_metadata_bytes": 19614, "cphd_stac_area_km2": 201.7826, "cphd_geo_intersection_km2": 201.5839, "absolute_clock_agreement_checked": false},
+      {"port": "Shanghai", "name": "CAPELLA_C03_SM_CPHD_HH_20210404125915_20210404125919", "nominal_utc": ["2021-04-04T12:59:15Z", "2021-04-04T12:59:19Z"], "xml_origin_plus_cphd_pvp_utc": ["2021-04-04T12:59:19Z", "2021-04-04T12:59:22.890175Z"], "cphd_shape": [39388, 6147], "signal_format": "CI4", "cphd_metadata_bytes": 19607, "cphd_stac_area_km2": 101.6666, "cphd_geo_intersection_km2": 101.5991, "absolute_clock_agreement_checked": false},
+      {"port": "Shanghai", "name": "CAPELLA_C09_SP_CPHD_HH_20240507211544_20240507211611", "nominal_utc": ["2024-05-07T21:15:44Z", "2024-05-07T21:16:11Z"], "xml_origin_plus_cphd_pvp_utc": ["2024-05-07T21:15:44Z", "2024-05-07T21:16:11.352344Z"], "cphd_shape": [277854, 24578], "signal_format": "CI4", "cphd_metadata_bytes": 20063, "cphd_stac_area_km2": 24.9985, "cphd_geo_intersection_km2": 24.9951, "file_name_and_xml_first_second_agree": true},
+      {"port": "Shanghai", "name": "CAPELLA_C09_SP_CPHD_HH_20240512190416_20240512190441", "nominal_utc": ["2024-05-12T19:04:16Z", "2024-05-12T19:04:41Z"], "xml_origin_plus_cphd_pvp_utc": ["2024-05-12T19:04:16Z", "2024-05-12T19:04:41.468643Z"], "cphd_shape": [266150, 22502], "signal_format": "CI4", "cphd_metadata_bytes": 20070, "cphd_stac_area_km2": 24.9998, "cphd_geo_intersection_km2": 24.9998, "file_name_and_xml_first_second_agree": true}
+    ],
+    "radar_signal_payload_bytes": 0
+  },
+  "independent_port_said": {
+    "method_source": "https://doi.org/10.1371/journal.pone.0320129",
+    "poi_source": "https://github.com/ADB-Data-Division/ais_passageways/blob/main/data/suez_canal.geojson",
+    "daily_source": "https://data.humdata.org/dataset/5665da77-dc27-4421-a640-9ff07effe1e2/resource/0123b5f5-daf2-487b-8443-bdda2563b68c/download/suez-canal-daily-transits-ais.csv",
+    "north_anchorage_area_km2": 808.1103065336499,
+    "north_anchorage_cphd_geo_overlap_km2": 112.7835379715023,
+    "middle_and_south_poi_overlap_km2": [0, 0],
+    "csv_download_bytes": 3421,
+    "csv_daily_rows": 61,
+    "date": "2021-03-29",
+    "all_transit_per_arrival_day": 32,
+    "complete_transit_per_arrival_day": 19,
+    "author_terrestrial_ais_thinning_minutes": 5,
+    "original_ais_public_sharing": false,
+    "known_merchant_ship_positions_in_actual_supported_area": null
+  },
+  "independent_shanghai": {
+    "source": "https://doi.org/10.17632/drntjjtcv8.1",
+    "license": "CC BY 4.0",
+    "shanghai_folder_file_count": 383,
+    "metadata_total_file_bytes": 12174573,
+    "bounded_sample_content_bytes": 17408,
+    "five_distributed_files_head_tail_sampled": true,
+    "sampled_dates_utc": ["2023-09-22", "2023-09-23"],
+    "actual_capella_date_item_overlap_shanghai": [0, 0],
+    "capella_single_september23_cphd": "CAPELLA_C06_SP_CPHD_VV_20230923065916_20230923065934",
+    "full_reference_archive_time_extent_tested": false
+  },
+  "baltic": {
+    "catalogue": "https://huggingface.co/buckets/ESA-philab/RFInject-v1-L0",
+    "geometry_method": "Nearest point on NASA CMR parent footprint to a nominal Bornholm area center, then WGS84 geodesic distance. Distance diagnostic only.",
+    "polish_shore_receiver_source": "https://www.umgdy.gov.pl/en/marine-safety/vts-zatoka-gdanska-en/supporting-systems-of-vts-zatoka-gdanska/",
+    "cases": [
+      {"parent": "S1A_IW_RAW__0SDV_20230615T162813_20230615T162846_048999_05E471_115F", "nominal_polish_water_km2": 1711.1944, "nominal_bornholm_distance_km": 176.3, "danish_tested_daily_route_http": [404, 404]},
+      {"parent": "S1A_IW_RAW__0SDV_20241218T162811_20241218T162844_057049_0702E9_2AE9", "nominal_polish_water_km2": 1705.1119, "nominal_bornholm_distance_km": 176.6, "danish_tested_daily_route_http": [206], "daily_object_bytes": 552315940, "zip_deflate_member_count": 1},
+      {"parent": "S1A_IW_RAW__0SDV_20250724T045956_20250724T050028_060221_077BCD_5996", "nominal_polish_water_km2": 14378.4675, "nominal_bornholm_distance_km": 168.7, "danish_tested_daily_route_http": [404, 206], "daily_object_bytes": 789080305, "zip_deflate_member_count": 1}
+    ],
+    "read_exact_acquisition_ais_window": false
+  },
+  "read_frozen_data": false,
+  "tracked_positions_written": false,
+  "candidate_scored": false
+}
