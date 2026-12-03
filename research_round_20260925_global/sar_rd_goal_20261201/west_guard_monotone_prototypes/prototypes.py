@@ -129,7 +129,7 @@ class Model:
         return output
 
 
-def fit(r, project, data):
+def prepare_training(r, project, data):
     condition = runpy.run_path(str(CONDITION / "condition.py"))
     guard = runpy.run_path(str(GUARD / "guard_iq.py"))
     models, stats, pooled, train, previous_fit = condition["fit"](r.engine, project, data)
@@ -154,8 +154,13 @@ def fit(r, project, data):
         fact[day] = {"ships": int(is_ship.sum()), "explicit_nonships": int((~is_ship).sum()),
                      "calibration_center_overlap": 0}
         offset += len(measured)
-        measurements.append(measured)
-    summary, iterations = model.finish(np.vstack(measurements), np.concatenate(rows), np.concatenate(labels))
+        measurements.append((day, measured))
+    return model, measurements, np.concatenate(rows), np.concatenate(labels), fact
+
+
+def fit(r, project, data):
+    model, measurements, rows, labels, fact = prepare_training(r, project, data)
+    summary, iterations = model.finish(np.vstack([values for _, values in measurements]), rows, labels)
     return model, {"fit_dates": fact, "groups": summary, "linear_solver_steps": iterations,
                    "parameters_linear": len(model.weights), "conditional_and_guard_heads_reproduced": True,
                    "late_refs_used": False}

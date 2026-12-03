@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`west_guard_learned_alignment/alignment.py PROJECT DATA` 基于共同七月分区和相同七参数排序器检验三轴原位、置零与匹配错位。`--verify` 独立复现锁、匿名聚合和共同支持三个文件。既有原分与六轴的工作点选择和计数一致，跨版本阈值浮点尾差不超过 4.45×10⁻¹⁶。
+
 `charleston_all_ais_projected_read/projected_read.py` 以固定 ETag 和精确 206 范围读取覆盖 23:19 公共采集的两个官方点文件行组及五列，按时间和公开足迹计算匿名入场。内存投影与身份作用域三个测试已核验；完整投影结果和十个列块大小均复核。
 
 300 等效轮蒸馏的两次完整运行以 3 和 4 个 CPU 工作进程完成，冻结锁及匿名聚合逐字节一致。`charleston_all_ais_aug11/geoparquet_footer.py` 与 `geoparquet_page_probe.py` 分别验证两件官方逐点日文件的结构、时段预计读取量及缺少文件页级索引。全国 ZIP 只完成已核范围部分传输，没有报位输出。
