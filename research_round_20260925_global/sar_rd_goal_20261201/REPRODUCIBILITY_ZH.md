@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+实测 RD 学生的 300／500 等效曝光分别为完整拟合 1,713／2,855 次更新。每折教师固定 180 步，三个训练臂逐批匹配。三组 180 步聚合与旧报告逐项一致，两个长预算独立重训字节一致。已区分 ESA 模型卡的发布权重轮数和示例源码配置。[模型对照锁](native_rd_distillation_length/lock.json) · [独立复验](native_rd_distillation_length/verification.json)
+
 500 等效曝光整域复跑匹配原 100／300 轮拟合、七月冻结及晚日全部聚合，并在相同 300 轮批次前缀继续 942 步。扩展结果独立重跑逐字节一致。[500 轮锁与重现](west_short_cnn_500_extension/verification.json)
 
 固定原始 180 步批次前缀，实测五折分别按各折对象数匹配 300／500 等效曝光轮数。同址、同母采集同类错配、无教师共用训练批次与初始化。两项预算代码回归检验通过，运行结果待核验。跨半窗差谱的锁和汇总已逐字节复验。[训练协议](native_rd_distillation_length/PROTOCOL_ZH.md) · [差谱复验](west_cross_taper_point_profile/verification.json)
