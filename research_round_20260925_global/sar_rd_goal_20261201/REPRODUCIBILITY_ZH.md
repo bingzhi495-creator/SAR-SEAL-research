@@ -1,5 +1,13 @@
 # 两条 SAR–RD 路线的复现入口
 
+## 2026-12-03 入射角分层的可复算比较
+
+七月两个 Sentinel-1 VH 公开注记实际读取共 3,903,905 B，八九月复用已核验普通注记。地理逆解得到候选入射角；错址对照保留同日、岸带、原分层内角度分布及支持。两次核算复现主要计数。保留七月锁和晚日两种工作点，数据缺测、标准关联、面积及原名录沿用固定约定。 [方法](west_incidence_strata/PROTOCOL_ZH.md) · [锁](west_incidence_strata/lock.json) · [回放](west_incidence_strata/results.json)
+
+## 2026-12-03 独立公开参考入口核对
+
+东京湾取作者论文所列 UTC 接收范围，以同绝对轨道与数据获取编号核对 RAW、SLC、GRD，逐路记录匿名读取状态。加拿大读 CPHD 首尾平台参数和部分同次聚焦头，仅报告可读元数据与 UTC 范围。核对记录不含逐船报位、回波或整景得分。 [参考入口](japan_canada_reference_intake/RESULT_ZH.md) · [聚合](japan_canada_reference_intake/intake.json)
+
 ## 2026-12-03 工作点阈值边界
 
 从普通原始候选重建历史名录母集合并复现其逐日角色，使用已发布的多间隔校准分项与风场最大扣分 0.5，推导仅上移共同阈值的最有利容量。按日期做 200 m 一对一最优匹配，完整域和隔离域各自计算。`role_gap.py DATA PROJECT --check` 重算并核验聚合文件，`test_role_gap.py` 检查边界计数与匹配；计算无需重新读取相干影像。 [约定](west_current_reference_gap/PROTOCOL_ZH.md) · [程序](west_current_reference_gap/role_gap.py) · [结果](west_current_reference_gap/results.json)
