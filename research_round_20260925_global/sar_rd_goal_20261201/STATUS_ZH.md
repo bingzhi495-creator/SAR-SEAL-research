@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+拉布拉多 2025 年 3 月 15 日原始产品的约 54,202 km² 名义多边形仅与地图海面相交约 56.63 km²。已核验匿名 VH 元数据，尚无同期独立船位或实测可搜水面。 [拉布拉多准入核验](labrador_iw_march15_admission/RESULT_ZH.md)
+
 拒绝未复核或缺测报警后，695 次复核的七月冻结高召点历史回放为 133 艘和 481 次额外。减半时理想匹配上界仅 108 艘。瓦伦西亚先前短窗离港区斜距超过 11 km。 主验收仍未评分。
 
 [真实复核负载与锁点](west_review_budget/RESULT_ZH.md) · [原短窗的地理斜距核验](valencia_rd_footprint/RESULT_ZH.md) · [瓦伦西亚同期参照缺口](valencia_may_static_reference/RESULT_ZH.md)

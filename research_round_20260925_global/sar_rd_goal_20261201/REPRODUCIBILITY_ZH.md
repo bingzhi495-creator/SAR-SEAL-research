@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`labrador_iw_march15_admission/probe.py` 复核同次原始目录、母产品海域交集、匿名波形元数据及公开船位来源的实证覆盖边界。
+
 `west_review_budget/review.py` 复用父级 SAFE 护带拟合，按六档原分优先复核尝试冻结七月阈。`prefix_capacity.py` 用增广路复算理想最小复核量。`valencia_rd_footprint/footprint.py` 用同次 POEORB 和逐脉冲包头核对早段瓦伦西亚两个 RD 窗的斜距范围，`aux_probe.py` 复核公开仪器注记。
 
 `s1_iw_valencia_may2025/probe_echo.py` 重建已核实的回波短窗，`probe_port.py` 核查同期港口真实到离时间及证据边界，`probe_ship_weather.py` 提供实际限窗公开来源查询；逐点参考档选择依据另见 `valencia_may_point_sources`。
