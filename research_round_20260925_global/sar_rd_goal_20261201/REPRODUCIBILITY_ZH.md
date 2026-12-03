@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+固定原始 180 步批次前缀，实测五折分别按各折对象数匹配 300／500 等效曝光轮数。同址、同母采集同类错配、无教师共用训练批次与初始化。两项预算代码回归检验通过，运行结果待核验。跨半窗差谱的锁和汇总已逐字节复验。[训练协议](native_rd_distillation_length/PROTOCOL_ZH.md) · [差谱复验](west_cross_taper_point_profile/verification.json)
+
 新增离线 Sentinel‑1 L0 元数据窗口定位。四个合成用例通过；ESA 公开样例的两份配套件按严格 206 与 CRC 校验，校订一基包序号后两次 CLI 输出逐字节一致。没有读取波形；两份本地临时文件已清理。[字节核验](s1_l0_packet_span/a50c_verification.json) · [传输及清理记录](a50c_ancillary_transport/transport.json)
 
 三组新的普通开发分支均先用七月模型或规则冻结，再读八、九月参考；弱风险、局部功率路径、双干扰似然三项分别独立复算。巴塞罗那匿名访问按同一官方对象逐条核对目录与分文件响应，只保存元数据。[弱风险](west_weak_mixture_risk/verification.json) · [功率路径](west_rd_path_prominence/verification.json) · [干扰似然](west_physical_nuisance_likelihood/verification.json) · [访问审计](barcelona_raw_access_audit/RESULT_ZH.md)

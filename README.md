@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+近期 FIHL-Net 的 SSDD／HRSID 训练长度已从全文核对为 300／500 轮。现有原生 RD 学生按同样的等效样本曝光安排纯 RD、正确教师与错配教师对照，训练结果待核验。矩形窗和 Hann 差谱在两后期日期的方向不一致，冻结高召点保持 136 艘／631 次额外。
+
 ESA 公开样例的原生 VV 注记和索引已验证 53 个实际锚点。0.1 秒窗口位置为 168 包、2.673 MB；Barcelona 仍需同景配套文件。 [真实配套文件复算](research_round_20260925_global/sar_rd_goal_20261201/s1_l0_packet_span/RESULT_ZH.md)
 
 弱风险的 10% 污染假设在七月锁点保留 136 艘，额外从 631→598，明确非船仍是 210；其他两项物理读数未改善全域同召排序。 [弱风险对照](research_round_20260925_global/sar_rd_goal_20261201/west_weak_mixture_risk/RESULT_ZH.md) · [匿名交付审计](research_round_20260925_global/sar_rd_goal_20261201/barcelona_raw_access_audit/RESULT_ZH.md)
