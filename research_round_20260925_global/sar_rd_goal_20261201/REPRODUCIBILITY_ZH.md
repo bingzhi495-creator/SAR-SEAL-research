@@ -1,5 +1,13 @@
 # 两条 SAR–RD 路线的复现入口
 
+## 2026-12-03 原生条带读取与稀疏阈值复算
+
+公开 TIFF 整块读取超时后按头、条带偏移、像元编码及对象版本取所需原生字节区间。选取的 6 个不邻接像元与整块核对相同。真实读取 21,923,420 B，对应原对象 72,462,738 B。七月先分别锁定各日的最小保留船数，两次拟合同批数据和晚日重关联完全一致。 [代码](west_sparse_clutter_gate/evaluate_sparse.py) · [像元核验](west_sparse_clutter_gate/verification.json) · [结果](west_sparse_clutter_gate/results.json)
+
+## 2026-12-03 海洋径向速度背景复算
+
+先按公开产品目录验证同次传感器与足迹，再从匿名档案的 VV NetCDF 内存解出海洋速度和多普勒字段。样本要求最近网格满足距离、海面标识和实测字段的共同支持，按四个 8 km 偏移保留相同条件。只发布匿名计数和分位。 [代码](west_ocn_radial_background/audit_rvl.py) · [8 月实测](west_ocn_radial_background/measurement.json) · [目录](west_ocn_radial_background/nominal.json)
+
 ## 2026-12-03 入射角分层的可复算比较
 
 七月两个 Sentinel-1 VH 公开注记实际读取共 3,903,905 B，八九月复用已核验普通注记。地理逆解得到候选入射角；错址对照保留同日、岸带、原分层内角度分布及支持。两次核算复现主要计数。保留七月锁和晚日两种工作点，数据缺测、标准关联、面积及原名录沿用固定约定。 [方法](west_incidence_strata/PROTOCOL_ZH.md) · [锁](west_incidence_strata/lock.json) · [回放](west_incidence_strata/results.json)
