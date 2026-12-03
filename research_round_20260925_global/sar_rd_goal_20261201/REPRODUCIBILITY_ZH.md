@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+新增母采集隔离的实测距压、原生 RD、聚焦 VH 学习对照。五母采集折外重训逐字节一致，先锁 OOF 阈值再进行四母采集留出评估，聚合锁和评分再次精确复放。已知对象窗口不提供整景面积虚警分母。另只用普通已核验的匿名聚合复算 CFAR 与相位低误报边界。 [可执行配对流程](native_rd_parent_teacher/RESULT_ZH.md) · [逐字节折外训练回执](native_rd_parent_teacher/oof_replay_verification.json) · [整景角色审计](west_cfar_engineering_bound/RESULT_ZH.md)
+
 新增逐字节复算入口。设置 `SAR_RD_RESEARCH_ROOT=PROJECT`，在 CPU 上执行 `replay.py DATA PROJECT --verify` 和 `compare_classical.py DATA PROJECT --verify`，先按七月冻结，后读开发参考；按 615 共同候选重放主对照及融合增量。先前 630 个共同候选的经典独立比较也保留。`plot_results.py` 由匿名聚合文件绘制原生可编辑 SVG。Savannah 保留独立锁定和两套评分摘要，原海水面掩膜无有效支持；另有按母采集分组的公开实读裁片准入。 [相位和经典融合](west_cfar_phase_confirmation/RESULT_ZH.md) · [绘图入口](paper_native_rd_comparison_20261203/plot_results.py) · [Savannah](savannah_native_rd_trial/RESULT_ZH.md) · [准入](native_rd_parent_split_admission/RESULT_ZH.md)
 
 新增 Joshi 式预筛距线、按频率海杂波白化和 K 尾部，与 CA／OS、原分和同支持局部头做相同七月锁。Charleston 按 256 个实测脉冲嵌套窗冻结两种几何范围的候选，AIS 与民用航标独立匹配。 [CFAR 源码](west_joshi_rd_cfar_baseline/cfar.py) · [同支持核验](west_joshi_rd_cfar_baseline/compare_local.py) · [Charleston 候选](charleston_native_rd_trial/lock.py) · [独立评分](charleston_native_rd_trial/score.py) · [文献可复现与数据口径](paper_native_rd_comparison_20261203/PRIOR_COMPARATORS_ZH.md)
