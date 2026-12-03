@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+新增共享三次报警上界先逐项复现原 CNN 和新的同分档模型拟合，再在公共候选支撑上分别加入缺测分层和实测值。拥挤次峰从普通 RD 图重新局部运行原网络，核验原锚点得分，再比较真实双半窗和频移对照。沿轨条带保留与 90° 共测的精确支撑。三项均独立重跑逐字节一致。[共享预算](west_score_conditional_budget_closure/verification.json) · [次峰](west_crowded_second_peak/verification.json) · [沿轨](west_rd_fringe_continuity/verification.json)
+
 同分档反差校正用七月空间训练区统计量拟合与早日校准，晚日只读无标签完整域的候选特征估分布。保留全局基线、相邻档错配和地理隔离域，预锁阈和聚合逐字节复算。[训练与复算](west_score_conditional_normalization/verification.json)
 
 以同一官方 CPHD 的 ETag 和区间摘要验证 64 个原始范围。记录初次超时、客户端兼容错误和更正后的实际续传。先冻结无身份候选，再独立复读并 CRC 校验 AIS 日成员。临时派生候选库及本轮专用目录清理完毕。[范围与候选锁](newark_feb15_band_pilot/corrected_lock.json) · [匿名评分](newark_feb15_band_pilot/score.json)
