@@ -1,5 +1,9 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+波罗的海 2025 年 7 月 24 日已匿名实读 32 个连续 Sentinel‑1A VV 脉冲，生成 32×512 原生 RD，并独立复读一致。同轨聚焦突发时钟已经核对。实际搜索面积和 05:00 UTC 同期船位尚未验得；丹麦日档实读起始前缀只到 00:01:07。
+
+[真实回波、原生 RD 与复读](independent_anonymous_raw_routes/RESULT_ZH.md) · [波罗的海同期 AIS 准入](baltic_july_ais_alternatives/RESULT_ZH.md)
+
 同一七月学习与晚日回放中，固定同检 132 艘时三轴真实对应为 340 次额外，三基础轴为 349，错位重训为 352、357、390。相对基础轴的 9 次减量均为未关联；冻结高召回点各臂都保留原分。
 
 [七月学习的真实对应与错位对照](west_guard_learned_alignment/RESULT_ZH.md)

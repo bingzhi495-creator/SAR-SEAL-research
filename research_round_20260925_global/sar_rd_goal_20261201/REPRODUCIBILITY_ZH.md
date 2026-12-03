@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`independent_anonymous_raw_routes/check_baltic_echo.py` 两次匿名取件得到相同的 VV 复数小窗计算汇总，直接复数相关和 DFT 校验一致。`baltic_july_ais_alternatives/access.py` 实读丹麦官方同日日档的有界字节前缀，仅说明文件可读和首段时序，不用于卫星 05:00 过境参照。
+
 `west_guard_learned_alignment/alignment.py PROJECT DATA` 基于共同七月分区和相同七参数排序器检验三轴原位、置零与匹配错位。`--verify` 独立复现锁、匿名聚合和共同支持三个文件。既有原分与六轴的工作点选择和计数一致，跨版本阈值浮点尾差不超过 4.45×10⁻¹⁶。
 
 `charleston_all_ais_projected_read/projected_read.py` 以固定 ETag 和精确 206 范围读取覆盖 23:19 公共采集的两个官方点文件行组及五列，按时间和公开足迹计算匿名入场。内存投影与身份作用域三个测试已核验；完整投影结果和十个列块大小均复核。
