@@ -79,7 +79,10 @@ def load_labeled_rows(data, folder=HERE):
     return rank.labeled_rows(data, folder)
 
 
-def fit(data, cutoff, folder=HERE, arms=ARMS, transform=ordered_inputs, norm_arm="mamba"):
+def fit(data, cutoff, folder=HERE, arms=ARMS, transform=ordered_inputs, norm_arm="mamba",
+        *, updates=model.UPDATES):
+    if updates < 1:
+        raise ValueError("At least one optimizer update is required")
     calls, pulses, role, initial = load_labeled_rows(data, folder)
     score = torch.from_numpy(calls[:, 0].astype("f4"))
     boats = torch.from_numpy(role == 1)
@@ -108,7 +111,7 @@ def fit(data, cutoff, folder=HERE, arms=ARMS, transform=ordered_inputs, norm_arm
             net = PulseHead(arm)
             opt = torch.optim.AdamW(net.parameters(), lr=.010, weight_decay=.03)
             trace = []
-            for _ in range(model.UPDATES):
+            for _ in range(updates):
                 opt.zero_grad()
                 penalty = net(current, orig)
                 corrected = score - penalty
@@ -119,7 +122,8 @@ def fit(data, cutoff, folder=HERE, arms=ARMS, transform=ordered_inputs, norm_arm
                 loss.backward()
                 opt.step()
                 trace.append(float(loss.detach()))
-            assert len(trace) == model.UPDATES and np.isfinite(trace).all() and trace[-1] < trace[0]
+            assert len(trace) == updates and np.isfinite(trace).all()
+            assert updates == 1 or trace[-1] < trace[0]
             saved[f"{arm}_{seed}"] = net.state_dict()
             records[arm][str(seed)] = dict(parameters=sum(p.numel() for p in net.parameters()),
                 initial_loss=trace[0], final_update_loss=trace[-1],
@@ -131,7 +135,7 @@ def fit(data, cutoff, folder=HERE, arms=ARMS, transform=ordered_inputs, norm_arm
     model.prior.put("training.json", dict(source_date="20200724", original_roles=initial,
         trained_roles=Counter(role.tolist()), active_boats=int(active_boats.sum()),
         active_nonships=int(active_nonships.sum()), reference_threshold=cutoff,
-        seeds=model.SEEDS, updates=model.UPDATES, architectures=records, transformers="4.48.3",
+        seeds=model.SEEDS, updates=updates, architectures=records, transformers="4.48.3",
         torch=torch.__version__, time_steps=pulses.shape[1], input_features=6,
         time_steps_by_arm=lengths, scale_computed_from_arm=norm_arm, cpu_threads=torch.get_num_threads()))
 
@@ -201,7 +205,7 @@ def replay(data, day, nets, folder=HERE, transform=ordered_inputs):
 
 
 def run(data, deps, stage, folder=HERE, arms=ARMS,
-        transform=ordered_inputs, norm_arm="mamba"):
+        transform=ordered_inputs, norm_arm="mamba", *, updates=model.UPDATES):
     if deps:
         sys.path.insert(0, str(deps))
     torch.set_num_threads(2)
@@ -210,7 +214,7 @@ def run(data, deps, stage, folder=HERE, arms=ARMS,
     if stage == "calibrate":
         lock = model.prior.get(HERE.parent/"dense_polar_channels"/"thresholds.json")
         cutoff = lock["locks"]["aligned"]["cal_recall80"]
-        fit(data, cutoff, folder, arms, transform, norm_arm)
+        fit(data, cutoff, folder, arms, transform, norm_arm, updates=updates)
         nets = prepare_models(data/folder.name, arms)
         for day in model.prior.EARLY:
             replay(data, day, nets, folder, transform)

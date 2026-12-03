@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`west_mamba_length_profile/duration.py DATA` 以相同三种子和 204 个候选全批复算 100、160、300 轮。先为所有分支锁定七月阈值，再跑两个历史晚日。`--verify` 对照锁和匿名聚合的完整字节，临时权重和候选级缓存自动清理。 [实测和复算](west_mamba_length_profile/RESULT_ZH.md)
+
 [公开训练长度口径](PEER_TRAINING_BUDGET_ZH.md)汇总近期各层级 SAR 船检的公开配方、更新数证据和项目的主训练档。`valencia_electronic_beam/probe.py` 可匿名复取同次生产清单、历史 AUX 和实际包头，复查相对方位代码及俯仰图样。
 
 `october_envelope_position/correct_envelope.py` 重建同一 75 个报警，匿名实读具名官方 AUX_CAL，冻结包络位移后复核历史航迹。`--verify` 逐字节核验，`--diagnose` 重建事后方向检查。
