@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+LS‑SSDD 的 15 幅人工整景均找到同次 Level‑0，五幅作者测试景的 2,378 个船框已实读统计，原始回波匿名读取未通过。十月四窗经典前 56 个报警在 120 m 内与 12 艘表观位置关联，固定船与报警后只保留 1 条地面关联，切向误差中位 438.8→30.4 m。正式独立过境仍未评分。 [整景数据](ls_ssdd_whole_scene_l0_admission/RESULT_ZH.md) · [固定报警定位](october_fixed_alarm_motion/RESULT_ZH.md)
+
 正式比较对齐 300 等效轮，500 轮检验延长影响，外部基线使用作者可核配置。十月 5,615.078 km² 的历史水面完成互斥半窗回放及距离半区修正，前 56／280 个报警以 200 m 匹配 2／2 艘，四窗功率均值为 2／3 艘，原 85 窗为 1／1 艘。NASA 六景近时核查和十月日图层均未补齐独立逐船真值。 [预算](PEER_TRAINING_BUDGET_ZH.md) · [波形复验](october_corrected_split_ranking/RESULT_ZH.md) · [NASA 光学](iss_optical_overlap_probe/RESULT_ZH.md) · [外部日图层](october_daily_external_raster/RESULT_ZH.md)
 
 三套外部反射器坐标目录与 RFInject 的 145 个公开母景无交集。Wettzell 同站覆盖已核验，但单枚降轨反射器的相心 XYZ 与历元仍缺。 [独立反射器坐标核验](independent_reflector_crosscheck/RESULT_ZH.md)

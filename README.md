@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+LS‑SSDD 的 15 幅人工整景均可识别同次 Level‑0，五幅独立测试景的 2,378 个已有船框已实读统计，原始回波匿名读取未通过。十月实测四窗同一批 56 个报警在 120 m 内关联 12／14 艘表观位置，固定报警和船后只保留 1 条地面关联。 [整景数据核验](research_round_20260925_global/sar_rd_goal_20261201/ls_ssdd_whole_scene_l0_admission/RESULT_ZH.md) · [定位复核](research_round_20260925_global/sar_rd_goal_20261201/october_fixed_alarm_motion/RESULT_ZH.md)
+
 SAR→RD 正式比较以 300 等效轮为主、500 等效轮核验训练长度敏感性，复现外部基线沿用其公开配方。Sentinel‑1 十月七段的校正复跑在同一 56／280 报警和 200 m 地面匹配下，两半取较低分检出 2／2 艘，四窗均值与两半均分均为 2／3 艘。 [训练预算](research_round_20260925_global/sar_rd_goal_20261201/PEER_TRAINING_BUDGET_ZH.md) · [实测与复核](research_round_20260925_global/sar_rd_goal_20261201/october_corrected_split_ranking/RESULT_ZH.md)
 
 三套独立标定坐标目录与 RFInject 的 145 个公开母景均未相交。Wettzell 的独立光学与测量文献仍未定位降轨反射器相心，保留为待标定采集。 [独立坐标核验](research_round_20260925_global/sar_rd_goal_20261201/independent_reflector_crosscheck/RESULT_ZH.md)
