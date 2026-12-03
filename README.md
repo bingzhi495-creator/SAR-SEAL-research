@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+长滩 2025-08-16 补齐独立同链实测。实际共同水面 10.11845 km²，仅 3 艘进入较宽的双侧 120 秒参考组。前 20、120 米下，中央 RD／三窗静止／同速确认／旋转速度分别为 1／2／0／3 艘。真实同速相对对照暂无收益，主时钟区内无合格已知船，未估计整景误警。 [长滩盲测](research_round_20260925_global/sar_rd_goal_20261201/long_beach_aug16_blind_rd/RESULT_ZH.md)
+
 西非首次按候选实读反向轨道，788 个固定高召位置有 781 个得到当期与反向两期共同支持。原名录 135 艘／479 次额外，反向为 134／446，旋转为 135／467，同向为 133／405。后登并联保住同样 133 艘，得到 396 次额外，旋转为 404，远超 3 次预算。长滩八月实测头部时钟核到完整发射窗 1 艘直接报位、三个短窗各为零。 [实测异轨](research_round_20260925_global/sar_rd_goal_20261201/west_opposite_track_measured/RESULT_ZH.md) · [独立长滩预锁](research_round_20260925_global/sar_rd_goal_20261201/long_beach_aug16_pvp_intake/RESULT_ZH.md)
 
 工程中期评估已按预锁、固定幅度诊断和独立实测分别核算。可比西非全域在纯 RD 的七月锁点为 136/165 艘、559 次额外，同次聚焦与历史名录分支为 134/165 艘、367 次额外，验收至少 132 艘、至多 3 次。实测方向纹理在已知船和明确非船中出现比例接近，保持原工作点与外部候选时至少留 359 次额外。三个正式确认保持留出。 [工程判断](research_round_20260925_global/sar_rd_goal_20261201/ENGINEERING_READINESS_20261203_ZH.md) · [水面纹理](research_round_20260925_global/sar_rd_goal_20261201/west_water_periodicity/RESULT_ZH.md)
