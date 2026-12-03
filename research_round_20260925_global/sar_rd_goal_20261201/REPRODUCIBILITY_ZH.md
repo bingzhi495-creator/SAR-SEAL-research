@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`west_shared_guard_resolution/study.py PROJECT DATA NEW_RESULT.json` 复现三组已有七月小头及两历史过境的共用规则上界，两次执行的匿名结果字节一致。`west_receiver_common_mode/study.py` 独立复核四日真实 VH 距压窗的跨远距离块同时瞬态。`borneo_3aed_fixed_reference/probe.py` 与 `commercial_simultaneous_civil_looks/verify_pair.py` 分别核查固定设施参照和两星同刻 CPHD 元数据。正式工程确认资料保持原未评分状态。 [共用规则](west_shared_guard_resolution/RESULT_ZH.md) · [物理脉冲](west_receiver_common_mode/RESULT_ZH.md) · [固定设施](borneo_3aed_fixed_reference/RESULT_ZH.md) · [独立几何](commercial_simultaneous_civil_looks/RESULT_ZH.md)
+
 `long_beach_aug16_official_references/score.py WAVE_DIR VERIFY_DIR RESULTS_DIR` 核对两套独立当前实测候选和原子档全部命中，再流式校验 NOAA 完整日档。`sf_dec06_rd_detection/study.py` 复现双岸线搜索、实际 1 MiB 波形和固定报警的真实参照，独立重跑逐字节一致。直布罗陀海陆分别用岸线和原生 10 m 像元核查，公开 SARFish 留出目录与洪都拉斯湾海洋观测均另有有限请求复查。 [长滩回执](long_beach_aug16_official_references/RESULT_ZH.md) · [旧金山回执](sf_dec06_rd_detection/RESULT_ZH.md) · [直布罗陀参照](ls_ssdd_gibraltar_coast_reference/RESULT_ZH.md) · [留出与海洋观测](sarfish_holdout_honduras_reference/RESULT_ZH.md)
 
 `ls_ssdd_gibraltar_registration/read_author_tiles.py TEMP` 匿名读取登记的 56 个小成员。`register.py` 固定概览配准，`native.py` 在原生四块复核后，由 `footprint.py` 生成匿名名义覆盖统计。两次回放的冻结与三个计算输出逐字节一致。 [复算入口与回执](ls_ssdd_gibraltar_registration/RESULT_ZH.md) · [高雄 CPHD 元数据](umbra_thesis_taiwan_match/RESULT_ZH.md)

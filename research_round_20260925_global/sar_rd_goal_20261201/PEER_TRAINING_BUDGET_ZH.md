@@ -6,7 +6,8 @@
 | --- | --- | --- |
 | Loran 等 Faster R-CNN | 机载 X 波段实测斜距 × 方位多普勒，60 轮 | 与项目的输入两轴最接近。使用另一平台和孔径，见 §III。[作者全文](https://elib.dlr.de/189078/1/Ship_Detection_Based_on_Faster_R-CNN_Using_Range-Compressed_Airborne_Radar_Data.pdf#page=2) |
 | ESA OpenSAR Insight | Sentinel‑1 距压慢时间，YOLO26n-Pose 特征蒸馏学生 300 轮。公开配置为 640 像素、名义批量 16、AdamW 和余弦，配置早停耐心 30 轮 | 作为项目主预算的最近同链参照。按 405 条训练清单、每轮保留尾批且跑满，名义 7,800 次更新；实际更新及停止日志未核实。[发布权重说明](https://huggingface.co/opensar-insight/vessel-detection-model/blob/d585f64625f03d7240f554a78eaec1f462139e65/README.md) · [固定配置](https://github.com/ESA-PhiLab/OpenSARInsight/blob/192ded687391b536180af29d59c07ace9cb0344f/backend/pipeline/dvd_use_case/small_model/config.yaml#L34-L75) · [步数核算](west_rd_update_count_anchor/RESULT_ZH.md) |
-| FM-DETR，2026 年 10 月 | 13,689 个距压训练切片、有效批量 32、最多 100 轮、验证早停耐心 15 | 公开配方按保留尾批且跑满估算 42,800 次更新，实际末轮未核实。[原文](https://www.mdpi.com/2072-4292/18/21/3669) |
+| FM-DETR，2026 年 10 月 | 13,689 个合成训练切片、有效批量 32、最多 100 轮、验证早停耐心 15。其测试是由独立聚焦场景重建的距压慢时间表示 | 公开配方按保留尾批且跑满估算 42,800 次更新，实际末轮未核实。[原文 §§2.1、2.5](https://www.mdpi.com/2072-4292/18/21/3669) |
+| Yang 等 ResNet‑ID42，2026 年 IEEE JSTARS | 星载实测距压慢时间的候选切片分类用 20 轮，256×512、批量 16、Adam。后级成像域 YOLOv8 用 100 轮 | 分别保留两部分的轮数。公开论文报告训练配方，逐步日志与作者代码未核实。[原文 §§IV‑B、IV‑C](https://www.researchgate.net/publication/399855641_Ship_Target_Rapid_Detection_and_Signal_Extraction_in_Wide-Area_Oceanic_Scenes_Based_on_ResNet-ID42_Network_for_Spaceborne_SAR_Range-Compressed_Domain_Data) |
 | 谭向东等，2026 年《雷达学报》 | 实测 Sentinel‑1 VV/VH 距压复数剖面，单剖面 1,024 个距离单元。表 2 为 500 轮、批量 32、Adam 与余弦 | 模型按距离单元作决策；分阶段训练的逐阶段轮数和实际更新未核实。[原文 §§4.1–4.2及表 2](https://radars.ac.cn/cn/article/pdf/preview/10.12000/JR25185.pdf#page=13) |
 | FIHL-Net，2026 年 11 月 28 日 | 聚焦 SAR，SSDD 300 轮、HRSID 500 轮，640×640、批量 4、AdamW | 取 500 为延长档；图像检测指标与实测 RD 整域工作点分别报告。[原文 §3.2](https://www.mdpi.com/1424-8220/26/23/7529#sec3dot2-sensors-26-07529) |
 | DSSA-RT-DETR，2026 年 10 月 | 聚焦 SAR 强对照 RT-DETR-R18 和新增结构使用 300 轮。输入 640×640、批量 4、AdamW、3 轮预热。30 轮多种子用于模块筛选 | 支持将筛选预算与主表预算区分。该论文按自己的 HRSID 三分划分评估。[原文表 1–3](https://www.mdpi.com/2073-8994/18/10/1731) |
@@ -19,7 +20,7 @@
 
 ## 正式比较的预算约定
 
-外部基线复现采用作者报告的训练长度及配方。最近公开且能核实的距压 SAR 蒸馏学生使用 300 轮，项目正式 RD 消融据此覆盖 300 等效轮。500 等效轮用于检验延长训练后结论是否维持。比较纯 RD、正确同址蒸馏、同母景同类错配蒸馏和时序模块时，逐臂对齐拟合对象、有效批量、实际优化器步数与评估规则，明确初始化和每个日程的学习率。各档先用校准集选择阈值，再冻结做整域或独立过境评估。运行分钟数和峰值资源消耗作为单独工程指标。
+外部基线复现采用作者报告的训练长度及配方，若作者同时给出训练上限与早停耐心，二者都记录。近期可核实的 ESA 距压 SAR 蒸馏学生使用 300 轮，项目正式 RD 消融据此覆盖 300 等效轮。500 等效轮用于检验延长训练后结论是否维持。同一预算档比较纯 RD、正确同址蒸馏、同母景同类错配蒸馏和时序模块时，共用数据划分、拟合对象、有效批量和优化器步数，记录初始化、预热、学习率降幅及选点。各档先用校准集选择阈值，再冻结做整域或独立过境评估。运行分钟数和峰值资源消耗作为单独工程指标。
 
 项目对比的 300 轮按全程样本槽位和独立拟合对象数定义。137 个对象、每批 24 的学生完整拟合为 1,713 次更新，167 个对象和同样批量的整域排序头为 2,088 次更新，204 个候选全批训练的脉冲 Mamba 为 300 次更新。平衡有放回抽样的等效轮数按累计处理样本槽位除以不同拟合对象数计算，逐对象出现次数可以不同。拟合、校准、推理和全流程时间单列，分别记录硬件、训练分辨率及预训练来源。
 

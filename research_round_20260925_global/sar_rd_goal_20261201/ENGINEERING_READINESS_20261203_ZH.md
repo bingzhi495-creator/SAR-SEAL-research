@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 的工程可用性评估
 
+西非开发过境的既有读数在共用规则下，三次计费额外报警最多匹配 125／165 艘，达到 132 艘需至少 10 次。它仍是可用历史标签的最有利上界。四日跨远距离块的 3 dB 同步异常观测为零。固定非船参照增加了实测包头和同次聚焦分段交会，双星资料增加了实测脉冲时间重叠和 18.12° 水面水平视线夹角。两个公开先导的实际照射、独立身份和冻结检测仍缺评分。 [共用上界](west_shared_guard_resolution/RESULT_ZH.md) · [公有原始数据参照](borneo_3aed_fixed_reference/RESULT_ZH.md) · [观测几何](commercial_simultaneous_civil_looks/RESULT_ZH.md)
+
 独立开发诊断补充了两次 Umbra 证据。长滩全天民船扩至双侧 120 秒 5 艘，固定 20 报警静止 3、速度确认 1、旋转 3，固定阈零。旧金山 12 月 6 日双岸线各一艘，200 m 半窗排序提前，120 m 两岸线变化方向相反。已核验的 Sentinel‑1 直布罗陀作者标注与海岸资料尚需实际原始照射面积和独立标签覆盖。正式工程联合门槛未评分。 [扩参考与复跑](long_beach_aug16_official_references/RESULT_ZH.md) · [双岸线](sf_dec06_rd_detection/RESULT_ZH.md)
 
 LS‑SSDD 第 15 景已实测原生图像对应。按固定左右翻转与像素中心缩放，四个原生留出窗口的相关峰都在预测的整数像素。作者的 248 个框中有 234 个的中心与四角被同次 Level‑0 名义足迹覆盖。该参考仍缺可读原始波形、实测有效海面、独立的缺失与误报警身份核验；正式目标未达成。 [配准结果](ls_ssdd_gibraltar_registration/RESULT_ZH.md)
