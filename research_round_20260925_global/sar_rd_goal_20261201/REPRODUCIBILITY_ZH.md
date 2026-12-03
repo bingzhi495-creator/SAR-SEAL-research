@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`borneo_3aed_fixed_calibrated_pattern/pattern.py` 实读两份同采集生产清单和对应 AUX_CAL，延续首尾包、同次轨道和既有设施几何，独立计算每个轴偏以及同一窗的数量。 [代码和回执](borneo_3aed_fixed_calibrated_pattern/RESULT_ZH.md)
+
 `borneo_3aed_fixed_range_controls/controls.py` 复用公开轨道和合规海图入口，实读两组首尾脉冲，核算完整斜距、居中及偏零多普勒几何。发布仅含匿名汇总。 [源码和回执](borneo_3aed_fixed_range_controls/RESULT_ZH.md)
 
 `baltic_production_antenna_support/study.py OCEAN_GEOJSON NEW_RESULT.json` 使用同次清单和 AUX_CAL 实读复算原海格，不追加科学回波。两次扩展复算逐字节一致。`borneo_3aed_water_read/probe.py` 在真实 Sentinel-1 回波核查距离相关、方位 DFT 和 Parseval。`boston_march15_official_reference/read_boston.py` 流式核实公开 AIS 日档的一部分。`west_range_ambiguity_admission/admit.py` 用普通裁片头核查距离模糊的母点支持。 [生产标定](baltic_production_antenna_support/RESULT_ZH.md) · [原生窗口](borneo_3aed_water_read/RESULT_ZH.md) · [独立参考](boston_march15_official_reference/RESULT_ZH.md) · [母点可见性](west_range_ambiguity_admission/RESULT_ZH.md)

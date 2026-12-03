@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+婆罗洲固定设施偏零多普勒窗进一步用本次 IW2/VH 生产方向图复核。相对 −3 dB 角区间为 −0.087943° 到 +0.081043°。各假定轴偏分别有 5／4 处能选窗，同时跨三个假定轴偏的同一 64 脉冲窗均为 0 处。正式评分未开始。 [标定复算](borneo_3aed_fixed_calibrated_pattern/RESULT_ZH.md)
+
 婆罗洲第 28、31 组实读首尾包，5／4 处名义固定设施均在各自完整斜距范围内，但零多普勒居中规则下均无合格 64 脉冲窗。相同假定 TOPS 扫描模型下两组各最多 3 个候选可共享偏零多普勒窗。设施回波未读，独立工程评分未开始。 [两组实测包与地面几何](borneo_3aed_fixed_range_controls/RESULT_ZH.md)
 
 波罗的海生产方位增益 −3 dB 宽 0.171°，原 800 m 方位邻域下 64 脉冲代理面积为零。零轴偏且 400 m 邻域时为 3,100.75 km²，尚缺实际指向和可评分海面。婆罗洲现已读得 64×10,186 原生 RD，五处固定候选均无所选窗口的完整距离支撑。波士顿新增一份确信同期的运动民船观测，西非 1,231 个数据头未提供同窗一阶距离模糊母点。正式独立确认未评分。 [波罗的海](baltic_production_antenna_support/RESULT_ZH.md) · [婆罗洲](borneo_3aed_water_read/RESULT_ZH.md) · [波士顿](boston_march15_official_reference/RESULT_ZH.md) · [西非](west_range_ambiguity_admission/RESULT_ZH.md)
