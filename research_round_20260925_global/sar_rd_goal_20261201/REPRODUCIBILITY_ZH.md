@@ -1,5 +1,9 @@
 # 两条 SAR–RD 路线的复现入口
 
+独立采集预检记录 NOAA 与第三方筛查档的读数边界、三景预计共同支持和官方 GEC 小图元数据。航迹参照只发布准入聚合，无波形与像素。[数据准入](unscored_short_cphd_reference/RESULT_ZH.md)
+
+原生短窗中心隔离控制使用同一原始窗与 100／300 轮、同批次种子的两支独立训练模型，分别指定中心段与固定侧向段。使用锁定的七月阈值重放两次开发过境。[位置试验协议](west_short_cnn_range_isolation/PROTOCOL_ZH.md) · [结果](west_short_cnn_range_isolation/RESULT_ZH.md)
+
 检查全部旧池以外的实测信号，固定 220 m 排除、20 m 海面格与 200 m 同日一对一边界。保存无标签七月门限、等预算对照和聚合结果，重放逐字节一致。[位置试验协议](west_rd_outside_pool_proposals/PROTOCOL_ZH.md) · [复验记录](west_rd_outside_pool_proposals/verification.json)
 
 发布的短窗候选训练入口使用 7 月 24 日空间训练分区，验证与当日校准区候选中心不交叉。原生 VH 64×17 与独立覆盖计数相符，实际训练按三种子固定批量、更新步和学习率复算。独立执行两次，校准阈值和整域汇总逐字节一致。[读取核验](west_short_cnn_scene/READER_ZH.md) · [训练入口](west_short_cnn_scene/scene_train.py) · [复验记录](west_short_cnn_scene/verification.json)
