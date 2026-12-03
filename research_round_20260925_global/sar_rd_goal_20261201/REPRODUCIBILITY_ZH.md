@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`borneo_3aed_facility_echo/contrast.py` 先按同次公开姿态代理、地面与方位增益范围锁定两个 64 脉冲窗，再实读对象，以同窗近水、异相和非相干量作对照。`baltic_clutter_scan_transfer/scan.py NEW_RESULT.json` 复算两组真实距压回波，按固定左带偶数块拟合循环频率偏差，保留同组和跨组留出，匿名聚合独立重读字节一致。 [波形对照](borneo_3aed_facility_echo/RESULT_ZH.md) · [扫频复验](baltic_clutter_scan_transfer/RESULT_ZH.md)
+
 `borneo_3aed_fixed_calibrated_pattern/pattern.py` 实读两份同采集生产清单和对应 AUX_CAL，延续首尾包、同次轨道和既有设施几何，独立计算每个轴偏以及同一窗的数量。 [代码和回执](borneo_3aed_fixed_calibrated_pattern/RESULT_ZH.md)
 
 `borneo_3aed_fixed_range_controls/controls.py` 复用公开轨道和合规海图入口，实读两组首尾脉冲，核算完整斜距、居中及偏零多普勒几何。发布仅含匿名汇总。 [源码和回执](borneo_3aed_fixed_range_controls/RESULT_ZH.md)
