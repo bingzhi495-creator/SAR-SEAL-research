@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+新增短窗完整真实样本的独立容量计算及同候选冻结高召、严格点排序。使用旧 200 m 去重角色和同面积。新支持、阈值锁与评分重播一致。六分数支配审计使用固定既有高分候选，放宽位置匹配和未知报警以给出有利上界。 [容量和实读](west_short_vh_support/RESULT_ZH.md) · [排序复验](west_guard_aperture_adaptation/verification.json) · [支配审计复验](west_confirmed_nonship_score_dominance/verification.json)
+
 斜距剖面蒸馏使用 93 拟合船、119 母采集隔离的留出船。三种子重训复现模型摘要、锁和评分。实测候选斜距偏移由普通源逐行重建，另外按模型锁核对回放和焦后教师信号，三个关键聚合结果均逐字节复现。完整代码与匿名统计留存。 [实验与复算](rd_range_profile_distillation/RESULT_ZH.md) · [主回执](rd_range_profile_distillation/verification.json) · [补充回执](rd_range_profile_distillation/secondary_verification.json)
 
 本轮在普通缓存重放严格 428 个共同候选的同协议评分及宽松 VH 支撑所有原提案的覆盖、有效性和保守门槛。两条 West 入口锁与结果均逐字节复验。原 128×33 配对窗口在同对象上替换历史提案中心并逐轴对照，重复精确。Capella 混合地表名单上界仅从已核验证据复算，无新增回波读取。 [严格移植](west_rd_guard_transfer/RESULT_ZH.md) · [覆盖复算](west_vh_guard_coverage/RESULT_ZH.md) · [历史中心](native_rd_guard_center_sensitivity/RESULT_ZH.md) · [跨采集名单](capella_shortlist_transfer_bound/RESULT_ZH.md)

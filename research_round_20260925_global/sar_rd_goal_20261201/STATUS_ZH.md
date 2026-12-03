@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+新增真实短窗整域复核。全部提案的最优覆盖随 128×33、96×25、64×17 为 116、129、140 艘，而 64 短窗在原高分提案上只有 124。冻结高召同列两半融合保留 136 艘、额外 631→597，明确非船仅减 2；回看同 132 艘原分仍少 20 次额外。旧双极化 97 格 CFAR 回退层单独有 36 次明确非船。给回退先知身份后，当前高候选六分数任意单调组合下至多 96/165 艘。 [真实短窗覆盖](west_short_vh_support/RESULT_ZH.md) · [锁阈实测](west_guard_aperture_adaptation/RESULT_ZH.md) · [明确非船上界](west_confirmed_nonship_score_dominance/RESULT_ZH.md)
+
 斜距剖面蒸馏已完成。四个母采集 119 艘船，人工错位 −8 至 +8 列时，纯 RD／真实教师／同母采集错配两列内为 35.8%／38.0%／39.3%。实测提案斜距回放特定子集内真实教师超过同形学习对照，但沿用候选中心的平均定位误差在两个子集都更小。后测焦后教师自身最强列的两列内比例 60.3%。这支持存在教师空间线索，当前蒸馏收益尚不稳定。 [空间蒸馏](rd_range_profile_distillation/RESULT_ZH.md)
 
 完成已知中心保护带分数移植。西非 428 个共同候选同检 68 艘，原分／OS／Joshi K／静态 3×3 额外分别 135／107／82／203。宽松单 VH 20,647 个可实读提案至多覆盖 116/165 艘；七月未选择整域过滤和补入。相同已知对象的实际候选中心对照显示斜距错位主导性能下降。另核验两独立混合域高分名单即使取并集也至多 4/7 个 AIS 参照。 [真实候选移植](west_rd_guard_transfer/RESULT_ZH.md) · [单 VH 覆盖](west_vh_guard_coverage/RESULT_ZH.md) · [中心对照](native_rd_guard_center_sensitivity/RESULT_ZH.md) · [独立候选上界](capella_shortlist_transfer_bound/RESULT_ZH.md)
