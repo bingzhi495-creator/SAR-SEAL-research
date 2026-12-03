@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+[公开训练长度口径](PEER_TRAINING_BUDGET_ZH.md)汇总近期各层级 SAR 船检的公开配方、更新数证据和项目的主训练档。`valencia_electronic_beam/probe.py` 可匿名复取同次生产清单、历史 AUX 和实际包头，复查相对方位代码及俯仰图样。
+
 `october_envelope_position/correct_envelope.py` 重建同一 75 个报警，匿名实读具名官方 AUX_CAL，冻结包络位移后复核历史航迹。`--verify` 逐字节核验，`--diagnose` 重建事后方向检查。
 
 `valencia_attitude_frames/probe.py` 复核姿态旋转约定、精密地球定向及物理右视。`iceland_polar_holdout/polar_holdout.py` 复算同一原生裁片的双极化共同支持和 互斥脉冲留出。
