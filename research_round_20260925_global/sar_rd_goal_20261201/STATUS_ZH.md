@@ -1,5 +1,9 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+波罗的海的两组低传输方案经公开对象目录和精轨核验，约 81.56 MB 对应 3,100.75 km² 名义几何海面，两组均实读局部 VV 窗。丹麦 AIS 前缀完整解压至 05:09:03 UTC，已读过境时窗内没有进入母产品名义足迹的报位。实际搜索面积和正式独立评分仍待完成。
+
+[分块预算和地理读数](baltic_sea_chunk_support/RESULT_ZH.md) · [同期 AIS 实读](baltic_ais_resilient_stream/RESULT_ZH.md)
+
 查尔斯顿 8 月 26 日 18:20 景完成全部官方跨行组核验。两侧 60 秒与 120 秒均有真实跨组配对，但插值、直接及最近报位在共同足迹内均为零，严格公共水域参照上限为零。
 
 [完整跨行组入场复核](charleston_aug26_complete_brackets/RESULT_ZH.md)

@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`baltic_sea_chunk_support/chunk_support.py` 复算波兰名义海面所需公开块与字节，通过两处近岸地理约束的实测 VV 窗核查计划。`baltic_ais_resilient_stream/range_stream.py` 用同一 ETag 的顺序前缀复核 05:00 附近报位，保留未完成全日 CRC 和母足迹外未知。
+
 `charleston_aug26_complete_brackets/read_brackets.py` 先完整验证 NOAA 四个行组的时间列，再仅提取有同期时间记录的两组几何、身份、船型，在内存做全量跨组配对。两套插值核验逐项对账，实际接收 33,294,968 B。
 
 波罗的海独立准入代码 `baltic_rf_free_coverage/coverage.py` 用官方突发及实读首包复核 36 组时钟。`range_geometry.py` 用真精轨和名义脉压滞后构造斜距诊断。新增 IW2 三段和 IW3 两段取件生成原生 RD 短窗；IW1 两段不足的失败保留。`echo_budget.py` 复算未下载的候选三组公开对象清单大小。
