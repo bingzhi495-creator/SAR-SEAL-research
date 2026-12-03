@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+原生 RD 短窗整域分支已从 300 延长到 500 等效曝光（2,355 步），与公开 FIHL-Net HRSID 报告的训练长度对齐。相同 113 个拟合窗，后两日严格点由 55 船／40 次额外变为 54／41，高召点仍为 136／631。新增配对蒸馏长程对照正在执行。[500 轮整域复验](west_short_cnn_500_extension/RESULT_ZH.md)
+
 公开训练长度按原始论文核对，FIHL-Net 对 SSDD／HRSID 为 300／500 轮，OpenSAR Insight 距压蒸馏发布学生为 300 轮。对原生 RD 同址蒸馏、错配与纯 RD 固定同批等效 300／500 轮，训练结果待出。[公开来源及锁定协议](native_rd_distillation_length/PROTOCOL_ZH.md)
 
 七月 135 个已知身份训练矩形窗与 Hann 差谱的跨半窗点侧瓣检验。后期已知候选 AUROC 在八月支持真实差谱，在九月方向不一致；固定同权同检 132 艘时真差谱 421 次额外、错频 388、原分 370。七月冻结高召效果仍为 136／631。[矩形窗与 Hann 差谱](west_cross_taper_point_profile/RESULT_ZH.md)
