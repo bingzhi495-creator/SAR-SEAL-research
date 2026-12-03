@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+扩充早期 VH 监督新增 50 个明确非船，等步数对照仍为 136 艘和 538 次额外。波罗的海两组完整 VV 回波和 64 脉冲窗口已实测，有效搜索面积待核验。 [新增样本对照](research_round_20260925_global/sar_rd_goal_20261201/west_early_guard_expansion/RESULT_ZH.md) · [完整回波](research_round_20260925_global/sar_rd_goal_20261201/baltic_full64_signal_validation/RESULT_ZH.md)
+
 同一 RD 第二级模型已跑完 100、200、300、500 等效轮。四档的七月高召校准均保留原工作点，历史回放为 136 艘及 538 次额外报警。300 等效轮保留为主对照预算。 [训练预算和实测结果](research_round_20260925_global/sar_rd_goal_20261201/west_rd_training_length_profile/RESULT_ZH.md)
 
 三个等容量小学生完成 300 等效轮训练。固定 0.5 幅度下，二分类臂保住 136 艘并把历史多报由 538 降至 467，明确非船由 207 降至 201。七月固定阈校准和重新选统一阈的高召回均仍选零幅度，工程验收不变。

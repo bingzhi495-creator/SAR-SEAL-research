@@ -57,16 +57,24 @@ def estimates(samples):
 def measure(r, project, data, day, calls):
     positions = calls[:, 1:].astype(int)
     xy, lon, lat, zone = ground_positions(r, project, data, day, positions)
+    return measure_at(r, BASE.source_dir(project, day), day, xy, lon, lat, zone)
+
+
+def measure_at(r, source_dir, day, xy, lon, lat, zone, *, expected_product=None):
+    """Apply the fixed VH window and guard readouts to registered ground positions."""
     tree = cKDTree(xy)
     radar = r.native.radar
     pattern = re.compile(radar.PATTERN.pattern.replace("(s1a)", "(s1[ab])"))
-    best = np.full(len(calls), -np.inf)
-    result = np.full((len(calls), 3), np.nan)
-    for path in sorted(BASE.source_dir(project, day).glob("*-vh-*-VD_*_rescaled.npy")):
+    best = np.full(len(xy), -np.inf)
+    result = np.full((len(xy), 3), np.nan)
+    for path in sorted(source_dir.glob("*-vh-*-VD_*_rescaled.npy")):
         key = pattern.fullmatch(path.name)
         assert key is not None
         meta = ElementTree.parse(path.with_name(f"DB_OPENSAR_VD_{key[7]}.xml")).getroot()
-        assert meta.findtext("SARData/SARProduct").split("_")[5][:8] == day
+        product = meta.findtext("SARData/SARProduct")
+        assert product.split("_")[5][:8] == day
+        if expected_product is not None and product != expected_product:
+            raise ValueError(f"VH metadata does not match the admitted acquisition for {day}")
         raw = np.load(path, allow_pickle=False, mmap_mode="r")
         assert raw.shape[1] == 512 and raw.dtype == np.complex64
         parameters = radar.sensor_parameters(meta, radar.SAFE[1], len(raw))

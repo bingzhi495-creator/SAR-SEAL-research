@@ -1,0 +1,91 @@
+{
+  "dates": {
+    "20200511": {
+      "acquisition_product": "S1B_IW_SLC__1SDV_20200511T062006_20200511T062033_021530_028E04_7727",
+      "ordinary_vh_chips": 204,
+      "utm_epsg": 32631,
+      "roster": {
+        "ship": 48,
+        "explicit_nonship": 14
+      },
+      "complete_vh_guard": {
+        "ship": 44,
+        "explicit_nonship": 11
+      },
+      "unavailable_vh_guard": {
+        "ship": 4,
+        "explicit_nonship": 3
+      }
+    },
+    "20200514": {
+      "acquisition_product": "S1B_IW_SLC__1SDV_20200514T051033_20200514T051100_021573_028F48_FFD5",
+      "ordinary_vh_chips": 355,
+      "utm_epsg": 32633,
+      "roster": {
+        "ship": 79,
+        "explicit_nonship": 37
+      },
+      "complete_vh_guard": {
+        "ship": 75,
+        "explicit_nonship": 36
+      },
+      "unavailable_vh_guard": {
+        "ship": 4,
+        "explicit_nonship": 1
+      }
+    },
+    "20200706": {
+      "acquisition_product": "S1A_IW_SLC__1SDV_20200706T074222_20200706T074242_033331_03DC92_2526",
+      "ordinary_vh_chips": 68,
+      "utm_epsg": 32627,
+      "roster": {
+        "ship": 15,
+        "explicit_nonship": 3
+      },
+      "complete_vh_guard": {
+        "ship": 14,
+        "explicit_nonship": 3
+      },
+      "unavailable_vh_guard": {
+        "ship": 1,
+        "explicit_nonship": 0
+      }
+    }
+  },
+  "combined": {
+    "roster": {
+      "ship": 142,
+      "explicit_nonship": 54
+    },
+    "complete_vh_guard": {
+      "ship": 133,
+      "explicit_nonship": 50
+    },
+    "unavailable_vh_guard": {
+      "ship": 9,
+      "explicit_nonship": 4
+    }
+  },
+  "feature_order": [
+    "magnitude_ratio",
+    "time_shift_guard",
+    "same_pulse_guard"
+  ],
+  "window": {
+    "native_pulses": 64,
+    "native_range_columns": 17
+  },
+  "processing": {
+    "polarization": "VH",
+    "candidate_grid_m": 20,
+    "candidate_grid_and_water_mask": "early_native_candidate_pool/build.location, Natural Earth water",
+    "source_registration": "ordinary matching chip XML and product VH SAFE annotation",
+    "support": "native same-chip complete rectangle, every sample finite, both target halves and the guards nonzero",
+    "selection": "unchanged maximum valid margin with original lexical chip order"
+  },
+  "excluded_same_acquisition_training_and_calibration": [
+    "20200719"
+  ],
+  "target_domain_or_formal_confirmation_scored": false,
+  "training_or_threshold_selection_performed": false
+}

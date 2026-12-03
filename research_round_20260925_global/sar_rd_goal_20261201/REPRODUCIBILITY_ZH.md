@@ -1,5 +1,9 @@
 # 两条 SAR–RD 路线的复现入口
 
+`west_early_shared_guard/guard_admission.py` 用同定义 64×17 原生 VH 读数复算三个辅助日期，供应 133 艘船与 50 个明确非船。`west_early_guard_expansion/expansion.py PROJECT DATA` 在 2,088 步/种子比较等容量监督及置换。`--verify` 复核三个匿名聚合。
+
+`baltic_full64_signal_validation/validate_bursts.py` 复算完整 RFInject VV 两组回波的长脉冲序列和所有滚动 64 脉冲变换，`clock_geometry.py` 对照更新后的时间容差和名义覆盖。两个程序均不生成正式独立评分。
+
 `west_rd_training_length_profile/length.py PROJECT DATA` 在同一个 337 参数模型家族上复算四个完整余弦日程。每种子更新为 696、1,392、2,088、3,480 次。四档使用相同的七月普通拟合和单独空间校准，300 轮旧锁与回放逐项核对。加 `--verify` 独立重训并逐字节核验。
 
 三个学生均为 337 参数、每种子 2,088 步，等效 300 轮。`west_rd_cutoff_training_300/train_cutoff.py` 复现固定阈锁定与匿名历史聚合；`west_rd_cutoff_training_recal/recalibrate_students.py` 用同样训练和预先分离的七月校准区重选统一阈。两套结果独立逐字节复核。
