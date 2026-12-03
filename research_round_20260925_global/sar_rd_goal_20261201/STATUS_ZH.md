@@ -1,5 +1,9 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+查尔斯顿 8 月 11 日 23:19 的官方全船型点档已完整读取两个相关行组和五列，共 35,601,526 B。全国 ±180 秒窗内有 40,242 条报位，该景扩展足迹内为零。按同一报位档和固定规则，严格公共水域参照上限为零，未进入独立评分。
+
+[按列实读、时间窗和核验](charleston_all_ais_projected_read/RESULT_ZH.md)
+
 300 轮蒸馏锁和匿名结果已独立逐字节复现。查尔斯顿全船型 ZIP 本轮传输未完成，另已核实官方逐点 GeoParquet 与时间裁剪读取成本。休斯敦和普吉特湾的独立大面积候选来源已核查，实际搜索面积和正式评分仍待获得。
 
 [训练复验](native_rd_distillation_schedule/verification.json) · [全船型与按列取件](charleston_all_ais_aug11/RESULT_ZH.md) · [大面积候选](independent_large_area_options/RESULT_ZH.md)
