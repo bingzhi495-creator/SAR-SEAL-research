@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+同量重排序逐景核对原始分数多重集，验证隔离域复用同一位点；原生谱峰的七月锁在晚日评价前完成，记录真实、扰相、功率等查询对照。同步侧轨以两个 32 脉冲半窗互作留出预测。前三项匿名回执逐字节复算。Savannah 复读同一公开 1 MiB 并重现原盲筛候选库指纹，AIS 及临时数组清理完毕。[重排序](west_preserved_score_distribution/verification.json) · [原生提议](west_native_spectral_proposals/verification.json) · [侧轨验证](west_short_vh_guard_iq_prediction/verification.json) · [Savannah 复核](savannah_oct08_reference_neighborhood/reproduction.json)
+
 Savannah Oct08 的 64 个已注册精确区间及 CI4 格式获得完整验证，读入总 1,048,576 字节。独立 AIS 在排名锁定以后另行复读，完整 CRC 通过。无波形入库，派生候选库和专用临时输入已清除。[盲锁](savannah_oct08_capella_pilot/blind_lock.json) · [匿名得分](savannah_oct08_capella_pilot/score.json)
 
 Capella 的官方相位历史 PVP 时钟独立用轨迹匹配，四景均按预登记范围验证 NOAA 派生完整日成员。滤除默认名义时段与实测发射时段偏差。发布匿名聚合及复查代码，信号实读待单独执行。[Capella 入场回执](adjacent_maritime_admission/capella_receipt.json)
