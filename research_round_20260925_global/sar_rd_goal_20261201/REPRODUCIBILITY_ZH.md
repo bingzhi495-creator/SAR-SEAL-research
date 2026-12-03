@@ -1,5 +1,9 @@
 # 两条 SAR–RD 路线的复现入口
 
+## 2026-12-03 七月严格点的双期历史 GRD 复算
+
+只定位七月固定严阈的 12 个普通候选，调用已归档的 −12／−24 天官方 VH，单产品读取限额 16 MiB。保持已发的 160 m 圆盘、8 dB、60 m 与旋转对照的对应网格。先记录实读与空间支持，再关联身份。早期复访参数沿既有事后诊断，不将其称作新的确认分割。 [源代码](west_july_strict_repeat/measure_july.py) · [早期测量](west_july_strict_repeat/RESULT_ZH.md)
+
 ## 2026-12-03 北海三窗公开字节范围复算
 
 固定三处序位各读 64 个脉冲，源对象版本与中央单窗一致，实取 8,918,919 B。先锁共同位置和排行，再用独立公开航海通告的锚泊位置评分。日期、相位、网格、排序、控制与外部评分记录分别可查，仅发布匿名聚合和代码。 [三窗盲筛源码](north_sea_anchored_multiwindow/blind_three.py) · [判定源码](north_sea_anchored_multiwindow/score_three.py) · [结果](north_sea_anchored_multiwindow/association.json)
