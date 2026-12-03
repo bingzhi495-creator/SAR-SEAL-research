@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+长滩 8 月 16 日官方 NOAA 全天档 933.7 万条按实测水域匹配，120 秒民船由 3 增至 5，静止 3、真实选速 1、旋转 3，固定阈各臂零命中。旧金山 12 月 6 日各岸线一艘可评，200 m 半窗第 4 名，原全窗第 9、6 名，120 m 结论随岸线变。直布罗陀同次名义 234 框海侧 218，岸线歧义保留。SARFish 150 个公开测试母景与 145 个可读 RFInject 无同次。正式独立 Sentinel‑1 未评分。 [长滩](long_beach_aug16_official_references/RESULT_ZH.md) · [旧金山](sf_dec06_rd_detection/RESULT_ZH.md) · [直布罗陀](ls_ssdd_gibraltar_coast_reference/RESULT_ZH.md) · [公开留出](sarfish_holdout_honduras_reference/RESULT_ZH.md)
+
 直布罗陀 LS‑SSDD 第 15 景从 56 张作者 VV 裁片和官方 VV 建立像素映射。四个原生留出窗口的整数峰支持左右翻转和像素中心缩放。248 个作者框有 234 个的中心及四角在原始名义足迹内。原始波形仍未取得，正式独立工程计分未开始。Umbra 论文高雄 D 的旧对象匹配八个孔径网格，尚无完整民用船舶参照。 [配准与名义覆盖](ls_ssdd_gibraltar_registration/RESULT_ZH.md) · [公开入口](ls_ssdd_8d3a_and_kaohsiung_reference/RESULT_ZH.md) · [高雄对象](umbra_thesis_taiwan_match/RESULT_ZH.md)
 
 LS‑SSDD 第 14 景的手册编号实际覆盖阿曼湾而论文标为加的斯湾。第 15 景与直布罗陀相符，公开 GRD 头部和 210 个定位点已实读，作者 JPEG 无同格变换。另核实三处 Umbra 公开候选可复现 KTH 孔径网格，独立光学目录的 79 个受限查询无同期候选，均未新增正式参照。 [GRD 源几何](ls_ssdd_test_grd_source_geometry/RESULT_ZH.md) · [Umbra 孔径指纹](umbra_thesis_scene_match/RESULT_ZH.md) · [非雷达目录](non_sar_catalogue_coastal_screen/RESULT_ZH.md)

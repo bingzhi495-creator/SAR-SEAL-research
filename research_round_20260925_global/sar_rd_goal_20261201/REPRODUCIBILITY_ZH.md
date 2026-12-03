@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`long_beach_aug16_official_references/score.py WAVE_DIR VERIFY_DIR RESULTS_DIR` 核对两套独立当前实测候选和原子档全部命中，再流式校验 NOAA 完整日档。`sf_dec06_rd_detection/study.py` 复现双岸线搜索、实际 1 MiB 波形和固定报警的真实参照，独立重跑逐字节一致。直布罗陀海陆分别用岸线和原生 10 m 像元核查，公开 SARFish 留出目录与洪都拉斯湾海洋观测均另有有限请求复查。 [长滩回执](long_beach_aug16_official_references/RESULT_ZH.md) · [旧金山回执](sf_dec06_rd_detection/RESULT_ZH.md) · [直布罗陀参照](ls_ssdd_gibraltar_coast_reference/RESULT_ZH.md) · [留出与海洋观测](sarfish_holdout_honduras_reference/RESULT_ZH.md)
+
 `ls_ssdd_gibraltar_registration/read_author_tiles.py TEMP` 匿名读取登记的 56 个小成员。`register.py` 固定概览配准，`native.py` 在原生四块复核后，由 `footprint.py` 生成匿名名义覆盖统计。两次回放的冻结与三个计算输出逐字节一致。 [复算入口与回执](ls_ssdd_gibraltar_registration/RESULT_ZH.md) · [高雄 CPHD 元数据](umbra_thesis_taiwan_match/RESULT_ZH.md)
 
 `ls_ssdd_test_grd_source_geometry/probe.py AUTHOR_ZIP_CENTRAL_DIRECTORY` 限量实读官方 VV 定位和作者 JPEG 头、VOC 元数据，核对手册产品和地区。`non_sar_catalogue_coastal_screen/screen.py CMR_CACHE replay.json` 检查外部光学目录时空交会。`umbra_thesis_scene_match/probe.py` 用有限头和 PVP 验证三港孔径推荐网格。 [源图几何](ls_ssdd_test_grd_source_geometry/RESULT_ZH.md) · [光学目录](non_sar_catalogue_coastal_screen/RESULT_ZH.md) · [Umbra 研究](umbra_thesis_scene_match/RESULT_ZH.md)
