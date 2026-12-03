@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+波罗的海生产方位增益 −3 dB 宽 0.171°，原 800 m 方位邻域下 64 脉冲代理面积为零。零轴偏且 400 m 邻域时为 3,100.75 km²，尚缺实际指向和可评分海面。婆罗洲现已读得 64×10,186 原生 RD，五处固定候选均无所选窗口的完整距离支撑。波士顿新增一份确信同期的运动民船观测，西非 1,231 个数据头未提供同窗一阶距离模糊母点。正式独立确认未评分。 [波罗的海](baltic_production_antenna_support/RESULT_ZH.md) · [婆罗洲](borneo_3aed_water_read/RESULT_ZH.md) · [波士顿](boston_march15_official_reference/RESULT_ZH.md) · [西非](west_range_ambiguity_admission/RESULT_ZH.md)
+
 RD 论文比较 300 等效轮主档、500 轮延长档，复现外部方法另按作者已确认配方。西非两历史过境共用可用性和原分层内的单调规则，以三次额外报警最多匹配 125／165 艘；匹配 132 艘至少需 10 次，分日最有利值为 4。四日 VH 四块脉冲强同步事件为零；婆罗洲补入五个固定民用设施候选；韩国近岸同时双星实际脉冲记录重叠 2.760 秒。正式独立工程确认未评分。 [训练预算](PEER_TRAINING_BUDGET_ZH.md) · [共用规则](west_shared_guard_resolution/RESULT_ZH.md) · [脉冲检验](west_receiver_common_mode/RESULT_ZH.md) · [设施参照](borneo_3aed_fixed_reference/RESULT_ZH.md) · [双星 PVP](commercial_simultaneous_civil_looks/RESULT_ZH.md)
 
 长滩 8 月 16 日官方 NOAA 全天档 933.7 万条按实测水域匹配，120 秒民船由 3 增至 5，静止 3、真实选速 1、旋转 3，固定阈各臂零命中。旧金山 12 月 6 日各岸线一艘可评，200 m 半窗第 4 名，原全窗第 9、6 名，120 m 结论随岸线变。直布罗陀同次名义 234 框海侧 218，岸线歧义保留。SARFish 150 个公开测试母景与 145 个可读 RFInject 无同次。正式独立 Sentinel‑1 未评分。 [长滩](long_beach_aug16_official_references/RESULT_ZH.md) · [旧金山](sf_dec06_rd_detection/RESULT_ZH.md) · [直布罗陀](ls_ssdd_gibraltar_coast_reference/RESULT_ZH.md) · [公开留出](sarfish_holdout_honduras_reference/RESULT_ZH.md)

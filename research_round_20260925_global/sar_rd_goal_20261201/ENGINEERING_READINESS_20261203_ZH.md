@@ -1,5 +1,9 @@
 # 公开海事 SAR → 同链 RD 的工程可用性评估
 
+实际生产波束的 −3 dB 方位宽由同次公开标定确定为 0.171°。以 800 m 方位邻域、64 个脉冲的假设，原波罗的海 3,100.75 km² 名义范围内无满足模型的海格。400 m 和零轴偏组合可复现该代理面积，须继续核对实际指向及较窄背景。在美国沿岸，波士顿报位足迹与水图内新增一艘运动民船参照，未达到每景四艘参考入场线。婆罗洲已取得实测原生 RD，固定设施与该窗口缺完整距离支撑。项目的正式独立确认仍未评分。 [面积与标定](baltic_production_antenna_support/RESULT_ZH.md) · [波士顿参照](boston_march15_official_reference/RESULT_ZH.md) · [婆罗洲](borneo_3aed_water_read/RESULT_ZH.md)
+
+Sentinel‑1C/D 有独立 AIS 接收载荷，官方说明其 AISAUX 产品仅供少量授权使用方。公开路线继续使用可合法复核的独立民用船位和同期人工参照。 [ESA 任务说明](https://sentiwiki.copernicus.eu/web/s1-mission) · [ESA AISAUX 产品范围](https://sentiwiki.copernicus.eu/web/s1-products#S1Products-AISAUXProductsOverview)
+
 西非开发过境的既有读数在共用规则下，三次计费额外报警最多匹配 125／165 艘，达到 132 艘需至少 10 次。它仍是可用历史标签的最有利上界。四日跨远距离块的 3 dB 同步异常观测为零。固定非船参照增加了实测包头和同次聚焦分段交会，双星资料增加了实测脉冲时间重叠和 18.12° 水面水平视线夹角。两个公开先导的实际照射、独立身份和冻结检测仍缺评分。 [共用上界](west_shared_guard_resolution/RESULT_ZH.md) · [公有原始数据参照](borneo_3aed_fixed_reference/RESULT_ZH.md) · [观测几何](commercial_simultaneous_civil_looks/RESULT_ZH.md)
 
 独立开发诊断补充了两次 Umbra 证据。长滩全天民船扩至双侧 120 秒 5 艘，固定 20 报警静止 3、速度确认 1、旋转 3，固定阈零。旧金山 12 月 6 日双岸线各一艘，200 m 半窗排序提前，120 m 两岸线变化方向相反。已核验的 Sentinel‑1 直布罗陀作者标注与海岸资料尚需实际原始照射面积和独立标签覆盖。正式工程联合门槛未评分。 [扩参考与复跑](long_beach_aug16_official_references/RESULT_ZH.md) · [双岸线](sf_dec06_rd_detection/RESULT_ZH.md)
