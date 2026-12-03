@@ -45,31 +45,33 @@ def native_window(spec):
         file.close()
 
 
-def lock(spec, project, scratch):
+def lock(spec, project, scratch, case_dir=HERE):
     clock = native_window(spec)
-    save(HERE / "native_clock.json", clock)
+    save(case_dir / "native_clock.json", clock)
     if not clock["endpoint_agreement_2s"]:
         raise RuntimeError("Native CPHD endpoints disagree with the preregistered STAC time")
     water = scratch / "ordinary_water"
     water.mkdir(parents=True, exist_ok=True)
-    freeze(spec,project,water,scratch,HERE,allow_fallback=True)
-    state = read(HERE/"lock.json")
+    freeze(spec,project,water,scratch,case_dir,allow_fallback=True)
+    state = read(case_dir/"lock.json")
     assert state["reference_read"] is False and state["formal_confirmation_scored"] is False
     assert state["source_etag"] == clock["object_etag"]
-    save(HERE/"blind_verification.json", dict(lock_sha256=fingerprint(HERE/"lock.json"),
-          native_clock_sha256=fingerprint(HERE/"native_clock.json"), public_source_sha256=fingerprint(SPEC),
+    save(case_dir/"blind_verification.json", dict(lock_sha256=fingerprint(case_dir/"lock.json"),
+          native_clock_sha256=fingerprint(case_dir/"native_clock.json"), public_source_sha256=fingerprint(case_dir / "source.json"),
           accepted_cphd_time_and_source=True, preliminary_reference_counts_known=True,
           precise_reference_locations_used_for_radar=False, formal_confirmation_scored=False))
 
 
-def score(spec, scratch, destination=HERE/"results.json"):
+def score(spec, scratch, destination=None, case_dir=HERE):
+    if destination is None:
+        destination = case_dir / "results.json"
     from score_motion import daily_rows, match, references, stamp
 
-    check = read(HERE/"blind_verification.json")
-    assert check["lock_sha256"] == fingerprint(HERE/"lock.json")
-    assert check["native_clock_sha256"] == fingerprint(HERE/"native_clock.json")
-    assert check["public_source_sha256"] == fingerprint(SPEC)
-    lock = read(HERE/"lock.json")
+    check = read(case_dir/"blind_verification.json")
+    assert check["lock_sha256"] == fingerprint(case_dir/"lock.json")
+    assert check["native_clock_sha256"] == fingerprint(case_dir/"native_clock.json")
+    assert check["public_source_sha256"] == fingerprint(case_dir / "source.json")
+    lock = read(case_dir/"lock.json")
     assert spec["case"] == lock["case"] and not lock["reference_read"]
     product = scratch/"locked_alerts.npz"
     assert lock["locked_npz_sha256"] == fingerprint(product)
@@ -80,10 +82,11 @@ def score(spec, scratch, destination=HERE/"results.json"):
     to_xy = Transformer.from_crs(4326,spec["epsg"],always_xy=True)
     bounds = to_ll.transform_bounds(*polygon.bounds,densify_pts=21)
     clocks = tuple(map(stamp,lock["windows"][1]["transmit_utc"]))
-    whole = tuple(map(stamp,read(HERE/"native_clock.json")["transmit_utc"]))
+    whole = tuple(map(stamp,read(case_dir/"native_clock.json")["transmit_utc"]))
     assert whole[0] <= clocks[0] < clocks[1] < clocks[2] <= whole[1]
     rows, receipt = daily_rows(spec["day"], clocks[1], bounds)
-    assert receipt["zip_crc32"] == "2d9a2cbc" and receipt["parsed_member_rows"] == 138700
+    assert receipt["zip_crc32"] == spec.get("reference_member_crc32", "2d9a2cbc")
+    assert receipt["parsed_member_rows"] == spec.get("reference_member_rows", 138700)
     groups = references(rows,clocks,whole)
     measured = {}
     for field, known in groups.items():
@@ -101,11 +104,11 @@ def score(spec, scratch, destination=HERE/"results.json"):
     print({k:v["scored"] for k,v in measured.items()},flush=True)
 
 
-def verify(spec, scratch):
-    lock_record = read(HERE/"lock.json")
-    clock = read(HERE/"native_clock.json")
+def verify(spec, scratch, case_dir=HERE):
+    lock_record = read(case_dir/"lock.json")
+    clock = read(case_dir/"native_clock.json")
     assert lock_record["native_shape"] and lock_record["source_etag"] == clock["object_etag"]
-    assert all(item["pulses"] == 64 and item["timing"]["checked_fast_direct_rel_error"] < 1e-9
+    assert all(item["pulses"] == spec.get("pulse_count", 64) and item["timing"]["checked_fast_direct_rel_error"] < 1e-9
                for item in lock_record["windows"])
     product = scratch/"locked_alerts.npz"
     assert lock_record["locked_npz_sha256"] == fingerprint(product)
@@ -119,11 +122,11 @@ def verify(spec, scratch):
             assert int((values[:,0] >= 4).sum()) == lock_record["proposals"][arm]["cutoff4"]
     with TemporaryDirectory(prefix="long_beach_ais_replay_") as tmp:
         path = Path(tmp)/"repeat.json"
-        score(spec,scratch,path)
-        assert path.read_bytes() == (HERE/"results.json").read_bytes()
-    save(HERE/"verification.json",dict(search_area_and_all_candidates_verified=True, native_fft_check=True,
-         independent_range_reference_replay_identical=True, lock_sha256=fingerprint(HERE/"lock.json"),
-         results_sha256=fingerprint(HERE/"results.json"), formal_confirmation_scored=False))
+        score(spec,scratch,path,case_dir)
+        assert path.read_bytes() == (case_dir/"results.json").read_bytes()
+    save(case_dir/"verification.json",dict(search_area_and_all_candidates_verified=True, native_fft_check=True,
+         independent_range_reference_replay_identical=True, lock_sha256=fingerprint(case_dir/"lock.json"),
+         results_sha256=fingerprint(case_dir/"results.json"), formal_confirmation_scored=False))
 
 
 if __name__ == "__main__":
@@ -131,10 +134,12 @@ if __name__ == "__main__":
     p.add_argument("phase",choices=("lock","score","verify"))
     p.add_argument("project",type=Path)
     p.add_argument("scratch",type=Path)
+    p.add_argument("--case-dir",type=Path,default=HERE)
     a=p.parse_args()
+    spec = read(a.case_dir / "source.json")
     if a.phase == "lock":
-        lock(read(SPEC),a.project,a.scratch)
+        lock(spec,a.project,a.scratch,a.case_dir)
     elif a.phase == "score":
-        score(read(SPEC),a.scratch)
+        score(spec,a.scratch,case_dir=a.case_dir)
     else:
-        verify(read(SPEC),a.scratch)
+        verify(spec,a.scratch,a.case_dir)

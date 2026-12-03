@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+中心精修仅改变已去重候选的坐标，使用七月训练配对拟合四系数，从真实支持选格，阈与名录留在原锚点。聚合锁与晚日匹配重复逐字节一致。使用保守 120 m 关联严格保持原候选参照唯一性。五月例因 150 MiB 原预算在读取科学脉冲前固定三个 48 脉冲窗，通用接口仍保留 64 脉冲默认。按原生时钟锁后才取独立 AIS 日成员。同域 32 倍 GEC 小体积读出和逐前缀关联均可复算，为事后诊断。[位置复算](west_rd_center_refine/RESULT_ZH.md) · [新长滩运行入口](long_beach_may02_motion/RESULT_ZH.md) · [关联备选验证](west_alternate_proposal_headroom/RESULT_ZH.md)
+
 邻域模型只用普通两极化候选缓存，把分数与邻居数分档后远置中位数作同槽对照，三项解析检查、七月重拟合和全域晚日计分完成，阈和结果逐字节一致。支持边界逐组穷举核对。长滩新例先读取原生首末时标再锁三窗及搜域，之后有限区间读取货船／油轮日成员，重复完整匹配结果逐字节一致。未在新例估计无覆盖的误警率。[配对读出入口](west_rd_peer_contrast/RESULT_ZH.md) · [匹配容差复算](west_alarm_match_tolerance/RESULT_ZH.md) · [独立源核验](bounded_umbra_ais_intake/RESULT_ZH.md) · [长滩锁与复算](long_beach_dec19_motion/RESULT_ZH.md)
 
 整组误警诊断复现原和名录的固定候选，然后按同日或跨日 400、800、1,600 m 构连通组，允许有利逐对象操作并穷举核对动态规划。尾部测量从普通多极化功率窗即时读格，先训练七月形状和锁阈再处理晚日，结果逐字节复播，无新逐候选中间数据。跨极化实测公开运行只保存汇总。悉尼足迹用官方 STAC 和 NSW 开放图层，独立 AIS 预检只投影报告时刻和粗网格，分开保留尺度及无覆盖边界。[整组复算](west_alarm_group_resolution/RESULT_ZH.md) · [尾部复算](west_rd_pareto_tail/RESULT_ZH.md) · [首模式](west_crosspol_first_mode_july/RESULT_ZH.md) · [悉尼入口](sydney_public_phase_reference/RESULT_ZH.md)

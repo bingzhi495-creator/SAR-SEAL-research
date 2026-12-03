@@ -240,7 +240,9 @@ def lock(spec, root, water_cache, scratch, outdir, allow_fallback=False, both=Fa
                 wet &= shapely.contains_xy(water, lon, lat)
         bank = velocities(basis)
         views, clock, sources, ray_water = {}, {}, {}, {}
-        signal, middle_pvp, first = read_window(source, meta, rank_fraction=FRACTIONS[1])
+        pulse_count = spec.get("pulse_count", 64)
+        signal, middle_pvp, first = read_window(source, meta, rank_fraction=FRACTIONS[1],
+                                                pulse_count=pulse_count)
         epoch = float(middle_pvp["TxTime"].mean())
         utc = datetime.fromisoformat(meta[1].findtext("Global/Timeline/CollectionStart").replace("Z", "+00:00"))
         utc += timedelta(seconds=spec.get("verified_clock_offset_seconds", 0.))
@@ -248,7 +250,7 @@ def lock(spec, root, water_cache, scratch, outdir, allow_fallback=False, both=Fa
             if j == 1:
                 pvp = middle_pvp
             else:
-                signal, pvp, first = read_window(source, meta, rank_fraction=FRACTIONS[j])
+                signal, pvp, first = read_window(source, meta, rank_fraction=FRACTIONS[j], pulse_count=pulse_count)
             spectrum = calculate(meta[3], signal, pvp)
             views[j] = view_readout(xyz[wet], bank, epoch, pvp, spectrum, meta[3])
             start, end = map(float, pvp["TxTime"][[0, -1]])

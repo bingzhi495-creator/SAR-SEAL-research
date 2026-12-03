@@ -109,7 +109,9 @@ def pvp_array(source,meta,start_vec,count):
     return channel,fields
 
 
-def read_window(source,meta,rank_fraction=None):
+def read_window(source,meta,rank_fraction=None,*,pulse_count=N_PULSES):
+    if not isinstance(pulse_count, int) or pulse_count < 2:
+        raise ValueError("CPHD window must contain at least two whole pulses")
     _,xml,blocks,sign,signal=meta
     chosen=[v for v in xml.findall("Channel/Parameters") if v.findtext("Identifier")==xml.findtext("Channel/RefChId")]
     if not chosen:
@@ -119,27 +121,27 @@ def read_window(source,meta,rank_fraction=None):
     nvec=int(channel.findtext("NumVectors"))
     ref=int(record.findtext("RefVectorIndex")) if rank_fraction is None else round(rank_fraction*(nvec-1))
     ns=int(channel.findtext("NumSamples"))
-    if nvec<N_PULSES or not 0<=ref<nvec:
+    if nvec<pulse_count or not 0<=ref<nvec:
         raise ValueError("Insufficient declared pulse support around the reference vector")
-    budget=min(8*N_PULSES,nvec)
+    budget=min(8*pulse_count,nvec)
     scope=max(0,min(nvec-budget,ref-budget//2))
     _,params=pvp_array(source,meta,scope,budget)
     good=np.logical_and.reduce([np.isfinite(v).reshape(budget,-1).all(1) for v in params.values()])
     good &= (params["FX2"]>params["FX1"]) & (params["SCSS"]>0)
     if "SIGNAL" in params:good&=params["SIGNAL"]==1
-    shortlisted=[i for i in range(len(good)-N_PULSES+1) if good[i:i+N_PULSES].all()
-                 and (np.diff(params["TxTime"][i:i+N_PULSES])>0).all()]
+    shortlisted=[i for i in range(len(good)-pulse_count+1) if good[i:i+pulse_count].all()
+                 and (np.diff(params["TxTime"][i:i+pulse_count])>0).all()]
     if not shortlisted:raise ValueError("No complete, monotonically timed normal-signal window")
-    i=min(shortlisted,key=lambda j:(abs(scope+j+(N_PULSES-1)/2-ref),j))
-    p={k:v[i:i+N_PULSES] for k,v in params.items()}
+    i=min(shortlisted,key=lambda j:(abs(scope+j+(pulse_count-1)/2-ref),j))
+    p={k:v[i:i+pulse_count] for k,v in params.items()}
     typ=np.dtype(FORMATS[signal])
     first=int(channel.findtext("SignalArrayByteOffset"))
     start,num=blocks["SIGNAL"]
     row_bytes=2*ns*typ.itemsize
-    assert first+(scope+i+N_PULSES)*row_bytes<=num
-    raw=source.part(start+first+(scope+i)*row_bytes,N_PULSES*row_bytes)
-    iq=np.frombuffer(raw,dtype=typ).reshape(N_PULSES,ns,2).astype(float)
-    z=(iq[:,:,0]+1j*iq[:,:,1])*p.get("AmpSF",np.ones(N_PULSES))[:,None]
+    assert first+(scope+i+pulse_count)*row_bytes<=num
+    raw=source.part(start+first+(scope+i)*row_bytes,pulse_count*row_bytes)
+    iq=np.frombuffer(raw,dtype=typ).reshape(pulse_count,ns,2).astype(float)
+    z=(iq[:,:,0]+1j*iq[:,:,1])*p.get("AmpSF",np.ones(pulse_count))[:,None]
     assert np.isfinite(z).all() and z.real.any() and z.imag.any()
     return z,p,scope+i
 

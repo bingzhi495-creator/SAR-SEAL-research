@@ -1,5 +1,7 @@
 # 成像前 SAR 船检的直接先例与论文路线
 
+保守唯一 120 m 的定位证据与原 200 m 工程指标保持分别计算。实际 40 m 精修未增加可确认船，理想支持也只到 128。同景聚焦补充能在已知答案下恢复几何上限，并暴露联合误警预算对独立核实和组内判别的要求。五月真实配对案例中同次 GEC 与三窗 RD 的排序差异在一受支持船上直接可见。当前已知标签覆盖不足以证明跨传感器总体增益，正式确认留出。[中心证据](west_rd_center_refine/RESULT_ZH.md) · [新增支持边界](west_alternate_proposal_headroom/RESULT_ZH.md) · [真实 RD／GEC 排序](long_beach_may02_motion/RESULT_ZH.md)
+
 真实邻居差及小样本近邻成对损失未在控制同幅度时超过远置邻域。中心物理特征在混合组内的已测覆盖高于邻居要求的共同支持。关联公差的边界还说明应加核原分下没有额外报警却有船参照竞争的组。新增长滩独立例完成真实读取和锁后关联，静止、同速及反向控制的直接组同样仅命中一艘。现有覆盖与身份精度未支持工程验收或速度机制泛化。[上下文误警实验](west_rd_peer_contrast/RESULT_ZH.md) · [唯一关联诊断](west_alarm_match_tolerance/RESULT_ZH.md) · [独立采集证据](long_beach_dec19_motion/RESULT_ZH.md)
 
 实际低预算需同时解决误警占据的空间区域和同一微区的对象身份。名录后 400 m 同日理想整组操作仍需细分至少四组，先解决明确非船和重复后同 132 艘仍至少五个未关联。海杂波格概率更准确、跨极化模式可复测，都未转成已知身份和同召回整海优势。悉尼证据确认公开同链雷达可读及外部时标校正，不能支撑独立准确率。保留负结果与正式确认未阅状态。[分组边界](west_alarm_group_resolution/RESULT_ZH.md) · [格尾与整海](west_rd_pareto_tail/RESULT_ZH.md) · [身份实测](west_crosspol_first_mode_july/RESULT_ZH.md) · [外部资料](sydney_public_phase_reference/RESULT_ZH.md)
