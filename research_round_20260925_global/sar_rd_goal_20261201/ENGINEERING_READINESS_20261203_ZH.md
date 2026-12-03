@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 的工程可用性评估
 
+波罗的海候选 34 个完整 VV 组的 13,993.38 km² 波兰名义交集已用实测首包与 ASF 同次目录配对；精轨斜距模型在内缩敏感性下仍约 13,298.48 km²。该项能定位后续优先覆盖组，实际搜索面积和同期独立船位尚待核实。[逐组几何及科学窗回执](baltic_rf_free_coverage/RESULT_ZH.md)
+
 局部 RD 既有冻结点为 136/165 艘和 559 次额外。在同一锁定最终阈值以七月选择全局六轴只降分，仍为 136 艘并降到 538 次额外，留 207 次明确非船、330 次未关联和 1 次重复。基准查准率约 20.2%，该点仍离每千平方公里一次预算很远。[固定阈值只降分实测](west_rd_confirm_only_demote/RESULT_ZH.md)
 
 新完成的波罗的海匿名采集入口已实际生成 32×512 的 Sentinel‑1A VV 原生 RD，并核对同次 SLC 突发时钟。约 14,378 km² 是既有名义波兰海面交集。该候选仍缺实际搜索面积、VH 和同期独立船位。[回波实读](independent_anonymous_raw_routes/RESULT_ZH.md) · [同期 AIS 来源核定](baltic_july_ais_alternatives/RESULT_ZH.md)
