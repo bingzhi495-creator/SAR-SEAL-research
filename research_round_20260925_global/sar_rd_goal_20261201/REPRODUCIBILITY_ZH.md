@@ -1,5 +1,9 @@
 # 两条 SAR–RD 路线的复现入口
 
+`west_rd_update_count_anchor/update_count.py` 复用固定训练对象、种子、候选输入和七月锁点规则，复算 42,800 次更新。加 `--reference esa` 复算 7,800 次，加 `--verify` 独立重训并核对匿名回执。 [训练预算说明](west_rd_update_count_anchor/RESULT_ZH.md)
+
+`valencia_port_ground_readout/static_readout.py` 与 `grd_annotation.py` 分别复算码头邻窗诊断、同次 GRD 注记和精轨的一致性。`west_2020_chart_independent_reference/source_receipt.json` 保存西非固定设施、光学质量及船载气象档案的匿名核验摘要。
+
 `valencia_port_target_window/target_window.py` 复算同次港区较晚窗的波束指令筛选、斜距检查、限量公开回波读取及 RD 变换。大范围波形保留在内存，仅公开匿名回执。
 
 `labrador_iw_march15_admission/probe.py` 复核同次原始目录、母产品海域交集、匿名波形元数据及公开船位来源的实证覆盖边界。

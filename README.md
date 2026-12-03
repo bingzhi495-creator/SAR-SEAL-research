@@ -28,6 +28,10 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+原生 RD 主训练对照采用 300 等效轮。额外跑到近期公开配方推算的 7,800 与 42,800 次更新，仅最长档的固定阈值损失把历史冻结点从 136 艘／538 次额外改为 136／534；减少均为未关联候选。 [训练轮数及实际更新对照](research_round_20260925_global/sar_rd_goal_20261201/west_rd_update_count_anchor/RESULT_ZH.md)
+
+瓦伦西亚核对同次公开 VH GRD 定位标注与公开精轨，港区附近的三个格点几何一致。实测 RD 码头邻窗对照仍未给出绝对配准。西非另核实一处有跨年航海资料支持的固定结构，未关联至现有报警。 [瓦伦西亚地理读数](research_round_20260925_global/sar_rd_goal_20261201/valencia_port_ground_readout/RESULT_ZH.md) · [西非独立设施资料](research_round_20260925_global/sar_rd_goal_20261201/west_2020_chart_independent_reference/RESULT_ZH.md) [另三景同期公开参照](research_round_20260925_global/sar_rd_goal_20261201/alternative_civilian_iw_archives/RESULT_ZH.md)
+
 瓦伦西亚按港区斜距重新实读第 8 组晚段，取得 32×4,921 原生 RD 和 1.04 MB 实际复数回波传输。名义地面海格已核对，实际照射、可搜索面积和逐船参照尚待核定。 [港区目标斜距实际回波](research_round_20260925_global/sar_rd_goal_20261201/valencia_port_target_window/RESULT_ZH.md)
 
 拉布拉多 2025 年 3 月 15 日原始产品的约 54,202 km² 名义多边形仅与地图海面相交约 56.63 km²。已核验匿名 VH 元数据，尚无同期独立船位或实测可搜水面。 [拉布拉多原始资料预筛](research_round_20260925_global/sar_rd_goal_20261201/labrador_iw_march15_admission/RESULT_ZH.md)
