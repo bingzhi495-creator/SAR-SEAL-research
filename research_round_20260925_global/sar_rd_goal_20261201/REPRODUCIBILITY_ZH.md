@@ -1,5 +1,9 @@
 # 两条 SAR–RD 路线的复现入口
 
+## 2026-12-03 条件二维结构与逐频经验位置复算
+
+共用原生双极化采集及范围支持。四窗试验在去除两轴边际后，计算两个互斥脉冲组的二维结构内积，使用错频与错距对照。逐频试验以另一半窗的 30 个同数供体作经验尾部读数，比较真实、错频、宽带和几何相位，七月固定工作点。两组代码与晚日结果复算逐文件一致。 [四窗复核](rd_native_joint_recurrence/verification.json) · [逐频复核](rd_native_empirical_doppler_cfar/verification.json)
+
 ## 2026-12-03 物理扫描率接入候选排序的复算
 
 沿用 256 脉冲的相同距离轨，按两半交叉估计背景谱中心并用同一个软抑制核。VV／VH 共同支持要求不变，小头只读七月训练区已知身份。主试验以后补的 VV 单路约定先锁七月再打开晚日逐日角色。只发布聚合与脚本。 [试验规定](rd_native_steering_filter/PROTOCOL_ZH.md) · [代码](rd_native_steering_filter/steering.py) · [主回放](rd_native_steering_filter/results.json) · [VV 单路](rd_native_steering_filter/vv_only/results.json)
