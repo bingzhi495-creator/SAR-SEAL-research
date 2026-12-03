@@ -126,6 +126,8 @@ At a literature-anchored student budget of 300 equivalent exposures, we also com
 
 A capacity placebo retained proposal geometry, support, original-rank quartile and the other score axes and permuted the synchronous, shifted and power scores jointly within each stratum. Two of three seeds improved both retrospective endpoints over the physical triplets. One seed matched 133 vessels with zero charged alerts, while the physical triplets matched 123 at zero. The 132-match minimum was four for the physical triplets and zero, two or six for the controls. This capacity comparison chooses from flexible monotone rules using development identities and establishes no frozen operating point. [Capacity placebo](../west_joint_guard_capacity_placebo/RESULT_ZH.md)
 
+A matched schedule comparison trained RD-only, co-registered SAR-teacher, and within-acquisition class-shuffled teacher students for 1,713 updates each. Detecting 96 of 119 known vessels on historical, located windows cost 30, 26 and 29 explicit nonship errors at constant learning rate and 27, 27 and 29 with cosine decay. The fixed local power guard cost 12 errors at this retrospectively matched count, compared with 15 when adding a prespecified cosine co-registered residual. The six neural students and the three residual fusions did not improve the frozen operating point. This comparison used object windows and does not provide an area-normalized acceptance result. [Matched distillation schedules](../native_rd_distillation_schedule/RESULT_ZH.md)
+
 ## Figure 1
 
 ![Matched-ship counts and extra-alert counts on common candidate support](candidate_operating_points.svg)

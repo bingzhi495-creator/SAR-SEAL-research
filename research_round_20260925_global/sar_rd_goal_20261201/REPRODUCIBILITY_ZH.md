@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`native_rd_distillation_schedule/compare.py` 用 300 等效轮、固定与余弦学习率、纯 RD／同址／错配三组，保存匿名锁、聚合和独立计时。已有固定率三臂和护带的冻结点及历史留出聚合精确复现。`independent_civil_next_admission/aug26.py` 两次核验公开货船与油轮日档和两次采集范围。
+
 `west_joint_guard_capacity_placebo/capacity.py` 复算真实三轴与三种匹配置换的整数预算。支持、原分分层、日期和参考匹配图固定。用 `--verify` 核对匿名聚合摘要。
 
 同一 300 等效轮比较用 `west_short_cnn_cosine_300/compare.py PROJECT DATA`，加 `--verify` 从普通数据重训并核对锁和聚合。两训练臂对齐 1,413 步、33,912 个样本槽位、三种子和每步采样。运行时间单独记录，不进入可重复聚合。权重没有落盘。

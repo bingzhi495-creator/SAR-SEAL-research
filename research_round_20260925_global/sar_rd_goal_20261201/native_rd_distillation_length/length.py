@@ -23,6 +23,7 @@ from evaluate import best_at_recall, checkpoint, minimum_ship_hits, require_pare
 
 ARMS = ("rd_cnn", "rd_sar_teacher", "rd_group_class_shuffled_teacher")
 SCHEDULES = ("180_steps", "300_exposures", "500_exposures")
+COSINE_SCHEDULE = "300_cosine_exposures"
 GUARD = "rd_pool3_guard_q75"
 
 
@@ -51,10 +52,13 @@ def balanced_loss(roles, logits):
     return float(.5 * (per_row[roles == 0].mean() + per_row[roles == 1].mean()))
 
 
-def trajectory(fit, roles, query, counts, batches, seed, teacher=None):
+def trajectory(fit, roles, query, counts, batches, seed, teacher=None, *, cosine=False):
     torch.manual_seed(seed)
     model = CompactCNN()
     optimizer = torch.optim.AdamW(model.parameters(), lr=.002, weight_decay=.01)
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+        optimizer, T_max=len(batches) - 1, eta_min=.00002,
+    ) if cosine else None
     hard = torch.as_tensor(roles, dtype=torch.float32)
     temperature = 2.
     soft = None if teacher is None else torch.sigmoid(torch.as_tensor(teacher, dtype=torch.float32) / temperature)
@@ -68,6 +72,8 @@ def trajectory(fit, roles, query, counts, batches, seed, teacher=None):
             loss = .5 * (loss + temperature**2 * soft_loss)
         loss.backward()
         optimizer.step()
+        if scheduler is not None and step < len(batches):
+            scheduler.step()
         if step in counts:
             model.eval()
             scores.append(predict(model, query))
@@ -76,7 +82,7 @@ def trajectory(fit, roles, query, counts, batches, seed, teacher=None):
     return scores, losses
 
 
-def fold(path, total, fit_days, fit_ids, query_ids):
+def fold(path, total, fit_days, fit_ids, query_ids, *, contrast=False):
     n_fit = len(fit_days)
     with zipfile.ZipFile(path) as data:
         roles = read_prefix(data, "y", total_n=total, take_n=n_fit, tail_shape=(), dtype=np.dtype("<i4"))[fit_ids]
@@ -84,25 +90,33 @@ def fold(path, total, fit_days, fit_ids, query_ids):
         focused = load_power(data, "focused", total, n_fit)[fit_ids]
     fit, query = rd[fit_ids], rd[query_ids]
     counts = exposures(len(roles))
-    names = [f"{arm}/{step}" for arm in ARMS for step in SCHEDULES] + [GUARD]
+    schedules = list(zip(SCHEDULES, counts, strict=True))
+    plans = [(schedules, False)]
+    if contrast:
+        plans = [([schedules[1]], False), ([(COSINE_SCHEDULE, counts[1])], True)]
+    updates = {name: step for plan, _ in plans for name, step in plan}
+    names = [f"{arm}/{name}" for arm in ARMS for name in updates] + [GUARD]
     scores = {name: [] for name in names}
     losses = {name: [] for name in names if name != GUARD}
     shuffled_rows = []
     guard = guard_scores(query.numpy()[:, 0])[1]
     for seed in SEEDS:
-        batches = shared_batches(roles, seed, counts[-1])
+        batches = shared_batches(roles, seed, max(updates.values()))
         teacher = predict(fit_view(focused, roles, batches[:STEPS], seed), focused)
         shuffled = shuffled_indices(fit_days[fit_ids], roles, seed=seed)
         shuffled_rows.append(int(np.count_nonzero(shuffled != np.arange(len(roles)))))
         for arm, soft in zip(ARMS, (None, teacher, teacher[shuffled]), strict=True):
-            predictions, fitted_losses = trajectory(fit, roles, query, counts, batches, seed, soft)
-            for schedule, prediction, fit_loss in zip(SCHEDULES, predictions, fitted_losses, strict=True):
-                key = f"{arm}/{schedule}"
-                scores[key].append(prediction)
-                losses[key].append(fit_loss)
+            for plan, cosine in plans:
+                checkpoints = [step for _, step in plan]
+                predictions, fitted_losses = trajectory(fit, roles, query, checkpoints, batches, seed, soft,
+                                                       cosine=cosine)
+                for (name, _), prediction, fit_loss in zip(plan, predictions, fitted_losses, strict=True):
+                    key = f"{arm}/{name}"
+                    scores[key].append(prediction)
+                    losses[key].append(fit_loss)
         scores[GUARD].append(guard)
-    receipt = dict(fit_count=len(roles), updates=dict(zip(SCHEDULES, counts)),
-                   sample_slots=dict(zip(SCHEDULES, (x * BATCH for x in counts))),
+    receipt = dict(fit_count=len(roles), updates=updates,
+                   sample_slots={name: step * BATCH for name, step in updates.items()},
                    shuffled_rows_by_seed=shuffled_rows, fit_balanced_log_loss_by_seed=losses)
     return {key: np.asarray(value) for key, value in scores.items()}, receipt
 
