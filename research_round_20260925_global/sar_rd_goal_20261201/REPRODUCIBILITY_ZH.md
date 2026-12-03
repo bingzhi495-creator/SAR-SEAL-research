@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+新训练预算研究在相同五母采集留一折外及四留出采集上运行。原 180 步聚合与旧稿完全一致，三种子复跑的预算锁与结果逐字节匹配。短窗逐频 Q75、等边际联合结构正反对照、分支独立阈值和 CFAR 尾部训练时长也均完成复核。独立的 Savannah 限量原生回波满足物理评分规则，仅一个有效宽时间关联参照，继续按弱证据记录。 [训练复算](native_rd_cnn_training_budget/RESULT_ZH.md) · [相同边际](west_short_rd_joint_shape/RESULT_ZH.md) · [真实 CPHD 入场](independent_cphd_band_preflight/RESULT_ZH.md)
+
 春季相干只为七月拟合读取五张公开瓦片，学生推理仅使用真实单次 RD 和既有原分。公开代码可直接读取相干源或用普通临时缓存，其冻结锁和评分已逐字节重放。按原高分候选明确定义 64 脉冲可测／97 格 CFAR 缺测的子组并报告已知角色。 [试验说明](west_coherence_teacher_rd/RESULT_ZH.md) · [复算核验](west_coherence_teacher_rd/verification.json)
 
 复验了 64／48 脉冲短窗与旧 CFAR 的四支撑层及低分晋升上界。经典六输入的二次尾部训练仅用七月 24 日隔离拟合区，冻结规则和结果逐字节复算。Newark 保留有界终止回执，开窗和打分都未完成。 [身份分层复算](west_union_stratified_limits/RESULT_ZH.md) · [非线性训练复验](west_cfar_nonlinear_confirmed_tail/verification.json) · [终止证据](newark_march19_bounded_rd/terminal.json)

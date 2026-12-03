@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+按近期公开工作的 100／300 等效曝光轮数跑完原生 RD CNN 的配方对照。0.002 从 180 步到 1,713 步，AUROC 0.563→0.603；100 轮的 0.0005 达 0.661，同检 96 艘回看误判 23，固定 3×3 为 12。冻结阈值仍有 36 非船误判。对非线性 CFAR 排序头的延训使训练目标收敛，实际同支持 AP 仍未改善。另完成真实短窗侧轨与两支撑分开锁阈的负结果。 [训练预算](native_rd_cnn_training_budget/RESULT_ZH.md) · [非线性尾部收敛](west_cfar_tail_training_budget/RESULT_ZH.md) · [短窗逐频](west_ragged_short_cfar/RESULT_ZH.md) · [支撑分阈](west_union_regime_thresholds/RESULT_ZH.md)
+
 新增春季同址历史相干监督的纯单次 RD 试验。真实和错配教师的冻结高召均不启用。在严格分数回看同 132 艘时，真实与错配两者均 457 次额外，原分 370；仅短 VH 支撑的 21 船／15 明确非船中，原分／真实教师／错配的 AUROC 0.632／0.584／0.597。相干教师在七月训练组 AUROC 0.825，目前未能稳定迁移到所需支撑层。 [相干蒸馏](west_coherence_teacher_rd/RESULT_ZH.md)
 
 新增原 97 格 CFAR 缺测、短 VH 可测的身份需求分层。即使已知前者可测层和原高分两路都缺测层的所有身份，完整域、隔离域最多匹配 130、25 艘，短窗独有层仍需提供身份判别。二次非线性尾部排序的七月锁定严格点为 7 艘、3 次额外，查准 70%，召回 4.2%。Newark 单次限量读取已终止，无完整波形与评分。 [分层上界](west_union_stratified_limits/RESULT_ZH.md) · [非线性尾部](west_cfar_nonlinear_confirmed_tail/RESULT_ZH.md) · [独立执行终止](newark_march19_bounded_rd/EXECUTION_ZH.md)
