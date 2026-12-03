@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+在所有旧候选的 220 m 邻域外搜索，等预算的局部背景对比补回 2 艘并增加 46 个报告。七月锁定门限在两次后续过境均未放行新候选。 [位置与误报诊断](research_round_20260925_global/sar_rd_goal_20261201/west_rd_outside_pool_proposals/RESULT_ZH.md)
+
 近期公开研究的 100／300 轮长度已用于实际提案上的等效曝光。后期两景高召回工作点与原分数一致。低学习率延长训练降低拟合损失，短窗 AUROC 从 .738 变为 .730。 [实测整域对照](research_round_20260925_global/sar_rd_goal_20261201/west_short_cnn_scene/RESULT_ZH.md)
 
 训练预算按近期公开研究报告的 100／300 轮等效样本曝光对照。纯 RD CNN 在 100 轮配较低学习率时留出 AUROC 0.661，固定保护带仍为 0.759。另核验短窗逐频与支撑分层，独立 Savannah 完成 1 MiB 真实波形和公开 AIS 复核。 [训练时长](research_round_20260925_global/sar_rd_goal_20261201/native_rd_cnn_training_budget/RESULT_ZH.md) · [非线性收敛](research_round_20260925_global/sar_rd_goal_20261201/west_cfar_tail_training_budget/RESULT_ZH.md) · [独立试验](research_round_20260925_global/sar_rd_goal_20261201/independent_cphd_band_preflight/RESULT_ZH.md)
