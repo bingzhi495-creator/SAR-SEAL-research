@@ -1,5 +1,9 @@
 # 两条 SAR–RD 路线的复现入口
 
+## 2026-12-03 扫描相位、OCN 读取与侧轨污染复算
+
+同一真实原生窗分别用几何二次项、仅线性、几何反号、官方扫描率和扫描反号读取两半频差。三个日期信号、八月窗口覆盖和 32 对既有身份诊断都重算一致；逐候选 OCN 比较因公开文件读取超时未评分。另立早期锁定侧轨剔除，八九月和空间隔离计数逐字节复算。仅保留代码和聚合。 [相位回执](west_ocn_native_compare/verification.json) · [亮轨回执](rd_native_reference_censoring/verification.json) · [OCN 读取边界](west_ocn_more_days/RESULT_ZH.md)
+
 ## 2026-12-03 候选保护的跨半窗背景谱复算
 
 普通 VV、VH 回波每候选固定保护区和两个半窗。训练仅用 7 月 24 日空间训练，7 月 19 日按缺测回到原分。四个同支持分支逐区保船锁分，再回放八、九月。已复算七月锁和所有晚日结果，SHA‑256 逐项相同；未额外保留回波、原标注和中间分数。 [实现](rd_native_spectral_filter/rd_filter.py) · [复核](rd_native_spectral_filter/verification.json) · [文献与代码索引](rd_filter_literature_50/README_ZH.md)
