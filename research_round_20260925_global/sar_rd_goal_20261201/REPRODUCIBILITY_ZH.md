@@ -1,5 +1,9 @@
 # 两条 SAR–RD 路线的复现入口
 
+## 2026-12-03 多间隔和塞得港的复算边界
+
+四组公开春季 COH 和同源强度原生读取，地理像元边界及零缺测核验。四个重访指标公开读取 31,656,628 B，辅助亮度 40,806,110 B，未留原始图件。七月先锁连续幅度与固定规则，再读晚日角色；同一内存测量的两次重拟合和评分逐字节一致。塞得港计算仅在预定水域有效支持，读取 1,619,712 B 真实相位信号，和同次聚焦图比较，三个 RD 分支共空间。 [计分代码](west_coherence_decay/evaluate_curve.py) · [可复算回执](west_coherence_decay/verification.json) · [塞得港回执](port_said_static_phase_pilot/result.json)
+
 ## 2026-12-03 季节相干、同源亮度与风场复算
 
 季节相干与同源 γ⁰ 在同有效支持取中心和 1 km 对照，零编码缺测。历史非船名录和固定 0.60 重配使用原 200 m 规则。风场读真实作者 XML，四角和各日投影带独立核对，候选共享真实与同日同波束远处矢量测量资格，两个七月训练区与空间留出各有回执。组合完成独立复算。原始图和逐候选数据不发布。 [亮度和配对](west_repeat_pass_coherence/AMPLITUDE_ZH.md) · [七月小头](west_wind_conditioned_tail/verification.json) · [组合回执](west_repeat_pass_coherence/FUSION_VERIFY.json)

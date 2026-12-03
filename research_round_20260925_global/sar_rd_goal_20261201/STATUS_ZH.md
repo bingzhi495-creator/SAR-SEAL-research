@@ -1,5 +1,9 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+## 2026-12-03 多间隔相干度与独立塞得港实测
+
+同址 24、36、48 天中位数至少 0.45 且不低于 12 天相干度的 90% 时予筛除。七月空间区 71/88 艘、228→213，晚日 135/165 艘、365→349。隔离区 27／49，超过零预算。连续读出三臂七月均选零校正。邻近复算的 36 对中心都低于 0.60，不能解释高门移除对象的身份。塞得港公共 CPHD 时钟以同次轨道重标，短窗 RD 及反号等对照有 2.9189 km² 共同水面，无同期逐船真值。正式确认继续留出。 [固定阈复算](west_coherence_decay/RESULT_ZH.md) · [近邻验证](west_coherence_local_shape/RESULT_ZH.md) · [塞得港时钟](port_said_clock_second_look/RESULT_ZH.md) · [真实信号](port_said_static_phase_pilot/RESULT_ZH.md)
+
 ## 2026-12-03 跨访相干度的实际作用及组合范围
 
 同址春季 COH12 固定 0.60 和原七月 RD 阈，旧名录保住同一批 135/165 艘，额外 479→412，其中 2 次明确非船和 65 次未关联。七月保持 71/88 艘、301→248。连续降分选择零幅度。真实风场七月独立选幅后的名录回放为 135／432，与同址相干门事后组成固定诊断为 135／365，隔离域 27／52。工程预算仍未满足。传感器轴外剪切同去除数条件下比错轴保留更多船，但只找回 126 艘。塞得港新的 CPHD 名义同景超过 200 km²，暂无同期可独立定位的公开船参考。 [跨访相干](west_repeat_pass_coherence/RESULT_ZH.md) · [实际组合](west_repeat_pass_coherence/FUSION_ZH.md) · [形态检验](west_native_shear_identity/RESULT_ZH.md) · [独立资料](dense_harbor_reference_audit/RESULT_ZH.md)
