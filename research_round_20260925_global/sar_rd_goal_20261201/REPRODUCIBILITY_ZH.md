@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`october_tops_window_transfer/transfer_windows.py` 用相同海面和冻结模型复算七段 16 窗对照，`--verify` 独立重跑并对照匿名回执。`valencia_grd_second_locality` 保持选定参数做原生第二处空间留出。`west_chart_native_rd_short` 复核 32 脉冲的固定对照覆盖和公开访问边界。
+
 `baltic_2024_aisstream_points/probe.py --verify --compare-dma` 复读第二套 AIS 并与本地普通官方档做匿名重叠核验。`west_chart_native_rd_tiepoint/measure_native.py` 与 `pulse_ceiling.py` 复核海图位置的原生完整窗与连续脉冲上限。
 
 `norway_beam_window_gate/gate.py` 按实际经验中心复算 16 窗与等量 PRF 对照，`--verify` 独立反复检查输出。`valencia_grd_static_alignment/align_static.py` 复算分区建筑与局部邻窗。`west_chart_grd_tiepoint/measure_tiepoint.py` 复算五期公开 GRD 固定点。`us_2024_iw_point_admission` 记录真实 NOAA 投影组与 ESA 目录足迹。

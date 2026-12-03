@@ -1,0 +1,79 @@
+{
+  "scope": "Same Sentinel-1A IW datatakes as the two fixed chart-anchor SLC acquisitions; no credentials or waveform download.",
+  "sources": {
+    "nasa_raw_catalog": "https://cmr.earthdata.nasa.gov/search/concepts/C1214470561-ASF.html",
+    "asf_download_policy": "https://asf.alaska.edu/services/",
+    "cdse_search": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products",
+    "cdse_download_policy": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-1",
+    "rfinject_bucket": "https://huggingface.co/api/buckets/ESA-philab/RFInject-v1-L0/tree?recursive=false&limit=1000",
+    "rfinject_source_index": "https://huggingface.co/datasets/RFInject/v1/resolve/main/RFInject.csv"
+  },
+  "rfinject": {
+    "bucket_http": 200,
+    "nonrecursive_roots_including_documentation": 148,
+    "more_pages": false,
+    "source_index_http": 200,
+    "source_index_rows": 145,
+    "source_index_bytes": 515005,
+    "matching_bucket_roots": 0,
+    "matching_index_rows": 0
+  },
+  "date_matches": [
+    {
+      "date": "2020-08-24",
+      "orbit": "034044",
+      "datatake": "03F3B6",
+      "nasa_catalog_exact_datasets": 4,
+      "cdse_catalog_exact_datasets": 4,
+      "nasa_orbit_datatake_ids": ["G1931400701-ASF", "G1931400685-ASF", "G1931400686-ASF", "G1931399969-ASF"],
+      "nasa_nominal_catalog_footprints_covering_chart": 0,
+      "closest_time_raw": {
+        "product": "S1A_IW_RAW__0SDV_20200824T052155_20200824T052227_034044_03F3B6_F3F2",
+        "nasa_granule": "https://cmr.earthdata.nasa.gov/search/concepts/G1931400701-ASF.umm_json",
+        "cdse_product_id": "373c2a0d-762c-55b7-be0b-f2d7532d6de4",
+        "cdse_catalogue_content_length": 1676730292,
+        "cdse_catalogue_online": true,
+        "nasa_chart_inside_nominal_footprint": false,
+        "cdse_chart_inside_nominal_footprint": false,
+        "approx_chart_to_nominal_footprint_m": 4983,
+        "source_asf_redirect_chain": [
+          {"host": "datapool.asf.alaska.edu", "status": 307},
+          {"host": "sentinel1.asf.alaska.edu", "status": 302},
+          {"host": "urs.earthdata.nasa.gov", "status": 401}
+        ],
+        "source_asf_s3": 403,
+        "source_cdse_value": 401
+      }
+    },
+    {
+      "date": "2020-09-10",
+      "orbit": "034292",
+      "datatake": "03FC65",
+      "nasa_catalog_exact_datasets": 4,
+      "cdse_catalog_exact_datasets": 4,
+      "nasa_orbit_datatake_ids": ["G1939408789-ASF", "G1939409642-ASF", "G1939409618-ASF", "G1939408790-ASF"],
+      "nasa_nominal_catalog_footprints_covering_chart": 1,
+      "closest_time_raw": {
+        "product": "S1A_IW_RAW__0SDV_20200910T053005_20200910T053037_034292_03FC65_EEF5",
+        "nasa_granule": "https://cmr.earthdata.nasa.gov/search/concepts/G1939408789-ASF.umm_json",
+        "cdse_product_id": "420fb724-2bdb-52da-b2ad-8794741ffcef",
+        "cdse_catalogue_content_length": 1619124936,
+        "cdse_catalogue_online": true,
+        "nasa_chart_inside_nominal_footprint": true,
+        "cdse_chart_inside_nominal_footprint": true,
+        "approx_chart_to_nominal_footprint_m": 0,
+        "source_asf_redirect_chain": [
+          {"host": "datapool.asf.alaska.edu", "status": 307},
+          {"host": "sentinel1.asf.alaska.edu", "status": 302},
+          {"host": "urs.earthdata.nasa.gov", "status": 401}
+        ],
+        "source_asf_s3": 403,
+        "source_cdse_value": 401
+      }
+    }
+  ],
+  "requested_range": "bytes=0-7",
+  "waveform_bytes_received": 0,
+  "acquisition_packet_coverage_confirmed": false,
+  "coordinates_persisted": false
+}
