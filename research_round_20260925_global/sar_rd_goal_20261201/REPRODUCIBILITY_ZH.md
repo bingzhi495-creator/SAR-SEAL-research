@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`valencia_attitude_frames/probe.py` 复核姿态旋转约定、精密地球定向及物理右视。`iceland_polar_holdout/polar_holdout.py` 复算同一原生裁片的双极化共同支持和 互斥脉冲留出。
+
 `valencia_downlink_attitude/probe.py` 匿名复取同次姿态记录、官方目录和实测头部时间。`opensar_rfi_florida_reference/probe.py` 与 `daily_prefix.py` 复查发布裁片、PMEL 历史查询和 NOAA 日档的有限前缀。
 
 `october_tops_window_transfer/transfer_windows.py` 用相同海面和冻结模型复算七段 16 窗对照，`--verify` 独立重跑并对照匿名回执。`valencia_grd_second_locality` 保持选定参数做原生第二处空间留出。`west_chart_native_rd_short` 复核 32 脉冲的固定对照覆盖和公开访问边界。

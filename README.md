@@ -28,6 +28,10 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+瓦伦西亚用实测地球定向和同次精轨核验 25 条下传姿态，候选机械轴均符合右视，投影回两处原生窗的方位角改变量均约 +0.00035°。南冰岛原生双极化共同支持 81 个海格，留出峰位间距约 190–240 m，均未达 120 m。 [瓦伦西亚机械轴](research_round_20260925_global/sar_rd_goal_20261201/valencia_attitude_frames/RESULT_ZH.md) · [冰岛双极化留出](research_round_20260925_global/sar_rd_goal_20261201/iceland_polar_holdout/RESULT_ZH.md)
+
+智利同次公开 VH 回波已实际读出，四份官方 VMS 当日资料未提供合格近时船位。 [智利实际核验](research_round_20260925_global/sar_rd_goal_20261201/patagonia_iw_vms_admission/RESULT_ZH.md)
+
 瓦伦西亚同次 GRD 官方标注实读 25 条下传来源姿态四元数，两处 RD 窗的真实时间均被记录夹住。坐标轴和绝对波束方向待核定。佛罗里达 RFI 公开候选已完成目标目录、同日船位和有限回波输运筛查，目标回波和合格同期船位均未入场。 [瓦伦西亚姿态与时标](research_round_20260925_global/sar_rd_goal_20261201/valencia_downlink_attitude/RESULT_ZH.md) · [佛罗里达准入](research_round_20260925_global/sar_rd_goal_20261201/opensar_rfi_florida_reference/RESULT_ZH.md)
 
 十月 5,615.08 km² 实测 VV 海面，在相同 56 个报警和 240 m 关联下，官方扫频速率约束的 16 窗选择把冻结 CNN 的历史匹配由 1／14 提至 4／14；表观与地面定位仍有差距。瓦伦西亚第二处原样迁移偏移未复现增益。西非 32 脉冲覆盖恢复搜索圆，固定对照仍少于原门槛。正式独立评分仍待完成。 [十月跨景选窗](research_round_20260925_global/sar_rd_goal_20261201/october_tops_window_transfer/RESULT_ZH.md) · [瓦伦西亚第二处](research_round_20260925_global/sar_rd_goal_20261201/valencia_grd_second_locality/RESULT_ZH.md) · [西非短窗核验](research_round_20260925_global/sar_rd_goal_20261201/west_chart_native_rd_short/RESULT_ZH.md)
