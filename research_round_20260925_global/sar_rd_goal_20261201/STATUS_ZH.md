@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+挪威西海岸 D14F 匹配了 37 个同次 SLC 时段，并实读首组 64×3,000 原始复数样点。七类 ICES 科考观测在过境近时无合格点，光学晚于或早于门槛，港口记录无实测坐标。该景独立船位缺失，工程评分未开始。 [挪威数据入场](west_norway_d14f_reference/RESULT_ZH.md)
+
 瓦伦西亚同次生产斜距零点需调 97.405 m，两处旧窗逐地物相干改善中位 +5.82 和 +4.24 dB。独立目录核验同次九段原生首包最大差 11 μs。旧金山两景取得岸线实读和独立船位的海面交集，12 月 5 日五个民用船参照通过已读 FX 窗的名义距离和多普勒支持筛查。正式独立过境仍未评分。 [物理时标实测](valencia_physical_timing/RESULT_ZH.md) · [生产时标](valencia_slc_burst_time_reference/RESULT_ZH.md) · [旧金山海面参照](sf_authoritative_water_pair/RESULT_ZH.md) [旧金山短窗支持](sf_dec05_supported_refs/RESULT_ZH.md)
 
 实测短脉冲原序 Mamba 同检 132 艘的额外报警随 100、160、300 轮从 1,043 降到 728 和 651，原检测为 370。300 轮在七月锁定高召点检出 137 艘、计费 1,162 次。正式独立采集仍未评分。 [训练长度实测](west_mamba_length_profile/RESULT_ZH.md)

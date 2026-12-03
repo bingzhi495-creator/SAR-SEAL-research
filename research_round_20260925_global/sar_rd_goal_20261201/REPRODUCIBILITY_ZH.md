@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`west_norway_d14f_reference/probe.py` 读取确切公开 SLC 目录、有限 IW 原生包头与一块复回波，并复核独立科考、光学和港口参照能否用于同次过境。 [挪威入场核验](west_norway_d14f_reference/RESULT_ZH.md)
+
 `valencia_physical_timing/physical_timing.py` 在两处已锁定的固定地物上复算生产距离零点和双程光程，并用 `--verify` 核验数字结果。`valencia_slc_burst_time_reference` 内两程序独立重建公开突发时标和同次生产 PP1。`sf_authoritative_water_pair/water_pair.py` 复取官方岸线及独立船位，核验公开 FX 采集的潜在参照集合。 `sf_dec05_supported_refs/check_support.py` 复核其中 12 月 5 日五个参照的 64 脉冲共同几何入场。
 
 `west_mamba_length_profile/duration.py DATA` 以相同三种子和 204 个候选全批复算 100、160、300 轮。先为所有分支锁定七月阈值，再跑两个历史晚日。`--verify` 对照锁和匿名聚合的完整字节，临时权重和候选级缓存自动清理。 [实测和复算](west_mamba_length_profile/RESULT_ZH.md)
