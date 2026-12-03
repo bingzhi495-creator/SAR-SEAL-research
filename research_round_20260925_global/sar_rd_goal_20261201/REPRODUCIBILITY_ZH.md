@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`inland_missouri_july08_iw/probe.py` 复核 NOAA 日期档的定量读取边界，`probe_support.py` 复核公开 VV 数组元数据和 USGS 局部水文地图。
+
 `west_rd_update_count_anchor/update_count.py` 复用固定训练对象、种子、候选输入和七月锁点规则，复算 42,800 次更新。加 `--reference esa` 复算 7,800 次，加 `--verify` 独立重训并核对匿名回执。 [训练预算说明](west_rd_update_count_anchor/RESULT_ZH.md)
 
 `valencia_port_ground_readout/static_readout.py` 与 `grd_annotation.py` 分别复算码头邻窗诊断、同次 GRD 注记和精轨的一致性。`west_2020_chart_independent_reference/source_receipt.json` 保存西非固定设施、光学质量及船载气象档案的匿名核验摘要。

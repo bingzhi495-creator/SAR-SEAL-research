@@ -6,7 +6,7 @@
 
 | 直接参照 | 输入及训练长度 | 项目采用的可比量 |
 | --- | --- | --- |
-| Loran 等机载 RD Faster R-CNN | 实测机载 X 波段斜距×方位多普勒；60 轮，训练和测试共 31,306 个含船 CPI，57 艘 AIS 船 | 输入两轴最近，适合作为直接方法先例。复现该基线时记录 60 轮与实际更新。 [DLR 作者全文 §III](https://elib.dlr.de/189078/1/Ship_Detection_Based_on_Faster_R-CNN_Using_Range-Compressed_Airborne_Radar_Data.pdf#page=2) |
+| Loran 等机载 RD Faster R-CNN | 实测机载 X 波段斜距×方位多普勒，60 轮，论文共记载超过 31,306 个含船 CPI 和 57 艘 AIS 船 | 输入两轴最近，适合作为直接方法先例。复现该基线时记录 60 轮与实际更新。 [DLR 作者全文 §III](https://elib.dlr.de/189078/1/Ship_Detection_Based_on_Faster_R-CNN_Using_Range-Compressed_Airborne_Radar_Data.pdf#page=2) |
 | ESA OpenSAR Insight 蒸馏学生 | Sentinel-1 实际距压慢时间，YOLO26n-Pose。公开学生配置 300 轮、批量与名义批量均为 16、AdamW、余弦调度、单设备。筛选清单有 405 条训练记录 | 300 等效轮作本项目主档；公开配方按每个记录都读入、每轮保留尾批且跑满时名义 7,800 步。 [作者模型卡](https://huggingface.co/opensar-insight/vessel-detection-model) · [固定配置](https://github.com/ESA-PhiLab/OpenSARInsight/blob/192ded687391b536180af29d59c07ace9cb0344f/backend/pipeline/dvd_use_case/small_model/config.yaml#L34-L75) · [筛选清单](https://huggingface.co/datasets/opensar-insight/vessel-detection-dataset/blob/e90a0c0465cfb8484b4f356ef968d976054f453a/yolo_dataset_filtered.csv) |
 | FM-DETR，2026 年 10 月 | 重建距压慢时间 RCShip-1.0。13,689 个训练切片，微批量 8、累计 4，至多 100 轮，早停耐心 15，预训练 DINOv3 骨干 | 100 等效轮作为较短档；按每轮保留尾批且跑满时名义 42,800 步。 [论文 §§2.1、2.5](https://www.mdpi.com/2072-4292/18/21/3669) |
 | FIHL-Net，2026 年 11 月 | 聚焦 SAR 图像，SSDD 300 轮、HRSID 500 轮，批量 4 | 500 等效轮作为延长对照。 [论文 §3.2](https://www.mdpi.com/1424-8220/26/23/7529#sec3dot2-sensors-26-07529) |
