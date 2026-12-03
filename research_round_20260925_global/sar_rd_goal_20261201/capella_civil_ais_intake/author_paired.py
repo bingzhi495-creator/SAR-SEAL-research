@@ -10,6 +10,7 @@ from zipfile import ZipFile
 import pandas as pd
 import pyarrow.parquet as pq
 import requests
+from urllib3.exceptions import ReadTimeoutError
 
 from probe import PRODUCTS, aggregate, domain, item_url, shape, timestamp
 import scan_coverage
@@ -57,6 +58,7 @@ def summarize(session, stem, frame):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--day", choices=sorted(MEMBER_DAYS), action="append")
     args = parser.parse_args()
     s = requests.Session()
     s.trust_env = False
@@ -67,26 +69,33 @@ def main():
     scan_coverage.MAX_AIS_BYTES = 16 * 1024**2
     ranges = scan_coverage.RangedZip(s, ARCHIVE, archive_file["size"])
     cases = defaultdict(list)
+    intended_days = set(args.day or MEMBER_DAYS)
     for port in ("Charleston", "Savannah"):
         for stem in PRODUCTS[port]:
             compact = stem.split("_")[-2][:8]
             day = f"{compact[:4]}-{compact[4:6]}-{compact[6:8]}"
-            if day in MEMBER_DAYS:
+            if day in intended_days:
                 cases[day].append((port, stem))
     result = {"record": RECORD, "file": ARCHIVE, "archive_total_bytes": archive_file["size"],
               "archive_network_byte_cap": scan_coverage.MAX_AIS_BYTES,
               "provenance": "author cargo/tanker port subset derived from NOAA; no radar scoring",
               "days": {}}
-    with ZipFile(ranges) as archive:
-        for day, entries in sorted(cases.items()):
-            frame, info = read_day(archive, day)
-            info["scenes"] = []
-            for port, stem in entries:
-                row = summarize(s, stem, frame)
-                row["region"] = port
-                info["scenes"].append(row)
-                print(port, day, row["ais_query_rows"], row["civilian_unique_counts"], flush=True)
-            result["days"][day] = info
+    try:
+        with ZipFile(ranges) as archive:
+            for day, entries in sorted(cases.items()):
+                result["active_day"] = day
+                frame, info = read_day(archive, day)
+                result["days"][day] = info
+                info["scenes"] = []
+                for port, stem in entries:
+                    row = summarize(s, stem, frame)
+                    row["region"] = port
+                    info["scenes"].append(row)
+                    print(port, day, row["ais_query_rows"], row["civilian_unique_counts"], flush=True)
+    except (requests.RequestException, ReadTimeoutError) as exc:
+        result["transport_stopped_on"] = result.get("active_day", "ZIP central directory")
+        result["transport_error"] = type(exc).__name__
+    result.pop("active_day", None)
     result["archive_network_bytes"] = ranges.body_bytes
     result["archive_range_requests"] = ranges.requests
     args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")

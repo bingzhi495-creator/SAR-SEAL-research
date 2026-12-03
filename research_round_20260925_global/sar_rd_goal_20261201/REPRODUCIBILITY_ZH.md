@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+Charleston 下午优先验证景的独立 AIS 已按同采集 CPHD/GEC 交集与轨道修正发射时钟实际重算。固定时间组及缺测日期见聚合表。 [校正复读](capella_civil_ais_intake/registered_reference.py) · [实测计数](capella_civil_ais_intake/screen_observations.json)
+
 港区扩展先在全类 Capella CPHD 目录查覆盖，实读 XML 与少量 PVP、I/Q，拟合同次 GEC 轨道时钟并核对留出。再以公开 AIS 观察名义足迹，并记录未测日期及严格时间条件。 [时钟脚本](capella_civil_ais_intake/native_clock.py) · [AIS 读出](capella_civil_ais_intake/author_paired.py) · [独立参照计数](capella_civil_ais_intake/screen_observations.json)
 
 苏伊士 256 脉冲正反号重合另从公开 XML 和 PVP 重建同一网格，按照 PRF 周期折叠计算本档原生频格分离。99,934 字节独立读出不含波形，原共同域有效格和首位距离复核一致。 [源码](suez_directional_alias/diagnose.py) · [筛选与分离诊断](suez_directional_alias/diagnostic.json)
