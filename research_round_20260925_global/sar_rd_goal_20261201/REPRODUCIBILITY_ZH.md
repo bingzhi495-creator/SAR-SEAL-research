@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+Charleston AIS 复验接收期按已核验 CPHD 发射 UTC 和 GEC 同次足迹，公开 day member 经 CRC 固定。固定设施以 NOAA ENC 与前后 USCG 年度表轨迹交叉验证，点位仅临时返回。西非实际扫描时刻前后做降水片同址时移对照，预锁门回放至晚日。 [AIS 读出](charleston_civil_ais_reference/ais_reference.py) · [设施读出](charleston_civil_fixed_aids/reference.py) · [NOAA 场验证](west_cmorph_rain_gate/rain.py)
+
 Charleston 下午优先验证景的独立 AIS 已按同采集 CPHD/GEC 交集与轨道修正发射时钟实际重算。固定时间组及缺测日期见聚合表。 [校正复读](capella_civil_ais_intake/registered_reference.py) · [实测计数](capella_civil_ais_intake/screen_observations.json)
 
 港区扩展先在全类 Capella CPHD 目录查覆盖，实读 XML 与少量 PVP、I/Q，拟合同次 GEC 轨道时钟并核对留出。再以公开 AIS 观察名义足迹，并记录未测日期及严格时间条件。 [时钟脚本](capella_civil_ais_intake/native_clock.py) · [AIS 读出](capella_civil_ais_intake/author_paired.py) · [独立参照计数](capella_civil_ais_intake/screen_observations.json)
