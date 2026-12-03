@@ -102,6 +102,8 @@ Only the preceding date's measured candidates were used for a temporal replay, w
 
 A retrospective perfect removal of both reports from each one of the 27 tightly corroborated recurrence pairs increased the most permissive shared-budget match limit from 115 to 118 when only explicit nonships were charged, and from 94 to 97 when unmatched proposals were also charged. Removing 35 geographically recurring pairs raised these limits to 119 and 98. The reference count was 165. Even ideal treatment of these particular repeated alerts leaves the tested two-tier score family below the 132-reference recall criterion with a common allowance of three alerts. [Shared-budget oracle sensitivity](../west_recurrent_budget_closure/RESULT_ZH.md)
 
+A separate Sentinel-1A candidate at Barcelona on 31 December 2024 has independent terrestrial AIS from the UPC archive. The matched Level-0 datatake and IW1 VV catalogue footprint provide 41 distinct vessels in the prespecified tight temporal union within the port subregion for the 06:01:50–06:01:53 UTC catalogue interval. Seven have an AIS report during that interval and three have evidence of at least one knot. The CDSE SAFE node tree was verified, but anonymous product delivery returned HTTP 401. No received echo was scored, and the physically searchable RD coverage and completeness of the vessel reference remain unverified. [Independent Barcelona admission](../expanded_independent_barcelona/RESULT_ZH.md)
+
 ## Figure 1
 
 ![Matched-ship counts and extra-alert counts on common candidate support](candidate_operating_points.svg)
