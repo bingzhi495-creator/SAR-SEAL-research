@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+正式比较对齐 300 等效轮，500 轮检验延长影响，外部基线使用作者可核配置。十月 5,615.078 km² 的历史水面完成互斥半窗回放及距离半区修正，前 56／280 个报警以 200 m 匹配 2／2 艘，四窗功率均值为 2／3 艘，原 85 窗为 1／1 艘。NASA 六景近时核查和十月日图层均未补齐独立逐船真值。 [预算](PEER_TRAINING_BUDGET_ZH.md) · [波形复验](october_corrected_split_ranking/RESULT_ZH.md) · [NASA 光学](iss_optical_overlap_probe/RESULT_ZH.md) · [外部日图层](october_daily_external_raster/RESULT_ZH.md)
+
 三套外部反射器坐标目录与 RFInject 的 145 个公开母景无交集。Wettzell 同站覆盖已核验，但单枚降轨反射器的相心 XYZ 与历元仍缺。 [独立反射器坐标核验](independent_reflector_crosscheck/RESULT_ZH.md)
 
 旧金山同一频带在 64／256 脉冲上先锁后评。相同水域和 5 艘独立参照下，两半窗重复排序首次找回四艘所需报警从 30 降到 12，两个固定工作点均不发报警。静态 256 脉冲在 z≥4 报 3 次，匹配 1 艘。正式独立 Sentinel-1 IW 仍未评分。 [孔径诊断](sf_dec05_aperture_length/RESULT_ZH.md)

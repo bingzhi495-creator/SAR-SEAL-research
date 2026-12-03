@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`october_corrected_split_ranking/split_rank.py PROJECT DATA` 检查固定真实脉冲序号、正确距离半区、分数和位置摘要，在开启历史 AIS 前冻结十种评分。加 `--verify` 核验锁与匿名聚合完整字节。历史交叉配对独立保留；外部日栅格与 NASA GIS 核查各自有有限请求复现入口。 [距离半区修正](october_corrected_split_ranking/RESULT_ZH.md) · [交叉配对](october_disjoint_split_ranking/RESULT_ZH.md) · [外部日栅格](october_daily_external_raster/RESULT_ZH.md) · [NASA GIS](iss_optical_overlap_probe/RESULT_ZH.md)
+
 `independent_reflector_crosscheck/probe.py` 验证澳大利亚、CEOS 和 BGS 标定参考点与公开原始母景的空间交集，并复查 Wettzell 独立正射影像及坐标证据。 [反射器坐标检查](independent_reflector_crosscheck/RESULT_ZH.md)
 
 `sf_dec05_aperture_length/compare_aperture.py` 在同一 2,048 频率样本下重建 Umbra 的 64／256 脉冲孔径对照，并复查中间 64 个脉冲的复数值摘要。`--verify` 逐字节核验锁与评分。 [孔径对照](sf_dec05_aperture_length/RESULT_ZH.md)
