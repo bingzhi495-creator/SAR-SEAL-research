@@ -1,5 +1,7 @@
 # 成像前 SAR 船检的直接先例与论文路线
 
+平衡候选配对可能略改善西非八成召回附近的排序，各臂未改进三次误警额度区间。岸线 2 km 局部处理后至少留 365 个原额外报警的结论限固定外部工作点。公开双星巴尔的摩真正同窗只给近共视的静态核验，未证实双路融合改善或速度测定。无需凭未关联身份补计真实误警。另核实长驻留的 Rotterdam 和 Durban 实际视频与复数资产，逐帧时钟和独立真值待核。[配对与预算](west_balanced_pair_rank/RESULT_ZH.md) · [双星与长驻留](independent_look_availability/RESULT_ZH.md)
+
 十月短窗回波与同次 GRD 已完成匿名重建，实测静态位置信息仍取决于观测强度、地理支持和可确认的线索。位置与速度在同一相位链下可出现近退化，尾迹检测的旋转对照必须保留。这里的开发结果不支持宣称运动船定位或全海工程验收已通过。[幅度对照](denmark_october_illumination/RESULT_ZH.md) · [运动条件](denmark_motion_identifiability/RESULT_ZH.md)
 
 丹麦公开 Level‑0 目录足迹只能筛选参考源，不能代替实际 RD 灰度图或船舶可评区域。十月母足迹遗漏实测格局部三角形合格船的 7/14。公开 AIS 支持附条件的船位召回，并不穷尽海域目标。公开风场、潮位和不同时光学不能把未关联报警变成有身份的误报。[丹麦实测支持](denmark_measured_center_ais/RESULT_ZH.md) · [独立参考覆盖](denmark_reference_completeness/RESULT_ZH.md)

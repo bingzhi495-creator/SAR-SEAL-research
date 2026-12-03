@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非固定 19 槽和 119 艘、67 个明确非船，比较点损失、均匀配对及保边际的三种配对加权，保留弱背景未知，两个七月空间区锁后回放晚日。日期权重敏感性和源基线分别复算。巴尔的摩两路公共 64 脉冲的 ETag 与字节回执保存，候选锁后才读取光学参考坐标，按固定模糊区和一对一规则重算。条带与名单在临时处理后清理，独立手工位置回执仅本机留证。[配对核验](west_balanced_pair_rank/verification.json) · [光学复算](baltimore_two_look_static/verification.json) · [几何岸形](west_background_feature_audit/RESULT_ZH.md)
+
 第 10 段固定五个公开短窗，中心窗选同一距离偏置，另四窗分别相干累积后比较幅度时间形状。包头精确时标采用分开存的 UTC 秒和秒内数，核对短窗 PRI 时标量化级。独立普通 GRD 使用真实块读取而非名义代替。第 25 段按预设最小可分陆地样本方案选取，按同样窗和空间分折检验。公开扫描元数据和真实回波回执分列。[幅度预设](denmark_october_illumination/PROTOCOL_ZH.md) · [跨段检验登记](denmark_october_illumination/TRANSFER_ZH.md) · [聚焦数据](denmark_october_focus_control/RESULT_ZH.md)
 
 丹麦两次开发批的候选位置与测格来自已完成的普通候选并集缓存。按实接收包头求每段中点，官方 AIS 双侧唯一报位插值，局部实测三角和最近中心两个口径分列。十月结果字节级复算，最大匹配由两算法核对。四月十段的实际时钟可由公开射频档案头尾范围独立复查，无需回波样本。固定风场的 WFS 与已完成普通格直接比对，潮位与光学仅作记录范围核查。[配准协议](denmark_measured_center_ais/PROTOCOL_ZH.md) · [十月复算](denmark_measured_center_ais/verification_20241026.json) · [四月计时](denmark_public_burst_geometry/timing_20240403.json)

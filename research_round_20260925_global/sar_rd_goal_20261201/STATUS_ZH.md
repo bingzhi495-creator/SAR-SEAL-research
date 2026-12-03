@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西非平衡配对训练的原七月高召锁点为 136 艘及 566 次额外，原分 136／631。同检 132 艘时 358 至 360 对原 370，但 3 次预算下新头最多检出 1 艘，原分 3 艘；按非船样本重新给日期定权未恢复相同工作点收益。巴尔的摩双星 RD 在共同水域 16.739 km² 上预锁，公开 NOAA 两位读者的固定船体相差 38.67 m。单 UMBRA‑08 前 20 的峰距共识 17 m，双路最小分最近 117 m；同钟水平视线只差 0.554°。三个正式确认仍未评分。[西非配对](west_balanced_pair_rank/RESULT_ZH.md) · [巴尔的摩](baltimore_two_look_static/RESULT_ZH.md) · [同钟与独立源](independent_look_availability/RESULT_ZH.md)
+
 十月第 10 段公开原始回波的五个 64 脉冲窗已独立距压。17 个地图陆地锚点有 15 个实际可测，只有两个空间块。相干幅度前后反差与沿轨方向的同向配对为 43/62 和 0/3。第 25 段独立新增五个实测窗，2,373 个陆地锚点空间留出时，真实幅度的沿轨误差中位 3,450 m，距离与平均幅度控制为 3,387 m，仅 50 个在 120 m 内。盲查 14 个原同段报警，仅 3 个满足中段与旋转共同支持，没有方向特异的聚焦线迹。相同斜距的几何反例表明单路距离和相位不保证真实沿轨位置可辨。三个正式确认组继续留出，工程验收未达。[多窗幅度](denmark_october_illumination/RESULT_ZH.md) · [原生回波复算](denmark_october_public_signal/RESULT_ZH.md) · [聚焦线迹](denmark_october_wake_probe/RESULT_ZH.md) · [可辨识性](denmark_motion_identifiability/RESULT_ZH.md)
 
 十月丹麦官方 AIS 配准到实际接收段时钟与实测格，合格参考为 14 艘／16 次段接触，复现原参考总数。仅 7 艘也满足名义母足迹，455,333 个实测格中心中 301,612 个在母足迹内。四月逐段匹配得到 32 艘、36 次段接触，28 艘也满足名义足迹。两日按面积折成 9、5 条的经典候选前缀分别只匹配 3、0 艘。原 56 报警中 CNN 与等额融合各命中 1 艘，完整候选并集的事后上限为 10 艘，均不足八成。四月三座名义范围内投运风场实际均无测格或低预算报警，无法支持误警标签。三个正式确认组仍未评分。[实测格与报位](denmark_measured_center_ais/RESULT_ZH.md) · [逐段包头](denmark_public_burst_geometry/timing_20241026.json) · [十月官方时窗](denmark_official_october_window/RESULT_ZH.md) · [参考完备性](denmark_reference_completeness/RESULT_ZH.md)
