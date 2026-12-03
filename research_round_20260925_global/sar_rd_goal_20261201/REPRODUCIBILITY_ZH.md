@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`s1_iw_valencia_may2025/probe_echo.py` 重建已核实的回波短窗，`probe_port.py` 核查同期港口真实到离时间及证据边界，`probe_ship_weather.py` 提供实际限窗公开来源查询；逐点参考档选择依据另见 `valencia_may_point_sources`。
+
 `west_vh_time_boundary_recovery/recovery.py` 在既有工作点分解可测范围与不可调阈值界，`raw_axis_audit.py` 核对 47 个明确非船的已记录矩形、裁片边界及 SAFE 注记。`west_vh_parent_mask/parent_mask.py` 训练三路小头并复算七月锁点，`--verify` 核对匿名结果。
 
 `baltic_ground_search/official_auxiliary.py` 核对同版 ESA 公共 AUX_INS，`blind_grid.py` 执行两个 64 脉冲中心窗口的实际地面网格读数。

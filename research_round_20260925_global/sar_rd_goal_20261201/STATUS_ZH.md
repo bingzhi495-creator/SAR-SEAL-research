@@ -1,5 +1,9 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+新核验瓦伦西亚 Sentinel‑1C IW3 的两组公开 VH 原始回波及同期 26 艘港务实报。两组已生成 32×512 原生 RD，实际搜索面及可定位的独立船舶参考尚待核验。
+
+[瓦伦西亚原生 RD 和港务核验](s1_iw_valencia_may2025/RESULT_ZH.md) · [公开逐点档案范围](valencia_may_point_sources/RESULT_ZH.md)
+
 父级 SAFE 逐格核验补回 23 个明确非船位置，七月高召冻结点仍为 136 艘和 538 次额外。波罗的海 52 格位置相关的公开回波盲算及官方 IW3 仪器参数已核验。 当前名义波束下的盲算未取得一致相位判别，独立整景评分仍待核验。
 
 [父级有效区训练对照](west_vh_parent_mask/RESULT_ZH.md) · [缺读原因与范围](west_vh_time_boundary_recovery/RESULT_ZH.md) · [波罗的海数值盲算](baltic_ground_search/RESULT_ZH.md)
