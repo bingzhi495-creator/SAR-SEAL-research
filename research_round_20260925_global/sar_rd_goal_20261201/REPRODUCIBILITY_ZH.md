@@ -1,5 +1,9 @@
 # 两条 SAR–RD 路线的复现入口
 
+## 2026-12-03 候选级反向轨道和独立预锁复算
+
+两晚日复用公共升轨 103 同日信号，九月缺测用升轨 1 的两真实日期补足。当前和早期同向加反向实际字节范围为 545,950,099 B，原生瓦片尺度、局部共同陆海强度和有效掩膜有回执。只在锁定工作点的普通候选上重放，主结果、补充及重复独立计分逐字节相等，清理临时读数。长滩新数据用匿名 CPHD 头、XML 和 PVP 建立独立时钟，候选实际搜域须另实测。 [原生范围](west_opposite_track_measured/measurement.json) · [复算](west_opposite_track_measured/verification.json) · [独立时钟和水域](long_beach_aug16_pvp_intake/intake.json)
+
 ## 2026-12-03 工程盘点复算与水面纹理诊断
 
 依实际汇总复核完整及隔离域的固定查准、召回、密度与额外角色。工程盘点分别列纯 RD、辅助输入、固定幅度及扩大域。新纹理试验沿用既有场景、模型及阈值，四窗要求全部有值时无样本。依据仅查看掩膜的覆盖条件追加每窗 90% 的加权规格，同位置的空间重排和方向旋转留作对照。发布聚合、缺测与方向核验和脚本。 [工程评估](ENGINEERING_READINESS_20261203_ZH.md) · [登记](west_water_periodicity/PROTOCOL_ZH.md) 反向资料只读 NASA ASF 元数据，另以小范围读取作者 15 港区的货船油轮参考。无原始雷达文件或逐船记录落盘。 [异轨回执](west_opposite_track_history/catalogue.json) · [美国参考入场](us_port_cphd_reference_screen/RESULT_ZH.md)
