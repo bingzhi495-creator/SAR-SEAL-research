@@ -135,7 +135,7 @@ def nms(rows):
     return rows[kept]
 
 
-def search(r, project, data, day, original):
+def search(r, project, data, day, original, *, record_real_peaks=None):
     origin, zone = grid_origin(r, project, data, day, original)
     pool = cKDTree(original[:, 1:])
     sea = SeaMask(data, day, r.engine.audit.ordinary)
@@ -159,11 +159,14 @@ def search(r, project, data, day, original):
         cells = cell_indices(world, origin)
         valid = np.isfinite(raw).all(0) & (raw[0] > 0.) & (raw[3] > 0.) & sea.contains(cells).reshape(ROW.shape)
         supported += int(valid.sum())
-        for mode, field in zip(MODES, contrast_maps(raw, valid), strict=True):
+        fields = contrast_maps(raw, valid)
+        for mode, field in zip(MODES, fields, strict=True):
             peak = np.isfinite(field) & (field == maximum_filter(field, size=5, mode="constant", cval=-np.inf))
             xy = cells[peak.ravel()]
             distance = pool.query(xy)[0]
             rows = np.column_stack((field[peak], xy))
+            if record_real_peaks is not None and mode == "real_concentration":
+                record_real_peaks(rows, fields[0][peak], fields[2][peak])
             proposals[mode, "outer"].append(rows[distance > 10])
             proposals[mode, "collar"].append(rows[(distance > 6) & (distance <= 10)])
     if chart_count == 0:
@@ -172,9 +175,9 @@ def search(r, project, data, day, original):
     return result, origin, dict(charts=chart_count, supported_native_chart_cells_with_overlap=supported)
 
 
-def prepare(r, project, data, day):
+def prepare(r, project, data, day, *, record_real_peaks=None):
     original = r.engine.original(data, day, "full")
-    pool, origin, counts = search(r, project, data, day, original)
+    pool, origin, counts = search(r, project, data, day, original, record_real_peaks=record_real_peaks)
     queue = {k: rows[:VERIFY] for k, rows in pool.items()}
     all_rows = np.vstack(list(queue.values()))
     positions, ix = np.unique(all_rows[:, 1:].astype(int), axis=0, return_inverse=True)

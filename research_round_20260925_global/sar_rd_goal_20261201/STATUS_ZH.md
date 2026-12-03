@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+精确联合排序上界在整域 3 次共享计费时为 131 艘；匹配 132 艘最少计费 4 次，一个可行最优组为 2 个明确非船和 2 个未关联。疑似剩余报警身份未独立核实，面积验收仍未达到。另在相同真实谱峰位置对照，外侧同 24 次查询的原谱、真实减同位扰相和错位作差均为 2 艘／22 次额外，七月严格规则仍无新增。 [联合预算](west_joint_guard_target_budget/RESULT_ZH.md) · [同位扰相](west_paired_phase_peak_gate/RESULT_ZH.md)
+
 萨凡纳 2024-08-11 的新独立实测用相同 1 MiB 信号比较均值／标准差和中位数／MAD。物理静态 Top-20 在 120 m 均未命中 3 艘，后者新增 9 个 Z≥4 报警且均未关联。查尔斯顿 NOAA 海图字典路线与 USGS 48 个水域面的备选均已核验，尚未完成四景与船参照的共同范围评分。[独立实测](savannah_aug11_robust_guard/RESULT_ZH.md) · [六景入场](capella_august_cross_port_intake/RESULT_ZH.md) · [USGS 备选](charleston_usgs_water_access/RESULT_ZH.md)
 
 新原生谱峰的二级身份筛选与预测性消杂已完成。外侧同 24 次查询，谱原分 2 艘／22 次额外，短窗护带、100／300 轮 CNN，以及实测跨半窗守卫各为 1／23。前者联合严格门和后者身份入场均未启用。另加同步侧轨读数的三误报回看上界为 133／110（只计明确非船／再计未关联）；错位控制为 138／116。 [二级筛选](west_spectral_proposal_cascade/RESULT_ZH.md) · [跨半窗守卫](west_native_peak_guard_prediction/RESULT_ZH.md) · [共享预算上界](west_sync_guard_budget_closure/RESULT_ZH.md)
