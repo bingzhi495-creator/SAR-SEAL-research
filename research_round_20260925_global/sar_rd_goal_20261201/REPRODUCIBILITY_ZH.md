@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+同次苏伊士 CPHD 中央实读 256 脉冲，嵌套各窗同支持后先锁排序再关联事故报告位置。西非两个实验使用既有普通 20 m 有效掩膜和功率派生格，七月保护原命中，在八九月历史开发域用相同候选、去重和关联复算。 [苏伊士入口](suez_nested_civil_rd/run_nested.py) · [双极化空间相位复算](west_rd_crosspol_spatial_phase/replay.py) · [掩膜实验复算](west_support_boundary_topology/topology.py)
+
 北海按同一公网 CPHD 读取连续 256 个向量，嵌套取 64／128／256 脉冲，九臂使用同一个 24 m 共同支持区域。按原始频格滑移数量校验错频，原本的 64 个向量索引复现。排序冻结后以同一公开航标聚合对照。 [固定规则](north_sea_nested_rd/PROTOCOL_ZH.md) · [执行入口](north_sea_nested_rd/run_nested.py)
 
 苏伊士 2021-03-25 同集 CPHD/GEC 在实际 PVP 时钟下进行 64 脉冲全共同区域筛选。排序固定后读取独立事故公告，以预先规定的窄与宽半径汇报。第二次候选银行字节同一。 [协议](suez_grounded_civil_phase/PROTOCOL_ZH.md) · [冻结排序](suez_grounded_civil_phase/blind.py) · [独立评分](suez_grounded_civil_phase/score.py) · [复测核验](suez_grounded_civil_phase/verification.json)
