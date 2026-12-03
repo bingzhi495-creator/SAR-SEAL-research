@@ -1,5 +1,9 @@
 # 两条 SAR–RD 路线的复现入口
 
+## 2026-12-03 物理扫描率接入候选排序的复算
+
+沿用 256 脉冲的相同距离轨，按两半交叉估计背景谱中心并用同一个软抑制核。VV／VH 共同支持要求不变，小头只读七月训练区已知身份。主试验以后补的 VV 单路约定先锁七月再打开晚日逐日角色。只发布聚合与脚本。 [试验规定](rd_native_steering_filter/PROTOCOL_ZH.md) · [代码](rd_native_steering_filter/steering.py) · [主回放](rd_native_steering_filter/results.json) · [VV 单路](rd_native_steering_filter/vv_only/results.json)
+
 ## 2026-12-03 扫描相位、OCN 读取与侧轨污染复算
 
 同一真实原生窗分别用几何二次项、仅线性、几何反号、官方扫描率和扫描反号读取两半频差。三个日期信号、八月窗口覆盖和 32 对既有身份诊断都重算一致；逐候选 OCN 比较因公开文件读取超时未评分。另立早期锁定侧轨剔除，八九月和空间隔离计数逐字节复算。仅保留代码和聚合。 [相位回执](west_ocn_native_compare/verification.json) · [亮轨回执](rd_native_reference_censoring/verification.json) · [OCN 读取边界](west_ocn_more_days/RESULT_ZH.md)

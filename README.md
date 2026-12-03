@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+官方扫描校正已接入真实船检。同支持双极化分支的七月原切点保留 136 艘、578 次额外，原几何相位 574 次；事后同找 132 艘，校正为 373 次、原 RD 分 370 次，VV 单路为 374 次。两次实际重放一致，独立确认留出。 [检测回放](research_round_20260925_global/sar_rd_goal_20261201/rd_native_steering_filter/RESULT_ZH.md)
+
 官方 TOPS 天线扫描率补偿把三日同位置 256 脉冲的两半背景频差中位数从 681→58、625→56、581→164 Hz，反号未复现。亮轨剔除原切点保留 136 艘、额外 631→582，严格尾部和可辨非船未得到相应改善。逐候选 OCN 和密集独立船位暂无新增有效评分。 [原生相位](research_round_20260925_global/sar_rd_goal_20261201/west_ocn_native_compare/RESULT_ZH.md) · [背景筛查](research_round_20260925_global/sar_rd_goal_20261201/rd_native_reference_censoring/RESULT_ZH.md) · [独立船位](research_round_20260925_global/sar_rd_goal_20261201/dense_port_phase_overlap/RESULT_ZH.md)
 
 50 篇原始研究核读及作者代码状态已登记。原生跨半窗频谱滤波在西非开发日保留 136/165 艘，额外 631→596，宽带及错频均为 594，错距为 593；在事后同检 132 艘时，频谱滤波为 375 次，原分为 370 次。独立确认仍留出。 [全文与代码索引](research_round_20260925_global/sar_rd_goal_20261201/rd_filter_literature_50/README_ZH.md) · [实测回放](research_round_20260925_global/sar_rd_goal_20261201/rd_native_spectral_filter/RESULT_ZH.md)
