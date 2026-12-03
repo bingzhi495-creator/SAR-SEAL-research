@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+支持并集角色以固定原高分的稳定索引逐项核验，且明确非船候选没有可重新关联的船参考。并集 K、短窗和两路优先排序的七月锁与晚日汇总逐字节重放。Newark 保留已经实际读取的元数据、水面支持和预定盲筛入口，尚无该采集的评分产物。 [固定回退复核](west_short_vh_support/FALLBACK_ROLES_ZH.md) · [并集排序复验](west_joint_measured_rd_rerank/verification.json) · [独立入场](newark_march19_bounded_rd/INTAKE_ZH.md)
+
 新增短窗完整真实样本的独立容量计算及同候选冻结高召、严格点排序。使用旧 200 m 去重角色和同面积。新支持、阈值锁与评分重播一致。六分数支配审计使用固定既有高分候选，放宽位置匹配和未知报警以给出有利上界。 [容量和实读](west_short_vh_support/RESULT_ZH.md) · [排序复验](west_guard_aperture_adaptation/verification.json) · [支配审计复验](west_confirmed_nonship_score_dominance/verification.json)
 
 斜距剖面蒸馏使用 93 拟合船、119 母采集隔离的留出船。三种子重训复现模型摘要、锁和评分。实测候选斜距偏移由普通源逐行重建，另外按模型锁核对回放和焦后教师信号，三个关键聚合结果均逐字节复现。完整代码与匿名统计留存。 [实验与复算](rd_range_profile_distillation/RESULT_ZH.md) · [主回执](rd_range_profile_distillation/verification.json) · [补充回执](rd_range_profile_distillation/secondary_verification.json)

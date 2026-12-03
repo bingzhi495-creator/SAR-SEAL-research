@@ -58,6 +58,10 @@ Using genuine 64-pulse, 17-range-cell windows increased the maximum one-to-one r
 
 An independent audit found that 36 documented nonships in the original high-score alerts lacked the strict 97-cell CFAR support. Under the existing fallback those alerts alone exceed the area budget. Granting perfect fallback discrimination, a score-dominance upper bound for any coordinatewise nondecreasing combination of the six available covered score axes was 96 of the 165 known ships on the existing high-score proposals when three documented nonships were tolerated. This bound concerns the recorded score axes and existing candidate bank. [Known-nonship dominance audit](../west_confirmed_nonship_score_dominance/RESULT_ZH.md)
 
+## Rejecting candidates outside the measured support union
+
+A support union combined the original high-score proposals with 97-cell dual-polarization CFAR measurements and any existing proposal with a genuine 64-pulse, 17-range-cell VH measurement. The resulting 25,513 proposals could reach 148 references, including 132 references among original high-score proposals. Applying the original threshold and requiring the support union reduced the result from 136 matches with 631 extra alerts to 132 with 567. The change removed 21 documented nonship alerts and 43 unmatched alerts. At the same matched count of 132, a classical K correction reduced extra alerts within the support union from 465 to 384 using the strict-calibration score. The corresponding retrospective count from the whole original candidate bank was 370. The coverage recovery therefore does not establish an area-based operating point. [Union support and scoring](../west_joint_measured_rd_rerank/RESULT_ZH.md)
+
 ## Figure 1
 
 ![Matched-ship counts and extra-alert counts on common candidate support](candidate_operating_points.svg)
