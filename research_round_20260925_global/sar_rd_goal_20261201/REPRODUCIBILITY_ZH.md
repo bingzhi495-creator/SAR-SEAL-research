@@ -1,5 +1,9 @@
 # 两条 SAR–RD 路线的复现入口
 
+## 2026-12-03 候选保护的跨半窗背景谱复算
+
+普通 VV、VH 回波每候选固定保护区和两个半窗。训练仅用 7 月 24 日空间训练，7 月 19 日按缺测回到原分。四个同支持分支逐区保船锁分，再回放八、九月。已复算七月锁和所有晚日结果，SHA‑256 逐项相同；未额外保留回波、原标注和中间分数。 [实现](rd_native_spectral_filter/rd_filter.py) · [复核](rd_native_spectral_filter/verification.json) · [文献与代码索引](rd_filter_literature_50/README_ZH.md)
+
 ## 2026-12-03 原生条带读取与稀疏阈值复算
 
 公开 TIFF 整块读取超时后按头、条带偏移、像元编码及对象版本取所需原生字节区间。选取的 6 个不邻接像元与整块核对相同。真实读取 21,923,420 B，对应原对象 72,462,738 B。七月先分别锁定各日的最小保留船数，两次拟合同批数据和晚日重关联完全一致。 [代码](west_sparse_clutter_gate/evaluate_sparse.py) · [像元核验](west_sparse_clutter_gate/verification.json) · [结果](west_sparse_clutter_gate/results.json)
