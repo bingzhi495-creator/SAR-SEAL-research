@@ -1,5 +1,9 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+查尔斯顿 8 月 11 日 04:08 景的全船型入场核验完成。十个行组的完整时间筛选后，分阶段实读 62,796,493 B；共同足迹内的直接、近时和插值参照均为零。
+
+[04:08 全船型完整入场核验](charleston_aug11_morning_complete/RESULT_ZH.md)
+
 确认非船的邻域复核完成。在固定试验幅度下少报 10 个明确非船并少检 1 艘；按七月逐日保船或两日合计 80% 重新校准后，直接邻近非船的分支均选择零幅度，冻结点明确非船仍为 207 次。
 
 [固定阈值非船邻域](west_rd_verified_nonship_neighbors/RESULT_ZH.md) · [合计召回重校准](west_rd_nonship_recalibration/RESULT_ZH.md)
