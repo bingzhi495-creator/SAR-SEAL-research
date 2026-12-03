@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+斜距剖面蒸馏使用 93 拟合船、119 母采集隔离的留出船。三种子重训复现模型摘要、锁和评分。实测候选斜距偏移由普通源逐行重建，另外按模型锁核对回放和焦后教师信号，三个关键聚合结果均逐字节复现。完整代码与匿名统计留存。 [实验与复算](rd_range_profile_distillation/RESULT_ZH.md) · [主回执](rd_range_profile_distillation/verification.json) · [补充回执](rd_range_profile_distillation/secondary_verification.json)
+
 本轮在普通缓存重放严格 428 个共同候选的同协议评分及宽松 VH 支撑所有原提案的覆盖、有效性和保守门槛。两条 West 入口锁与结果均逐字节复验。原 128×33 配对窗口在同对象上替换历史提案中心并逐轴对照，重复精确。Capella 混合地表名单上界仅从已核验证据复算，无新增回波读取。 [严格移植](west_rd_guard_transfer/RESULT_ZH.md) · [覆盖复算](west_vh_guard_coverage/RESULT_ZH.md) · [历史中心](native_rd_guard_center_sensitivity/RESULT_ZH.md) · [跨采集名单](capella_shortlist_transfer_bound/RESULT_ZH.md)
 
 新增母采集隔离的实测距压、原生 RD、聚焦 VH 学习对照。五母采集折外重训逐字节一致，先锁 OOF 阈值再进行四母采集留出评估，聚合锁和评分再次精确复放。已知对象窗口不提供整景面积虚警分母。另只用普通已核验的匿名聚合复算 CFAR 与相位低误报边界。 [可执行配对流程](native_rd_parent_teacher/RESULT_ZH.md) · [逐字节折外训练回执](native_rd_parent_teacher/oof_replay_verification.json) · [整景角色审计](west_cfar_engineering_bound/RESULT_ZH.md)

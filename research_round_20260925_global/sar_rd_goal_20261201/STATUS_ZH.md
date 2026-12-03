@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+斜距剖面蒸馏已完成。四个母采集 119 艘船，人工错位 −8 至 +8 列时，纯 RD／真实教师／同母采集错配两列内为 35.8%／38.0%／39.3%。实测提案斜距回放特定子集内真实教师超过同形学习对照，但沿用候选中心的平均定位误差在两个子集都更小。后测焦后教师自身最强列的两列内比例 60.3%。这支持存在教师空间线索，当前蒸馏收益尚不稳定。 [空间蒸馏](rd_range_profile_distillation/RESULT_ZH.md)
+
 完成已知中心保护带分数移植。西非 428 个共同候选同检 68 艘，原分／OS／Joshi K／静态 3×3 额外分别 135／107／82／203。宽松单 VH 20,647 个可实读提案至多覆盖 116/165 艘；七月未选择整域过滤和补入。相同已知对象的实际候选中心对照显示斜距错位主导性能下降。另核验两独立混合域高分名单即使取并集也至多 4/7 个 AIS 参照。 [真实候选移植](west_rd_guard_transfer/RESULT_ZH.md) · [单 VH 覆盖](west_vh_guard_coverage/RESULT_ZH.md) · [中心对照](native_rd_guard_center_sensitivity/RESULT_ZH.md) · [独立候选上界](capella_shortlist_transfer_bound/RESULT_ZH.md)
 
 公开实测的 128×33 真实 RD 给定窗口检验已完成。四个留出母采集 119 船／37 明确非船，同母采集同子波束 AUC 中 SAR 教师把 RD 的 0.504 提至 0.575，冻结点均为 119／36。回看同 96 艘，纯 RD／真实教师／3×3 局部能量为 31／27／12 次非船误判。整景低误报审计另见西非冻结的 K 加相位保留 210 个明确非船，每千平方公里 65.46 次，工程条件仍未达标。 [迁移检验](native_rd_parent_teacher/RESULT_ZH.md) · [工程界限](west_cfar_engineering_bound/RESULT_ZH.md)

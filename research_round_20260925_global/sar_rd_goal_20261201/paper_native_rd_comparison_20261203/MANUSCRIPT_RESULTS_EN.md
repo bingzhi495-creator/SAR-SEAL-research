@@ -48,6 +48,10 @@ Replacing the reference center with actual candidate positions changed the ranki
 
 Removing the additional long-aperture and dual-polarization support requirement admitted 20,647 of the 30,606 existing proposals over the two late development acquisitions. Their maximum one-to-one coverage was 116 of 165 reference ships. Only 101 references were reachable among supported proposals above the original operational threshold, while the original proposal bank as a whole could reach 153. Neither a veto nor a lower-score promotion satisfied the July selection rule with a gain. Thus extending the scoring support and maintaining the full candidate bank are both relevant to end-to-end recall. [Single-polarization coverage test](../west_vh_guard_coverage/RESULT_ZH.md)
 
+## Distilling range localization from focused SAR
+
+A second distilled student was trained to estimate the reference range column under a prescribed −8 to +8 column offset. The teacher target was a localized focused SAR power profile and the student read only RD at inference. The same-acquisition shuffled teacher kept the offsets and acquisition group while breaking object identity. In four held-out parent acquisitions with 119 ships, the proportion within two columns was 35.8% for hard location labels, 38.0% for the paired teacher and 39.3% for the shuffled teacher. All 17 offsets for a ship share the same measured object. Retrospective replays of the slant-range component of real proposal offsets produced higher within-two-column rates for the paired teacher than for the two learned controls. Those subsets included 65 or 49 ships, depending on the proposal selection rule. The unchanged candidate center had lower mean absolute error in both subsets. The current data establish a range-centering bottleneck and a diagnostic for spatial distillation. They provide limited support for correcting the positions or reducing whole-scene alarms using that student. [Spatial distillation experiment](../rd_range_profile_distillation/RESULT_ZH.md)
+
 ## Figure 1
 
 ![Matched-ship counts and extra-alert counts on common candidate support](candidate_operating_points.svg)
