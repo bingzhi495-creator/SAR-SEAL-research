@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`borneo_3aed_fixed_range_controls/controls.py` 复用公开轨道和合规海图入口，实读两组首尾脉冲，核算完整斜距、居中及偏零多普勒几何。发布仅含匿名汇总。 [源码和回执](borneo_3aed_fixed_range_controls/RESULT_ZH.md)
+
 `baltic_production_antenna_support/study.py OCEAN_GEOJSON NEW_RESULT.json` 使用同次清单和 AUX_CAL 实读复算原海格，不追加科学回波。两次扩展复算逐字节一致。`borneo_3aed_water_read/probe.py` 在真实 Sentinel-1 回波核查距离相关、方位 DFT 和 Parseval。`boston_march15_official_reference/read_boston.py` 流式核实公开 AIS 日档的一部分。`west_range_ambiguity_admission/admit.py` 用普通裁片头核查距离模糊的母点支持。 [生产标定](baltic_production_antenna_support/RESULT_ZH.md) · [原生窗口](borneo_3aed_water_read/RESULT_ZH.md) · [独立参考](boston_march15_official_reference/RESULT_ZH.md) · [母点可见性](west_range_ambiguity_admission/RESULT_ZH.md)
 
 `west_shared_guard_resolution/study.py PROJECT DATA NEW_RESULT.json` 复现三组已有七月小头及两历史过境的共用规则上界，两次执行的匿名结果字节一致。`west_receiver_common_mode/study.py` 独立复核四日真实 VH 距压窗的跨远距离块同时瞬态。`borneo_3aed_fixed_reference/probe.py` 与 `commercial_simultaneous_civil_looks/verify_pair.py` 分别核查固定设施参照和两星同刻 CPHD 元数据。正式工程确认资料保持原未评分状态。 [共用规则](west_shared_guard_resolution/RESULT_ZH.md) · [物理脉冲](west_receiver_common_mode/RESULT_ZH.md) · [固定设施](borneo_3aed_fixed_reference/RESULT_ZH.md) · [独立几何](commercial_simultaneous_civil_looks/RESULT_ZH.md)

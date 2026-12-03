@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 的工程可用性评估
 
+婆罗洲 3AED 正式静态负例仍差采集时响应核验。全组实读包时钟支持 5／4 处登记设施满足完整斜距，但零多普勒时刻均在各自脉冲组之外。电子扫描代理支持另查偏零多普勒窗，不能把当前零多普勒排除当成无回波。 [设施窗核验](borneo_3aed_fixed_range_controls/RESULT_ZH.md)
+
 实际生产波束的 −3 dB 方位宽由同次公开标定确定为 0.171°。以 800 m 方位邻域、64 个脉冲的假设，原波罗的海 3,100.75 km² 名义范围内无满足模型的海格。400 m 和零轴偏组合可复现该代理面积，须继续核对实际指向及较窄背景。在美国沿岸，波士顿报位足迹与水图内新增一艘运动民船参照，未达到每景四艘参考入场线。婆罗洲已取得实测原生 RD，固定设施与该窗口缺完整距离支撑。项目的正式独立确认仍未评分。 [面积与标定](baltic_production_antenna_support/RESULT_ZH.md) · [波士顿参照](boston_march15_official_reference/RESULT_ZH.md) · [婆罗洲](borneo_3aed_water_read/RESULT_ZH.md)
 
 Sentinel‑1C/D 有独立 AIS 接收载荷，官方说明其 AISAUX 产品仅供少量授权使用方。公开路线继续使用可合法复核的独立民用船位和同期人工参照。 [ESA 任务说明](https://sentiwiki.copernicus.eu/web/s1-mission) · [ESA AISAUX 产品范围](https://sentiwiki.copernicus.eu/web/s1-products#S1Products-AISAUXProductsOverview)
