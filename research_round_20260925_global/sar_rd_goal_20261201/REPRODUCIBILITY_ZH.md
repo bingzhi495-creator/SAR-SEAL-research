@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+北海相同中央 64 脉冲做原 RD、连续频率和四倍延迟格逐脉冲相干匹配，各做反号和移频。合成点检验、真实共同支持复算以及独立航标盲评已完成。西非使用已有成对 VH 图在留出格检验同宽真实／旋转展宽。 [北海协议](north_sea_fractional_rd/PROTOCOL_ZH.md) · [北海复算](north_sea_fractional_rd/run.py) · [北海检查](north_sea_fractional_rd/check.py) · [西非复算](west_focused_response_prediction/audit_response.py)
+
 ## 2026-12-03 七月严格点的双期历史 GRD 复算
 
 只定位七月固定严阈的 12 个普通候选，调用已归档的 −12／−24 天官方 VH，单产品读取限额 16 MiB。保持已发的 160 m 圆盘、8 dB、60 m 与旋转对照的对应网格。先记录实读与空间支持，再关联身份。早期复访参数沿既有事后诊断，不将其称作新的确认分割。 [源代码](west_july_strict_repeat/measure_july.py) · [早期测量](west_july_strict_repeat/RESULT_ZH.md)
