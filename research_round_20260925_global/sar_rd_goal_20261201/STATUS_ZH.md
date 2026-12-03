@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+新增春季同址历史相干监督的纯单次 RD 试验。真实和错配教师的冻结高召均不启用。在严格分数回看同 132 艘时，真实与错配两者均 457 次额外，原分 370；仅短 VH 支撑的 21 船／15 明确非船中，原分／真实教师／错配的 AUROC 0.632／0.584／0.597。相干教师在七月训练组 AUROC 0.825，目前未能稳定迁移到所需支撑层。 [相干蒸馏](west_coherence_teacher_rd/RESULT_ZH.md)
+
 新增原 97 格 CFAR 缺测、短 VH 可测的身份需求分层。即使已知前者可测层和原高分两路都缺测层的所有身份，完整域、隔离域最多匹配 130、25 艘，短窗独有层仍需提供身份判别。二次非线性尾部排序的七月锁定严格点为 7 艘、3 次额外，查准 70%，召回 4.2%。Newark 单次限量读取已终止，无完整波形与评分。 [分层上界](west_union_stratified_limits/RESULT_ZH.md) · [非线性尾部](west_cfar_nonlinear_confirmed_tail/RESULT_ZH.md) · [独立执行终止](newark_march19_bounded_rd/EXECUTION_ZH.md)
 
 异构实测支持并集宽于单路。旧 CFAR 加 64 脉冲时，若保留缺测原高分候选，至少仍发出 21 次明确非船；原阈值拒绝两路均缺测后，晚日由 136/631 变为 132/567，其中明确非船 210→189。仅支持并集排序的严格分数在面积预算内事后最多 10 艘，冻结严格均超预算。独立 Newark 仅确认元数据及约 8.867 km² 地图水面入场，在此次记录时等待一次限量回波返回。 [并集排序](west_joint_measured_rd_rerank/RESULT_ZH.md) · [缺测身份](west_short_vh_support/FALLBACK_ROLES_ZH.md) · [独立执行](newark_march19_bounded_rd/EXECUTION_ZH.md)

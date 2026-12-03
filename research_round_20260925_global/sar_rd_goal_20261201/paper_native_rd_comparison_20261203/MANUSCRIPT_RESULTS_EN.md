@@ -70,6 +70,10 @@ A separate support-regime audit allowed perfect identity discrimination on both 
 
 
 
+## Distilling a historical stability teacher into a single-acquisition RD score
+
+An additional diagnostic supplied spring repeat-pass coherence to the teacher alone. All students used features derived from the same native 64-pulse VH window and the original RD score. On 55 ship and 58 explicit nonship examples from the ordinary July fitting region, the coherence-only teacher reached AUROC 0.825. In the two development acquisitions, all learned arms selected zero correction for the July high-recall operating point. Retroactively reaching 132 ships with the strict-calibration rankings required 457 extra alerts for both the paired and the same-label, score-stratified shuffled teacher. Their alert role counts were also equal. The original score required 370. Among the 21 ships and 15 explicit nonships that had only short-window support at the original high threshold, the original score attained AUROC 0.632, compared with 0.584 for the paired teacher and 0.597 for the shuffled teacher. The study shows that a useful historical cue in the fitting region can fail to improve single-acquisition RD decisions in the required measurement stratum. [Stability distillation results](../west_coherence_teacher_rd/RESULT_ZH.md)
+
 ## Figure 1
 
 ![Matched-ship counts and extra-alert counts on common candidate support](candidate_operating_points.svg)
