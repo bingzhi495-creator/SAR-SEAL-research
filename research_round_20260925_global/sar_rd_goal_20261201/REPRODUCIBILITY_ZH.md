@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+北海按同一公网 CPHD 读取连续 256 个向量，嵌套取 64／128／256 脉冲，九臂使用同一个 24 m 共同支持区域。按原始频格滑移数量校验错频，原本的 64 个向量索引复现。排序冻结后以同一公开航标聚合对照。 [固定规则](north_sea_nested_rd/PROTOCOL_ZH.md) · [执行入口](north_sea_nested_rd/run_nested.py)
+
 苏伊士 2021-03-25 同集 CPHD/GEC 在实际 PVP 时钟下进行 64 脉冲全共同区域筛选。排序固定后读取独立事故公告，以预先规定的窄与宽半径汇报。第二次候选银行字节同一。 [协议](suez_grounded_civil_phase/PROTOCOL_ZH.md) · [冻结排序](suez_grounded_civil_phase/blind.py) · [独立评分](suez_grounded_civil_phase/score.py) · [复测核验](suez_grounded_civil_phase/verification.json)
 
 西非先读六个公开历史 VH 资产与八个更早的春季相干瓦片，七月锁定规则，再对晚日做对象计数与独立复读。联合、单源、移位和旋转对照共享可测支撑。 [锁定与对照](west_repeat_coherence_joint/PROTOCOL_ZH.md) · [复算入口](west_repeat_coherence_joint/joint.py) · [独立核对](west_repeat_coherence_joint/verification.json)
