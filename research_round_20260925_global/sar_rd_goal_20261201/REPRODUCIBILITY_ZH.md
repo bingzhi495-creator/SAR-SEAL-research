@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+萨凡纳 Aug11 以同一 64 个精确原生范围校验 CI4，重现既有均值标准差排序，再用完全相同的 144 格环带比较中位数／MAD。六套分数盲锁后才复读完整 AIS 日成员。USGS 官方 48 个水域对象与面积两次独立查询完全相同，未存原始几何。专用临时候选库、海图解码依赖均已清理。[实测盲锁](savannah_aug11_robust_guard/blind_lock.json) · [USGS 核验](charleston_usgs_water_access/verification.json)
+
 新谱峰二级筛选逐项重现双 CPU 线程、三种子既有短窗训练回执，并验证七月和两晚日真实候选支持。跨半窗预测复核相同 64／128 个原生短窗和身份回执。共享预算把纯侧轨物理标量与同支撑、功率及错位对照分别比较。三项独立重跑均逐字节一致。[短窗训练复验](west_spectral_proposal_cascade/verification.json) · [跨半窗复验](west_native_peak_guard_prediction/verification.json) · [预算复验](west_sync_guard_budget_closure/verification.json)
 
 同量重排序逐景核对原始分数多重集，验证隔离域复用同一位点；原生谱峰的七月锁在晚日评价前完成，记录真实、扰相、功率等查询对照。同步侧轨以两个 32 脉冲半窗互作留出预测。前三项匿名回执逐字节复算。Savannah 复读同一公开 1 MiB 并重现原盲筛候选库指纹，AIS 及临时数组清理完毕。[重排序](west_preserved_score_distribution/verification.json) · [原生提议](west_native_spectral_proposals/verification.json) · [侧轨验证](west_short_vh_guard_iq_prediction/verification.json) · [Savannah 复核](savannah_oct08_reference_neighborhood/reproduction.json)

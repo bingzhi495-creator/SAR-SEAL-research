@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+萨凡纳 2024-08-11 的新独立实测用相同 1 MiB 信号比较均值／标准差和中位数／MAD。物理静态 Top-20 在 120 m 均未命中 3 艘，后者新增 9 个 Z≥4 报警且均未关联。查尔斯顿 NOAA 海图字典路线与 USGS 48 个水域面的备选均已核验，尚未完成四景与船参照的共同范围评分。[独立实测](savannah_aug11_robust_guard/RESULT_ZH.md) · [六景入场](capella_august_cross_port_intake/RESULT_ZH.md) · [USGS 备选](charleston_usgs_water_access/RESULT_ZH.md)
+
 新原生谱峰的二级身份筛选与预测性消杂已完成。外侧同 24 次查询，谱原分 2 艘／22 次额外，短窗护带、100／300 轮 CNN，以及实测跨半窗守卫各为 1／23。前者联合严格门和后者身份入场均未启用。另加同步侧轨读数的三误报回看上界为 133／110（只计明确非船／再计未关联）；错位控制为 138／116。 [二级筛选](west_spectral_proposal_cascade/RESULT_ZH.md) · [跨半窗守卫](west_native_peak_guard_prediction/RESULT_ZH.md) · [共享预算上界](west_sync_guard_budget_closure/RESULT_ZH.md)
 
 同量重排序将晚日共同严格阈的 9 次报警从 5 船／4 次额外改为 6／3，查准率 66.7%、召回率 3.64%；七月高召规则仍选择原分。原生真实多普勒谱新增 2 艘且新增额外 41 次，其中 1 艘旧池 200 m 不可达。短窗同步侧轨在同 132 艘时 371 次额外，原分 370。萨凡纳三处 AIS 参照邻域均有实际有效格，但真实静态最高 Z 不超过 1.607，低于前 20 的 2.646。[同量重排序](west_preserved_score_distribution/RESULT_ZH.md) · [原生新提议](west_native_spectral_proposals/RESULT_ZH.md) · [同步侧轨](west_short_vh_guard_iq_prediction/RESULT_ZH.md) · [独立邻域复核](savannah_oct08_reference_neighborhood/RESULT_ZH.md)
