@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+确认非船的邻域复核完成。在固定试验幅度下少报 10 个明确非船并少检 1 艘；按七月逐日保船或两日合计 80% 重新校准后，直接邻近非船的分支均选择零幅度，冻结点明确非船仍为 207 次。
+
 波罗的海的两组低传输方案经公开对象目录和精轨核验，约 81.56 MB 对应 3,100.75 km² 名义几何海面，两组均实读局部 VV 窗。丹麦 AIS 前缀完整解压至 05:09:03 UTC，已读过境时窗内没有进入母产品名义足迹的报位。实际搜索面积和正式独立评分仍待完成。
 
 查尔斯顿 8 月 26 日 18:20 景完成全部官方跨行组核验。两侧 60 秒与 120 秒均有真实跨组配对，但插值、直接及最近报位在共同足迹内均为零，严格公共水域参照上限为零。

@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`west_rd_verified_nonship_neighbors/neighbors.py` 保持既有切分阈，用明确非船和已知船的七月邻域重新选择只降分幅度。`west_rd_nonship_recalibration/recalibrate.py` 复用相同三类分数和候选，在相同七月两日独立校准合计 80% 召回和严格档。两套锁和匿名结果独立逐字节复算。
+
 `baltic_sea_chunk_support/chunk_support.py` 复算波兰名义海面所需公开块与字节，通过两处近岸地理约束的实测 VV 窗核查计划。`baltic_ais_resilient_stream/range_stream.py` 用同一 ETag 的顺序前缀复核 05:00 附近报位，保留未完成全日 CRC 和母足迹外未知。
 
 `charleston_aug26_complete_brackets/read_brackets.py` 先完整验证 NOAA 四个行组的时间列，再仅提取有同期时间记录的两组几何、身份、船型，在内存做全量跨组配对。两套插值核验逐项对账，实际接收 33,294,968 B。

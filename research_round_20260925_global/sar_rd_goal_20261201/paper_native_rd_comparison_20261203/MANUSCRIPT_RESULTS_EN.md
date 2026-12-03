@@ -132,6 +132,8 @@ A frozen July ranker comparison held the same six-axis support, candidate positi
 
 A follow-up low-quartile confirmation stage could only lower candidate scores and preserved the published local RD threshold. The width was selected from July spatial calibration while retaining baseline vessel counts on each calibration day. The later development point retained 136 of 165 vessels and reduced extra alerts from 559 to 538. The 21 differences were unmatched reports, with 207 explicit nonships retained. At the three-alert area budget the best retrospective local score matched five vessels, so the operating point still does not meet engineering acceptance. [Fixed-threshold confirmation](../west_rd_confirm_only_demote/RESULT_ZH.md)
 
+A confirmed-nonship neighborhood stage was tested on top of the frozen 136-vessel/538-extra-alert operating point. At an unselected width of 0.5, the nonship-only score removed ten explicit nonship reports and 84 unmatched reports while missing one additional vessel. July calibration selected zero width for this score under both per-day vessel preservation and combined 80% recall. The protected real and label-permuted variants left all 207 explicit nonship reports at their historical high-recall operating points. This follows up a development observation and supplies no independent acceptance result. [Fixed-threshold comparison](../west_rd_verified_nonship_neighbors/RESULT_ZH.md) · [Combined recall calibration](../west_rd_nonship_recalibration/RESULT_ZH.md)
+
 ## Figure 1
 
 ![Matched-ship counts and extra-alert counts on common candidate support](candidate_operating_points.svg)

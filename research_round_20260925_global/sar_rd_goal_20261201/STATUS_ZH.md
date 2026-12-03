@@ -1,5 +1,9 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+确认非船的邻域复核完成。在固定试验幅度下少报 10 个明确非船并少检 1 艘；按七月逐日保船或两日合计 80% 重新校准后，直接邻近非船的分支均选择零幅度，冻结点明确非船仍为 207 次。
+
+[固定阈值非船邻域](west_rd_verified_nonship_neighbors/RESULT_ZH.md) · [合计召回重校准](west_rd_nonship_recalibration/RESULT_ZH.md)
+
 波罗的海的两组低传输方案经公开对象目录和精轨核验，约 81.56 MB 对应 3,100.75 km² 名义几何海面，两组均实读局部 VV 窗。丹麦 AIS 前缀完整解压至 05:09:03 UTC，已读过境时窗内没有进入母产品名义足迹的报位。实际搜索面积和正式独立评分仍待完成。
 
 [分块预算和地理读数](baltic_sea_chunk_support/RESULT_ZH.md) · [同期 AIS 实读](baltic_ais_resilient_stream/RESULT_ZH.md)
