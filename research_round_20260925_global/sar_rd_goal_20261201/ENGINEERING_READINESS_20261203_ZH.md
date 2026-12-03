@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 的工程可用性评估
 
+查尔斯顿四景已完成 NOAA 全船型足迹参照核验，严格上限分别为 0、0、3、0 均低于每景 4 个的入场门槛。波罗的海名义波束检查建议先实测 64 脉冲全场有效性；128 脉冲只验证了两个局部实读短窗。新挪威 VH 候选已建立公开回波目录与配套档案访问边界。[查尔斯顿第四景](charleston_aug26_first_complete/RESULT_ZH.md) · [波罗的海方位诊断](baltic_azimuth_support/RESULT_ZH.md) · [区域参考与挪威](baltic_july_regional_access/RESULT_ZH.md)
+
 波罗的海已验证 81.56 MB 的境内 3,100.75 km² 名义分块方案及两处实测短窗，仍需逐格扫图形成工程面积。已读丹麦前缀覆盖过境时刻，在母产品名义足迹内无记录；完整日档与母足迹外覆盖不确定。[分块依据](baltic_sea_chunk_support/RESULT_ZH.md) · [AIS 时窗](baltic_ais_resilient_stream/RESULT_ZH.md)
 
 波罗的海候选 34 个完整 VV 组的 13,993.38 km² 波兰名义交集已用实测首包与 ASF 同次目录配对；精轨斜距模型在内缩敏感性下仍约 13,298.48 km²。该项能定位后续优先覆盖组，实际搜索面积和同期独立船位尚待核实。[逐组几何及科学窗回执](baltic_rf_free_coverage/RESULT_ZH.md)

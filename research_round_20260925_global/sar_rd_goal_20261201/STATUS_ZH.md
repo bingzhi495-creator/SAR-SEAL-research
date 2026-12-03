@@ -1,5 +1,9 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+查尔斯顿 8 月 26 日 16:41 的全船型官方点档已核验。共同足迹严格参照为 3 个，仍低于 4 个入场线；四景只有这一景严格参照非零。波罗的海名义波束下 64 脉冲保留两种读取方案的几何面积，96 和 128 的完整邻域共同受照为零。两个局部 128 脉冲原生 RD 已实测。
+
+[16:41 参照核验](charleston_aug26_first_complete/RESULT_ZH.md) · [波罗的海方位时间支撑](baltic_azimuth_support/RESULT_ZH.md) · [区域 AIS 和挪威候选](baltic_july_regional_access/RESULT_ZH.md)
+
 查尔斯顿 8 月 11 日 04:08 景的全船型入场核验完成。十个行组的完整时间筛选后，分阶段实读 62,796,493 B；共同足迹内的直接、近时和插值参照均为零。
 
 [04:08 全船型完整入场核验](charleston_aug11_morning_complete/RESULT_ZH.md)
