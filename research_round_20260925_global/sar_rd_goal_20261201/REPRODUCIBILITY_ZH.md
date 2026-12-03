@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`sf_dec05_aperture_length/compare_aperture.py` 在同一 2,048 频率样本下重建 Umbra 的 64／256 脉冲孔径对照，并复查中间 64 个脉冲的复数值摘要。`--verify` 逐字节核验锁与评分。 [孔径对照](sf_dec05_aperture_length/RESULT_ZH.md)
+
 `wettzell_calibration_admission/probe.py` 可重建另一公开 IW2 过境的突发匹配、同次生产时标，以及两组三十二脉冲的有限波形区间目录。结果是标定入场证据。 [Wettzell 报告](wettzell_calibration_admission/RESULT_ZH.md)
 
 `sf_dec05_rd_detection/replay.py` 重读 64 个实测波形脉冲并锁阈后评分，`--verify` 逐字节复算。`sf_dec05_beam_mask/audit_water.py` 独立核验厂商方向图和共同水面。`ireland_d3c7_reference/probe.py` 复算爱尔兰 IW 公共原生块及观测入口。

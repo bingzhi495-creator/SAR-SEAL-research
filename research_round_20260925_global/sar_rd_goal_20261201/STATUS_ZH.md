@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+旧金山同一频带在 64／256 脉冲上先锁后评。相同水域和 5 艘独立参照下，两半窗重复排序首次找回四艘所需报警从 30 降到 12，两个固定工作点均不发报警。静态 256 脉冲在 z≥4 报 3 次，匹配 1 艘。正式独立 Sentinel-1 IW 仍未评分。 [孔径诊断](sf_dec05_aperture_length/RESULT_ZH.md)
+
 Wettzell 2024 年 7 月 3 日同次 IW2 记录与官方反射器标定站一致，已验两个各 32 脉冲的头部和生产参数，预定距离零点修正 94.7715 m。尚未取得用于盲定位评分的单枚反射器精确相心。本轮未读该场复波形。 [Wettzell 入场](wettzell_calibration_admission/RESULT_ZH.md)
 
 旧金山 Umbra 短窗已按固定阈评分。保留 5 艘参照的 3.071808 km² 几何水域，静态 RD 在 z≥4 无报警，前 20 匹配 2 艘，首次匹配 4 艘需 34 个报警。爱尔兰西岸 IW 已核验 60,190 个复数样点，声称的同期公开参照未在景内。Sentinel-1 IW 正式独立评分仍未完成。 [冻结回放](sf_dec05_rd_detection/RESULT_ZH.md) · [波束模型](sf_dec05_beam_mask/RESULT_ZH.md) · [爱尔兰原生入场](ireland_d3c7_reference/RESULT_ZH.md)

@@ -51,6 +51,13 @@ def write(path, content):
         stream.write("\n")
 
 
+def write_verification(path, proof):
+    if not path.exists():
+        write(path, proof)
+    elif read(path) != proof:
+        raise ValueError("Stored verification receipt does not match the fresh check")
+
+
 def bind():
     old = read(ROOT / "independent_sf_fx64_probe" / "sf_fx64_probe.json")
     source = next(item for item in old["outcomes"] if item["scene"] == CASE)
@@ -148,10 +155,11 @@ def local_score(power, valid):
     return scores
 
 
-def scan(z, pvp, sign, xy, wet, xyz, beam):
+def scan(z, pvp, sign, xy, wet, xyz, beam, *, common=None):
     support = np.ones((len(xyz),5), dtype=bool)
     fields = {}
-    for label, sl in (("full",slice(None)), ("early",slice(0,32)), ("late",slice(32,64))):
+    middle = len(z)//2
+    for label, sl in (("full",slice(None)), ("early",slice(0,middle)), ("late",slice(middle,None))):
         params = {key: value[sl] for key, value in pvp.items()}
         spectrum = calculate(sign, z[sl], params)
         delays = 2. * spectrum["relative_range_m"] / C
@@ -163,6 +171,7 @@ def scan(z, pvp, sign, xy, wet, xyz, beam):
         if label == "full":
             fields["opposite"] = spectrum_at(spectrum["power"], -fc, dc, bands, delays)
             bin_hz = bands[1]-bands[0]
+            rd_shape = list(spectrum["power"].shape)
             sign_separation_bins = abs(2*fc)/bin_hz
 
     admitted = support.all(axis=1)
@@ -176,18 +185,22 @@ def scan(z, pvp, sign, xy, wet, xyz, beam):
         grid[wet] = field
         scores[name] = local_score(grid, measured)
     common_core = measured & np.logical_and.reduce([np.isfinite(field) for field in scores.values()])
+    if common is not None:
+        common_core &= common
     values = {"static_rd":scores["full"], "opposite_rd":scores["opposite"],
               "repeat_halves":np.minimum(scores["early"],scores["late"])}
-    gain_at_vertices = beam.gain_min(xyz.reshape(-1,3)).reshape(-1,5)
-    if not beam.range_mask(xyz[common_core[wet]]).all():
-        raise ValueError("Independent beam model disagrees with observed range coverage")
-    if not np.isfinite(gain_at_vertices).all():
-        raise ValueError("Incomplete modeled antenna gain at the common vertices")
     scopes = {"geometry":common_core}
-    for threshold in (-3,-6):
-        gate = np.zeros(wet.shape, dtype=bool)
-        gate[wet] = np.min(gain_at_vertices, axis=1) >= threshold
-        scopes[f"model_{abs(threshold)}db"] = common_core & gate
+    model_summary = {}
+    if beam is not None:
+        gain_at_vertices = beam.gain_min(xyz.reshape(-1,3)).reshape(-1,5)
+        if not beam.range_mask(xyz[common_core[wet]]).all() or not np.isfinite(gain_at_vertices).all():
+            raise ValueError("Independent beam model disagrees with observed range or required gain coverage")
+        for threshold in (-3,-6):
+            gate = np.zeros(wet.shape, dtype=bool)
+            gate[wet] = np.min(gain_at_vertices, axis=1) >= threshold
+            scopes[f"model_{abs(threshold)}db"] = common_core & gate
+        model_summary["model_min_gain_at_cells_db_p10_p50_p90"] = np.quantile(
+            gain_at_vertices.min(axis=1),[.1,.5,.9]).tolist()
     banks = {}
     summaries = {}
     for scope, use in scopes.items():
@@ -201,8 +214,7 @@ def scan(z, pvp, sign, xy, wet, xyz, beam):
                                         for name,a in banks[scope].items()})
     details = dict(whole_nominal_water_cells=int(wet.sum()), common_spectral_geometry_cells=int(measured.sum()),
                    less_than_one_bin_true_wrong_frequency=int(np.count_nonzero(sign_separation_bins[common_core[wet]]<1.)),
-                   model_min_gain_at_cells_db_p10_p50_p90=np.quantile(gain_at_vertices.min(axis=1),[.1,.5,.9]).tolist(),
-                   full_rd_shape=[PULSES,int(502)])
+                   full_rd_shape=rd_shape, **model_summary)
     return banks, scopes, summaries, details
 
 
@@ -348,7 +360,7 @@ def main():
                 if body!=(out/name).read_bytes():
                     raise ValueError(f"Independent short-window receipt mismatch for {name}")
                 checked[name]=sha256(body).hexdigest()
-            write(HERE/"verification.json",dict(byte_equal=checked,formal_confirmation_scored=False))
+            write_verification(HERE/"verification.json",dict(byte_equal=checked,formal_confirmation_scored=False))
         else:
             for name in OUTPUTS:
                 (out/name).replace(HERE/name)
