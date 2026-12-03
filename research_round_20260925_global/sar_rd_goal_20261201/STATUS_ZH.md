@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+完成已知中心保护带分数移植。西非 428 个共同候选同检 68 艘，原分／OS／Joshi K／静态 3×3 额外分别 135／107／82／203。宽松单 VH 20,647 个可实读提案至多覆盖 116/165 艘；七月未选择整域过滤和补入。相同已知对象的实际候选中心对照显示斜距错位主导性能下降。另核验两独立混合域高分名单即使取并集也至多 4/7 个 AIS 参照。 [真实候选移植](west_rd_guard_transfer/RESULT_ZH.md) · [单 VH 覆盖](west_vh_guard_coverage/RESULT_ZH.md) · [中心对照](native_rd_guard_center_sensitivity/RESULT_ZH.md) · [独立候选上界](capella_shortlist_transfer_bound/RESULT_ZH.md)
+
 公开实测的 128×33 真实 RD 给定窗口检验已完成。四个留出母采集 119 船／37 明确非船，同母采集同子波束 AUC 中 SAR 教师把 RD 的 0.504 提至 0.575，冻结点均为 119／36。回看同 96 艘，纯 RD／真实教师／3×3 局部能量为 31／27／12 次非船误判。整景低误报审计另见西非冻结的 K 加相位保留 210 个明确非船，每千平方公里 65.46 次，工程条件仍未达标。 [迁移检验](native_rd_parent_teacher/RESULT_ZH.md) · [工程界限](west_cfar_engineering_bound/RESULT_ZH.md)
 
 英文论文初稿已成形。西非 615 个共同可测候选，七月锁点相位加 K 与强经典融合均匹配 98 艘，额外报警分别 153、202；事后同检 100 艘相位加 K 为 157、单 K 为 186。低段经典融合领先，OS-CFAR 的 AP 最高，给经典融合直接加相位时校准选零权重。Savannah 混合地表的 3 个宽窗低速 AIS 参照和 11 个固定航标在既定阈值下均未命中。4 个母采集隔离的公开裁片已实读 119 船／37 非船。正式确认仍保持留出。 [英文初稿](paper_native_rd_comparison_20261203/MANUSCRIPT_RESULTS_EN.md) · [强基线直接比较](west_cfar_phase_confirmation/RESULT_ZH.md) · [Savannah 独立复验](savannah_native_rd_trial/RESULT_ZH.md) · [裁片准入](native_rd_parent_split_admission/RESULT_ZH.md)

@@ -42,6 +42,12 @@ Paired distillation raised within-acquisition, within-subswath AUROC from 0.504 
 
 A separate low-alarm audit of the whole-scene July-locked phase branch retained 210 explicit nonship alerts across 3,207.90 km². All 25 alerts removed from censored K alone were unmatched under the reference scheme. The phase branch therefore retained 65.46 known nonship alerts per 1,000 km². The whole-footprint improvements in this development comparison are insufficient for the operational alarm budget. [Audit of known nonship alarms](../west_cfar_engineering_bound/RESULT_ZH.md)
 
+## Candidate-center transfer
+
+Replacing the reference center with actual candidate positions changed the ranking. On the 428 jointly supported West African proposals, the static 3×3 guard score needed 203 extra alerts at 68 matched ships, compared with 135 for the original score, 107 for OS-CFAR and 82 for censored K-CFAR. Neither version of the transferred guard score reduced whole-area alerts at the July-locked point. In a complementary paired sensitivity test on 102 ships and 34 explicit nonships, moving the same object windows from the registered center to matched historical proposal centers decreased 3×3 guard AUROC from 0.754 to 0.700. A range-only displacement reproduced most of the decrease. [Candidate transfer](../west_rd_guard_transfer/RESULT_ZH.md) · [Range and slow-time displacement](../native_rd_guard_center_sensitivity/RESULT_ZH.md)
+
+Removing the additional long-aperture and dual-polarization support requirement admitted 20,647 of the 30,606 existing proposals over the two late development acquisitions. Their maximum one-to-one coverage was 116 of 165 reference ships. Only 101 references were reachable among supported proposals above the original operational threshold, while the original proposal bank as a whole could reach 153. Neither a veto nor a lower-score promotion satisfied the July selection rule with a gain. Thus extending the scoring support and maintaining the full candidate bank are both relevant to end-to-end recall. [Single-polarization coverage test](../west_vh_guard_coverage/RESULT_ZH.md)
+
 ## Figure 1
 
 ![Matched-ship counts and extra-alert counts on common candidate support](candidate_operating_points.svg)
