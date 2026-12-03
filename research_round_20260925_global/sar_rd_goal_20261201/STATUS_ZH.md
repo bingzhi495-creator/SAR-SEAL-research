@@ -1,5 +1,9 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+三个等容量小学生完成 300 等效轮训练。固定 0.5 幅度下，二分类臂保住 136 艘并把历史多报由 538 降至 467，明确非船由 207 降至 201。七月固定阈校准和重新选统一阈的高召回均仍选零幅度，工程验收不变。
+
+[匹配 300 轮训练](west_rd_cutoff_training_300/RESULT_ZH.md) · [共同阈值独立校准](west_rd_cutoff_training_recal/RESULT_ZH.md)
+
 查尔斯顿 8 月 26 日 16:41 的全船型官方点档已核验。共同足迹严格参照为 3 个，仍低于 4 个入场线；四景只有这一景严格参照非零。波罗的海名义波束下 64 脉冲保留两种读取方案的几何面积，96 和 128 的完整邻域共同受照为零。两个局部 128 脉冲原生 RD 已实测。
 
 [16:41 参照核验](charleston_aug26_first_complete/RESULT_ZH.md) · [波罗的海方位时间支撑](baltic_azimuth_support/RESULT_ZH.md) · [区域 AIS 和挪威候选](baltic_july_regional_access/RESULT_ZH.md)

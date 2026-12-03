@@ -13,13 +13,14 @@ import neighbors
 from neighbors import confirm
 
 
-def study(r, cfar, early, late_frames, fixed_cut, support, training, output):
+def study(r, cfar, early, late_frames, fixed_cut, support, training, output, *,
+          methods=neighbors.METHODS, widths=neighbors.WIDTHS, protocol=HERE / "PROTOCOL_ZH.md"):
     api = r.engine.earlier_score
     n, area = r.engine.EXPECTED_TRAIN_AND_LOCK
     locks = {}
-    for method in ("baseline", *neighbors.METHODS):
+    for method in ("baseline", *methods):
         trials = []
-        for width in ((0.,) if method == "baseline" else neighbors.WIDTHS):
+        for width in ((0.,) if method == "baseline" else widths):
             ranking, _ = confirm.ranked(r, early, "stacked", method, width, fixed_cut)
             cuts = api.summarize(ranking, n, area)
             trial = dict(width=width)
@@ -38,7 +39,7 @@ def study(r, cfar, early, late_frames, fixed_cut, support, training, output):
     r.engine.save(lock, dict(
         methods=locks, early_groups=support.copy(), training=training,
         early_reference_ships=n, early_area_km2=area, previous_workpoint=fixed_cut,
-        protocol_sha256=sha256((HERE / "PROTOCOL_ZH.md").read_bytes()).hexdigest(),
+        protocol_sha256=sha256(protocol.read_bytes()).hexdigest(),
         late_references_used_to_lock=False, formal_confirmation_scored=False,
     ))
     print("July-only combined calibration locked.", flush=True)

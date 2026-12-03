@@ -134,6 +134,8 @@ A follow-up low-quartile confirmation stage could only lower candidate scores an
 
 A confirmed-nonship neighborhood stage was tested on top of the frozen 136-vessel/538-extra-alert operating point. At an unselected width of 0.5, the nonship-only score removed ten explicit nonship reports and 84 unmatched reports while missing one additional vessel. July calibration selected zero width for this score under both per-day vessel preservation and combined 80% recall. The protected real and label-permuted variants left all 207 explicit nonship reports at their historical high-recall operating points. This follows up a development observation and supplies no independent acceptance result. [Fixed-threshold comparison](../west_rd_verified_nonship_neighbors/RESULT_ZH.md) · [Combined recall calibration](../west_rd_nonship_recalibration/RESULT_ZH.md)
 
+Three 337-parameter students were trained with matched 300-equivalent exposure rounds on confirmed vessels and nonships already admitted by the inherited score. At a common, unselected demotion width of 0.5, the binary student retained 136 vessels and reduced extra reports from 538 to 467, including six fewer explicit nonships. Both the fixed-threshold July calibration and a separate common-threshold July recalibration selected zero demotion for high recall across all students. These historical development contrasts did not produce an operational improvement or an independent acceptance result. [Matched training](../west_rd_cutoff_training_300/RESULT_ZH.md) · [Combined July calibration](../west_rd_cutoff_training_recal/RESULT_ZH.md)
+
 ## Figure 1
 
 ![Matched-ship counts and extra-alert counts on common candidate support](candidate_operating_points.svg)

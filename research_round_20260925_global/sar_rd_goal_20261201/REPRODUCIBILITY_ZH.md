@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+三个学生均为 337 参数、每种子 2,088 步，等效 300 轮。`west_rd_cutoff_training_300/train_cutoff.py` 复现固定阈锁定与匿名历史聚合；`west_rd_cutoff_training_recal/recalibrate_students.py` 用同样训练和预先分离的七月校准区重选统一阈。两套结果独立逐字节复核。
+
 `charleston_aug26_first_complete/read_afternoon.py` 按时间、几何和身份依次读官方点档，两个配对实现一致。`baltic_azimuth_support/azimuth_support.py` 对固定回波块核算零多普勒与名义 TOPS 共享窗口，并以实读的两个跨块窗口单独验证脉冲连贯性。`baltic_july_regional_access` 保存区域覆盖和历史接口阳性对照。
 
 `charleston_aug11_morning_complete/read_morning.py` 完整验证十组时间、三个活跃组地理、一个有扩框记录组的身份与类型。全部锁定时间规则均核查，两个独立插值实现一致。
