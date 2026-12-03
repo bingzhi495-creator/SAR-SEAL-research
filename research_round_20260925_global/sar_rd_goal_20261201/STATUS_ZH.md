@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+旧金山 Umbra 短窗已按固定阈评分。保留 5 艘参照的 3.071808 km² 几何水域，静态 RD 在 z≥4 无报警，前 20 匹配 2 艘，首次匹配 4 艘需 34 个报警。爱尔兰西岸 IW 已核验 60,190 个复数样点，声称的同期公开参照未在景内。Sentinel-1 IW 正式独立评分仍未完成。 [冻结回放](sf_dec05_rd_detection/RESULT_ZH.md) · [波束模型](sf_dec05_beam_mask/RESULT_ZH.md) · [爱尔兰原生入场](ireland_d3c7_reference/RESULT_ZH.md)
+
 挪威西海岸 D14F 匹配了 37 个同次 SLC 时段，并实读首组 64×3,000 原始复数样点。七类 ICES 科考观测在过境近时无合格点，光学晚于或早于门槛，港口记录无实测坐标。该景独立船位缺失，工程评分未开始。 [挪威数据入场](west_norway_d14f_reference/RESULT_ZH.md)
 
 瓦伦西亚同次生产斜距零点需调 97.405 m，两处旧窗逐地物相干改善中位 +5.82 和 +4.24 dB。独立目录核验同次九段原生首包最大差 11 μs。旧金山两景取得岸线实读和独立船位的海面交集，12 月 5 日五个民用船参照通过已读 FX 窗的名义距离和多普勒支持筛查。正式独立过境仍未评分。 [物理时标实测](valencia_physical_timing/RESULT_ZH.md) · [生产时标](valencia_slc_burst_time_reference/RESULT_ZH.md) · [旧金山海面参照](sf_authoritative_water_pair/RESULT_ZH.md) [旧金山短窗支持](sf_dec05_supported_refs/RESULT_ZH.md)

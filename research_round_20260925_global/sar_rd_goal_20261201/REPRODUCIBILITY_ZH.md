@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`sf_dec05_rd_detection/replay.py` 重读 64 个实测波形脉冲并锁阈后评分，`--verify` 逐字节复算。`sf_dec05_beam_mask/audit_water.py` 独立核验厂商方向图和共同水面。`ireland_d3c7_reference/probe.py` 复算爱尔兰 IW 公共原生块及观测入口。
+
 `west_norway_d14f_reference/probe.py` 读取确切公开 SLC 目录、有限 IW 原生包头与一块复回波，并复核独立科考、光学和港口参照能否用于同次过境。 [挪威入场核验](west_norway_d14f_reference/RESULT_ZH.md)
 
 `valencia_physical_timing/physical_timing.py` 在两处已锁定的固定地物上复算生产距离零点和双程光程，并用 `--verify` 核验数字结果。`valencia_slc_burst_time_reference` 内两程序独立重建公开突发时标和同次生产 PP1。`sf_authoritative_water_pair/water_pair.py` 复取官方岸线及独立船位，核验公开 FX 采集的潜在参照集合。 `sf_dec05_supported_refs/check_support.py` 复核其中 12 月 5 日五个参照的 64 脉冲共同几何入场。
