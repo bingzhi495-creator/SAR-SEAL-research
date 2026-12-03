@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`ls_ssdd_test_grd_source_geometry/probe.py AUTHOR_ZIP_CENTRAL_DIRECTORY` 限量实读官方 VV 定位和作者 JPEG 头、VOC 元数据，核对手册产品和地区。`non_sar_catalogue_coastal_screen/screen.py CMR_CACHE replay.json` 检查外部光学目录时空交会。`umbra_thesis_scene_match/probe.py` 用有限头和 PVP 验证三港孔径推荐网格。 [源图几何](ls_ssdd_test_grd_source_geometry/RESULT_ZH.md) · [光学目录](non_sar_catalogue_coastal_screen/RESULT_ZH.md) · [Umbra 研究](umbra_thesis_scene_match/RESULT_ZH.md)
+
 `october_fixed_alarm_motion/audit.py PROJECT DATA` 先重现纠正后的雷达锁，再固定四个原报警排序及同一报警配对，最后读取历史速度计分。`--verify` 从头核对冻结和匿名聚合完整字节。`ls_ssdd_whole_scene_l0_admission/probe.py RF_INJECT_NAMES_JSON` 用限额范围请求、作者划分和官方目录复查五幅测试影像的同次 Level‑0 与可读范围。 [位置复核](october_fixed_alarm_motion/RESULT_ZH.md) · [整景入场](ls_ssdd_whole_scene_l0_admission/RESULT_ZH.md)
 
 `october_corrected_split_ranking/split_rank.py PROJECT DATA` 检查固定真实脉冲序号、正确距离半区、分数和位置摘要，在开启历史 AIS 前冻结十种评分。加 `--verify` 核验锁与匿名聚合完整字节。历史交叉配对独立保留；外部日栅格与 NASA GIS 核查各自有有限请求复现入口。 [距离半区修正](october_corrected_split_ranking/RESULT_ZH.md) · [交叉配对](october_disjoint_split_ranking/RESULT_ZH.md) · [外部日栅格](october_daily_external_raster/RESULT_ZH.md) · [NASA GIS](iss_optical_overlap_probe/RESULT_ZH.md)
