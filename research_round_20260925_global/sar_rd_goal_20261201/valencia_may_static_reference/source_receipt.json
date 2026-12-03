@@ -1,0 +1,102 @@
+{
+  "case": "Valencia Port Sentinel-1C IW3 2025-05-05",
+  "nominal_harbor_diagnostic_bbox_wsen": [-0.365, 39.42, -0.284, 39.49],
+  "target_utc": ["2025-05-05T18:01:50.352Z", "2025-05-05T18:01:56.228Z"],
+  "metadata_near_window_utc": "2025-05-05T17:59:50Z/2025-05-05T18:03:56Z",
+  "metadata_day_utc": "2025-05-05T00:00:00Z/2025-05-05T23:59:59Z",
+  "existing_port_calls": {
+    "source": "../s1_iw_valencia_may2025/valencia_reference.json",
+    "actual_intervals_covering_pass": 26,
+    "with_terminal_name": 23,
+    "actual_port_call_phase_source": "https://www.valenciaport.com/wp-content/uploads/Tiempos-escalas-2019-Metodologia.pdf#page=5",
+    "whole_call": "Zone 2 port waters arrival to departure",
+    "mooring_duration": "First line to last line",
+    "terminal_assignment_example_source": "https://www.valenciaport.com/wp-content/uploads/Procedimiento-GENERAL-de-atraques-en-NCTV_FIRMADO.pdf#page=7",
+    "example_can_cover_multiple_adjoining_quays": true,
+    "case_real_occupied_berth_records_obtained": 0
+  },
+  "catalogues": {
+    "copernicus_near": {
+      "url": "https://stac.dataspace.copernicus.eu/v1/search?collections=sentinel-1-grd%2Csentinel-1-slc%2Csentinel-2-l1c%2Csentinel-2-l2a&bbox=-0.365%2C39.42%2C-0.284%2C39.49&datetime=2025-05-05T17%3A59%3A50Z%2F2025-05-05T18%3A03%3A56Z&limit=20",
+      "http": 200,
+      "returned": 2,
+      "same_datatake_products": 2,
+      "returned_products": [
+        "S1C_IW_GRDH_1SDV_20250505T180149_20250505T180214_002199_004AB4_6B4C_COG",
+        "S1C_IW_SLC__1SDV_20250505T180148_20250505T180215_002199_004AB4_8FE2"
+      ]
+    },
+    "earth_search_near": {
+      "url": "https://earth-search.aws.element84.com/v1/search?collections=sentinel-1-grd%2Csentinel-2-l2a%2Clandsat-c2-l2&bbox=-0.365%2C39.42%2C-0.284%2C39.49&datetime=2025-05-05T17%3A59%3A50Z%2F2025-05-05T18%3A03%3A56Z&limit=20",
+      "http": 200,
+      "returned": 1,
+      "same_datatake_grd": 1
+    },
+    "earth_search_day": {
+      "url": "https://earth-search.aws.element84.com/v1/search?collections=sentinel-1-grd%2Csentinel-2-l2a%2Clandsat-c2-l2&bbox=-0.365%2C39.42%2C-0.284%2C39.49&datetime=2025-05-05T00%3A00%3A00Z%2F2025-05-05T23%3A59%3A59Z&limit=20",
+      "http": 200,
+      "returned": 2,
+      "same_datatake_grd": 1,
+      "different_grd": "S1A_IW_GRDH_1SDV_20250505T061010_20250505T061035_059055_07535A",
+      "different_grd_stac_datetime": "2025-05-05T06:10:22.949213Z",
+      "different_grd_seconds_before_target_start": 42687.402787
+    },
+    "planetary_computer_s2_day": {
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=sentinel-2-l2a&bbox=-0.365%2C39.42%2C-0.284%2C39.49&datetime=2025-05-05T00%3A00%3A00Z%2F2025-05-05T23%3A59%3A59Z&limit=20",
+      "http": 200,
+      "returned": 0
+    },
+    "planetary_computer_landsat_day": {
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=landsat-c2-l2&bbox=-0.365%2C39.42%2C-0.284%2C39.49&datetime=2025-05-05T00%3A00%3A00Z%2F2025-05-05T23%3A59%3A59Z&limit=20",
+      "http": 200,
+      "returned": 0
+    },
+    "capella_day": {
+      "source": "https://capella-open-data.s3.us-west-2.amazonaws.com/stac/capella-open-data-by-datetime/capella-open-data-2025/capella-open-data-2025-05/capella-open-data-2025-05-05/catalog.json",
+      "http": 200,
+      "item_links": 4,
+      "read_item_metadata_http_200": 4,
+      "distinct_acquisitions": [
+        {"clock_utc_approximate": "2025-05-05T02:08:20Z", "area": "Western Australia", "products": 2},
+        {"clock_utc_approximate": "2025-05-05T21:50:34Z", "area": "California, United States", "products": 2}
+      ],
+      "items_intersecting_diagnostic_bbox": 0
+    },
+    "iceye_open_index": {
+      "source": "https://iceye-open-data-catalog.s3.amazonaws.com/collections/iceye-sar.json",
+      "http": 200,
+      "item_links_including_footprint_summary": 729,
+      "target_date_item_links": 0
+    },
+    "umbra_community_index_day": {
+      "url": "https://api.umbra-py.space/search?collections=umbra-open-data&bbox=-0.365%2C39.42%2C-0.284%2C39.49&datetime=2025-05-05T00%3A00%3A00Z%2F2025-05-05T23%3A59%3A59Z&limit=20",
+      "http": 200,
+      "returned": 0
+    }
+  },
+  "camera_page_archive": {
+    "availability_api": "https://archive.org/wayback/available",
+    "requested_timestamp_utc": "20250505180153",
+    "page_availability_only": true,
+    "pages": [
+      {
+        "url": "https://meteo365.es/es/livecams/valencia-puerto.php",
+        "http": 200,
+        "closest_archived_page_utc": null
+      },
+      {
+        "url": "https://www.comunitatvalenciana.com/es/valencia/valencia/webcams/valencia-las-arenas",
+        "http": 200,
+        "closest_archived_page_utc": "2025-07-17T12:20:29Z"
+      },
+      {
+        "url": "https://www.comunitatvalenciana.com/en/valencia/valencia/webcams/valencia-las-arenas",
+        "http": 200,
+        "closest_archived_page_utc": "2025-10-10T18:33:34Z"
+      }
+    ]
+  },
+  "imagery_or_video_assets_downloaded": false,
+  "independent_contemporaneous_ship_positions_obtained": false,
+  "formal_confirmation_scored": false
+}

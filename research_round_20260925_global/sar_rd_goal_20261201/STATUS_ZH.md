@@ -1,5 +1,9 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+拒绝未复核或缺测报警后，695 次复核的七月冻结高召点历史回放为 133 艘和 481 次额外。减半时理想匹配上界仅 108 艘。瓦伦西亚先前短窗离港区斜距超过 11 km。 主验收仍未评分。
+
+[真实复核负载与锁点](west_review_budget/RESULT_ZH.md) · [原短窗的地理斜距核验](valencia_rd_footprint/RESULT_ZH.md) · [瓦伦西亚同期参照缺口](valencia_may_static_reference/RESULT_ZH.md)
+
 新核验瓦伦西亚 Sentinel‑1C IW3 的两组公开 VH 原始回波及同期 26 艘港务实报。两组已生成 32×512 原生 RD，实际搜索面及可定位的独立船舶参考尚待核验。
 
 [瓦伦西亚原生 RD 和港务核验](s1_iw_valencia_may2025/RESULT_ZH.md) · [公开逐点档案范围](valencia_may_point_sources/RESULT_ZH.md)
