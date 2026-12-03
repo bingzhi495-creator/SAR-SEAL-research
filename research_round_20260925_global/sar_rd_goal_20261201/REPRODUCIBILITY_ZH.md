@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+同一 300 等效轮比较用 `west_short_cnn_cosine_300/compare.py PROJECT DATA`，加 `--verify` 从普通数据重训并核对锁和聚合。两训练臂对齐 1,413 步、33,912 个样本槽位、三种子和每步采样。运行时间单独记录，不进入可重复聚合。权重没有落盘。
+
 新增公开复算包括七月六轴单调模型的三种比较、等量原生候选空间多样性、查尔斯顿四幅采集覆盖核定及 NOAA 全船型报位目录检查。全船型日档仅校验 ZIP 尾部，月度轨迹仅校验 Parquet 元数据。本轮未提取这些档案的报位行。
 
 联合匹配精确求解将同依赖的报警组按实际数量加权，逐项复查原计费并集与唯一船匹配，重现早拟合与 0–3 预算，新增结果两次运行逐字节一致。原生谱峰增加同位真实功率与扰相读数回调，旧调用锁和成绩完全复现，新调用也独立复算。[匹配复验](west_joint_guard_target_budget/verification.json) · [新同位读数复验](west_paired_phase_peak_gate/verification.json) · [原调用复验](west_native_spectral_proposals/verification.json)

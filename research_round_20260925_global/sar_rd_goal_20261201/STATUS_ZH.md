@@ -1,5 +1,9 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+训练主预算按直接原生 RD 检测 60 轮和 ESA 距压蒸馏 300 轮分别登记。补充的 300 等效轮调度对照匹配 1,413 次更新。固定与余弦严格回放为 55 艘／40 次和 57 艘／42 次额外报警，高召回共同为 136 艘／631 次；正式独立确认仍未评分。
+
+[等步数调度实测与预算](west_short_cnn_cosine_300/RESULT_ZH.md)
+
 七月训练的六轴模型在事后同检 132 艘时将额外报警由 370 降至 340，七月冻结的高召回规则仍选用原分。另一个原生候选多样性对照未提高历史漏检发现率。查尔斯顿两个八月裁片在货船和油轮档案的时空窗口内无保留报位，全国全船型档案已核实入口，独立评估仍待完成。
 
 [六轴模型](west_guard_monotone_prototypes/RESULT_ZH.md) · [原生候选等额对照](west_native_union_diversity/RESULT_ZH.md) · [查尔斯顿覆盖](charleston_capella_august_admission/RESULT_ZH.md) · [全船型入口](noaa_full_ais_access/RESULT_ZH.md)

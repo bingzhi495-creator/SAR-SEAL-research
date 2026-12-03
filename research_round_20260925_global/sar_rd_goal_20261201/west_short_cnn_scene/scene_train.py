@@ -29,6 +29,7 @@ ARMS = ("original", "guard3", "cnn_180", "cnn_100", "cnn_100_lower", "cnn_300_lo
 WEIGHTS = (0.0, 0.25, 0.5, 1.0)
 BATCH = 24
 SEEDS = (11, 29, 47)
+COSINE_ARM = "cnn_300_cosine"
 
 
 def digest(path):
@@ -54,7 +55,7 @@ def balanced_loss(target, logits):
     return float(.5 * (cases[target == 0].mean() + cases[target == 1].mean()))
 
 
-def fit(r, project, data):
+def fit(r, project, data, *, cosine=False, loop_seconds=None):
     day = DATES[1]
     bank = r.engine.open_bank(data, project, day, "train")
     cal = r.engine.original(data, day, "full")
@@ -68,10 +69,12 @@ def fit(r, project, data):
     y, x = target[ok], torch.from_numpy(rd[ok, None])
     labels = torch.as_tensor(y, dtype=torch.float32)
     e100, e300 = (ceil(k * len(y) / BATCH) for k in (100, 300))
-    schedules = {
-        .002: {180: "cnn_180", e100: "cnn_100"},
-        .0005: {e100: "cnn_100_lower", e300: "cnn_300_lower"},
-    }
+    schedules = [
+        (.002, {180: "cnn_180", e100: "cnn_100"}, False),
+        (.0005, {e100: "cnn_100_lower", e300: "cnn_300_lower"}, False),
+    ]
+    if cosine:
+        schedules.append((.0005, {e300: COSINE_ARM}, True))
     assert 180 < e100 < e300
     models = defaultdict(list)
     receipt = {
@@ -82,15 +85,22 @@ def fit(r, project, data):
     }
     for seed in SEEDS:
         batches = balanced_batches(y, seed, e300, BATCH)
-        for lr, steps in schedules.items():
+        for lr, steps, anneal in schedules:
             torch.manual_seed(seed)
             model = CompactCNN()
             optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=.01)
-            for step, batch in enumerate(batches[:max(steps)], start=1):
+            end = max(steps)
+            scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+                optimizer, T_max=end - 1, eta_min=lr * .01,
+            ) if anneal else None
+            start = time.perf_counter()
+            for step, batch in enumerate(batches[:end], start=1):
                 optimizer.zero_grad(set_to_none=True)
                 loss = F.binary_cross_entropy_with_logits(model(x[batch]), labels[batch])
                 loss.backward()
                 optimizer.step()
+                if scheduler is not None and step < end:
+                    scheduler.step()
                 if step in steps:
                     arm = steps[step]
                     checkpoint = CompactCNN()
@@ -102,6 +112,11 @@ def fit(r, project, data):
                         "exposure_per_fit_sample": step * BATCH / len(y), "balanced_fit_loss": [],
                     })
                     record["balanced_fit_loss"].append(balanced_loss(y, predict(checkpoint, x)))
+                    if anneal:
+                        record["schedule"] = "cosine"
+                        record["last_update_lr"] = optimizer.param_groups[0]["lr"]
+            if loop_seconds is not None:
+                loop_seconds.setdefault(steps[end], []).append(time.perf_counter() - start)
     return models, receipt
 
 
