@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+大贝尔特复读三张岸基 JPEG，水印相对文件时刻相差约 1 小时 59 分，三个标注处均不能辨认船体。原严格配对属于发布文件时刻和 AIS，实际曝光同步未核实，旧报告已注明。伊比利亚及英爱五个公开 Sentinel-1 IW 母产品实读回波首块共 963,039 字节。两次瓦伦西亚约 809 个同期窗口船载导航时刻均在对应名义足迹外，两次 Cefas 查询没有目标时段的有效记录，另一西班牙过境档案覆盖仍未知。正式验收未新增可评分范围。 [原帧时钟](great_belt_camera_frame_validation/RESULT_ZH.md) · [船载导航](iberian_open_fleet_admission/RESULT_ZH.md)
+
 固定等能量 Hann／双 DPSS 融合在丹麦同采集维持七条报警，200 m 匹配从原 Hann 的一条到两条。独立挪威原逐子点 16 窗方案固定经典阈输出 12→9 条、200 m 匹配保持 1／4、240 m 2→1，减少的报警身份未知。查尔斯顿 X 波段补充观测的外部岸基相机历史帧匿名未获，未增加海面或参照。正式验收仍待评分。 [丹麦融合](denmark_iw2_equal_power_mix/RESULT_ZH.md) · [挪威融合](norway_dpss_hann_equal_blend/RESULT_ZH.md) · [查尔斯顿影像](charleston_webcoos_reference/RESULT_ZH.md)
 
 西非四臂三种子 300 等效轮的 Hann、同宽双 Hann差值、双 DPSS 差值和同日错配，在 200 m 七月冻结幅度下晚日高召均为 136／165 艘和 538 次计费额外，严格均为 28／46。丹麦真实谱线投影复算原门槛后合计报警 7→4，200 m 匹配仍为 1／2，120 m 从 1 降为 0，新增分支未挽回双 DPSS 所恢复的第 30 组。未知报警身份和正式评估仍未核验。 [西非等预算](west_rd_dpss_residual_transfer/RESULT_ZH.md) · [丹麦谱线](denmark_iw2_spectral_line/RESULT_ZH.md)

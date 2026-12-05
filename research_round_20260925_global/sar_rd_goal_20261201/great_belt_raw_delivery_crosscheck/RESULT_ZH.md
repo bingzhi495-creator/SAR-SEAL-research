@@ -1,6 +1,6 @@
 # 大贝尔特 01CF 的原始档案身份和匿名交付核验
 
-2025 年 11 月 22 日晚间过境的主片 `01CF` 与后续片 `92CD` 均有独立的 NASA 科学数据和 ISO XML 目录记录。主片已有同期岸基图像对照。这次从该主片的 NASA、CREODIAS 及 ESA Φ-lab 发布入口核对科学原件、按文件读取和公开镜像，实读原始回波为 **0 B**。CREODIAS 公共目录已给出正常授权后可先获取的三个小组件，合计 **1,372,385 B**。[同期岸基参照](../great_belt_camera_raw_admission/RESULT_ZH.md) · [本次响应收据](receipt.json)
+2025 年 11 月 22 日晚间过境的主片 `01CF` 与后续片 `92CD` 均有独立的 NASA 科学数据和 ISO XML 目录记录。主片已取得按相机文件时刻对齐的候选，后续实读发现相机曝光同步仍待核验。这次从该主片的 NASA、CREODIAS 及 ESA Φ-lab 发布入口核对科学原件、按文件读取和公开镜像，实读原始回波为 **0 B**。CREODIAS 公共目录已给出正常授权后可先获取的三个小组件，合计 **1,372,385 B**。[候选图像时钟复核](../great_belt_camera_frame_validation/RESULT_ZH.md) · [本次响应收据](receipt.json)
 
 ## 产品身份和交付方式
 
