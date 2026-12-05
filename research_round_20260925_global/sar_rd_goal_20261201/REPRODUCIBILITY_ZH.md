@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+挪威两组各 256 公开来源块按原始条件窗重放，分别有独立公有波形字节见证。盲扫匿名汇总 SHA 在首次 AIS 请求前保存。固定航标图层重读及现有 250 m 几何精确复算，保留日期和匿名计数。 [盲扫承诺](norway_06685c_blind_OS_CFAR/blind.json) · [航标来源](norway_06685c_chart_controls/receipt.json)
+
 西非同频双带的实测 64×33 样本与零位移、反向、错频对照逐窗匹配。主早期锁、晚日回放和同一批已知船/非船的连续评分成对统计经独立进程复核。 [主复算](west_rd_cross_band_group_delay/verification.json) · [连续复算](west_rd_cross_band_group_delay/paired_controls_verification.json)
 
 挪威满分辨率岸外锚点复核以固定 10 m 网格预锁 TIFF 读数，实际范围读取 VV 与 VH 及同尺度局部水面环。公开 AIS 响应、输运字节与局部亮度统计只保留汇总。 [范围读回执](norway_06685c_full_grd_ais_anchors/receipt.json)
