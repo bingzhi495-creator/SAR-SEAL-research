@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+Swansea 的两个民用历史泊位与公开 82C1 原始回波覆盖已配对。实读未距压多普勒变换，两个泊位在过境秒级的船体状态仍缺外部证据。 [Swansea 原生覆盖](research_round_20260925_global/sar_rd_goal_20261201/swansea_static_vessel_native/RESULT_ZH.md)
+
 丹麦同次两个原生 RD 窗实证了垂直基准对定位的影响。正号双 DPSS 最近参照距离下降，200 m 已知参照匹配同为 2／2，反号及 Hann 对照一并记录。 [公开高程复算](research_round_20260925_global/sar_rd_goal_20261201/denmark_iw2_geoid_grid/RESULT_ZH.md)
 
 波兰 2AE9 另一日期按固定高程基准实读两个长期民用泊位。两个预定中心均未同时超过两侧异频对照，仍缺过境同期船体确认和正式整域评分。 [原生 RD 独立日期证据](research_round_20260925_global/sar_rd_goal_20261201/gdansk_gdynia_2ae9_transfer/RESULT_ZH.md)

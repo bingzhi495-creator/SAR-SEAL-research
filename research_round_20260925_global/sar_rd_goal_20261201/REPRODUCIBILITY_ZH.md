@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+Swansea 公开实读分块 255,270 B。组 8 包时钟与公开 VV 突发目录对齐 0.975 ms，64×1,505 的未距压 FFT 能量核验通过。脚本可重跑公开输入并选择精轨；公开回执亦保留单独精轨步骤的摘要。 [复算代码](swansea_static_vessel_native/verify_berths.py) · [公开输入回执](swansea_static_vessel_native/receipt.json)
+
 丹麦高程对照实读 32 个原生回波块共 6,832,151 B 及 EGM96 公共网格 2,710,815 B。正负高度候选冻结之后读取同期参照，两个零高条件各自重现 Hann 与双 DPSS 的历史得分承诺及匿名关联。点投影两项测试通过。完整网络测量执行一次，可运行 `denmark_iw2_geoid_grid/height_grid.py`。 [证据和复算](denmark_iw2_geoid_grid/RESULT_ZH.md) · [复核](denmark_iw2_geoid_grid/verification.json)
 
 波兰 2AE9 公开六块原始回波实收 1,669,212 B，元数据 2,596,469 B。以明确绑定同一次 RAW 的 3C91 生产注记及精轨校核，5613 邻片另记。两个 64×1,093 的 RD 窗均为非零，傅里叶直接复算最大相对误差 4.37×10⁻¹⁷。由 `gdansk_gdynia_2ae9_transfer/measure.py` 按锁复算。 [几何锁](gdansk_gdynia_2ae9_transfer/LOCK.json) · [匿名测量](gdansk_gdynia_2ae9_transfer/receipt.json)
