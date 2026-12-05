@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非奇偶脉冲探针独立复读原位真实短窗，重现主早期锁、晚日汇总及使用相同船/非船配对的错频连续读数对照。 [主复算](west_rd_pulse_parity_alias/verification.json) · [连续对照复算](west_rd_pulse_parity_alias/paired_controls_verification.json)
+
 挪威固定窗口与两尺度网格按先前条件计数重新复算；Kystverket 匿名查询重得同一历史范围的 91 条有效定位、10 个标识键与原 4 条去重参照。对照逐组时刻、窗口起止及插值门限；结果只留聚合。 [同期交集回执](norway_06685c_ais_grid_membership/audit.json)
 
 西非四臂依已发布三种子各 1,775 步和 42,600 样本槽，旧配对头各 2,363 步。全流程独立复现早期锁与开发回放。挪威两组真回波和 ASF、首行、地址与反号时钟用同一窗复核，精确生产 AUX_INS 与 AUX_CAL 通过官方校验。 [西非重跑](west_range_mode_locked_envelope/verification.json) · [挪威来源](norway_06685c_focused_clock_water/audit.json)
