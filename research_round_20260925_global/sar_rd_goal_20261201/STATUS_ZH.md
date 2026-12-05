@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+威尔士 82C1 三个实测 64 脉冲窗由同次生产时标与精轨地理投影。250 m 网格的全脉冲距离并集为 742.50 km²，零轴偏 −3 dB 为 48.4375 km²，三种 ±0.05° 指向情形共同通过 −3 dB 的面积为零。Erebus、RNLI 与 Cefas GPS 仍无同时场内船位，正式实搜面积和检测指标未评分。 [地理实测](celtic_82c1_georeferenced_rd/RESULT_ZH.md) · [民用船位核查](wales_82c1_event_evidence/RESULT_ZH.md)
+
 威尔士 82C1 的公开光学与夜光目录未获秒级同次图幅，最近相交 Sentinel‑2 约早 6 小时 29 分钟。M5 小时站点距准确母景多边形约 17 km，两处威尔士制图站点仍待同期定位。西非双极化方向特征在七月三次额外锁点晚日为 38 艘、112 次额外，整景低误报告警未过门槛。 [独立光学](wales_optical_support/RESULT_ZH.md) · [固定站点](wales_external_nonship_sites/RESULT_ZH.md) · [西非尾部](west_rd_antipodal_tail/RESULT_ZH.md)
 
 休斯敦同一 NOAA 日档以两种传输方式完整读取，压缩对象 SHA-256 逐字节一致。27 个同次名义突发的全日比对为 300 艘紧时序民船，报告速度至少 1 节 105 艘。直接或通过速度一致性门槛的为 210 艘、88 艘至少 1 节。实际原始回波和工程搜索评分仍待核验。 [全日整幅](houston_full_scene_ais/RESULT_ZH.md)

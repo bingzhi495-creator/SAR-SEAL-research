@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 的工程可用性评估
 
+威尔士 82C1 新实测三个 64 脉冲回波窗，配套历史精轨与同次生产距压时延重新建立条件化覆盖。500 m／250 m 距离支持 718.50／742.50 km²，假设零轴偏 −3 dB 为 29.25／48.4375 km²，指向敏感性三支共同 −3 dB 严格交集均为零。电子指向绝对校准、正式可搜面积和逐船参照仍缺。 [距离和方位支持](celtic_82c1_georeferenced_rd/RESULT_ZH.md) · [独立船位证据](wales_82c1_event_evidence/RESULT_ZH.md)
+
 威尔士现有光学图幅时间不足以建立同次逐船参照。M5 官方小时报告位置距准确母景约 17 km，确认不作为场内负例。西非 RD 内外环方向一致性覆及 719／788 条原报警，七月绝对三次预算阈迁移到晚日为 38 艘、112 次额外，事后同检 132 时为 386 对原分 370。正式确认未评分。 [威尔士目录](wales_optical_support/RESULT_ZH.md) · [候选固定点](wales_external_nonship_sites/RESULT_ZH.md) · [低报警尾部](west_rd_antipodal_tail/RESULT_ZH.md)
 
 休斯敦 27 个名义突发全部复算完整当日发布报位，紧时序计数由前缀 259 复核为 300 艘。读三突发的预定计划，其较紧时间条件的各段匿名计数为 41、0、12 艘，去重并集只界定 41–53 艘，绝对可搜面积待真实回波。 [整幅 AIS](houston_full_scene_ais/RESULT_ZH.md) · [取数顺序](houston_iw_acquisition_plan/RESULT_ZH.md)
