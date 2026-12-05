@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+挪威六臂全候选的排序及三种并集在读取 AIS 前锁定，二分前缀和独立匹配复核 200 m 首次可达排名。ICOS 船载航次使用经公开目录绑定的日期 CSV 和 Zarr 时空样本，另外核验近时观测确为固定站。 [排位复验](norway_rd_rank_suppression/verification.json) · [原档回执](baltic_icos_ship_admission/receipt.json)
+
 挪威后置标准分融合完整复算两个真实组的原 Hann 和 DPSS 分数、16 窗选择、候选和配对。原先的含源 CNN 固定 16 窗执行入口也独立逐字节复验。 [局部融合复核](norway_rd_postscore_fusion/verification.json) · [旧入口复验](norway_dpss_guided_window/verification.json)
 
 西非功率指数三臂各三个配对种子独立重训，七月锁和完整候选聚合逐字节一致。芬兰船载档案使用原母片、近三分钟与目标日查询，包含实际时空过滤阳性对照及三组完整 VV 突发多边形复核。 [训练复验](west_rd_exponent_agreement/verification.json) · [船载复算](baltic_syke_ferrybox_reference/check.py)
