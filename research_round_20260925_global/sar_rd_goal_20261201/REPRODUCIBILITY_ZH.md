@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非复现先前真实及错配配对读数的闭包，加同日外部海图和重复非船的已核验集合。八项最小化计费的求解结果与重新计算的匹配和整数下界逐项吻合，整个匿名结果独立复跑逐字节一致。三个小型反例核验共用报警、同船重复和固定约束不可行。 [整数证明回执](west_pair_verified_nonship_capacity/verification.json)
+
 波罗的海 5996 两组全距 64×17,218 RD 窗按固定脉冲复读，已核对历史全读的 46,385,292 个索引组合。35 项公开输入和 5 项边界查询留存回执。Ofotfjord 实读 2019 查询和 2022 年阳性 JPEG 范围；CorpsCam 公开帧清单及最近帧头均已核验。 [全距离回执](baltic_5996_whole_water_steering/audit.json) · [相机回执](ofotfjord_corpscam_clock_admission/receipt.json)
 
 单 VH 跨半窗斜距模态的四臂三种子各以 1,775 步、42,600 个样本槽执行 300 等效轮。相位对照保持逐样本功率、单轨半窗频谱功率和各半窗协方差特征值。独立重训与历史回放的锁和结果逐字节一致。 [复算凭证](west_rd_single_vh_range_mode_transfer/verification.json)
