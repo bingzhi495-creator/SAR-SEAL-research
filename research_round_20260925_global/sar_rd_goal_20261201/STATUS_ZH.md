@@ -1,5 +1,9 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+下一批同链 RD 论文比较确认 300 等效轮主档、500 延长档。11 月 MEGFNet 的聚焦 SAR 统一 300 轮，NSFA–AQE CenterOBB 的 SSDD+ 原训练为 400 轮，HRSID 累计微调 100 轮。外部复现各用其公开配方。三项现有预算测试重新通过。 [训练预算与出处](PEER_TRAINING_BUDGET_ZH.md)
+
+丹麦 4 月 3 日在此前未实测的 IW2 完整组中，按公开几何选定第 33 组并解码中心块的 145,985 个有限非零复数。名义新增海面 584.797 km²，实际搜索面积、同次逐船和得分尚待核验。 [IW2 覆盖核验](denmark_april_iw2_extension/RESULT_ZH.md)
+
 威尔士 82C1 三个实测 64 脉冲窗由同次生产时标与精轨地理投影。250 m 网格的全脉冲距离并集为 742.50 km²，零轴偏 −3 dB 为 48.4375 km²，三种 ±0.05° 指向情形共同通过 −3 dB 的面积为零。Erebus、RNLI 与 Cefas GPS 仍无同时场内船位，正式实搜面积和检测指标未评分。 [地理实测](celtic_82c1_georeferenced_rd/RESULT_ZH.md) · [民用船位核查](wales_82c1_event_evidence/RESULT_ZH.md)
 
 威尔士 82C1 的公开光学与夜光目录未获秒级同次图幅，最近相交 Sentinel‑2 约早 6 小时 29 分钟。M5 小时站点距准确母景多边形约 17 km，两处威尔士制图站点仍待同期定位。西非双极化方向特征在七月三次额外锁点晚日为 38 艘、112 次额外，整景低误报告警未过门槛。 [独立光学](wales_optical_support/RESULT_ZH.md) · [固定站点](wales_external_nonship_sites/RESULT_ZH.md) · [西非尾部](west_rd_antipodal_tail/RESULT_ZH.md)
