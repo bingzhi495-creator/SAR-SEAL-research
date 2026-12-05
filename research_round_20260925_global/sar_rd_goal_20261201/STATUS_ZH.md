@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西非尾部真实单极化并集的 5 个已知船邻点对照中，中心相同的 3×3 读数采用同频分母比等量移频分母平均方向更弱，逐对中位差 −6.84 dB；错配并集 3 对为 +2.60 dB，参照对照身份均未知。挪威相同五个窗的 97 个预选偏移水域对照两种评分均零通过，原参照 3×3 仍 3／5 观察通过。特隆赫姆全 9 段参考轨迹中 35,542 个位置记录无同地 IW 原始时间重合。 [西非波形](west_july_tail_matched_native_power/RESULT_ZH.md) · [挪威偏移对照](norway_06685c_offset_water_local_controls/RESULT_ZH.md) · [特隆赫姆名义资料](trondheim_ntnu_native_reference/RESULT_ZH.md)
+
 西非七月原 11,012 候选旁的备选池实读 31,069 个有效 64×17 窗，真实补集几何上限仍为 85／88 艘。五种局部排序固定追加两日各 12 个均零新增；各 64 个时，真实并集的全频背景 3×3 补 2 艘、126 次计费额外，同频 3×3 无新增、128 次计费。跨日只额外查询 1 个，所有固定物理组均未关联。独立回放逐字节相同。 [短窗实测](west_july_shortlist_local_rd/RESULT_ZH.md)
 
 同对象斜距顺序的三个 300 等效轮学生完成训练。已定位窗同检 96 艘的明确非船误判为有序 23、乱序 25、均值 28，固定功率护带为 12；有序冻结点 118／37，乱序为 118／36。七月尾部真实短 VH 保留备选几何容量 85 艘，强制 128×33 只保留 84。挪威运动预测局部 3×3 的稀疏条件响应达 3／4 条 AIS 参照，精确格 0／4。NOAA 无人艇与 145 个公开母景的目录交集为零，三处 EuroGOOS 实际近时记录只有海流变量。正式独立确认仍未评分。 [顺序训练](native_rd_range_order_control/RESULT_ZH.md) · [尾部真实支撑](west_july_polar_tail_support/RESULT_ZH.md) · [挪威运动投影](norway_06685c_dual_aperture_motion_support/RESULT_ZH.md) · [独立参照](noaa_usv_euro_hfr_reference/RESULT_ZH.md)
