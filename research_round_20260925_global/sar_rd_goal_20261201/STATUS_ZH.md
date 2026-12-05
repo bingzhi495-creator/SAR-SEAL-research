@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+挪威在原 Hann 指引的逐子点 16 窗、同一 641.6043 km² 上复算原经典阈值后，Hann／单 DPSS／双 DPSS 报警数为 12／11／12。200 m 各匹配 1／4 条同期航迹，240 m 为 2／2／1。120 m 为 0／0／1。单窗少一条身份未知报警，双窗未重现丹麦的主口径召回收益。CNN 双窗少警的同时失去原同一冻结点的一条匹配。完整真值与正式验收仍待核验。 [16 窗复核](norway_dpss_guided_window/RESULT_ZH.md)
+
 丹麦等半功率宽度双 Hann 未复现双 DPSS 新增关联，同次实际频谱与关联两次逐字节重现。挪威另一过境的 641.6043 km² 在按原 81 个 128 脉冲窗读出，固定局部阈值 Hann／单 DPSS／双 DPSS 分别报警 75／66／49 次，三支的四条同期航迹均无匹配。渔业官方电子作业日志完整覆盖目标日期，两个实际搜索组的名义上界内没有新增同期位置参照。正式工程验收仍未评分。 [等宽对照](denmark_iw2_bandwidth_control/RESULT_ZH.md) · [挪威复核](norway_dpss_cross_acquisition/RESULT_ZH.md) · [渔业独立记录](norway_ers_reference_intake/RESULT_ZH.md)
 
 丹麦第 30 组的双 DPSS 功率均值在相同 2 条报警下恢复一条同期 AIS 匹配，275.73→108.87 m。第 33 组三臂均命中，双窗最近距离 88.05 m、原 Hann 23.32 m。同采集两组共七条报警，双窗两条关联，其余身份未知。西非多间隔相位闭合 300 等效轮的真与错置冻结高召均 136／538、严格 28／46。大贝尔特核实目录科学 ZIP 与 ISO XML 的各自编号，主片匿名仍需登录。正式整域验收未评分。 [丹麦多窗实测](denmark_iw2_multitaper/RESULT_ZH.md) · [西非训练](west_rd_lag_phase_closure/RESULT_ZH.md) · [原始交付](great_belt_raw_delivery_crosscheck/RESULT_ZH.md)

@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+挪威 16 窗对照独立复现原短窗指引、128 脉冲 Hann 谱和原固定点评价。波形在内存逐窗读出，三类统一几何及原指引，匿名锁后匹配四条同期公开航迹。 [16 窗复算](norway_dpss_guided_window/verification.json)
+
 丹麦同谱宽双 Hann 两次独立复读 32 个波形对象，保持原三臂并逐字节复算匿名锁。挪威另一次真实采集按每组 81 个原生谱窗和原评价规则重建 Hann及两种 DPSS，独立复核与输入来源逐项记录。渔业 DCA 以官方归档中央目录和限量可校验前缀核对完整目标日。 [等宽复验](denmark_iw2_bandwidth_control/verification.json) · [挪威复验](norway_dpss_cross_acquisition/verification.json) · [DCA 回执](norway_ers_reference_intake/receipt.json)
 
 丹麦双窗谱两次独立取得 32 个公开波形对象，各次复现原 Hann 承诺及所有分支匿名结果。西非多间隔相位闭合三臂各三种子的校准锁和回放逐字节复现。大贝尔特科学／元数据两个编号分别取同名 CMR 公共记录，匿名交付用 64 字节限额。 [丹麦复验](denmark_iw2_multitaper/verification.json) · [西非复验](west_rd_lag_phase_closure/verification.json) · [交付回执](great_belt_raw_delivery_crosscheck/receipt.json)
