@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+休斯敦同一 NOAA 日档以两种传输方式完整读取，压缩对象 SHA-256 逐字节一致。27 个同次名义突发的全日比对为 300 艘紧时序民船，报告速度至少 1 节 105 艘。直接或通过速度一致性门槛的为 210 艘、88 艘至少 1 节。实际原始回波和工程搜索评分仍待核验。 [全日整幅](houston_full_scene_ais/RESULT_ZH.md)
+
 休斯敦 NOAA 全日扫描发现原 4 MiB 前缀漏掉目标窗内全国 3,998 条报位，港湾五个 IW1 名义突发和海图水面内全日紧时序为 193 艘。西非 30,606 个 RD 候选全获分，锚定起伏比仍未过工程门槛。威尔士近海 82C1 实读原始回波，35 个突发时钟配对并集名义海面 29,053.59 km²，未获足够同期船位。 [休斯敦全日](houston_full_ais_time/RESULT_ZH.md) · [西非全候选](west_rd_ring_spread/RESULT_ZH.md) · [威尔士源准入](celtic_82c1_iw_admission/RESULT_ZH.md)
 
 休斯敦 27 个同次名义突发的 AIS 范围复读复现 259 艘。更紧的直接报位或报告航速航向一致的双侧插值为 155 艘，其中 69 艘至少 1 节。三突发制图水域名义并集 4,032.87 km²，同时覆盖港湾、其他近岸与外海。真实回波仍待取得。 [AIS 时配准](houston_ais_clock_sensitivity/RESULT_ZH.md) · [读取规划](houston_iw_acquisition_plan/RESULT_ZH.md)

@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 的工程可用性评估
 
+休斯敦 27 个名义突发全部复算完整当日发布报位，紧时序计数由前缀 259 复核为 300 艘。读三突发的预定计划，其较紧时间条件的各段匿名计数为 41、0、12 艘，去重并集只界定 41–53 艘，绝对可搜面积待真实回波。 [整幅 AIS](houston_full_scene_ais/RESULT_ZH.md) · [取数顺序](houston_iw_acquisition_plan/RESULT_ZH.md)
+
 休斯敦完整 186,214,844 字节日档实读，五个港湾 IW1 名义突发在固定海图水域有 193 艘紧时序民船，实际回波支持仍待验证。威尔士 82C1 实读两个真实原始短窗并核验 35 个头部时钟，名义海面与实搜面积分别记录。ICOADS 最近船报距过境中心 392 秒，未纳入正式匹配。西非环带起伏锚定于原分的零损失锁点为 138 艘、794 次计费额外，原分为 136 艘、631 次。 [全日参照](houston_full_ais_time/RESULT_ZH.md) · [威尔士波形](celtic_82c1_iw_admission/RESULT_ZH.md) · [起伏比固定对照](west_rd_ring_spread/ANCHOR_RESULT_ZH.md)
 
 休斯敦同次复读 27 个名义突发，紧口径涵盖 259 艘。保留直接报位或两端报告航速航向推进至中点与线性插值相差均不超过 120 m，剩 155 艘。独立于报警的港湾、近岸、外海三突发计划名义并集 4,032.87 km²，实际可搜水面须由回波确定。 [时间对照](houston_ais_clock_sensitivity/RESULT_ZH.md) · [取数余量](houston_iw_acquisition_plan/RESULT_ZH.md)
