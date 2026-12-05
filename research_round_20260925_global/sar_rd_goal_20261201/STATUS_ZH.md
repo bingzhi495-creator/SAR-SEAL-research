@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+同斜距特征蒸馏完成 300 等效轮首训。四个历史留出已定位对象集同检 96 艘时，明确非船误判为同址 23、三种学习对照均 27、固定功率护带 12。冻结阈值下同址为 118／37，学习对照均为 119／37。正式联合验收保持未评分，独立重训正在核对回执。 [训练结果](native_rd_range_feature_distillation/RESULT_ZH.md)
+
 荷兰高分辨率航片曝光索引补核：鹿特丹两景实测原生 CPHD 的名义面内分别有 87、95 个相机中心，2 km 邻域内的曝光均较雷达晚约 46 至 85 天起，无同期独立船舶参考。只匿名限读 704,512 字节索引。 [高分辨率核查](rotterdam_highres_bmo_range/RESULT_ZH.md)
 
 公开训练长度定为 300 等效轮主档与 500 轮延长档，本项目按实际样本数和批量换算每臂步数。ESA 同链距压蒸馏学生配方为 300 轮。复现外部方法保留各作者原配方。基于共享 33 个斜距采样位置的特征蒸馏已固定协议并进入训练。鹿特丹逐张航片时空索引和 Oceanside 952 个民用泊位几何均未为已有公开原生回波新增同期船舶参照，正式联合验收保持未评分。 [训练对照口径](TRAINING_COMPARISON_POLICY_ZH.md) · [特征蒸馏协议](native_rd_range_feature_distillation/PROTOCOL_ZH.md) · [独立参照覆盖](rotterdam_bmo_oceanside_civil_reference/RESULT_ZH.md)
