@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+挪威 06685C 原分辨率 GRD 按四条历史同期参照、五次固定组内接触预锁读数。第 33 组的四条均有 VV/VH 10 m 样本，第 30 组重复接触在预定产品映射下没有可用像元。四条可读参照中一条在两种极化的中心区域均比邻近水面环高至少 6 dB。运动偏移及同链幅度检查使局部对比的归属仍需单独核验。整景身份和误报未评分。 [原分辨率聚焦复核](norway_06685c_full_grd_ais_anchors/RESULT_ZH.md)
+
 挪威 06685C 四条同期 AIS、五次固定原生窗口，移动预测最近格有一条达到预设 8 dB 并超过全部 48 个同预算移位对照，同中心 85 格搜索有两条；局部回波归属及整景分母仍未知。两份同次聚焦 VV 源实际覆盖 19,303/19,508 个名义海面中心，公开 Sentinel-2/Landsat 未见同期交集。西非约 300 等效轮的真实同景分位同检 132 艘为 352 次计费，来源分位 363，同景 Hann/相位对照 345/344。各冻结点及正式联合目标仍未达标。 [挪威固定回波](norway_06685c_fixed_AIS_echo_response/RESULTS_ZH.md) · [聚焦复核范围](norway_06685c_focused_review_admission/RESULT_ZH.md) · [西非分位回放](west_rd_scene_percentile_transfer/RESULT_ZH.md)
 
 西非 2,899 个实测晚日短窗有 16 个出现半采样率镜像功率，真实分半复预测与正负四分之一错频对照均零触发。扣除错频读数后，已知船与明确非船的同分配对差异未跨日复现。原冻结高召仍 136 艘/631 次计费。已预写并运行同景无标签分位小头，本批只发布其协议。正式确认场未评分。 [奇偶脉冲实测](west_rd_pulse_parity_alias/RESULT_ZH.md) · [同景分位预案](west_rd_scene_percentile_transfer/PROTOCOL_ZH.md)
