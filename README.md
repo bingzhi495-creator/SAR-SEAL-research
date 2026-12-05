@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+西非 300 等效轮弱船配对在历史回放的冻结工作点未改善，15 艘阈下船只有 2 艘可配。挪威原生 RD 重叠谱窗的裁剪改变了排序，固定规则仍只匹配一条。Labrador 2022 船载定位与厄瓜多尔 ADC5 港口核验未增加可评分船只。 [等预算训练](research_round_20260925_global/sar_rd_goal_20261201/west_rd_weak_positive_pair_weight/RESULT_ZH.md) · [稳健汇聚](research_round_20260925_global/sar_rd_goal_20261201/norway_rd_window_robustness/RESULT_ZH.md) · [独立导航](research_round_20260925_global/sar_rd_goal_20261201/labrador_sep2022_independent_nav/RESULT_ZH.md) · [ADC5 公开回波](research_round_20260925_global/sar_rd_goal_20261201/ecuador_adc5_port_admission/RESULT_ZH.md)
+
 挪威完整候选在 200 m 下经联合去重仍可覆盖四条已知航迹，现有分数直到第 4,191 条才都覆盖。120 m 下联合去重把完整候选覆盖从三条降到一条。 [排名与定位诊断](research_round_20260925_global/sar_rd_goal_20261201/norway_rd_rank_suppression/RESULT_ZH.md)
 
 挪威全域的六种局部读出在 200 m 的前 32 报警并集只覆盖四条同期航迹中的一条，去重前完整峰并集可覆盖四条。 [候选与排序证据](research_round_20260925_global/sar_rd_goal_20261201/norway_rd_postscore_fusion/RESULT_ZH.md)

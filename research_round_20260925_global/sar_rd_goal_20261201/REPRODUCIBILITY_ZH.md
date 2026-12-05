@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非弱船配对在共同 30,606 候选和每种子 1,988 次更新下独立重训，七月锁与整域聚合逐字节一致。挪威七臂和核心海面窗重叠统计各独立复算。Labrador 使用 Amundsen 公开船载导航与近时固定站档，ADC5 使用 NASA 足迹、同轨聚焦突发和公开原始 Zarr 实读回执。 [弱船复验](west_rd_weak_positive_pair_weight/verification.json) · [挪威复验](norway_rd_window_robustness/verification.json) · [脉冲支持](norway_rd_window_robustness/window_overlap.json) · [导航回执](labrador_sep2022_independent_nav/receipt.json) · [ADC5 回执](ecuador_adc5_port_admission/receipt.json)
+
 挪威六臂全候选的排序及三种并集在读取 AIS 前锁定，二分前缀和独立匹配复核 200 m 首次可达排名。ICOS 船载航次使用经公开目录绑定的日期 CSV 和 Zarr 时空样本，另外核验近时观测确为固定站。 [排位复验](norway_rd_rank_suppression/verification.json) · [原档回执](baltic_icos_ship_admission/receipt.json)
 
 挪威后置标准分融合完整复算两个真实组的原 Hann 和 DPSS 分数、16 窗选择、候选和配对。原先的含源 CNN 固定 16 窗执行入口也独立逐字节复验。 [局部融合复核](norway_rd_postscore_fusion/verification.json) · [旧入口复验](norway_dpss_guided_window/verification.json)

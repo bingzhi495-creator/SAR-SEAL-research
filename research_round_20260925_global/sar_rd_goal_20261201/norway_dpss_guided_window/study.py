@@ -22,7 +22,7 @@ FILES = ("lock.json", "results.json")
 GATE = PUBLIC / "norway_beam_window_gate"
 
 
-def evaluate(g, register, peaks, tapers, models, old_gate, score_fusion=None):
+def evaluate(g, register, peaks, tapers, models, old_gate, score_fusion=None, window_aggregation=None):
     from maps import original
     from projector import geometry, sample_rows
     from scan_maps import cnn, ring_sum, score_grid
@@ -99,6 +99,12 @@ def evaluate(g, register, peaks, tapers, models, old_gate, score_fusion=None):
         if score_fusion is not None:
             for arm, score in score_fusion(classical).items():
                 collect("classical", arm, score)
+        if window_aggregation is not None:
+            sampled = dict(zip(ARMS, part["projected"], strict=True))
+            for arm, reduced in window_aggregation(sampled).items():
+                image = np.full(mask.shape, np.nan)
+                image[mask] = reduced.reshape(part["four_subpoints"]).mean(axis=0)
+                collect("classical", arm, score_grid(image, mask, core, rings))
     print(f"Group {g}: fixed guide projected, {len(using_frames)} distinct 128-pulse windows.", flush=True)
     return dict(geometry_parts={name: dict(order_sha256=part["confirmed_order_sha256"],
                                            cells=int(part["core"].sum())) for name, part in parts.items()},
