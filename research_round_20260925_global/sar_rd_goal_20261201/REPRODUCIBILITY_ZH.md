@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非七月单极化候选补集先锁定与原池及原告警位置的 200 米规则和盲查询顺序，再实际验证 64×17 VH 可测支撑，最后使用既有参考匹配。 [独立复算](west_july_polar_proposal_complement/verification.json)
+
 同对象斜距乱序使用逐拟合对象稳定分配的非恒等排列，三臂共享原训练器及 300 等效轮预算。合成测试核查保留元素、同对象和同折稳定性。 [控制协议](native_rd_range_order_control/PROTOCOL_ZH.md)
 
 西非七月包络完整独立复跑，折中阈值、整数证书与晚日聚合逐字节相同。NASA Gulf 与 S-MODE 记录官方目录配对、实际图头和登录响应，供独立参考入场复查。 [七月复跑](west_early_shore_envelope/verification.json) · [NASA 回执](nasa_airborne_gulf_smode_reference/receipt.json)

@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+七月已测单极化备选近侧并集把候选容量从 80／88 提至 85／88 艘，错配并集为 83／88。原池唯一没有 200 m 邻候选的船已被全部近侧并集触及。两组盲选、实测短窗同量各日追加 12 位置时均新增零艘及 24 个未关联位置。两次实际复算逐字节相同。 [候选补集](west_july_polar_proposal_complement/RESULT_ZH.md)
+
 原生 RD 同斜距蒸馏新增同对象内的教师斜距格乱序和四格均值对照。共享原 300 等效轮训练、采样及冻结教师，另比较固定幅度残差是否补足功率护带。合成检查已通过，实训进行中。 [运行前协议](native_rd_range_order_control/PROTOCOL_ZH.md)
 
 七月岸线跨日包络完成独立复跑，锁与晚日聚合逐字节一致。另验证两套 NASA 民用机载数据，墨西哥湾 24 个雷达物理采集的 1,152 对空间重合无同日光学，最近相隔 9.70 天。S-MODE 有两处名义交会和 131 条相机帧记录，四个科学文件都需要 Earthdata 登录。尚无为独立 Sentinel-1 增补的同期整水域判读。 [七月复验](west_early_shore_envelope/verification.json) · [NASA 实查](nasa_airborne_gulf_smode_reference/RESULT_ZH.md)
