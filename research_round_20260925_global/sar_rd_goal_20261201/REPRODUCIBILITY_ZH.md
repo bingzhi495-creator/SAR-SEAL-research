@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+原始全池三臂各三种子仅在普通短 VH 有效点改分，先锁定七月再打开两期晚日，独立重跑两个回执逐字节相同。七月半径试验固定发报分值并核查最大一对一基数。丹麦轴向扩窗对照先复现既有 0／2 与逐格分数，ICES 留存官方端点和匿名聚合。 [训练复跑](west_original_halfwindow_rerank/verification.json) · [半径复算](west_july_association_radius/verification.json) · [丹麦回执](denmark_0674b9_fixed_axis_frequency/audit.json) · [ICES 回执](ices_datras_haul_native_reference/receipt.json)
+
 西非双极化短窗提前固定三来源的前 32 名，按同裁片同脉冲测真实共位与 +24 斜距和 +16 多普勒错位。两次真实数据重新获取并逐字节核对聚合。 [锁](west_july_dual_native_peak/lock.json) · [复跑](west_july_dual_native_peak/verification.json)
 
 追加匹配容量的匿名二分图回执独立逐字节相同。丹麦两点复用同一普通官方日档且在回波前锁定参照，随后重新读 32 个官方原生波形块。Lund 未保存原始轨迹，范围查询只保留明细计数和官方数据指纹。 [追加复算](west_july_append_reach_bound/verification.json) · [丹麦预锁](denmark_0674b9_sparse_motion_local_transfer/prelock.json) · [GPS 回执](lund_experimental_sail_trajectory_join/receipt.json)

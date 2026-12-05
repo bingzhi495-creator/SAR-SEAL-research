@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西非原候选全池依相同 300 等效轮训练，三臂每种子 2,050 步。真实同频、错频与全窗对照的七月高召、严格均选择零改分。固定幅度 1 时晚日同检 132 艘，真实同频需 1,413 次计费、错频 1,228、原排序 370。独立重训回执逐字节相同。七月匹配半径从 200 到 280 m 保持同一批 71 艘，计费 316→314，仍有 19 个明确非船。丹麦同期 AIS 条件窗只扩斜距为 1／2，只扩多普勒和对半复核均 0／2。ICES 调查船 1,799 条可核作业记录与 145 个匿名原生母景未获同期同址，正式整景确认未评分。 [全池排序](west_original_halfwindow_rerank/RESULT_ZH.md) · [匹配半径](west_july_association_radius/RESULT_ZH.md) · [丹麦轴向](denmark_0674b9_fixed_axis_frequency/RESULT_ZH.md) · [独立参照](ices_datras_haul_native_reference/RESULT_ZH.md)
+
 西非 7 月 24 日近侧真实前段 27 个位置有同时原生 VV/VH 短窗，长窗有 23 个。实测同址两轴共峰 2 个，等量异频或实测斜距偏移对照为 0。两个同址共峰都是未关联，无新增船舶匹配。7 月 19 日普通原生 VV 复数缺测。独立复跑锁与匿名结果相同。 [双极化共峰](west_july_dual_native_peak/RESULT_ZH.md)
 
 西非七月原严格 2 艘保持既有身份，理想追加全部可测真实近侧及已检外侧仅上限 17／88；重新考虑原候选方能超过，原候选全集上限 80，合并实测备选 85。丹麦把挪威的预锁 8 dB 加四对照原样转移，两条可测 AIS 参照在单格与 3×3 都 0／2，最高 5.98 dB。Lund 完整 93,151 个公开 GPS 点与 145 个匿名可读原母景无时空同期样本。正式独立验收仍未评分。 [追加容量](west_july_append_reach_bound/RESULT_ZH.md) · [丹麦局部迁移](denmark_0674b9_sparse_motion_local_transfer/RESULT_ZH.md) · [同期参照](lund_experimental_sail_trajectory_join/RESULT_ZH.md)
