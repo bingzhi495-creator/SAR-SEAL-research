@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非 ±1 logit 双向改分与三个等预算排序损失的早日锁及晚日汇总均逐字节复算，排序臂及点损失配对检查相同批顺序、初始权重、数据覆盖与基线。NOAA 船载测深核验实际母景几何、三个时间窗及公开查询阳性对照。Limhamn 核验 9 个公开媒体地址的目标日档案，并实读非同期参照的 JPEG 页首。 [双向复验](west_rd_signed_union/verification.json) · [排序预算比对](west_rd_tail_objective/comparison.json) · [测深回执](noaa_csb_native_coastal_reference/receipt.json) · [相机回执](oresund_limhamn_camera_archive/receipt.json)
+
 西非三种覆盖的 200 m 一对一乐观上界独立重放，逐项对齐旧共同支持的有限幅度结果。锁与完整聚合逐字节一致，并按只计明确非船复核相同上界。 [支持边界复验](west_rd_support_expansion_envelope/verification.json)
 
 挪威不重叠双窗按 128 脉冲的起点间隔锁定，并与同数量重叠双窗及 16 窗原分比较，双窗和上轮裁剪的完整锁与聚合均通过独立复算。西非在原 30,606 候选、200 m 关联和冻结分数上复算漏检分类及单阈乐观上界。亚得里亚海使用两个相机机构和 CMR 的同次聚焦突发，ADC5 使用官方统计成员、PortWatch 船次日统计及光学查询。 [双窗复验](norway_rd_disjoint_pair/verification.json) · [漏船上界复验](west_rd_missed_ship_opportunity/verification.json) · [相机回执](adriatic_e642_camera_archive/receipt.json) · [港口回执](ecuador_adc5_independent_port_scope/receipt.json)
