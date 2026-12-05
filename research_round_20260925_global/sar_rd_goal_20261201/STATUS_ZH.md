@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+挪威在同一 641.6043 km² 实测支持上加入径向速度和斜距修正，历史 z≥4、240 m 条件由静止 12 次报警、匹配 2／4 条变为 32 次、匹配 1／4 条。近期训练预算新增核对聚焦 GRD 的 OSSDD 25 轮和 StreamAZ 聚焦学生的 300 轮上限、57 轮选点。正式独立工程评分未完成。 [挪威实测](norway_rd_velocity_bank/RESULT_ZH.md) · [训练配方](PEER_TRAINING_BUDGET_ZH.md) 休斯敦已从官方聚焦清单确认对应原始采集，原始数据目录可查，波形仍待取得。[同次配对](houston_056f_exact_grd_pair/RESULT_ZH.md)
+
 西非允许七月少匹配一艘时，同实测支持的原分剔警，在两晚日为 136／165 艘、554 次计费额外；允许两艘时为 134／165 艘、483 次，真实时序交互为 134／165 艘、628 次。婆罗洲两个新同轨独立日期采用同一登记及对照，五处中四处在两日两极化都强于各自海面对照最高值。新日期未获原生回波，正式独立 Sentinel-1 IW 评分未开始。 [工作点](west_guard_timing_loss_budget/RESULT_ZH.md) · [跨日期聚焦图](borneo_two_date_focused_persistence/RESULT_ZH.md)
 
 婆罗洲真实回波用完全不重叠的脉冲复测同一四处设施与水面，相干功率的设施优势中位 +13.62→+11.73 dB，3／4 两次均为正。同次 42E3 聚焦图在五个登记点的 VV、VH 各有 4 处超过所有匹配海面对照，双极化峰距中位 14.27 m。西非四个规则各 330 个可触发阈均未通过七月保身份条件，其晚日在 136／165 艘、631 次计费额外的工作点零剔除。新奥尔良公有 CPHD 已实读，已读 NOAA 前缀核得 3 艘符合较紧时序的民船，实际 RD 海域及完整水域参照仍待核验。正式验收未评分。 [聚焦证据](borneo_3aed_grd_fixed_crosscheck/RESULT_ZH.md) · [脉冲复测](borneo_disjoint_facility_echo/RESULT_ZH.md) · [西非](west_guard_timing_interaction/RESULT_ZH.md) · [新奥尔良](new_orleans_feb09_official_reference/RESULT_ZH.md)

@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`norway_rd_velocity_bank/velocity.py` 在同一有效面积和窗口上先锁定速度假设候选聚合，再匹配历史 AIS。两个独立进程的搜索锁和回放聚合逐字节一致。 [对照预案](norway_rd_velocity_bank/PROTOCOL_ZH.md) · [复算摘要](norway_rd_velocity_bank/verification.json)
+
 `west_guard_timing_loss_budget/loss_budget.py` 在七月锁定允许一至两艘损失的备选模型与等实测支持的原分对照，晚日结果独立复算。`borneo_two_date_focused_persistence/persistence.py` 两日期同几何锁定后只读原生 COG 瓦片，比较同一地点和邻近水域。 [规则与核验](west_guard_timing_loss_budget/RESULT_ZH.md) · [跨日期读取](borneo_two_date_focused_persistence/RESULT_ZH.md)
 
 `borneo_3aed_grd_fixed_crosscheck/grd.py` 先锁定公开海图、海域定位点、几何水面对照和公开 COG 范围，随后实读两个极化各三块；独立回放锁和结果逐字节一致。`borneo_disjoint_facility_echo/repeat.py` 保持原对照且加入互不重叠的真实波形。`west_guard_timing_interaction/interaction.py` 重建七月隔离拟合、逐阈锁定和晚日匿名结果。`new_orleans_feb09_official_reference/verify_scene.py` 与同目录地图验证分别核对公开 CPHD、官方 NOAA 船位前缀和公开制图水面。 [GRD](borneo_3aed_grd_fixed_crosscheck/RESULT_ZH.md) · [波形](borneo_disjoint_facility_echo/RESULT_ZH.md) · [剔警](west_guard_timing_interaction/RESULT_ZH.md) · [候选参照](new_orleans_feb09_official_reference/RESULT_ZH.md)
