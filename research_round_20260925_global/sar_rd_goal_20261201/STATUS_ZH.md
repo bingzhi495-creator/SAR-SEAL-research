@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+丹麦第 33 组已在 4.5 km² 条件支持区执行只输入原生 RD 的预定盲搜索。1,800 格均可测，去重 5 条，其中 1 条距唯一同期 AIS 23.32 m。其余四条身份未核实，完整误报与正式验收尚未评分。已知位置的原生峰比三臂控制高 11.38–11.83 dB，短注记法复核两极化成像。西非强脉冲删样 300 轮保持冻结高召点 136／631，独立影像目录未补齐全船清单。 [丹麦盲搜索](denmark_april_iw2_focused_reference/BLIND_DIAGNOSTIC_ZH.md) · [双域读出](denmark_april_iw2_focused_reference/RD_VISIBILITY_ZH.md) · [西非对照](west_pulse_trim_leverage/RESULT_ZH.md) · [独立参照覆盖](denmark_iw2_independent_visibility/RESULT_ZH.md)
+
 丹麦同期船位的静止、实际视线速度和反号可见性诊断已记录。当前公开波形重新获取中断，RD 原生读数未形成，已验证的同期船位和实测波束几何有效。 [原生核查状态](denmark_april_iw2_focused_reference/RD_VISIBILITY_ZH.md)
 
 丹麦第 33 组在 64 脉冲中点得到 1 艘处于 500 m 网格共同 −6 dB 支持内的同期 AIS 船，名义足迹 12 艘，四个聚焦小窗内零。西非新共轭侧轨模型完成相同 300 轮配方，七月仍锁零修正，后期高召点仍 136／631。科考导航补核纠正 5 条日期误录，7 个对应日逐分钟定位无场内。未形成独立正式检测工作点。 [同期船位](denmark_april_iw2_focused_reference/RESULT_ZH.md) · [等预算模型](west_guard_conjugate_prediction/RESULT_ZH.md) · [船载参照](research_ship_missing_geography/RESULT_ZH.md)

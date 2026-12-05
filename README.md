@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+丹麦第 33 组的原生 RD 盲搜索在 4.5 km² 条件支持区去重得到 5 条报警，其中一条距同期独立 AIS 船位 23.32 m。四条身份尚未核实，未形成正式查准率或虚警密度。 [盲搜索与复验](research_round_20260925_global/sar_rd_goal_20261201/denmark_april_iw2_focused_reference/BLIND_DIAGNOSTIC_ZH.md) · [独立参照覆盖](research_round_20260925_global/sar_rd_goal_20261201/denmark_iw2_independent_visibility/RESULT_ZH.md)
+
 丹麦第 33 组实测 RD 波束支持内新增 1 艘同时 AIS 参照，原四幅聚焦小窗未覆盖该船。西非等预算复基带共轭对照未改善冻结点。 [丹麦同次参考](research_round_20260925_global/sar_rd_goal_20261201/denmark_april_iw2_focused_reference/RESULT_ZH.md) · [300 轮西非对照](research_round_20260925_global/sar_rd_goal_20261201/west_guard_conjugate_prediction/RESULT_ZH.md)
 
 丹麦第 33 组的四个预定海面小窗两极化成像完整可读，面积 0.6724 km²。西非 2019/2020 火炬回放在原阈少 19 次额外报警、漏 3 艘。未达到正式工程验收。 [成像实读](research_round_20260925_global/sar_rd_goal_20261201/denmark_april_iw2_focused_reference/RESULT_ZH.md) · [火炬对照](research_round_20260925_global/sar_rd_goal_20261201/west_year2020_thermal_replay/RESULT_ZH.md)

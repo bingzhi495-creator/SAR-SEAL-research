@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+丹麦第 33 组的盲搜索锁和同期 AIS 匹配两次逐字节一致，每次核对 26 个公开源对象。原生已知位置与紧凑注记聚焦结果独立重复。西非固定 300 轮强脉冲删样及错移对照逐字节重现。 [盲检复算](denmark_april_iw2_focused_reference/blind_support_verification.json) · [可见性复验](denmark_april_iw2_focused_reference/visibility_verification.json) · [西非复验](west_pulse_trim_leverage/verification.json)
+
 丹麦公开 AIS 日包本地原版本与远端中央目录核验一致，两次顺序扫描到 05:28:09，匿名结果逐字节重现。西非固定 300 轮复侧轨对照锁和回放逐字节重现。缺地理的科考记录使用官方航次和位置档补核。 [船位复验](denmark_april_iw2_focused_reference/official_reference_verification.json) · [训练回放复验](west_guard_conjugate_prediction/verification.json) · [科考复算](research_ship_missing_geography/RESULT_ZH.md)
 
 丹麦同次 VV/VH COG 只读四个几何小窗，累计 6,724 对实际样本，两次独立读取聚合逐字节一致。西非 2019/2020 的两次年度工作簿覆盖和冻结分数回放也逐字节一致，旧 2017/2018 结果逐项复现。 [成像复验](denmark_april_iw2_focused_reference/verification.json) · [年度对照复验](west_year2020_thermal_replay/verification.json)

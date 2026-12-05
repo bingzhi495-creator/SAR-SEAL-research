@@ -13,6 +13,7 @@ from scipy.optimize import linear_sum_assignment
 from scipy.spatial.distance import cdist
 
 from compare import UTM_EPSG, catalog_validation, sample_pol
+from compact_grd import compact_reader
 from rd_visibility import admitted_position
 
 
@@ -29,9 +30,11 @@ def peaks(values, radius, offsets):
     return offsets[mask], float(np.max(values[search]) - anchor), coverage
 
 
-def run(project, grid, ais, output):
+def run(project, grid, ais, output, compact=False):
     sys.path.insert(0, str(project / "west_grd_polar_contrast"))
     from polar_reader import PolarGRD
+
+    reader = compact_reader(PolarGRD) if compact else PolarGRD
 
     position, _, _, _, receipt = admitted_position(project, grid, ais)
     catalog_validation()
@@ -43,7 +46,7 @@ def run(project, grid, ais, output):
     if no_cache.exists() or no_cache.is_symlink():
         raise ValueError("This COG comparison has no local image cache")
     with ThreadPoolExecutor(max_workers=2) as pool:
-        arms = list(pool.map(lambda p: sample_pol(PolarGRD, p, positions, no_cache), ("VV", "VH")))
+        arms = list(pool.map(lambda p: sample_pol(reader, p, positions, no_cache), ("VV", "VH")))
     (a, ma, av), (b, mb, bv) = [peaks(x[0], radius, offsets) for x, _ in arms]
     near = match_count = None
     if a is not None and b is not None:
@@ -70,5 +73,6 @@ if __name__ == "__main__":
     parser.add_argument("grid", type=Path)
     parser.add_argument("official_cache", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--compact", action="store_true", help="Use bounded annotation ranges validated against TIFF tiepoints")
     args = parser.parse_args()
-    run(args.project, args.grid, args.official_cache, args.output)
+    run(args.project, args.grid, args.official_cache, args.output, args.compact)
