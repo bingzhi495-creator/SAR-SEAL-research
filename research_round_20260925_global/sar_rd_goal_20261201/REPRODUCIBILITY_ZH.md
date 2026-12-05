@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+同对象斜距变换的三个学生完整执行 300 等效轮，有序学生与固定护带的原档折外和留出值逐项相符。七月尾部两窗、挪威固定局部运动投影和 NOAA／EuroGOOS 的真实公共样本都保留聚合回执。 [有序蒸馏结果](native_rd_range_order_control/results.json) · [西非尾部核验](west_july_polar_tail_support/verification.json) · [挪威执行回执](norway_06685c_dual_aperture_motion_support/audit.json) · [公共参照回执](noaa_usv_euro_hfr_reference/receipt.json)
+
 西非七月单极化候选补集先锁定与原池及原告警位置的 200 米规则和盲查询顺序，再实际验证 64×17 VH 可测支撑，最后使用既有参考匹配。 [独立复算](west_july_polar_proposal_complement/verification.json)
 
 同对象斜距乱序使用逐拟合对象稳定分配的非恒等排列，三臂共享原训练器及 300 等效轮预算。合成测试核查保留元素、同对象和同折稳定性。 [控制协议](native_rd_range_order_control/PROTOCOL_ZH.md)

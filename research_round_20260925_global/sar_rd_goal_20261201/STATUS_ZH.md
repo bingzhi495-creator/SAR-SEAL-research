@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+同对象斜距顺序的三个 300 等效轮学生完成训练。已定位窗同检 96 艘的明确非船误判为有序 23、乱序 25、均值 28，固定功率护带为 12；有序冻结点 118／37，乱序为 118／36。七月尾部真实短 VH 保留备选几何容量 85 艘，强制 128×33 只保留 84。挪威运动预测局部 3×3 的稀疏条件响应达 3／4 条 AIS 参照，精确格 0／4。NOAA 无人艇与 145 个公开母景的目录交集为零，三处 EuroGOOS 实际近时记录只有海流变量。正式独立确认仍未评分。 [顺序训练](native_rd_range_order_control/RESULT_ZH.md) · [尾部真实支撑](west_july_polar_tail_support/RESULT_ZH.md) · [挪威运动投影](norway_06685c_dual_aperture_motion_support/RESULT_ZH.md) · [独立参照](noaa_usv_euro_hfr_reference/RESULT_ZH.md)
+
 七月已测单极化备选近侧并集把候选容量从 80／88 提至 85／88 艘，错配并集为 83／88。原池唯一没有 200 m 邻候选的船已被全部近侧并集触及。两组盲选、实测短窗同量各日追加 12 位置时均新增零艘及 24 个未关联位置。两次实际复算逐字节相同。 [候选补集](west_july_polar_proposal_complement/RESULT_ZH.md)
 
 原生 RD 同斜距蒸馏新增同对象内的教师斜距格乱序和四格均值对照。共享原 300 等效轮训练、采样及冻结教师，另比较固定幅度残差是否补足功率护带。合成检查已通过，实训进行中。 [运行前协议](native_rd_range_order_control/PROTOCOL_ZH.md)
