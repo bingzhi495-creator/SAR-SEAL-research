@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+丹麦等能量融合先复现原三臂，同两组的两个复读取数据及锁逐字节一致。挪威两臂共用原短窗指引和实际128脉冲窗，独立复现固定阈和等量诊断。查尔斯顿公开相机以同次 CPHD 与 GEC 目录及实际 HTTP 受限回执核验覆盖。 [丹麦复验](denmark_iw2_equal_power_mix/verification.json) · [挪威复验](norway_dpss_hann_equal_blend/verification.json) · [相机源码](charleston_webcoos_reference/check.py)
+
 丹麦三窗谱线和正交分支在锁日前通过纯复指数与整体缩放试验，两次完整公开波形复读和配对承诺一致。西非四臂按共同实际 64×17 支撑及 300 等效轮双复跑，独立重读锁与聚合。 [谱线复验](denmark_iw2_spectral_line/verification.json) · [训练复验](west_rd_dpss_residual_transfer/verification.json)
 
 挪威 16 窗对照独立复现原短窗指引、128 脉冲 Hann 谱和原固定点评价。波形在内存逐窗读出，三类统一几何及原指引，匿名锁后匹配四条同期公开航迹。 [16 窗复算](norway_dpss_guided_window/verification.json)

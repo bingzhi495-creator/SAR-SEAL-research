@@ -1,6 +1,8 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
-西非四臂三种子 300 等效轮的 Hann、同宽双 Hann差值、双 DPSS 差值和同日错配，在 200 m 七月冻结剂量下晚日高召均为 136／165 艘和 538 次计费额外，严格均为 28／46。丹麦真实谱线投影复算原门槛后合计报警 7→4，200 m 匹配仍为 1／2，120 m 从 1 降为 0，新增分支未挽回双 DPSS 所恢复的第 30 组。未知报警身份和正式评估仍未核验。 [西非等预算](west_rd_dpss_residual_transfer/RESULT_ZH.md) · [丹麦谱线](denmark_iw2_spectral_line/RESULT_ZH.md)
+固定等能量 Hann／双 DPSS 融合在丹麦同采集维持七条报警，200 m 匹配从原 Hann 的一条到两条。独立挪威原逐子点 16 窗方案固定经典阈输出 12→9 条、200 m 匹配保持 1／4、240 m 2→1，减少的报警身份未知。查尔斯顿 X 波段补充观测的外部岸基相机历史帧匿名未获，未增加海面或参照。正式验收仍待评分。 [丹麦融合](denmark_iw2_equal_power_mix/RESULT_ZH.md) · [挪威融合](norway_dpss_hann_equal_blend/RESULT_ZH.md) · [查尔斯顿影像](charleston_webcoos_reference/RESULT_ZH.md)
+
+西非四臂三种子 300 等效轮的 Hann、同宽双 Hann差值、双 DPSS 差值和同日错配，在 200 m 七月冻结幅度下晚日高召均为 136／165 艘和 538 次计费额外，严格均为 28／46。丹麦真实谱线投影复算原门槛后合计报警 7→4，200 m 匹配仍为 1／2，120 m 从 1 降为 0，新增分支未挽回双 DPSS 所恢复的第 30 组。未知报警身份和正式评估仍未核验。 [西非等预算](west_rd_dpss_residual_transfer/RESULT_ZH.md) · [丹麦谱线](denmark_iw2_spectral_line/RESULT_ZH.md)
 
 挪威在原 Hann 指引的逐子点 16 窗、同一 641.6043 km² 上复算原经典阈值后，Hann／单 DPSS／双 DPSS 报警数为 12／11／12。200 m 各匹配 1／4 条同期航迹，240 m 为 2／2／1。120 m 为 0／0／1。单窗少一条身份未知报警，双窗未重现丹麦的主口径召回收益。CNN 双窗少警的同时失去原同一冻结点的一条匹配。完整真值与正式验收仍待核验。 [16 窗复核](norway_dpss_guided_window/RESULT_ZH.md)
 
