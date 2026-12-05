@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非双极化短窗提前固定三来源的前 32 名，按同裁片同脉冲测真实共位与 +24 斜距和 +16 多普勒错位。两次真实数据重新获取并逐字节核对聚合。 [锁](west_july_dual_native_peak/lock.json) · [复跑](west_july_dual_native_peak/verification.json)
+
 追加匹配容量的匿名二分图回执独立逐字节相同。丹麦两点复用同一普通官方日档且在回波前锁定参照，随后重新读 32 个官方原生波形块。Lund 未保存原始轨迹，范围查询只保留明细计数和官方数据指纹。 [追加复算](west_july_append_reach_bound/verification.json) · [丹麦预锁](denmark_0674b9_sparse_motion_local_transfer/prelock.json) · [GPS 回执](lund_experimental_sail_trajectory_join/receipt.json)
 
 双半窗留出验证维持同一裁片、输入能量和 31,069 个有效窗。三来源的原始和整窗功率排名及匿名值逐项重放，新增各组先冻结再匹配。独立复算逐字节相同。 [半窗复验](west_july_half_window_confirmation/verification.json)

@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+西非两期双极化原生短窗复核，7 月 24 日 27 个实测同址位置中 2 个两轴共峰，均为未关联。 [双极化短窗原生对照](research_round_20260925_global/sar_rd_goal_20261201/west_july_dual_native_peak/RESULT_ZH.md)
+
 西非七月已测实际补集在保留严格名单时，即使知道身份最多 17／88 艘。丹麦原样迁移挪威局部响应条件，单点与 3×3 均为 0／2。 [追加几何界](research_round_20260925_global/sar_rd_goal_20261201/west_july_append_reach_bound/RESULT_ZH.md) · [丹麦条件复核](research_round_20260925_global/sar_rd_goal_20261201/denmark_0674b9_sparse_motion_local_transfer/RESULT_ZH.md)
 
 双半窗同频确认补到原池不可达的一艘参考船，需使用较大的固定候选名单。小查询预算仍无新增匹配。 [西非半窗确认](research_round_20260925_global/sar_rd_goal_20261201/west_july_half_window_confirmation/RESULT_ZH.md)
