@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+丹麦同期船位的静止、实际视线速度和反号可见性诊断已记录。当前公开波形重新获取中断，RD 原生读数未形成，已验证的同期船位和实测波束几何有效。 [原生核查状态](denmark_april_iw2_focused_reference/RD_VISIBILITY_ZH.md)
+
 丹麦第 33 组在 64 脉冲中点得到 1 艘处于 500 m 网格共同 −6 dB 支持内的同期 AIS 船，名义足迹 12 艘，四个聚焦小窗内零。西非新共轭侧轨模型完成相同 300 轮配方，七月仍锁零修正，后期高召点仍 136／631。科考导航补核纠正 5 条日期误录，7 个对应日逐分钟定位无场内。未形成独立正式检测工作点。 [同期船位](denmark_april_iw2_focused_reference/RESULT_ZH.md) · [等预算模型](west_guard_conjugate_prediction/RESULT_ZH.md) · [船载参照](research_ship_missing_geography/RESULT_ZH.md)
 
 丹麦 IW2 四个 410 m 窗中，6,724 个样点的同期 VV/VH 成像读数均有效，预定峰门无入场响应，覆盖仅 0.6724 km²。西非 2019/2020 年度火炬在 750 m 历史门控中把 631 次额外报警减至 612，少检 3 艘，原位没有稳定胜过平移对照。因果模型和正式评分未变动。 [同次成像](denmark_april_iw2_focused_reference/RESULT_ZH.md) · [年度火炬](west_year2020_thermal_replay/RESULT_ZH.md)
