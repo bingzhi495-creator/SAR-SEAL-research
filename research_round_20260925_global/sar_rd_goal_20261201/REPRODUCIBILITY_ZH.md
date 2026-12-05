@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+哥德堡读取实际 CPHD 文件头、XML、三个 PVP 和连续的非零复样点，独立港方历史到离港接口均获真实事件。保留雷达时间差、业务滚动期、公开名单覆盖范围和匿名汇总。 [公开原始相位与港靠回执](usace_gothenburg_closed_reference/receipt.json)
+
 挪威各去重候选摘要、规则、原分与数量先于 AIS 和海图请求固定。西非四角相位头、直接配对核验均独立重放，气象和相位相关的几何身份未以标签强加。 [挪威盲候选提交](norway_06685c_blind_duplicate_burden/blind_duplicates.json) · [四角相位复算](west_rd_mixed_phase_rectangle/verification.json) · [直接配对复算](west_rd_mixed_phase_rectangle/phase_probe_verification.json)
 
 挪威固定航标关联先通过既有预锁回执、扫描数值和候选数组摘要核验，再读取航标。公共几何目录回应有四处传输摘要变化，计算字段和波形核验信息相同。官方航标应答复现先前独立检查。 [重放与海图回执](norway_06685c_blind_chart_match/chart_join.json)
