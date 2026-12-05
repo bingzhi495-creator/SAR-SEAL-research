@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 的工程可用性评估
 
+西非 300 等效轮的跨尺度方向对照覆盖晚日 30,513／30,606 个候选，在两次七月校准中只选零修正。对原排序，历史事后同检 132 艘需要 370 次计费，即使将 165 次未关联全部免计，仍有 204 个明确非船和 1 次重复，超过 3 次预算。固定高召的 420 条未关联报警分散在 417 个地理复核单元，审核无法替代可预锁的明确非船判别。丹麦同期潮位和 BSCD2000 首次将斜距几何的垂直基准项定量到约 −10.08 格；既往两条回波同向偏 −7 格，不能沿用统一校准偏移。 [方向背景](west_multiscale_background_excess/RESULT_ZH.md) · [身份账本](west_annotation_priority/RESULT_ZH.md) · [丹麦几何](denmark_0674b9_oeresund_tide_clock/RESULT_ZH.md)
+
 威尔士 82C1 新实测三个 64 脉冲回波窗，配套历史精轨与同次生产距压时延重新建立条件化覆盖。500 m／250 m 距离支持 718.50／742.50 km²，假设零轴偏 −3 dB 为 29.25／48.4375 km²，指向敏感性三支共同 −3 dB 严格交集均为零。电子指向绝对校准、正式可搜面积和逐船参照仍缺。 [距离和方位支持](celtic_82c1_georeferenced_rd/RESULT_ZH.md) · [独立船位证据](wales_82c1_event_evidence/RESULT_ZH.md)
 
 威尔士现有光学图幅时间不足以建立同次逐船参照。M5 官方小时报告位置距准确母景约 17 km，确认不作为场内负例。西非 RD 内外环方向一致性覆及 719／788 条原报警，七月绝对三次预算阈迁移到晚日为 38 艘、112 次额外，事后同检 132 时为 386 对原分 370。正式确认未评分。 [威尔士目录](wales_optical_support/RESULT_ZH.md) · [候选固定点](wales_external_nonship_sites/RESULT_ZH.md) · [低报警尾部](west_rd_antipodal_tail/RESULT_ZH.md)

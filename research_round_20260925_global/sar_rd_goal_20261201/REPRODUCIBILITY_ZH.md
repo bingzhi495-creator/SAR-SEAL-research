@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+PANGAEA 原作者船载主航迹逐表比对原生日期与官方足迹，逐表保留身份无关的汇总与源字节回执，未保存轨迹位置。 [匿名实读回执](pangaea_northern_civil_navigation_join/receipt.json)
+
 西非方向背景两环八扇区按 20 m 实测格计面积，候选级复算与 300 等效轮训练回执逐字节相同。报警身份计费免除为固定排名反事实另算；丹麦实读 DMI、官方海洋基准网格与旧实测包头校正几何。 [方向训练复跑](west_multiscale_background_excess/verification.json) · [身份计费核验](west_annotation_priority/verification.json) · [DMI 与海洋基准回执](denmark_0674b9_oeresund_tide_clock/audit.json)
 
 复核原候选的首裁片与已发布半窗读数一致，重叠覆盖回执依普通公开裁片独立重跑。七月环带仅统计固定报警下可测水格和跨半径稳定角色。NORSE 以 ASF 和 CDSE 核同一突发，再实读同链 GRD SAFE 和公开 VV TIFF 两个块。丹麦追加同数据块里的互斥实测窗，保持前置 8 dB 及斜距对照。 [裁片复跑](west_duplicate_crop_reproducibility/verification.json) · [环带复跑](west_july_local_background_censoring/verification.json) · [突发回执](norse2019_iw3_burst_followup/receipt.json) · [丹麦回执](denmark_0674b9_signed_range_replay/audit.json)
