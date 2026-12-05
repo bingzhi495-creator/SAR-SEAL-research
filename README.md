@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+西非真实跨半窗历史预算分解表明，理想清除 55 条已知非船后，只核实未关联身份至少需免计 6 条才可能达到三次预算；若只复核八月，整域容量最多 129 艘。 [角色与日期预算证书](research_round_20260925_global/sar_rd_goal_20261201/west_shared_budget_role_frontier/RESULT_ZH.md)
+
 哥德堡新增一条泊位级民用渡轮参考，对应实读开放 CPHD。港靠覆盖两套相差近一分钟的雷达时钟，整景参考仍不完整。 [港靠与原生波形](research_round_20260925_global/sar_rd_goal_20261201/usace_gothenburg_closed_reference/RESULT_ZH.md)
 
 挪威 06685C 的宽 500 m 地面近邻抑制仍留 808 条告警；同组原生重叠抑制减少较少并损失一条已知 AIS 共址。西非 300 等效轮的混合相位读数未改变七月冻结点。 [重复负担](research_round_20260925_global/sar_rd_goal_20261201/norway_06685c_blind_duplicate_burden/RESULT_ZH.md) · [四角相位](research_round_20260925_global/sar_rd_goal_20261201/west_rd_mixed_phase_rectangle/RESULT_ZH.md)

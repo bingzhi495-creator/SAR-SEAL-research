@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非角色费用用匹配边与共享计费行构造整数约束，原 11/9 与 9/7 最少费用精确复现。从最优见证逐行排除，另直接穷举三次预算的日期容量，主证书和日期补充均独立逐字节复现。 [复算回执](west_shared_budget_role_frontier/verification.json)
+
 哥德堡读取实际 CPHD 文件头、XML、三个 PVP 和连续的非零复样点，独立港方历史到离港接口均获真实事件。保留雷达时间差、业务滚动期、公开名单覆盖范围和匿名汇总。 [公开原始相位与港靠回执](usace_gothenburg_closed_reference/receipt.json)
 
 挪威各去重候选摘要、规则、原分与数量先于 AIS 和海图请求固定。西非四角相位头、直接配对核验均独立重放，气象和相位相关的几何身份未以标签强加。 [挪威盲候选提交](norway_06685c_blind_duplicate_burden/blind_duplicates.json) · [四角相位复算](west_rd_mixed_phase_rectangle/verification.json) · [直接配对复算](west_rd_mixed_phase_rectangle/phase_probe_verification.json)
