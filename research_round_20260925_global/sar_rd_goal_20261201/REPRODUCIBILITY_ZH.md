@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+挪威后置标准分融合完整复算两个真实组的原 Hann 和 DPSS 分数、16 窗选择、候选和配对。原先的含源 CNN 固定 16 窗执行入口也独立逐字节复验。 [局部融合复核](norway_rd_postscore_fusion/verification.json) · [旧入口复验](norway_dpss_guided_window/verification.json)
+
 西非功率指数三臂各三个配对种子独立重训，七月锁和完整候选聚合逐字节一致。芬兰船载档案使用原母片、近三分钟与目标日查询，包含实际时空过滤阳性对照及三组完整 VV 突发多边形复核。 [训练复验](west_rd_exponent_agreement/verification.json) · [船载复算](baltic_syke_ferrybox_reference/check.py)
 
 大贝尔特按公开 ZIP 的精确范围、成员长度与 CRC 读取原图、标签和时标，只保留匿名汇总。伊比利亚和英爱按完整日期、轨道和产品名核实的公开目录绑定五次 RFInject echo，对官方船载导航做完整日或时间包络复核。 [原帧回执](great_belt_camera_frame_validation/receipt.json) · [回波和船载回执](iberian_open_fleet_admission/receipt.json)

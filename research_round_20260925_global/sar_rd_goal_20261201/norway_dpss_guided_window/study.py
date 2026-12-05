@@ -22,7 +22,7 @@ FILES = ("lock.json", "results.json")
 GATE = PUBLIC / "norway_beam_window_gate"
 
 
-def evaluate(g, register, peaks, tapers, models, old_gate):
+def evaluate(g, register, peaks, tapers, models, old_gate, score_fusion=None):
     from maps import original
     from projector import geometry, sample_rows
     from scan_maps import cnn, ring_sum, score_grid
@@ -79,17 +79,26 @@ def evaluate(g, register, peaks, tapers, models, old_gate):
         gxy = np.full(mask.shape + (2,), np.nan)
         gxy[mask] = part["xy"]
         rings = ring_sum(mask.astype("i4"))
+
+        def collect(method, arm, score):
+            key = f"{method}_{arm}"
+            keep = core & (score == ndimage.maximum_filter(score, size=3, mode="constant", cval=-np.inf))
+            if method == "classical":
+                keep &= score > 0
+            peaks[key].extend((key, float(score[r, c]), g, part["index"], int(r), int(c), *gxy[r, c])
+                              for r, c in zip(*np.nonzero(keep), strict=True))
+
+        classical = {}
         for arm, field in zip(ARMS, fields, strict=True):
             image = np.full(mask.shape, np.nan)
             image[mask] = field
-            for method, score in (("classical", score_grid(image, mask, core, rings)),
-                                  ("sea_background", cnn(image, core, models))):
-                key = f"{method}_{arm}"
-                keep = core & (score == ndimage.maximum_filter(score, size=3, mode="constant", cval=-np.inf))
-                if method == "classical":
-                    keep &= score > 0
-                peaks[key].extend((key, float(score[r, c]), g, part["index"], int(r), int(c), *gxy[r, c])
-                                  for r, c in zip(*np.nonzero(keep), strict=True))
+            classical[arm] = score_grid(image, mask, core, rings)
+            collect("classical", arm, classical[arm])
+            if models is not None:
+                collect("sea_background", arm, cnn(image, core, models))
+        if score_fusion is not None:
+            for arm, score in score_fusion(classical).items():
+                collect("classical", arm, score)
     print(f"Group {g}: fixed guide projected, {len(using_frames)} distinct 128-pulse windows.", flush=True)
     return dict(geometry_parts={name: dict(order_sha256=part["confirmed_order_sha256"],
                                            cells=int(part["core"].sum())) for name, part in parts.items()},

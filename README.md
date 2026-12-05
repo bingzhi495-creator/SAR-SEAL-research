@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+挪威全域的六种局部读出在 200 m 的前 32 报警并集只覆盖四条同期航迹中的一条，去重前完整峰并集可覆盖四条。 [候选与排序证据](research_round_20260925_global/sar_rd_goal_20261201/norway_rd_postscore_fusion/RESULT_ZH.md)
+
 西非完整 30,606 候选的非线性谱功率对照，冻结点仍为 136／165 艘及 538 次计费额外。波罗的海公开船载 FerryBox 独立核验 14 次过境，未增加有效同期参照。 [完整候选试验](research_round_20260925_global/sar_rd_goal_20261201/west_rd_exponent_agreement/RESULT_ZH.md) · [船载观测](research_round_20260925_global/sar_rd_goal_20261201/baltic_syke_ferrybox_reference/RESULT_ZH.md)
 
 大贝尔特早先的文件时刻配对经原始照片复核，实际曝光同步仍待核验。五个另选 Sentinel‑1 IW 已确认公开首块回波可读，同期研究船记录未新增可评分参照。 [原帧时钟](research_round_20260925_global/sar_rd_goal_20261201/great_belt_camera_frame_validation/RESULT_ZH.md) · [公开船载核验](research_round_20260925_global/sar_rd_goal_20261201/iberian_open_fleet_admission/RESULT_ZH.md)
