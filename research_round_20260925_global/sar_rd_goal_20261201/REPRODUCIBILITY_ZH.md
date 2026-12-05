@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+波罗的海时钟实测采用六个固定 64 脉冲窗、48 个共同海面频带，两种频谱读数及时间锁存对照。回执保存公开源字节数与散列；两件后发仪器档案核对官方 MD5。西非载波残差四臂各三种子为 2,363 步和 56,712 样本槽；早期锁和历史回放经独立训练逐字节复现。 [波罗的海实测](baltic_5996_beam_clock_readout/audit.json) · [西非独立重训](west_rd_carrier_residual_axes/verification.json)
+
 西非复现先前真实及错配配对读数的闭包，加同日外部海图和重复非船的已核验集合。八项最小化计费的求解结果与重新计算的匹配和整数下界逐项吻合，整个匿名结果独立复跑逐字节一致。三个小型反例核验共用报警、同船重复和固定约束不可行。 [整数证明回执](west_pair_verified_nonship_capacity/verification.json)
 
 波罗的海 5996 两组全距 64×17,218 RD 窗按固定脉冲复读，已核对历史全读的 46,385,292 个索引组合。35 项公开输入和 5 项边界查询留存回执。Ofotfjord 实读 2019 查询和 2022 年阳性 JPEG 范围；CorpsCam 公开帧清单及最近帧头均已核验。 [全距离回执](baltic_5996_whole_water_steering/audit.json) · [相机回执](ofotfjord_corpscam_clock_admission/receipt.json)
