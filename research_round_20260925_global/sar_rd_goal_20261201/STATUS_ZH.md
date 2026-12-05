@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+丹麦等半功率宽度双 Hann 未复现双 DPSS 新增关联，同次实际频谱与关联两次逐字节重现。挪威另一过境的 641.6043 km² 在按原 81 个 128 脉冲窗读出，固定局部阈值 Hann／单 DPSS／双 DPSS 分别报警 75／66／49 次，三支的四条同期航迹均无匹配。渔业官方电子作业日志完整覆盖目标日期，两个实际搜索组的名义上界内没有新增同期位置参照。正式工程验收仍未评分。 [等宽对照](denmark_iw2_bandwidth_control/RESULT_ZH.md) · [挪威复核](norway_dpss_cross_acquisition/RESULT_ZH.md) · [渔业独立记录](norway_ers_reference_intake/RESULT_ZH.md)
+
 丹麦第 30 组的双 DPSS 功率均值在相同 2 条报警下恢复一条同期 AIS 匹配，275.73→108.87 m。第 33 组三臂均命中，双窗最近距离 88.05 m、原 Hann 23.32 m。同采集两组共七条报警，双窗两条关联，其余身份未知。西非多间隔相位闭合 300 等效轮的真与错置冻结高召均 136／538、严格 28／46。大贝尔特核实目录科学 ZIP 与 ISO XML 的各自编号，主片匿名仍需登录。正式整域验收未评分。 [丹麦多窗实测](denmark_iw2_multitaper/RESULT_ZH.md) · [西非训练](west_rd_lag_phase_closure/RESULT_ZH.md) · [原始交付](great_belt_raw_delivery_crosscheck/RESULT_ZH.md)
 
 大贝尔特新过境的公开岸基图像有三个 AIS 关联船框落在区域 IW1 时间包络，严格逐突发时间和足迹后留一个同期参照。四个官方 RAW 匿名请求均 401，完整船舶真值和原生 RD 未入场。四月丹麦等报警数的三臂定位对照中，第 30 组最近距离为 275.73／246.29／261.70 m，三臂均未配对。第 33 组 23.32／86.41／86.41 m，三臂均匹配。正式独立采集验收待评分。 [新过境](great_belt_camera_raw_admission/RESULT_ZH.md) · [同场峰值定位](denmark_nms_centroid_ablation/RESULT_ZH.md)

@@ -47,7 +47,7 @@ def aperture(number, native, source):
     return window, rc
 
 
-def positions(number, source, native, receipts, tapers):
+def positions(number, source, native, receipts, tapers, bandwidth_control=None):
     if number == 30:
         grid = group30.GRID
         old = plain(ROOT / "denmark_iw2_group30_blind" / "results_lock.json")
@@ -73,6 +73,10 @@ def positions(number, source, native, receipts, tapers):
     single = power_spectrum(rc, tapers[0])
     spectra = {"hann": power_spectrum(rc, np.hanning(len(rc))), "dpss_single": single,
                "dpss_two": (single + power_spectrum(rc, tapers[1])) / 2}
+    if bandwidth_control is not None:
+        shift = bandwidth_control["symmetric_shift_bins"]
+        shifted = np.hanning(len(rc)) * np.exp(2j * np.pi * shift * np.arange(len(rc)) / len(rc))
+        spectra["matched_hann"] = (power_spectrum(rc, shifted) + power_spectrum(rc, shifted.conj())) / 2
     protocol = {}
     candidates = {}
     cap = old["distinct_alarms_240m"]
@@ -116,7 +120,7 @@ def match(reports, xy):
                 unassociated_identity_unknown={r: len(reports)-hits[r] for r in RADII})
 
 
-def run(archive, output):
+def run(archive, output, *, bandwidth_control=None, protocol=HERE / "PROTOCOL_ZH.md"):
     tapers, ratios = dpss(64, 1.5, Kmax=2, return_ratios=True)
     np.testing.assert_allclose(tapers @ tapers.T, np.eye(2), rtol=1e-12, atol=1e-12)
     assert np.all(np.diff(ratios) < 0) and np.all(ratios > .9)
@@ -131,13 +135,16 @@ def run(archive, output):
     for item in source["receipts"] + echo33:
         if verified.get((item["url"], item["bytes"])) != item["sha256"]:
             raise ValueError("Changed qualified group 33 waveform or common calibration")
-    staged = {30: positions(30, source, native30, echo30, tapers),
-              33: positions(33, source, native33, echo33, tapers)}
+    staged = {30: positions(30, source, native30, echo30, tapers, bandwidth_control),
+              33: positions(33, source, native33, echo33, tapers, bandwidth_control)}
     lock_path = output / "lock.json"
-    save(lock_path, dict(groups={k: g[0] for k, g in staged.items()}, dpss_time_half_bandwidth=1.5,
-                         dpss_concentration_eigenvalues=ratios.tolist(), association_radii_m=RADII,
-                         complete_ship_truth=False, ais_unread_at_lock=True,
-                         protocol_sha256=sha256((HERE / "PROTOCOL_ZH.md").read_bytes()).hexdigest()))
+    record = dict(groups={k: g[0] for k, g in staged.items()}, dpss_time_half_bandwidth=1.5,
+                  dpss_concentration_eigenvalues=ratios.tolist(), association_radii_m=RADII,
+                  complete_ship_truth=False, ais_unread_at_lock=True,
+                  protocol_sha256=sha256(protocol.read_bytes()).hexdigest())
+    if bandwidth_control is not None:
+        record["bandwidth_control"] = bandwidth_control
+    save(lock_path, record)
     print("Hann commitments reproduced. Spectral arms frozen before AIS.", flush=True)
     groups = {}
     for number, (fields, candidates, region, epoch) in staged.items():
