@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非四臂依已发布三种子各 1,775 步和 42,600 样本槽，旧配对头各 2,363 步。全流程独立复现早期锁与开发回放。挪威两组真回波和 ASF、首行、地址与反号时钟用同一窗复核，精确生产 AUX_INS 与 AUX_CAL 通过官方校验。 [西非重跑](west_range_mode_locked_envelope/verification.json) · [挪威来源](norway_06685c_focused_clock_water/audit.json)
+
 远斜距探针独立重读、相位轴和错频控制、早期锁和晚日回放逐字节一致。丹麦和爱尔兰共实读 42 件公开 NetCDF，丹麦 39 件逐一独立重读并复现摘要。 [远翼复验](west_rd_far_range_carrier_probe/verification.json) · [船载实读回执](atlantic_baltic_ferrybox_raw_cohort/receipt.json)
 
 西非四个单 VH 短窗头沿用三个种子、142 个早期拟合对象、每臂每种子 1,775 步与 42,600 样本槽。OpenBLAS 单线程复现原冻结锁与结果。新增整域联合实验复核相同候选顺序、两个范围各六个分支的整数最优证书以及全结果独立重跑散列。 [复算回执](west_range_mode_shared_capacity/verification.json)
