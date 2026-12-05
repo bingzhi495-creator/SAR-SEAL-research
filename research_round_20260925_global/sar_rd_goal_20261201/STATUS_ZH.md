@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+丹麦 IW2 四个 410 m 窗中，6,724 个样点的同期 VV/VH 成像读数均有效，预定峰门无入场响应，覆盖仅 0.6724 km²。西非 2019/2020 年度火炬在 750 m 历史门控中把 631 次额外报警减至 612，少检 3 艘，原位没有稳定胜过平移对照。因果模型和正式评分未变动。 [同次成像](denmark_april_iw2_focused_reference/RESULT_ZH.md) · [年度火炬](west_year2020_thermal_replay/RESULT_ZH.md)
+
 丹麦 4 月 3 日 IW2 第 33 组已完成 64 个全距离实测脉冲和独立地理复读。250 m 格稳健距离支持为 527.1875 km²，三种轴偏同时通过 −6 dB 为 11.25 km²、−3 dB 为零。同期身份和正式整域评分仍未建立。 [实测几何](denmark_april_iw2_geometry/RESULT_ZH.md)
 
 西非三次过境的 NASA 双载荷年度表完整读入并重现，图幅内三小时无水上热异常。NOAA 历史科考航线中 68 个有时序候选的公开原始母景均无空间交集，另三个同日科考候选以实际船载分钟记录排除场内。休斯敦的 CDSE STAC 未公开提出的 Level‑0，跨星夏威夷教程可取原始文件头，实测回波仍受内层格式限制。 [热异常](west_same_date_thermal_reference/RESULT_ZH.md) · [科考船位](research_ship_track_admission/RESULT_ZH.md) · [原始样例与休斯敦准入](gmtsar_hawaii_raw_admission/RESULT_ZH.md)
