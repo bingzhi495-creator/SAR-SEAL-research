@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非功率指数三臂各三个配对种子独立重训，七月锁和完整候选聚合逐字节一致。芬兰船载档案使用原母片、近三分钟与目标日查询，包含实际时空过滤阳性对照及三组完整 VV 突发多边形复核。 [训练复验](west_rd_exponent_agreement/verification.json) · [船载复算](baltic_syke_ferrybox_reference/check.py)
+
 大贝尔特按公开 ZIP 的精确范围、成员长度与 CRC 读取原图、标签和时标，只保留匿名汇总。伊比利亚和英爱按完整日期、轨道和产品名核实的公开目录绑定五次 RFInject echo，对官方船载导航做完整日或时间包络复核。 [原帧回执](great_belt_camera_frame_validation/receipt.json) · [回波和船载回执](iberian_open_fleet_admission/receipt.json)
 
 丹麦等能量融合先复现原三臂，同两组的两个复读取数据及锁逐字节一致。挪威两臂共用原短窗指引和实际128脉冲窗，独立复现固定阈和等量诊断。查尔斯顿公开相机以同次 CPHD 与 GEC 目录及实际 HTTP 受限回执核验覆盖。 [丹麦复验](denmark_iw2_equal_power_mix/verification.json) · [挪威复验](norway_dpss_hann_equal_blend/verification.json) · [相机源码](charleston_webcoos_reference/check.py)

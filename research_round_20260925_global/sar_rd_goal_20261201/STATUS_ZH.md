@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西非功率指数在完整 30,606 候选上保留了评分，17,884 处有共同波形和置换支撑。约 300 等效轮的三臂均在七月选择零修正，晚日高召 136／165 艘及 538 次计费额外、严格 28／46。芬兰 Syke 的船载 FerryBox 精查 14 次波罗的海过境，12 次近时窗共见 256 条可用记录，原始母片内为 0，另三次的突发范围复核也无匹配。没有新增可用于联合验收的同期全船真值。 [全候选对照](west_rd_exponent_agreement/RESULT_ZH.md) · [船载档案](baltic_syke_ferrybox_reference/RESULT_ZH.md)
+
 大贝尔特复读三张岸基 JPEG，水印相对文件时刻相差约 1 小时 59 分，三个标注处均不能辨认船体。原严格配对属于发布文件时刻和 AIS，实际曝光同步未核实，旧报告已注明。伊比利亚及英爱五个公开 Sentinel-1 IW 母产品实读回波首块共 963,039 字节。两次瓦伦西亚约 809 个同期窗口船载导航时刻均在对应名义足迹外，两次 Cefas 查询没有目标时段的有效记录，另一西班牙过境档案覆盖仍未知。正式验收未新增可评分范围。 [原帧时钟](great_belt_camera_frame_validation/RESULT_ZH.md) · [船载导航](iberian_open_fleet_admission/RESULT_ZH.md)
 
 固定等能量 Hann／双 DPSS 融合在丹麦同采集维持七条报警，200 m 匹配从原 Hann 的一条到两条。独立挪威原逐子点 16 窗方案固定经典阈输出 12→9 条、200 m 匹配保持 1／4、240 m 2→1，减少的报警身份未知。查尔斯顿 X 波段补充观测的外部岸基相机历史帧匿名未获，未增加海面或参照。正式验收仍待评分。 [丹麦融合](denmark_iw2_equal_power_mix/RESULT_ZH.md) · [挪威融合](norway_dpss_hann_equal_blend/RESULT_ZH.md) · [查尔斯顿影像](charleston_webcoos_reference/RESULT_ZH.md)
