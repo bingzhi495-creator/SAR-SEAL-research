@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+丹麦新 AIS 补查先复现完全一致的盲扫回执，再从既有普通官方日档核验完整 CRC 并流式检查共同时间前缀。两次独立进程得到相同锁和聚合，无附加归档。 [独立复验](denmark_0674b9_ais_stream_followup/verification.json)
+
 300 等效轮同斜距蒸馏的四个学习臂分别按同一批量、样本序列与逐折实际模型更新完成。纯 RD、聚焦教师分类分数及功率护带控制精度与原余弦实验逐项一致。 [本次锁](native_rd_range_feature_distillation/lock.json) · [首次计时](native_rd_range_feature_distillation/runtime.json)
 
 荷兰高分辨率索引以 43 个 HTTP 区间限读官方 SQLite 空间索引与相符记录，对两份实测 CPHD 的正式足迹及 2 km 邻域完成两种时区核查。10 km 探查达到自定读限。 [复算与读入回执](rotterdam_highres_bmo_range/RESULT_ZH.md)
