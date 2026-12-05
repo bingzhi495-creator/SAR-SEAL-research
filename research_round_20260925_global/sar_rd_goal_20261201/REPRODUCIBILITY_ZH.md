@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+波兰 2AE9 公开六块原始回波实收 1,669,212 B，元数据 2,596,469 B。以明确绑定同一次 RAW 的 3C91 生产注记及精轨校核，5613 邻片另记。两个 64×1,093 的 RD 窗均为非零，傅里叶直接复算最大相对误差 4.37×10⁻¹⁷。由 `gdansk_gdynia_2ae9_transfer/measure.py` 按锁复算。 [几何锁](gdansk_gdynia_2ae9_transfer/LOCK.json) · [匿名测量](gdansk_gdynia_2ae9_transfer/receipt.json)
+
 训练长度已重新核对 ESA 发布模型与固定配置、FIHL-Net 表 6、SARES-DEIM v2 实验细节和 SLA-YOLO §4.1。两个既有 `test_length.py` 套件的三个测试全部通过。既有 300／500 等效轮和延长更新数的实训结果可按各发布复算入口复查。 [论文和已执行预算](PEER_TRAINING_BUDGET_ZH.md)
 
 波兰 PL-geoid2021 官方格仅实读两个小范围。正常高零点的参考场景高度写入几何锁，重读与原相同且哈希一致的七个已公开波形块。椭球零高分支复算最大差 4.44×10⁻¹⁵ dB。 [高程回执](gdansk_gdynia_geoid_sensitivity/receipt.json) · [校正锁](gdansk_gdynia_geoid_locked_rescore/LOCK.json) · [两类高度的实测回执](gdansk_gdynia_geoid_locked_rescore/receipt.json)
