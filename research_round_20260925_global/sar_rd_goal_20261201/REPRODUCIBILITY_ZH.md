@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+单 VH 跨半窗斜距模态的四臂三种子各以 1,775 步、42,600 个样本槽执行 300 等效轮。相位对照保持逐样本功率、单轨半窗频谱功率和各半窗协方差特征值。独立重训与历史回放的锁和结果逐字节一致。 [复算凭证](west_rd_single_vh_range_mode_transfer/verification.json)
+
 新共享额度诊断复现既有配对头每个种子 2,363 次更新、原冻结点、旧条件闭包和同一关联图。逐候选宽松额度单独记录，真实及错配均采用同支持分层和 0–3 次全域共享额度。两次独立运行的匿名计数逐字节一致。 [共享额度覆盖与复核](west_pair_evidence_shared_budget/verification.json)
 
 芬兰光学数据实读 2,629,632 B 并逐个核对源标注 MD5，18 个精确 Sentinel-2 产品均核验原时标与足迹。14 个光学时钟的四批全球 Sentinel-1 RAW 目录查询完整并比对地理交集。发布范围为来源、计数和脚本。 [公开目录核查](finnish_manual_optical_native_admission/screen.json)
