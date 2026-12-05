@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+大贝尔特用公开相机 ZIP 范围目录和小标签成员复核同期计数，同时核对 CDSE、CMR 及分突发时空条件。丹麦第 30、33 组以原冻结候选复算峰值和两种质心，固定计数与半径，先锁中心再读官方 AIS。 [相机复算](great_belt_camera_raw_admission/screen.py) · [定位复验](denmark_nms_centroid_ablation/verification.json)
+
 十月 IW2 复算 11 个公开回波元数据、ASF 同次聚焦几何和官方 AIS 窗口。Ai2 两次独立读取固定 SQLite 快照，匿名聚合逐字节一致。西非 300 等效轮四臂各三种子独立重训，冻结锁和回放字节一致。 [十月复算](denmark_october_iw2_refcheck/check.py) · [Ai2 复算](ai2_manual_reference_join/verification.json) · [训练复算](west_rd_neighbor_score_stability/verification.json)
 
 丹麦新增十组的公用精轨、包头、几何和官方 AIS 聚合重读一致。第 30 组固定盲检波形逐块通过三次独立字节复核，锁和关联结果一致。事后诊断独立输出。 [覆盖复核](denmark_other_iw2_admission/verification.json) · [盲检复核](denmark_iw2_group30_blind/verification.json)

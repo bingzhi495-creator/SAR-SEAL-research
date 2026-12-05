@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+大贝尔特新过境的公开岸基图像有三个 AIS 关联船框落在区域 IW1 时间包络，严格逐突发时间和足迹后留一个同期参照。四个官方 RAW 匿名请求均 401，完整船舶真值和原生 RD 未入场。四月丹麦等报警数的三臂定位对照中，第 30 组最近距离为 275.73／246.29／261.70 m，三臂均未配对。第 33 组 23.32／86.41／86.41 m，三臂均匹配。正式独立采集验收待评分。 [新过境](great_belt_camera_raw_admission/RESULT_ZH.md) · [同场峰值定位](denmark_nms_centroid_ablation/RESULT_ZH.md)
+
 十月另一次丹麦过境的 11 个 IW2/VV 组完成包头配对，仅第 3 组在丹麦水面有约 10.54 km² 名义交集，官方紧时序民用 AIS 参照为 0。Ai2 专家点检测标注的 2,913 个聚焦产品与 145 个匿名 RFInject 母产品没有合格的同次采集时钟配对。西非邻峰竞争 300 等效轮四臂高召冻结均为 136／165 艘及 538 次计费额外报警，真实邻峰与错配严格点均为 30／58。正式独立验收仍未评分。 [十月 IW2](denmark_october_iw2_refcheck/RESULT_ZH.md) · [Ai2 交叉](ai2_manual_reference_join/RESULT_ZH.md) · [300 轮排序对照](west_rd_neighbor_score_stability/RESULT_ZH.md)
 
 丹麦同次采集核完其余十个 IW2 组的公开包头，第 30 组新增一条不同同期 AIS 参照。复用第 33 组固定规则覆盖第 30 组 6.00 km²，得到 2 条报警，最近距同期参照 275.73 m，在主口径 200 m 未配对。去重前有 7 个通过门槛的格点在主半径内。两组合计一匹配一漏配，缺完整真值和独立采集验收。原生 RD 的 300／500 等效轮继续按公开 ESA 同链配方和近期训练对照记录。 [第 30 组](denmark_iw2_group30_blind/RESULT_ZH.md) · [十组几何](denmark_other_iw2_admission/RESULT_ZH.md) · [作者配方](PEER_TRAINING_BUDGET_ZH.md)
