@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非沿方位的同次聚焦确认复锁两个七月区并回放两晚日，锁和汇总逐字节一致，确定性改分需同次聚焦输入。EMODnet 按许可实读 CC BY-SA 的帆船数据，公开源指纹已复核，仅保留日期及覆盖聚合。 [回放复核](west_rd_azimuth_focus_confirmation/verification.json) · [源回执](emodnet_oceanrace_native_sailboat_admission/receipt.json)
+
 Swansea 五个回波块合计 1,322,907 B，校验 20 个时域内积及 Hann FFT 能量，公开网络复算的数值、突发字段指纹及回波对象均一致，保留 CMR 外层响应变化。西非同 IW 配对条带使用普通旧特征逐字节复现阈值与晚日汇总。法国航摄三 ZIP 的档案体和实测几何分别复跑。S1C/D 的精确匿名目录、渡运和 NOAA 分段结果保留在各自回执。 [Swansea 复算](swansea_iw2_calibrated_rd/verification.json) · [西非复算](west_rd_symmetric_band_guard/verification.json) · [航摄回执](cerema_ortho_native_water_overlap/receipt.json) · [特殊归档回执](s1cd_uncompressed_seattle_admission/receipt.json)
 
 西非 SAFE 轨道斜距闭合按两次日期的同版公开注记和 NGA EGM2008 指定头、块复算。九月 581 个候选先固定同裁片的几何，248 个可覆盖三个位置，之后读取普通旧参照并匿名记录。短窗实测复跑逐字节一致。 [元数据复算](west_rd_vertical_reference/datum_verification.json) · [短窗复算](west_rd_vertical_reference/native_verification.json)
