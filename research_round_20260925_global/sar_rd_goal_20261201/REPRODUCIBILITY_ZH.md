@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+复核原候选的首裁片与已发布半窗读数一致，重叠覆盖回执依普通公开裁片独立重跑。七月环带仅统计固定报警下可测水格和跨半径稳定角色。NORSE 以 ASF 和 CDSE 核同一突发，再实读同链 GRD SAFE 和公开 VV TIFF 两个块。丹麦追加同数据块里的互斥实测窗，保持前置 8 dB 及斜距对照。 [裁片复跑](west_duplicate_crop_reproducibility/verification.json) · [环带复跑](west_july_local_background_censoring/verification.json) · [突发回执](norse2019_iw3_burst_followup/receipt.json) · [丹麦回执](denmark_0674b9_signed_range_replay/audit.json)
+
 500 等效轮延长头与 300 档共享拟合样本、三种子、初始权重及批序前缀，分别跑满自己的余弦调度。先七月锁，再晚日复播。NORSE2019 匿名脚本实读实测独立 GPS，双官方目录核定 RAW 名义重叠，报告仅保留出处、时差和聚合。 [延长复跑](west_original_halfwindow_rerank_500/verification.json) · [艇位读取回执](norse2019_sailbuoy_c3a7_reference/receipt.json)
 
 原始全池三臂各三种子仅在普通短 VH 有效点改分，先锁定七月再打开两期晚日，独立重跑两个回执逐字节相同。七月半径试验固定发报分值并核查最大一对一基数。丹麦轴向扩窗对照先复现既有 0／2 与逐格分数，ICES 留存官方端点和匿名聚合。 [训练复跑](west_original_halfwindow_rerank/verification.json) · [半径复算](west_july_association_radius/verification.json) · [丹麦回执](denmark_0674b9_fixed_axis_frequency/audit.json) · [ICES 回执](ices_datras_haul_native_reference/receipt.json)

@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+NORSE2019 母景目录相交进一步核到同一 IW3 15753 突发。完整独立 GPS 在两目录的突发观测窗内均为零，最近前点早 19.936 秒。实读同源 GRD 441 个有效像元，原始和复数输入匿名 GET 要求登录。西非晚日原高召仅 4／788 条有第二份原生 VH，训练空间仅一条船有重叠、无非船，未触发训练。七月近船环阈上 3 条明确非船、69 条稳定未关联严格同条件零配对。丹麦两固定 −7 格峰在可测外窗均弱于零偏移。正式验收未评分。 [突发核验](norse2019_iw3_burst_followup/RESULT_ZH.md) · [重复裁片](west_duplicate_crop_reproducibility/RESULT_ZH.md) · [近船背景](west_july_local_background_censoring/RESULT_ZH.md) · [丹麦有符号斜距](denmark_0674b9_signed_range_replay/RESULT_ZH.md)
+
 西非全池延长对照的三臂从同初始化各跑 3,417 步，约 500 等效轮。冻结工作点完全延续原排序，晚日诊断同检 132 艘时同频从 1,413 增至 7,586 次计费，主要为未关联报警。300 与 500 两档都已独立重训复现。NORSE2019 找到一个由公开实测 GPS 支持、落在 Sentinel-1 IW RAW C3A7 名义时间和足迹的独立观测艇位置。三条匿名通路无原始字节，方位突发时刻、RD 回波与整景指标仍待核验。 [训练长度](TRAINING_COMPARISON_POLICY_ZH.md) · [延长档](west_original_halfwindow_rerank_500/RESULT_ZH.md) · [独立艇位](norse2019_sailbuoy_c3a7_reference/RESULT_ZH.md)
 
 西非原候选全池依相同 300 等效轮训练，三臂每种子 2,050 步。真实同频、错频与全窗对照的七月高召、严格均选择零改分。固定幅度 1 时晚日同检 132 艘，真实同频需 1,413 次计费、错频 1,228、原排序 370。独立重训回执逐字节相同。七月匹配半径从 200 到 280 m 保持同一批 71 艘，计费 316→314，仍有 19 个明确非船。丹麦同期 AIS 条件窗只扩斜距为 1／2，只扩多普勒和对半复核均 0／2。ICES 调查船 1,799 条可核作业记录与 145 个匿名原生母景未获同期同址，正式整景确认未评分。 [全池排序](west_original_halfwindow_rerank/RESULT_ZH.md) · [匹配半径](west_july_association_radius/RESULT_ZH.md) · [丹麦轴向](denmark_0674b9_fixed_axis_frequency/RESULT_ZH.md) · [独立参照](ices_datras_haul_native_reference/RESULT_ZH.md)
