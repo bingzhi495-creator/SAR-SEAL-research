@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+丹麦高程对照实读 32 个原生回波块共 6,832,151 B 及 EGM96 公共网格 2,710,815 B。正负高度候选冻结之后读取同期参照，两个零高条件各自重现 Hann 与双 DPSS 的历史得分承诺及匿名关联。点投影两项测试通过。完整网络测量执行一次，可运行 `denmark_iw2_geoid_grid/height_grid.py`。 [证据和复算](denmark_iw2_geoid_grid/RESULT_ZH.md) · [复核](denmark_iw2_geoid_grid/verification.json)
+
 波兰 2AE9 公开六块原始回波实收 1,669,212 B，元数据 2,596,469 B。以明确绑定同一次 RAW 的 3C91 生产注记及精轨校核，5613 邻片另记。两个 64×1,093 的 RD 窗均为非零，傅里叶直接复算最大相对误差 4.37×10⁻¹⁷。由 `gdansk_gdynia_2ae9_transfer/measure.py` 按锁复算。 [几何锁](gdansk_gdynia_2ae9_transfer/LOCK.json) · [匿名测量](gdansk_gdynia_2ae9_transfer/receipt.json)
 
 训练长度已重新核对 ESA 发布模型与固定配置、FIHL-Net 表 6、SARES-DEIM v2 实验细节和 SLA-YOLO §4.1。两个既有 `test_length.py` 套件的三个测试全部通过。既有 300／500 等效轮和延长更新数的实训结果可按各发布复算入口复查。 [论文和已执行预算](PEER_TRAINING_BUDGET_ZH.md)
