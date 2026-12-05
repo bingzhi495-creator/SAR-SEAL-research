@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西非同 RMS 残差测试中，双侧排序头的小种子分差加权七月冻结高召为 136 艘与 571 次计费额外，继承分为 136／538。事后同检 132 艘，大分差权 298、一致权 328、统一缩幅 319 次额外。三种子一致性未带来稳定的冻结收益。五月 11／14 和七月 6 日已存候选中复核 54 个明确非船，只有 1 个旧 CNN 原分数值低于当前继承阈，普通副本缺少完整旧池及重建当前分的同口径输入。ShipWakes 和 VENµS 新档案均无可准入的同期船舶参考。正式确认未评分。 [等幅实测](west_rd_residual_seed_spread/RESULT_ZH.md) · [较早资料准入](west_rd_pre_july_input_admission/RESULT_ZH.md) · [新光学目录](venus_shipwakes_native_clock_screen/RESULT_ZH.md)
+
 西非同角色歧义参考按候选共享的 200 m 参考集合去重。50 个训练区明确非船参考对应 16 条可用角色候选、13 个不共用参考的组，均未触及已用的 68 个身份。50 m 且有实测特征的 8 组全部高于继承高召阈，预写的弱分训练准入未达。100 m 只新增一个阈下代表，距最近参照 75.76 m。本核查不产生新的正式评分。 [同角色组实测](west_rd_nonship_group_supervision/RESULT_ZH.md)
 
 西非七月训练区 97 个未能唯一关联的明确非船，83 个附近只有关联歧义，14 个无原候选。原候选的同类歧义参考有 50 个，尚需按空间组评估样本。重取 5×5 去重前实际峰，200 m 唯一关联新增 4 个带实测 VH 窗的参考。另沿标注位置回查并读取近距特征，在 50 m 和双特征支持下补进 2 个真实训练对象。每臂每种子 2,388 次更新，晚日事后同检 132 艘时新增样本臂 8,074 次计费额外，对应原样本 7,566、等频对照 7,308。法国 CLS 60 景时标全部核对，两近时交会均在内陆。波兰两处长期系泊的民用泊位在三景有同次突发，2024 年 10 月两个分组原始回波实读，尚无同期独立标注，正式验收未评分。 [候选关联](west_rd_train_proposal_admission/RESULT_ZH.md) · [近距训练](west_rd_missed_nonship_training/RESULT_ZH.md) · [CLS 时标](cls_label_archive_complete_screen/RESULT_ZH.md) · [波兰固定泊位](gdansk_gdynia_static_civil_pair/RESULT_ZH.md)
