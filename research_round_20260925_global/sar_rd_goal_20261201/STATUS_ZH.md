@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西非可调整的成对排序和全部配对均完成每种子 2,363 步，约 300 等效轮。四分之一改分在事后同检 132 艘时为 302 次计费额外，全部配对 312，继承分 348；明确非船由 197 降至 181。七月冻结晚日高召点，新臂 136／631、继承 136／538。Swansea 的可测斜距与制图水面及静态模型相位条件交集在 250／500 m 下为 120.3125／112.0 km²，标称波束两档门限在两尺度均无合格格点。实际绝对指向及同期整景标签待核验，正式验收未评分。 [配对训练](west_rd_reversible_pair_ranking/RESULT_ZH.md) · [条件水域](swansea_iw2_water_support/RESULTS_ZH.md)
+
 西非同次聚焦确认在固定候选上沿方位布置等格数椭圆，事后同检 132 艘的计费额外为 356，圆形为 359、旋转椭圆为 363、地面原分为 370；明确非船和重复数一致。七月锁定后沿方位为 142／1,401，未改善冻结工作点。EMODnet 7,357 条海洋赛帆船监督记录比对 145 件公开 L0 母景，新增同次域内船位零、独立覆盖零。正式验收未评分。 [方位确认](west_rd_azimuth_focus_confirmation/RESULT_ZH.md) · [移动帆船资料](emodnet_oceanrace_native_sailboat_admission/RESULT_ZH.md)
 
 Swansea 第 8 组五块公开 VV 回波恢复 64×4,141 距压后原生 RD。两个历史泊位在 EGM96 零正高下对距离背景为 +1.56／+0.65 dB，均强于两侧异频，缺同期船体确认。西非真实双侧背景在原地面分高召点为 136 艘／630 次计费额外，基准 136／631，事后同检 132 艘均为 370。法国 Cerema 航摄与 145 个公开原始母景增加零同期水面。西雅图 2025 B783 的公开渡轮运营记录与雷达记录时段相容，特殊无 FDBAQ 归档匿名 403，缺回波与同秒船位。正式独立验收未评分。 [Swansea 距压](swansea_iw2_calibrated_rd/RESULT_ZH.md) · [西非双侧背景](west_rd_symmetric_band_guard/RESULT_ZH.md) · [法国航摄](cerema_ortho_native_water_overlap/RESULT_ZH.md) · [西雅图独立来源](s1cd_uncompressed_seattle_admission/RESULT_ZH.md)
