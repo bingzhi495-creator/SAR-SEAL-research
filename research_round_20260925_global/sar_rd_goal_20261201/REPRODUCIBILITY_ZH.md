@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非重新核验全部 30,606 条历史普通分数、实际模式支撑、原共享预算以及 200 米一对一匹配。单次固定种子置换逐组保持地理类别计数，同时计算取消日期条件的精确共享预算。 [整数结果](west_geographic_date_control/results.json)
+
 七月固定阈值与岸区偏移的整套西非试验已独立重复执行，锁及晚日匿名结果逐字节一致。 [冻结岸线独立复验](west_shore_frozen_transfer/verification.json)
 
 西非固定岸线转移已获取七月全 11,012 个候选的两代 300 等效轮评分，落盘共享阈和偏移后才读八、九月。晚日 30,606 个候选的三个岸区数量与刚核验的后验整数项目完全一致，首轮保留各日期、身份类别、高召与严格档的匿名回执。 [七月锁](west_shore_frozen_transfer/lock.json) · [晚日实测](west_shore_frozen_transfer/results.json)
