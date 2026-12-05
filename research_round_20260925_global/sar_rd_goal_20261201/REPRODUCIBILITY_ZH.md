@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非方向背景两环八扇区按 20 m 实测格计面积，候选级复算与 300 等效轮训练回执逐字节相同。报警身份计费免除为固定排名反事实另算；丹麦实读 DMI、官方海洋基准网格与旧实测包头校正几何。 [方向训练复跑](west_multiscale_background_excess/verification.json) · [身份计费核验](west_annotation_priority/verification.json) · [DMI 与海洋基准回执](denmark_0674b9_oeresund_tide_clock/audit.json)
+
 复核原候选的首裁片与已发布半窗读数一致，重叠覆盖回执依普通公开裁片独立重跑。七月环带仅统计固定报警下可测水格和跨半径稳定角色。NORSE 以 ASF 和 CDSE 核同一突发，再实读同链 GRD SAFE 和公开 VV TIFF 两个块。丹麦追加同数据块里的互斥实测窗，保持前置 8 dB 及斜距对照。 [裁片复跑](west_duplicate_crop_reproducibility/verification.json) · [环带复跑](west_july_local_background_censoring/verification.json) · [突发回执](norse2019_iw3_burst_followup/receipt.json) · [丹麦回执](denmark_0674b9_signed_range_replay/audit.json)
 
 500 等效轮延长头与 300 档共享拟合样本、三种子、初始权重及批序前缀，分别跑满自己的余弦调度。先七月锁，再晚日复播。NORSE2019 匿名脚本实读实测独立 GPS，双官方目录核定 RAW 名义重叠，报告仅保留出处、时差和聚合。 [延长复跑](west_original_halfwindow_rerank_500/verification.json) · [艇位读取回执](norse2019_sailbuoy_c3a7_reference/receipt.json)
