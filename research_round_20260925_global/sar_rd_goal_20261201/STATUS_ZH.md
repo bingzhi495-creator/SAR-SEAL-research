@@ -1,5 +1,9 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+丹麦 4 月 3 日 IW2 第 33 组已完成 64 个全距离实测脉冲和独立地理复读。250 m 格稳健距离支持为 527.1875 km²，三种轴偏同时通过 −6 dB 为 11.25 km²、−3 dB 为零。同期身份和正式整域评分仍未建立。 [实测几何](denmark_april_iw2_geometry/RESULT_ZH.md)
+
+西非三次过境的 NASA 双载荷年度表完整读入并重现，图幅内三小时无水上热异常。NOAA 历史科考航线中 68 个有时序候选的公开原始母景均无空间交集，另三个同日科考候选以实际船载分钟记录排除场内。休斯敦的 CDSE STAC 未公开提出的 Level‑0，跨星夏威夷教程可取原始文件头，实测回波仍受内层格式限制。 [热异常](west_same_date_thermal_reference/RESULT_ZH.md) · [科考船位](research_ship_track_admission/RESULT_ZH.md) · [原始样例与休斯敦准入](gmtsar_hawaii_raw_admission/RESULT_ZH.md)
+
 下一批同链 RD 论文比较确认 300 等效轮主档、500 延长档。11 月 MEGFNet 的聚焦 SAR 统一 300 轮，NSFA–AQE CenterOBB 的 SSDD+ 原训练为 400 轮，HRSID 累计微调 100 轮。外部复现各用其公开配方。三项现有预算测试重新通过。 [训练预算与出处](PEER_TRAINING_BUDGET_ZH.md)
 
 丹麦 4 月 3 日在此前未实测的 IW2 完整组中，按公开几何选定第 33 组并解码中心块的 145,985 个有限非零复数。名义新增海面 584.797 km²，实际搜索面积、同次逐船和得分尚待核验。 [IW2 覆盖核验](denmark_april_iw2_extension/RESULT_ZH.md)

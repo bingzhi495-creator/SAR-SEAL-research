@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+丹麦 IW2 完整 64 个原始脉冲重建 64×20,688 RD，原生波束与几何计数经独立包头及精轨复读。NASA 双载荷标准表两次完整响应的源指纹及 84 个固定项目一致。NOAA、R2R 和分钟船载导航分别用公开接口核对。 [丹麦几何复核](denmark_april_iw2_geometry/verification.json) · [NASA 复核](west_same_date_thermal_reference/verification.json) · [科考复算](research_ship_track_admission/RESULT_ZH.md)
+
 威尔士 82C1 的原始回波和精轨、生产标定公开载荷独立复读一致。CMR 传输文本发生变化，实际使用的名字、时刻和多边形按规范化内容核对一致，报告科学数值变化为零。另核对 Erebus 调查现场停档、RNLI 事件时段和 Cefas GPS 档的时间间断。 [回波复算](celtic_82c1_georeferenced_rd/verification.json) · [事件与 GPS](wales_82c1_event_evidence/RESULT_ZH.md)
 
 威尔士同一 CMR 母景用于 NASA 地图瓦片、S2／Landsat 目录、两套 VIIRS 阳性对照和 M5 小时站点校验。West 同极化内外环的真实、幅度、相位和匹配错置在同一原候选及固定日期重放，锁及汇总独立复跑字节一致。 [光学回执](wales_optical_support/verification.json) · [位置回执](wales_external_nonship_sites/verification.json) · [尾部复验](west_rd_antipodal_tail/verification.json)
