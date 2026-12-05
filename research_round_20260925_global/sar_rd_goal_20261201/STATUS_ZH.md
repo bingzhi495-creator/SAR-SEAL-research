@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西非 500 轮原序 Mamba 复训一致，同检 132 艘的计费额外从 300 轮的 651 降至 496，原检测器为 370。各自冻结高召点为 137／1,162 和 136／1,237。纽约湾 10 艘地图水域参照均不落在 5.4706 km² 实测三窗并集。正式独立 Sentinel‑1 IW 未评分。 [500 轮复验](west_mamba_500_extension/RESULT_ZH.md) · [纽约湾支撑](ny_bight_oct01_wide_reference/RESULT_ZH.md)
+
 挪威在同一 641.6043 km² 实测支持上加入径向速度和斜距修正，历史 z≥4、240 m 条件由静止 12 次报警、匹配 2／4 条变为 32 次、匹配 1／4 条。近期训练预算新增核对聚焦 GRD 的 OSSDD 25 轮和 StreamAZ 聚焦学生的 300 轮上限、57 轮选点。正式独立工程评分未完成。 [挪威实测](norway_rd_velocity_bank/RESULT_ZH.md) · [训练配方](PEER_TRAINING_BUDGET_ZH.md) 休斯敦已从官方聚焦清单确认对应原始采集，原始数据目录可查，波形仍待取得。[同次配对](houston_056f_exact_grd_pair/RESULT_ZH.md)
 
 西非允许七月少匹配一艘时，同实测支持的原分剔警，在两晚日为 136／165 艘、554 次计费额外；允许两艘时为 134／165 艘、483 次，真实时序交互为 134／165 艘、628 次。婆罗洲两个新同轨独立日期采用同一登记及对照，五处中四处在两日两极化都强于各自海面对照最高值。新日期未获原生回波，正式独立 Sentinel-1 IW 评分未开始。 [工作点](west_guard_timing_loss_budget/RESULT_ZH.md) · [跨日期聚焦图](borneo_two_date_focused_persistence/RESULT_ZH.md)

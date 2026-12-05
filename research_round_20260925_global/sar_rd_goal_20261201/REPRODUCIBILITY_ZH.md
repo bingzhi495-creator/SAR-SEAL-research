@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`west_mamba_500_extension/extend.py` 使用相同的 204 个拟合候选和三种子，先锁 500 轮七月校准，再做历史晚日回放。第二进程重训的锁和匿名聚合逐字节一致。纽约湾固定三窗显式保留末窗零差分时延支撑，先写实测支持网格摘要，随后对整个 NOAA 档案实施映射和短窗参照复算。 [训练验证](west_mamba_500_extension/verification.json) · [纽约湾验证](ny_bight_oct01_wide_reference/verification.json)
+
 `norway_rd_velocity_bank/velocity.py` 在同一有效面积和窗口上先锁定速度假设候选聚合，再匹配历史 AIS。两个独立进程的搜索锁和回放聚合逐字节一致。 [对照预案](norway_rd_velocity_bank/PROTOCOL_ZH.md) · [复算摘要](norway_rd_velocity_bank/verification.json)
 
 `west_guard_timing_loss_budget/loss_budget.py` 在七月锁定允许一至两艘损失的备选模型与等实测支持的原分对照，晚日结果独立复算。`borneo_two_date_focused_persistence/persistence.py` 两日期同几何锁定后只读原生 COG 瓦片，比较同一地点和邻近水域。 [规则与核验](west_guard_timing_loss_budget/RESULT_ZH.md) · [跨日期读取](borneo_two_date_focused_persistence/RESULT_ZH.md)

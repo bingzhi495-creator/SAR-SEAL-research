@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 的工程可用性评估
 
+西非 500 轮模型的同检排序改善，但原序 Mamba 仍多于原检测的计费额外，在预锁高召点的查准率为 9.91%，召回 82.42%。纽约湾三窗 5.4706 km² 只有支撑证据和零同期已知参照。休斯敦源配对核验已开启独立真实 IW 入口，实际波形和可评分区域待取得。 [西非训练](west_mamba_500_extension/RESULT_ZH.md) · [纽约湾](ny_bight_oct01_wide_reference/RESULT_ZH.md) · [休斯敦](houston_056f_exact_grd_pair/RESULT_ZH.md)
+
 挪威在现有固定 16 照射窗中，五速度物理方向修正的 z≥4 给出 32 次报警和 1／4 条历史参照匹配，同支持静止为 12 次和 2／4 条。速度扫描并未提高该场历史检出，完整船舶和报警身份仍待核验。 [等支持对照](norway_rd_velocity_bank/RESULT_ZH.md)
 
 西非同候选支持下原 RD 分的阈值策略超过当前护带交互。给七月两艘损失额度时，晚日合计 134 艘、483 次，而同检出量的真实交互仍有 628 次。较优分支九月仅 79.67% 召回，且远超三次面积预算。新增婆罗洲独立日期观察证实聚焦图中的局部亮点有跨日期稳定性。原生 RD 的跨日期效果和固定身份仍待核验。 [工作点及分项](west_guard_timing_loss_budget/RESULT_ZH.md) · [跨日期控制](borneo_two_date_focused_persistence/RESULT_ZH.md)
