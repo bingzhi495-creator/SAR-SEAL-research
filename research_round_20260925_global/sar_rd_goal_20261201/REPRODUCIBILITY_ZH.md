@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+Houston 056F 逐标准入口有界实读并用另一个 RFInject 正常母景作阳性对照，留存状态、访问规格、原生数据未取状态。 [官方访问回执](houston_056f_packed_delivery_recheck/receipt.json)
+
 西非改分限制逐条复现原候选摘要和实际可测性，用最优一对一配对显式计入强制重复。实际过去名录剔警及纯错位对照独立复算。丹麦反查既有 32 个官方回波块并核水文投影，对每个九格形状统一 8 dB 和四个偏移对照。 [改分复算](west_residual_edit_budget/verification.json) · [名录复算](west_nonship_geographic_veto/verification.json) · [水文复测回执](denmark_0674b9_hydrographic_echo_replay/audit.json)
 
 PANGAEA 原作者船载主航迹逐表比对原生日期与官方足迹，逐表保留身份无关的汇总与源字节回执，未保存轨迹位置。 [匿名实读回执](pangaea_northern_civil_navigation_join/receipt.json)

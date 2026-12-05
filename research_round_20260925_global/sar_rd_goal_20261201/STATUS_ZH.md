@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+Houston 高密度的 056F 在 Copernicus 目录只有两条同一 SAFE 的 Extracted 位置，两站 ZIP 地址要求登录，RFInject 精确 VV/VH 都返回 404；公开同次聚焦与 AIS 不足以恢复原生回波。保持独立整景未评分。 [实际交付核验](houston_056f_packed_delivery_recheck/RESULT_ZH.md)
+
 西非原候选只准实际 64×17 VH 可读处双向 ±1 logit，允许一个有利共阈并完整计费，晚日三次预算内上界 116／165，目标 132；全位置可调同幅为 140，短窗最小可行约 ±1.9414。前次明确非船参考的保护 100 m 门保留 136 艘且 631→584 次额外，位移对照 630 次；独立地理子域无真实名录支持。丹麦以外部 BSCD2000 与 DMI 预设 −10.08 格，同一九格盲位置条件复验从原点 0／2 提升为 2／2，旧 −7 格为 1／2。正式整景仍未评分。 [改分限制](west_residual_edit_budget/RESULT_ZH.md) · [历史非船](west_nonship_geographic_veto/RESULT_ZH.md) · [丹麦水文实测](denmark_0674b9_hydrographic_echo_replay/RESULT_ZH.md)
 
 PANGAEA 三条民用科研船的 26 个完整定位表实读 51,678 条报位。以 145 个匿名原生母景中 29 个北欧足迹为范围，29 个实际有位置证据的航次母景对，只有两个在其他时刻抵达，没有一条同日同址或精确同期记录。14 个配对无公开定位链接，2 个匿名 401，均不计作负真值。正式新增可评分原生 RD 域仍为零。 [独立航迹核查](pangaea_northern_civil_navigation_join/RESULT_ZH.md) · [工程证据更新](ENGINEERING_READINESS_20261203_ZH.md)

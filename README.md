@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+Houston 056F 官方交付与两个 RFInject 极化路径已实检，原生回波仍待授权普通副本。 [独立数据准入](research_round_20260925_global/sar_rd_goal_20261201/houston_056f_packed_delivery_recheck/RESULT_ZH.md) · [当前状态](research_round_20260925_global/sar_rd_goal_20261201/STATUS_ZH.md)
+
 原生 RD 短窗有限改分的三域上界、已知非船地理延用、独立水文对丹麦复数回波的条件复测完成。 [西非改分限制](research_round_20260925_global/sar_rd_goal_20261201/west_residual_edit_budget/RESULT_ZH.md) · [丹麦水文回波](research_round_20260925_global/sar_rd_goal_20261201/denmark_0674b9_hydrographic_echo_replay/RESULT_ZH.md) · [当前状态](research_round_20260925_global/sar_rd_goal_20261201/STATUS_ZH.md)
 
 PANGAEA 北欧主航迹实际读到 51,678 条民用船载定位，核查 29 个已可匿名原生母景的同期参照，实际有定位的时间与覆盖交集为零。工程成熟度汇总同步最新模型及独立观测证据。 [航迹报告](research_round_20260925_global/sar_rd_goal_20261201/pangaea_northern_civil_navigation_join/RESULT_ZH.md) · [工程进度](research_round_20260925_global/sar_rd_goal_20261201/ENGINEERING_READINESS_20261203_ZH.md)
