@@ -1,5 +1,11 @@
 # 公开海事 SAR 和 RD 船检的训练预算口径
 
+### 近期配方复核与本项目采用口径
+
+最近核实的成像域参照中，11 月下旬 FIHL-Net 在 SSDD／HRSID 分别用 300／500 轮。SARES-DEIM v2 的聚焦图自复现 DETR、YOLO 及消融共享 300 轮、640×640、批量 8；主模型采用 AdamW，最后 12 轮停用 Mosaic、Mixup。SLA-YOLO 的自复现组使用 400 轮、640×640、批量 4 与 SGD。最新可检索但只获摘要的 PASE-Det、CAPR-Net 仍保留为训练长度待核实。复现各外部模型时保留对应数据、配方与停训规则。原生 RD 的配对主表维持 300 等效轮，最接近的星载同链蒸馏参照是 ESA 发布的 300 轮距压学生。500 等效轮用作延长核验。 [FIHL-Net §3.2](https://www.mdpi.com/1424-8220/26/23/7529#sec3dot2-sensors-26-07529) · [SARES-DEIM v2 实验设置](https://arxiv.org/html/2604.04127v2#S4.SS1) · [SLA-YOLO §4.1](https://www.mdpi.com/1424-8220/26/19/6317#sec4dot1-sensors-26-06317) · [ESA 公开模型卡](https://huggingface.co/opensar-insight/vessel-detection-model)
+
+同输入、同母景划分及同批量对照按每臂每种子**实际成功的参数更新**对齐。跨配方同时记录等效轮、有效批量、采样与有效图幅、从头或预训练初始化、停止与最佳检查点轮次、计时设备。以现有 167 个独立拟合候选和有效批量 24 为例，300／500 等效轮实做 2,088／3,480 次更新。历史开发回放两档的冻结高召结果同为 136／165 艘、538 次计费额外报警。将同一小模型延长至 ESA、FM-DETR 名义更新数后，最好为 136／165 艘、534 次计费额外。外部估算步数、真实运行步数与不同训练集提供的独立样本数分别保留。正式独立验收未评分。 [原生 RD 日程](west_rd_training_length_profile/RESULT_ZH.md) · [公开配方更新数核算与实训](west_rd_update_count_anchor/RESULT_ZH.md)
+
 2026 年 12 月 5 日确认，**原生斜距 × 方位多普勒的论文主对照用 300 等效轮，500 等效轮用于延长核验**。纯 RD、同址 SAR 蒸馏、错配教师和时序模型在各自的配对实验中共用母景划分、拟合样本、有效批量、实际更新次数、初始化来源和学习率日程。下一批新方案以每臂三个配对种子的完整日程为准，记录学习率、最终权重及校准选点，在独立采集前冻结阈值。复现有可信公开配方的外部方法时，按作者自己的输入、训练长度和早停规则另行运行。预训练教师与 RD 学生的预算分别记录。
 
 新增核对了 11 月的两份聚焦 SAR 原文。MEGFNet 与 YOLO11n、YOLO26n 等七个对照共用 SSDD 划分与 300 轮训练上限，从头训练；其 YOLO 系列采用批量 16、SGD 和线性衰减，Faster R-CNN 的批量与累积另计。Scientific Reports 在线预发表的 NSFA–AQE CenterOBB 在 SSDD+ 使用 400 轮，并在 HRSID 累计微调 100 轮。后文明确记载 400 轮原始训练含没有留日志的人工学习率调整，公开配方只能近似该训练日程。两条给出成像域的近期参照，RD 学生依 ESA 的同链距压 300 轮确定主档。 [MEGFNet §3.2](https://www.mdpi.com/2072-4292/18/23/4043) · [NSFA–AQE CenterOBB 实验设置与代码可用性](https://www.nature.com/articles/s41598-026-79138-1_reference.pdf) · [ESA 学生模型卡](https://huggingface.co/opensar-insight/vessel-detection-model) · [训练入口与配置](https://github.com/ESA-PhiLab/OpenSARInsight/tree/192ded687391b536180af29d59c07ace9cb0344f/backend/pipeline/dvd_use_case/small_model)

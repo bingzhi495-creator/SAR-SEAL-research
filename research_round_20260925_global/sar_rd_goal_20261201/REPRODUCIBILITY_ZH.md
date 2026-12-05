@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+训练长度已重新核对 ESA 发布模型与固定配置、FIHL-Net 表 6、SARES-DEIM v2 实验细节和 SLA-YOLO §4.1。两个既有 `test_length.py` 套件的三个测试全部通过。既有 300／500 等效轮和延长更新数的实训结果可按各发布复算入口复查。 [论文和已执行预算](PEER_TRAINING_BUDGET_ZH.md)
+
 波兰 PL-geoid2021 官方格仅实读两个小范围。正常高零点的参考场景高度写入几何锁，重读与原相同且哈希一致的七个已公开波形块。椭球零高分支复算最大差 4.44×10⁻¹⁵ dB。 [高程回执](gdansk_gdynia_geoid_sensitivity/receipt.json) · [校正锁](gdansk_gdynia_geoid_locked_rescore/LOCK.json) · [两类高度的实测回执](gdansk_gdynia_geoid_locked_rescore/receipt.json)
 
 波兰 44A7 原生 RD 按精轨、格点及实际包头锁定两个泊位读出，保留合并前范围和七块负载校验值。直接匹配滤波内积及 DFT 与正常计算相符。 [几何锁](gdansk_gdynia_native_geometry/LOCK.json) · [实测回执](gdansk_gdynia_native_geometry/receipt.json)
