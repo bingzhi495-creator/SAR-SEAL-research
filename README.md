@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+休斯敦 27 个同次名义突发的 AIS 范围复读复现 259 艘。更紧的直接报位或报告航速航向一致的双侧插值为 155 艘，其中 69 艘至少 1 节。三突发制图水域名义并集 4,032.87 km²，同时覆盖港湾、其他近岸与外海。真实回波仍待取得。 [AIS 时配准](research_round_20260925_global/sar_rd_goal_20261201/houston_ais_clock_sensitivity/RESULT_ZH.md) · [读取规划](research_round_20260925_global/sar_rd_goal_20261201/houston_iw_acquisition_plan/RESULT_ZH.md)
+
 休斯敦在 27 个同次名义突发的制图水面内，从 NOAA 官方 4 MiB 前缀核得 259 艘紧时序民船，92 艘至少 1 节。全日时窗覆盖与实际回波仍待核验。ESA A50C 内陆公开样例独立复读解码 VV 与 VH 各 48 个同步 IW 脉冲，得到两份 48×512 原生 RD。正式海事评分未开始。 [休斯敦船位](research_round_20260925_global/sar_rd_goal_20261201/houston_ais_scene_coverage/RESULT_ZH.md) · [双极化原始解码](research_round_20260925_global/sar_rd_goal_20261201/a50c_native_dualpol_rd/RESULT_ZH.md)
 
 休斯敦 27 个同次突发核得 NOAA 制图水面 8,688.97 km²，港湾小域 1,181.69 km²。西非真实第二距离模板未超过扰时对照，同支持短 VH 无法影响的 130 次计费额外已高于 3 次预算。正式 Sentinel‑1 IW 独立评分仍待实测回波和完整参照。 [休斯敦水域](research_round_20260925_global/sar_rd_goal_20261201/houston_iw_burst_area/RESULT_ZH.md) · [西非短窗](research_round_20260925_global/sar_rd_goal_20261201/west_range_psf_persistence/RESULT_ZH.md)

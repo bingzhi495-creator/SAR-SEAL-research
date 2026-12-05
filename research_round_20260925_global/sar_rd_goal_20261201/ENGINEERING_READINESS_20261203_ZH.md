@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 的工程可用性评估
 
+休斯敦同次复读 27 个名义突发，紧口径涵盖 259 艘。保留直接报位或两端报告航速航向推进至中点与线性插值相差均不超过 120 m，剩 155 艘。独立于报警的港湾、近岸、外海三突发计划名义并集 4,032.87 km²，实际可搜水面须由回波确定。 [时间对照](houston_ais_clock_sensitivity/RESULT_ZH.md) · [取数余量](houston_iw_acquisition_plan/RESULT_ZH.md)
+
 休斯敦整幅制图水面已有 259 艘同名义突发、紧时序的 NOAA 前缀参照。各突发分别套用两侧各 30 秒的严格夹持均为零。实际回波搜索范围、包括未广播船在内的完整分母及正式工作点仍待核验。ESA 内陆样例已验证匿名原始包到双极化 RD 的可复算链路。 [船位和范围](houston_ais_scene_coverage/RESULT_ZH.md) · [编码解码](a50c_native_dualpol_rd/RESULT_ZH.md)
 
 休斯敦官方制图水面超过 2,996 km² 统计需求的名义门槛。已验证搜索面积仍待原始波形。西非 631 次固定计费额外中短 VH 只能覆盖 501 次，不可测的 47 次明确非船和 83 次未关联组成 130 次计费下界。满足工程预算的排序须覆盖这些报警，并维持足够召回。 [几何核验](houston_iw_burst_area/RESULT_ZH.md) · [闭集下界](west_range_psf_persistence/RESULT_ZH.md)
