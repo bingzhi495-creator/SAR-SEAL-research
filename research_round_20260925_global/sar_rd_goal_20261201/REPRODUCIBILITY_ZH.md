@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+双半窗留出验证维持同一裁片、输入能量和 31,069 个有效窗。三来源的原始和整窗功率排名及匿名值逐项重放，新增各组先冻结再匹配。独立复算逐字节相同。 [半窗复验](west_july_half_window_confirmation/verification.json)
+
 等量双来源位置确认复现原 31,069 合法短窗及功率基线的名单摘要，先冻结两路最佳邻近名次与移位分支再进行两日原匹配。 [独立复算](west_july_polar_vote/verification.json)
 
 西非尾部同位置、同规模频带与同一裁片嵌套窗读数独立逐字节相同。挪威 97 个几何偏移对照先冻结，复核相同五个参照观测与原 32 回波块。特隆赫姆读作者真值的条件与 ASF／CDSE 全日实查回执均保留。 [西非独立复查](west_july_tail_matched_native_power/verification.json) · [挪威回执](norway_06685c_offset_water_local_controls/audit.json) · [同期来源](trondheim_ntnu_native_reference/receipt.json)

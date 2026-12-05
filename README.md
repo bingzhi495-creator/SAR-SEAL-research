@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+双半窗同频确认补到原池不可达的一艘参考船，需使用较大的固定候选名单。小查询预算仍无新增匹配。 [西非半窗确认](research_round_20260925_global/sar_rd_goal_20261201/west_july_half_window_confirmation/RESULT_ZH.md)
+
 西非七月的双极化近邻提议确认与固定功率融合在同量小名单下未增加已知船舶匹配。 [同短窗空间对照](research_round_20260925_global/sar_rd_goal_20261201/west_july_polar_vote/RESULT_ZH.md)
 
 挪威固定 97 个几何偏移水域对照未达到局部门槛，先前同窗 AIS 邻域响应重现；西非尾部同频／异频对照变化随候选来源不同。特隆赫姆公开参考轨迹与 Sentinel-1 时间未重合。 [挪威实测](research_round_20260925_global/sar_rd_goal_20261201/norway_06685c_offset_water_local_controls/RESULT_ZH.md) · [西非尾部](research_round_20260925_global/sar_rd_goal_20261201/west_july_tail_matched_native_power/RESULT_ZH.md) · [独立参照](research_round_20260925_global/sar_rd_goal_20261201/trondheim_ntnu_native_reference/RESULT_ZH.md)
