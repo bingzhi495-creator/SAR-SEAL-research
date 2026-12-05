@@ -6,6 +6,7 @@
 | --- | --- |
 | SARES-DEIM v2，2026 年 10 月 | 在官方切分上，聚焦 SAR 的自复现 YOLO／DETR 可兼容对照采用 300 轮、批量 8 和 640×640。另做冻结源域权重的跨数据集测试。用于论文中同一检测配方的比较参照。[实验 §IV](https://arxiv.org/html/2604.04127v2#S4) |
 | FIHL-Net，2026 年 11 月 | SSDD 300 轮、HRSID 500 轮，批量 4。支持 500 等效轮作为较长敏感性档。[实验 §3.2](https://www.mdpi.com/1424-8220/26/23/7529#sec3dot2-sensors-26-07529) |
+| FM-DETR，2026 年 10 月 | 预测输入为斜距 × 方位慢时间的逆处理距压图。13,689 个训练切片，至多 100 轮，有效批量 32，预训练骨干，StepLR 及 15 轮早停。归入相邻成像阶段的独立作者配方。[数据 §2.1 与训练 §2.6](https://www.mdpi.com/2072-4292/18/21/3669) |
 | SeaMamba，2026 年 9 月 | 聚焦图上的 SeaMamba 与 YOLOv8n 均跑 100 轮、批量 16，HRSID 按母景分折。可作为 Mamba 短档参照。[原文 §4.1](https://www.mdpi.com/2079-9292/15/18/4213#sec4dot1) |
 | LG-RSD、S-DINO，2026 年 | LG-RSD 为 12 轮、有效批量 16。S-DINO 与原 DINO 共用 36 轮，另一些检测器用 50 或 150 轮。不同架构的公开配方差异较大。[LG-RSD](https://doi.org/10.1038/s41598-026-49935-9) · [S-DINO §4.1](https://www.mdpi.com/2072-4292/18/18/3110#sec4dot1) |
 | CAPR-Net，2026 年 12 月 | 出版方摘要介绍 HRSID 实验与对照效果。当前公开正文与实际训练轮数尚未核实。[出版方记录](https://signalprocessingsociety.org/publications-resources/ieee-signal-processing-letters/2026/12/capr-net-clutter-aware-polyphase-and-receptive-field-routing-sar-ship-detection) |
@@ -17,5 +18,7 @@
 | 原生 RD 小 CNN 与 SAR 蒸馏 | 1,713 更新，41,112 样本槽位 | 2,855 更新，68,520 样本槽位 | 137 个完整拟合对象、批量 24，母采集折外按折实际规模换算。四次历史留出是已定位对象窗。[实训](native_rd_distillation_length/RESULT_ZH.md) |
 | 固定配方原生 RD 整域排序头 | 2,088 更新，50,112 样本槽位 | 3,480 更新，83,520 样本槽位 | 167 对象、批量 24。两档冻结高召同为 136／165 艘、538 次计费额外。实际延至 42,800 步的最好同锁点为 136／165、534 次。[轮数档](west_rd_training_length_profile/RESULT_ZH.md) · [步数档](west_rd_update_count_anchor/RESULT_ZH.md) |
 | 沿实测脉冲的 Mamba 与同输入卷积 | 300 更新，61,200 样本槽位 | 500 更新，102,000 样本槽位 | 204 对象、全批训练。原序 Mamba 在历史事后同检 132 艘时由 651 降为 496 次计费额外，原检测器为 370 次。[完整对照](west_mamba_500_extension/RESULT_ZH.md) |
+
+原候选双半窗配对使用同一 164 个训练对象：主档 2,050 步／49,200 槽位，延长档 3,417 步／82,008 槽位。两档三臂均在高召和严格口径选择保留原排序。[主档](west_original_halfwindow_rerank/RESULT_ZH.md) · [延长档](west_original_halfwindow_rerank_500/RESULT_ZH.md)
 
 500 等效轮仅用来检验主结论是否受训练长度左右。较短档 100 等效轮用于收敛诊断及与架构文献的配方核查。已完成的训练仍属于公开资料上的历史开发证据。正式独立过境的联合查准、召回与面积误报预算保留未评分。对齐训练长度的首个新对照以同一斜距坐标上的 SAR→RD 特征蒸馏为对象。 [运行前协议](native_rd_range_feature_distillation/PROTOCOL_ZH.md) · [更完整的作者预算表](PEER_TRAINING_BUDGET_ZH.md)

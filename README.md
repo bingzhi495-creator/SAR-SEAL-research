@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+原候选双半窗排序的 300／500 等效轮配对训练与独立重跑完成，两档七月都选择保留原排序。独立 NORSE2019 观测艇 GPS 与 Sentinel-1 科学 RAW 母景在目录时间和足迹相交，原始回波仍未取到。 [500 轮回放](research_round_20260925_global/sar_rd_goal_20261201/west_original_halfwindow_rerank_500/RESULT_ZH.md) · [原生训练预算](research_round_20260925_global/sar_rd_goal_20261201/TRAINING_COMPARISON_POLICY_ZH.md) · [独立实测记录](research_round_20260925_global/sar_rd_goal_20261201/norse2019_sailbuoy_c3a7_reference/RESULT_ZH.md)
+
 西非原候选的 300 等效轮双半窗对照已完成。真实同频未改进七月可冻结的整域排序，收据经独立重训复核。同期记录更新包括七月固定报警的匹配半径、丹麦斜距与多普勒等规模对照、ICES 调查船独立时空核查。 [训练与回放](research_round_20260925_global/sar_rd_goal_20261201/west_original_halfwindow_rerank/RESULT_ZH.md) · [训练长度口径](research_round_20260925_global/sar_rd_goal_20261201/TRAINING_COMPARISON_POLICY_ZH.md) · [当前状态](research_round_20260925_global/sar_rd_goal_20261201/STATUS_ZH.md)
 
 西非两期双极化原生短窗复核，7 月 24 日 27 个实测同址位置中 2 个两轴共峰，均为未关联。 [双极化短窗原生对照](research_round_20260925_global/sar_rd_goal_20261201/west_july_dual_native_peak/RESULT_ZH.md)
