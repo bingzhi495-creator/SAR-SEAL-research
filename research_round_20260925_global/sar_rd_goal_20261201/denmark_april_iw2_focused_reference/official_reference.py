@@ -128,7 +128,7 @@ def support(grid_path):
     return complete, selected, sha256(raw).hexdigest()
 
 
-def read_tracks(project, nominal, scratch, official_cache):
+def read_tracks(project, nominal, scratch, official_cache, *, burst=33, center=T):
     sys.path.insert(0, str(project / "denmark_measured_center_ais"))
     import align_ais
     if official_cache is None:
@@ -146,7 +146,7 @@ def read_tracks(project, nominal, scratch, official_cache):
             yield from align_ais.local_chunks(official_cache, member, remote.length)
 
     with patch.object(align_ais, "remote_chunks", source):
-        tracks, receipt = align_ais.census("20240403", {33: T}, nominal.bounds, None)
+        tracks, receipt = align_ais.census("20240403", {burst: center}, nominal.bounds, None)
     if receipt["crc32_of_public_csv"] != "2f8e59cc":
         raise ValueError("Unexpected official CSV central-directory CRC")
     return tracks, receipt, align_ais.track_position

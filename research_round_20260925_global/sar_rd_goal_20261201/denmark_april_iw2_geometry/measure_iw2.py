@@ -108,10 +108,13 @@ def footprint():
     return unary_union(polygons), src.sec(item["time_start"]), receipt | {"selected_fields_sha256": sha256(fixed.encode()).hexdigest()}
 
 
-def group():
-    meta, mr = src.read(BASE + "echo/zarr.json", 4200)
+def group(burst_number=33, expected_metadata=None):
+    base = BASE.replace("/burst_33/", f"/burst_{burst_number}/")
+    meta, mr = src.read(base + "echo/zarr.json", 4200)
     header_length = 1_550_000
-    raw, hr = src.read(BASE + f"zarr.json?iw2_prefix={header_length}", header_length, prefix=header_length)
+    raw, hr = src.read(base + f"zarr.json?iw2_prefix={header_length}", header_length, prefix=header_length)
+    if expected_metadata is not None and (mr["sha256"], hr["sha256"]) != expected_metadata:
+        raise ValueError("Waveform metadata differs from the previously verified public packet source")
     arr = json.loads(meta)
     h, w = arr["shape"]
     cy, cx = arr["chunk_grid"]["configuration"]["chunk_shape"]
@@ -134,7 +137,7 @@ def group():
         raise ValueError("Unexpected echo codec")
 
     def chunk(col):
-        body, receipt = src.read(BASE + f"echo/c/{ROW_CHUNK}/{col}", 540_000, class_="echo")
+        body, receipt = src.read(base + f"echo/c/{ROW_CHUNK}/{col}", 540_000, class_="echo")
         iq = zstandard.ZstdDecompressor().decompress(body, max_output_size=cy*cx*8)
         data = np.frombuffer(iq, dtype="<c8").reshape(cy, cx)
         return data[(start-ROW_CHUNK*cy):(end-ROW_CHUNK*cy)], receipt
@@ -149,7 +152,7 @@ def group():
     first = headers[0]["coarse_time"] - src.GPS_AT_EPOCH + headers[0]["fine_time"]
     if np.any(np.diff(times) <= 0) or np.max(abs(np.diff(times) - q["pri"])) > 1/65536:
         raise ValueError("Packet times beyond quantisation")
-    reg = dict(group=33, row_chunk=ROW_CHUNK, row_range=(start, end), columns=cols, first_col=0,
+    reg = dict(group=burst_number, row_chunk=ROW_CHUNK, row_range=(start, end), columns=cols, first_col=0,
                last_first_mid=first+(h-1)*q["pri"]/2, header=q, time=times, iq=data,
                beam_codes=[k["azimuth_beam_address"] for k in hdr])
     return reg, first, [mr, hr] + [p for _, p in parts]

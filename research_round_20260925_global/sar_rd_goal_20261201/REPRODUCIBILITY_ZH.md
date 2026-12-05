@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+丹麦新增十组的公用精轨、包头、几何和官方 AIS 聚合重读一致。第 30 组固定盲检波形逐块通过三次独立字节复核，锁和关联结果一致。事后诊断独立输出。 [覆盖复核](denmark_other_iw2_admission/verification.json) · [盲检复核](denmark_iw2_group30_blind/verification.json)
+
 丹麦第 33 组的盲搜索锁和同期 AIS 匹配两次逐字节一致，每次核对 26 个公开源对象。原生已知位置与紧凑注记聚焦结果独立重复。西非固定 300 轮强脉冲删样及错移对照逐字节重现。 [盲检复算](denmark_april_iw2_focused_reference/blind_support_verification.json) · [可见性复验](denmark_april_iw2_focused_reference/visibility_verification.json) · [西非复验](west_pulse_trim_leverage/verification.json)
 
 丹麦公开 AIS 日包本地原版本与远端中央目录核验一致，两次顺序扫描到 05:28:09，匿名结果逐字节重现。西非固定 300 轮复侧轨对照锁和回放逐字节重现。缺地理的科考记录使用官方航次和位置档补核。 [船位复验](denmark_april_iw2_focused_reference/official_reference_verification.json) · [训练回放复验](west_guard_conjugate_prediction/verification.json) · [科考复算](research_ship_missing_geography/RESULT_ZH.md)
