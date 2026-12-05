@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非四个单 VH 短窗头沿用三个种子、142 个早期拟合对象、每臂每种子 1,775 步与 42,600 样本槽。OpenBLAS 单线程复现原冻结锁与结果。新增整域联合实验复核相同候选顺序、两个范围各六个分支的整数最优证书以及全结果独立重跑散列。 [复算回执](west_range_mode_shared_capacity/verification.json)
+
 Copernicus Marine July FerryBox 匿名读取 34 个官方 NetCDF，共 6,657,209 B。独立复读未分页目录和一个完整 NetCDF 均与回执散列相同。保留官方来源与时间窗口聚合。 [实读回执](baltic_5996_cmems_ferrybox/receipt.json)
 
 波罗的海时钟实测采用六个固定 64 脉冲窗、48 个共同海面频带，两种频谱读数及时间锁存对照。回执保存公开源字节数与散列；两件后发仪器档案核对官方 MD5。西非载波残差四臂各三种子为 2,363 步和 56,712 样本槽；早期锁和历史回放经独立训练逐字节复现。 [波罗的海实测](baltic_5996_beam_clock_readout/audit.json) · [西非独立重训](west_rd_carrier_residual_axes/verification.json)
