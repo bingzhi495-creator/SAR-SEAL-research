@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+Swansea 第 8 组五块公开 VV 回波恢复 64×4,141 距压后原生 RD。两个历史泊位在 EGM96 零正高下对距离背景为 +1.56／+0.65 dB，均强于两侧异频，缺同期船体确认。西非真实双侧背景在原地面分高召点为 136 艘／630 次计费额外，基准 136／631，事后同检 132 艘均为 370。法国 Cerema 航摄与 145 个公开原始母景增加零同期水面。西雅图 2025 B783 的公开渡轮运营记录与雷达记录时段相容，特殊无 FDBAQ 归档匿名 403，缺回波与同秒船位。正式独立验收未评分。 [Swansea 距压](swansea_iw2_calibrated_rd/RESULT_ZH.md) · [西非双侧背景](west_rd_symmetric_band_guard/RESULT_ZH.md) · [法国航摄](cerema_ortho_native_water_overlap/RESULT_ZH.md) · [西雅图独立来源](s1cd_uncompressed_seattle_admission/RESULT_ZH.md)
+
 西非 SAFE 两次历史场的高度字段通过播发斜距闭合检核。九月 426 个离岸点在字段作椭球高时斜距 RMS 为 0.130–0.149 mm。九月固定候选的 12 艘船、12 个明确非船共 72 个同支持原生 RD 窗实读，按 EGM2008 改位的两组中位对比分别下降 1.90、3.68 dB，反号对照上升。两侧对照约束进一步坐标假设，正式独立整域未评分。 [元数据与短窗](west_rd_vertical_reference/RESULT_ZH.md)
 
 Swansea 两处由港方、民用船籍和博物馆支持的历史泊位点均落入 82C1 同次公开 IW2 VV 突发及第 8 组的实读时距支撑。64×1,505 的快时间 × 方位多普勒结果有效；距离压缩数值核验未通过，新增过境同期外部真值为零。暂无正式检测评分。 [历史泊位及原始回波入口](swansea_static_vessel_native/RESULT_ZH.md)
