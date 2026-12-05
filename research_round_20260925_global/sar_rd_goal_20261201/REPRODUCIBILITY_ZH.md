@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+丹麦三窗谱线和正交分支在锁日前通过纯复指数与整体缩放试验，两次完整公开波形复读和配对承诺一致。西非四臂按共同实际 64×17 支撑及 300 等效轮双复跑，独立重读锁与聚合。 [谱线复验](denmark_iw2_spectral_line/verification.json) · [训练复验](west_rd_dpss_residual_transfer/verification.json)
+
 挪威 16 窗对照独立复现原短窗指引、128 脉冲 Hann 谱和原固定点评价。波形在内存逐窗读出，三类统一几何及原指引，匿名锁后匹配四条同期公开航迹。 [16 窗复算](norway_dpss_guided_window/verification.json)
 
 丹麦同谱宽双 Hann 两次独立复读 32 个波形对象，保持原三臂并逐字节复算匿名锁。挪威另一次真实采集按每组 81 个原生谱窗和原评价规则重建 Hann及两种 DPSS，独立复核与输入来源逐项记录。渔业 DCA 以官方归档中央目录和限量可校验前缀核对完整目标日。 [等宽复验](denmark_iw2_bandwidth_control/verification.json) · [挪威复验](norway_dpss_cross_acquisition/verification.json) · [DCA 回执](norway_ers_reference_intake/receipt.json)

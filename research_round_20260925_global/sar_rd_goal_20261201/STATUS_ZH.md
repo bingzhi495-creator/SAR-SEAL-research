@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西非四臂三种子 300 等效轮的 Hann、同宽双 Hann差值、双 DPSS 差值和同日错配，在 200 m 七月冻结剂量下晚日高召均为 136／165 艘和 538 次计费额外，严格均为 28／46。丹麦真实谱线投影复算原门槛后合计报警 7→4，200 m 匹配仍为 1／2，120 m 从 1 降为 0，新增分支未挽回双 DPSS 所恢复的第 30 组。未知报警身份和正式评估仍未核验。 [西非等预算](west_rd_dpss_residual_transfer/RESULT_ZH.md) · [丹麦谱线](denmark_iw2_spectral_line/RESULT_ZH.md)
+
 挪威在原 Hann 指引的逐子点 16 窗、同一 641.6043 km² 上复算原经典阈值后，Hann／单 DPSS／双 DPSS 报警数为 12／11／12。200 m 各匹配 1／4 条同期航迹，240 m 为 2／2／1。120 m 为 0／0／1。单窗少一条身份未知报警，双窗未重现丹麦的主口径召回收益。CNN 双窗少警的同时失去原同一冻结点的一条匹配。完整真值与正式验收仍待核验。 [16 窗复核](norway_dpss_guided_window/RESULT_ZH.md)
 
 丹麦等半功率宽度双 Hann 未复现双 DPSS 新增关联，同次实际频谱与关联两次逐字节重现。挪威另一过境的 641.6043 km² 在按原 81 个 128 脉冲窗读出，固定局部阈值 Hann／单 DPSS／双 DPSS 分别报警 75／66／49 次，三支的四条同期航迹均无匹配。渔业官方电子作业日志完整覆盖目标日期，两个实际搜索组的名义上界内没有新增同期位置参照。正式工程验收仍未评分。 [等宽对照](denmark_iw2_bandwidth_control/RESULT_ZH.md) · [挪威复核](norway_dpss_cross_acquisition/RESULT_ZH.md) · [渔业独立记录](norway_ers_reference_intake/RESULT_ZH.md)
