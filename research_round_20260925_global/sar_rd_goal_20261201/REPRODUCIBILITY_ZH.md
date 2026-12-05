@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非同频双带的实测 64×33 样本与零位移、反向、错频对照逐窗匹配。主早期锁、晚日回放和同一批已知船/非船的连续评分成对统计经独立进程复核。 [主复算](west_rd_cross_band_group_delay/verification.json) · [连续复算](west_rd_cross_band_group_delay/paired_controls_verification.json)
+
 挪威满分辨率岸外锚点复核以固定 10 m 网格预锁 TIFF 读数，实际范围读取 VV 与 VH 及同尺度局部水面环。公开 AIS 响应、输运字节与局部亮度统计只保留汇总。 [范围读回执](norway_06685c_full_grd_ais_anchors/receipt.json)
 
 挪威四条参照、五次组合先固定，再读取 32 个实际回波分块，等面积和等选优预算按 48 个位移比较。两份同次 VV 聚焦图复核使用 35 个严格验证的字节范围。西非分位小头三种子两折分别 413 与 863 步，整轮装配、锁点和结果独立复现。 [挪威回波回执](norway_06685c_fixed_AIS_echo_response/audit.json) · [聚焦实读](norway_06685c_focused_review_admission/receipt.json) · [分位复算](west_rd_scene_percentile_transfer/verification.json)
