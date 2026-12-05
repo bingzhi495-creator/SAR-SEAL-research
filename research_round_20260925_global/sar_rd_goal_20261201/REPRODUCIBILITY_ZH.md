@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+休斯敦先锁官方海图掩膜和 27 个公开突发几何，再读取准确 4 MiB NOAA 前缀并以同突发的时间及水域关联，匿名保留来源与计数。A50C 的匿名精确范围两次读取一致，独立比较逐包和批量复数解码，并比较直接相关与密集 DFT 的读数。 [休斯敦验证](houston_ais_scene_coverage/verification.json) · [双极化核验](a50c_native_dualpol_rd/RESULT_ZH.md)
+
 `houston_iw_burst_area/burst_area.py` 实读官方 VV 注记与 NOAA ENC，将 27 个真实同次目录突发的候选水域按 UTM 并集复核。 `west_range_psf_persistence/range_psf.py` 的同支持、相位无关和扰时对照在七月预锁，另进程复算锁及匿名统计。 [休斯敦复算](houston_iw_burst_area/RESULT_ZH.md) · [西非复验](west_range_psf_persistence/verification.json)
 
 `west_mamba_500_extension/extend.py` 使用相同的 204 个拟合候选和三种子，先锁 500 轮七月校准，再做历史晚日回放。第二进程重训的锁和匿名聚合逐字节一致。纽约湾固定三窗显式保留末窗零差分时延支撑，先写实测支持网格摘要，随后对整个 NOAA 档案实施映射和短窗参照复算。 [训练验证](west_mamba_500_extension/verification.json) · [纽约湾验证](ny_bight_oct01_wide_reference/verification.json)
