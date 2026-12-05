@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+挪威原盲峰先按同多普勒背景筛再做固定 500 m 抑制，保留 308 个告警，错频对照 749；逆序分别 270 与 725。四条组合均保留 200/240 m 内的三条已知 AIS 共址，原生覆盖和判警总量已核验，身份不全及回顾性组合选择仍限制工程结论。 [挪威组合回放](norway_06685c_signal_spatial_followup/RESULT_ZH.md)
+
 哥德堡同次 SICD 轨迹支持约 UTC 06:11:40 的内部时钟，11 条 CPHD 脉冲与 SICD 轨迹差 0.019–0.079 m。双预定港域的 962 个原生聚焦采样点和 605 项距离支持校验均有效，未得到同期独立船体标注。西非实测 VV/VH 同脉冲相位残余在两个晚日的近分身份对中相较错时对照方向翻转；真实分支七月零扣分，原高召仍 136 艘/631 次计费。 [哥德堡时钟和支持](gothenburg_c18_native_clock_support/RESULT_ZH.md) · [西非相位对照](west_rd_polar_phase_innovation/RESULT_ZH.md)
 
 挪威同一 2,686 个盲峰，同多普勒的 96 个斜距背景点在固定乘数下保留 591 个；同斜距错多普勒对照保留 2,304 个。240 m 内两组均和四条已知 AIS 中的三条共址，仍只能统计告警负担。另登记将此前稳定缩放冻结分数逐一加入西非原轴系的共享计费复核。 [挪威频带对照](norway_06685c_blind_signal_controls/RESULT_ZH.md) · [西非新增分数预登记](west_rd_score_fusion_capacity/PROTOCOL_ZH.md)

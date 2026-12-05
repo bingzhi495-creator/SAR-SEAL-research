@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+挪威已分别复现频带门限与 500 米抑制的原组件。先同频背景再空间抑制保留 308 个告警，错频对照 749，均保留三条已知 AIS 共址。 [组合顺序对照](research_round_20260925_global/sar_rd_goal_20261201/norway_06685c_signal_spatial_followup/RESULT_ZH.md)
+
 哥德堡同次官方轨迹支持较早雷达时钟，并核实渡轮泊位附近两个预选水域的聚焦和原生距离支持。西非双极同脉冲相位未改善冻结工作点。 [哥德堡实测时钟](research_round_20260925_global/sar_rd_goal_20261201/gothenburg_c18_native_clock_support/RESULT_ZH.md) · [西非双极化相位](research_round_20260925_global/sar_rd_goal_20261201/west_rd_polar_phase_innovation/RESULT_ZH.md)
 
 挪威同一批原生盲峰同频背景重估保留 591 条告警，错频背景对照保留 2,304 条。两组均与三条已知 AIS 几何共址。 [同多普勒背景](research_round_20260925_global/sar_rd_goal_20261201/norway_06685c_blind_signal_controls/RESULT_ZH.md)

@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+挪威四个已公开组件的盲峰数组摘要复现，四条固定顺序组合的盲统计先于 AIS 与海图查询再提交。西非新增冻结分数的支配关系核查另登记为补充。 [组合盲扫提交](norway_06685c_signal_spatial_followup/blind_combined.json) · [西非支配核查协议](west_rd_score_fusion_capacity/DOMINANCE_ZH.md)
+
 哥德堡以实际官方同次 SICD 与 CPHD 内部轨迹、帧间定位和有限瓦片交叉核查。西非双极化相位残余复用既有普通实测相邻复相关，读取、早期锁和开发回放逐字节独立验证。 [哥德堡实测回执](gothenburg_c18_native_clock_support/receipt.json) · [双极相位复算](west_rd_polar_phase_innovation/verification.json)
 
 挪威完整复演原 14,478 个水域格和 512 块公开回波，重放摘要一致。同频与错频保留清单先盲提交，后重取独立 AIS 和固定航标。 [盲扫结果](norway_06685c_blind_signal_controls/blind_signal.json) · [参照回执](norway_06685c_blind_signal_controls/reference_comparison.json)
