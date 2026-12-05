@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+原生 RD 同斜距蒸馏新增同对象内的教师斜距格乱序和四格均值对照。共享原 300 等效轮训练、采样及冻结教师，另比较固定幅度残差是否补足功率护带。合成检查已通过，实训进行中。 [运行前协议](native_rd_range_order_control/PROTOCOL_ZH.md)
+
 七月岸线跨日包络完成独立复跑，锁与晚日聚合逐字节一致。另验证两套 NASA 民用机载数据，墨西哥湾 24 个雷达物理采集的 1,152 对空间重合无同日光学，最近相隔 9.70 天。S-MODE 有两处名义交会和 131 条相机帧记录，四个科学文件都需要 Earthdata 登录。尚无为独立 Sentinel-1 增补的同期整水域判读。 [七月复验](west_early_shore_envelope/verification.json) · [NASA 实查](nasa_airborne_gulf_smode_reference/RESULT_ZH.md)
 
 实读丹麦 0674B9 同日 Sentinel-2 的 20 米场景分类栅格，精确 10.50 km² 水域的 26,241 个像元中心均是高概率云，且图幅晚于雷达约 5 小时 10 分。挪威 06685C 查询同日最近资料早约 5 小时 25 分。两个地点在四个已查公共目录的 ±180 秒内均无光学相交。独立同期船舶参考仍缺。西非日期反事实聚合已独立字节复验。 [光学覆盖及实读](rfinject_mar2024_commercial_optical_admission/RESULT_ZH.md) · [日期对照复验](west_geographic_date_control/verification.json)

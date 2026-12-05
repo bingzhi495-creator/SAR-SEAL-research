@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+同对象斜距乱序使用逐拟合对象稳定分配的非恒等排列，三臂共享原训练器及 300 等效轮预算。合成测试核查保留元素、同对象和同折稳定性。 [控制协议](native_rd_range_order_control/PROTOCOL_ZH.md)
+
 西非七月包络完整独立复跑，折中阈值、整数证书与晚日聚合逐字节相同。NASA Gulf 与 S-MODE 记录官方目录配对、实际图头和登录响应，供独立参考入场复查。 [七月复跑](west_early_shore_envelope/verification.json) · [NASA 回执](nasa_airborne_gulf_smode_reference/receipt.json)
 
 公开光学核查采用两组正式雷达突发元数据、四个匿名目录的成功阳性对照、原盲扫水域边界与 20 m SCL 像元中心实际相交。西非日期容量的整数证书第二次执行得到相同匿名结果。 [云分类读数](rfinject_mar2024_commercial_optical_admission/danish_scl.json) · [日期容量复验](west_geographic_date_control/verification.json)
