@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+挪威各去重候选摘要、规则、原分与数量先于 AIS 和海图请求固定。西非四角相位头、直接配对核验均独立重放，气象和相位相关的几何身份未以标签强加。 [挪威盲候选提交](norway_06685c_blind_duplicate_burden/blind_duplicates.json) · [四角相位复算](west_rd_mixed_phase_rectangle/verification.json) · [直接配对复算](west_rd_mixed_phase_rectangle/phase_probe_verification.json)
+
 挪威固定航标关联先通过既有预锁回执、扫描数值和候选数组摘要核验，再读取航标。公共几何目录回应有四处传输摘要变化，计算字段和波形核验信息相同。官方航标应答复现先前独立检查。 [重放与海图回执](norway_06685c_blind_chart_match/chart_join.json)
 
 西非稳健缩放的五个匹配头复用既有模型和三种子 413/863 步。主实验和共用旧阈结果独立逐字节复现，无物理读数分支保留同可测性及继承总分。 [旧来源校验](west_rd_robust_scale_controls/existing_arm_check.json) · [复算回执](west_rd_robust_scale_controls/verification.json)
