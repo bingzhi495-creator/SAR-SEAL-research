@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非 SAFE 轨道斜距闭合按两次日期的同版公开注记和 NGA EGM2008 指定头、块复算。九月 581 个候选先固定同裁片的几何，248 个可覆盖三个位置，之后读取普通旧参照并匿名记录。短窗实测复跑逐字节一致。 [元数据复算](west_rd_vertical_reference/datum_verification.json) · [短窗复算](west_rd_vertical_reference/native_verification.json)
+
 Swansea 公开实读分块 255,270 B。组 8 包时钟与公开 VV 突发目录对齐 0.975 ms，64×1,505 的未距压 FFT 能量核验通过。脚本可重跑公开输入并选择精轨；公开回执亦保留单独精轨步骤的摘要。 [复算代码](swansea_static_vessel_native/verify_berths.py) · [公开输入回执](swansea_static_vessel_native/receipt.json)
 
 丹麦高程对照实读 32 个原生回波块共 6,832,151 B 及 EGM96 公共网格 2,710,815 B。正负高度候选冻结之后读取同期参照，两个零高条件各自重现 Hann 与双 DPSS 的历史得分承诺及匿名关联。点投影两项测试通过。完整网络测量执行一次，可运行 `denmark_iw2_geoid_grid/height_grid.py`。 [证据和复算](denmark_iw2_geoid_grid/RESULT_ZH.md) · [复核](denmark_iw2_geoid_grid/verification.json)
