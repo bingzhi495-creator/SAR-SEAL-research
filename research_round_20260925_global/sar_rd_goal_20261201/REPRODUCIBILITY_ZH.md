@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+丹麦公开 AIS 日包本地原版本与远端中央目录核验一致，两次顺序扫描到 05:28:09，匿名结果逐字节重现。西非固定 300 轮复侧轨对照锁和回放逐字节重现。缺地理的科考记录使用官方航次和位置档补核。 [船位复验](denmark_april_iw2_focused_reference/official_reference_verification.json) · [训练回放复验](west_guard_conjugate_prediction/verification.json) · [科考复算](research_ship_missing_geography/RESULT_ZH.md)
+
 丹麦同次 VV/VH COG 只读四个几何小窗，累计 6,724 对实际样本，两次独立读取聚合逐字节一致。西非 2019/2020 的两次年度工作簿覆盖和冻结分数回放也逐字节一致，旧 2017/2018 结果逐项复现。 [成像复验](denmark_april_iw2_focused_reference/verification.json) · [年度对照复验](west_year2020_thermal_replay/verification.json)
 
 丹麦 IW2 完整 64 个原始脉冲重建 64×20,688 RD，原生波束与几何计数经独立包头及精轨复读。NASA 双载荷标准表两次完整响应的源指纹及 84 个固定项目一致。NOAA、R2R 和分钟船载导航分别用公开接口核对。 [丹麦几何复核](denmark_april_iw2_geometry/verification.json) · [NASA 复核](west_same_date_thermal_reference/verification.json) · [科考复算](research_ship_track_admission/RESULT_ZH.md)
