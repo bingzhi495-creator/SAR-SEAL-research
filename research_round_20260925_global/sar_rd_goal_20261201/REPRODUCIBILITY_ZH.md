@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非固定岸线转移已获取七月全 11,012 个候选的两代 300 等效轮评分，落盘共享阈和偏移后才读八、九月。晚日 30,606 个候选的三个岸区数量与刚核验的后验整数项目完全一致，首轮保留各日期、身份类别、高召与严格档的匿名回执。 [七月锁](west_shore_frozen_transfer/lock.json) · [晚日实测](west_shore_frozen_transfer/results.json)
+
 西非固定岸线转移试验使用同一 11,012 条七月与 30,606 条后续普通候选，先测试分数同值和共享计费规则，再复算 300 等效轮来源读数。 [待执行完的早锁试验](west_shore_frozen_transfer/PROTOCOL_ZH.md)
 
 同斜距蒸馏首训用三个工作进程，独立复训用四个，锁及完整匿名聚合逐字节匹配。西非岸线分层完整复现旧候选、原生读数、原共享预算和 55 条已核实非船的缩小范围，再进行同一工程约束的历史容量计算。 [训练复跑](native_rd_range_feature_distillation/verification.json) · [历史整数结果](west_geographic_multiaxis_budget/results.json)

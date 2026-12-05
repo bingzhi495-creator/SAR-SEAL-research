@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+西非按七月锁定的三类岸线规则在历史八、九月高召点同检 136 艘，计费额外由 631 降到 572；固定 132 艘比较为 302→331。历史容量仍待合格的独立冻结工作点支持。 [早锁实测](research_round_20260925_global/sar_rd_goal_20261201/west_shore_frozen_transfer/RESULT_ZH.md)
+
 西非的历史候选库在 GSHHG 三类岸线分层下，三次全域计费的回看上界首次达 132／165 艘。判断其是否能从早期数据锁出可移植工作点仍需验证。同斜距蒸馏训练已独立逐字节复验。 [历史岸线结果](research_round_20260925_global/sar_rd_goal_20261201/west_geographic_multiaxis_budget/RESULT_ZH.md) · [300 轮复跑](research_round_20260925_global/sar_rd_goal_20261201/native_rd_range_feature_distillation/verification.json)
 
 丹麦 10.50 km² 盲扫已复核两艘同期 AIS 参考，原规则、同频与异频在 120／200／240 米均匹配 0／2。压低告警量未转化为已知船命中。 [丹麦稀疏参照补查](research_round_20260925_global/sar_rd_goal_20261201/denmark_0674b9_ais_stream_followup/RESULT_ZH.md)
