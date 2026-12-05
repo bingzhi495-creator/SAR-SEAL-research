@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+Santos 按实际响应校验范围验证公开复数数组完整行并独立构成 RD，另以公开港务派生表两钟与科学母景做设施级复核。 [实读与来源范围](santos_1684_waveform_berth_context/receipt.json)
+
 Houston 056F 逐标准入口有界实读并用另一个 RFInject 正常母景作阳性对照，留存状态、访问规格、原生数据未取状态。 [官方访问回执](houston_056f_packed_delivery_recheck/receipt.json)
 
 西非改分限制逐条复现原候选摘要和实际可测性，用最优一对一配对显式计入强制重复。实际过去名录剔警及纯错位对照独立复算。丹麦反查既有 32 个官方回波块并核水文投影，对每个九格形状统一 8 dB 和四个偏移对照。 [改分复算](west_residual_edit_budget/verification.json) · [名录复算](west_nonship_geographic_veto/verification.json) · [水文复测回执](denmark_0674b9_hydrographic_echo_replay/audit.json)

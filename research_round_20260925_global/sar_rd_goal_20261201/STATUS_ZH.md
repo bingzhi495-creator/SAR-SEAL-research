@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+巴西 Santos 公开作者复数样本的 2 MiB 真范围可解析 48 个完整慢时采样行，并独立生成 48×512 RD。ANTAQ 来源年表的两时区交集有 29 条完整系泊记录，四个设施坐标与 RAW 1684 的名义地面足迹相交。样本 (x7) 无独立逐脉冲时钟或可核产品内绑定，设施位置也不能定位某艘船。新增可评分原生 RD 域仍为零。 [实读复算](santos_1684_waveform_berth_context/RESULT_ZH.md)
+
 Houston 高密度的 056F 在 Copernicus 目录只有两条同一 SAFE 的 Extracted 位置，两站 ZIP 地址要求登录，RFInject 精确 VV/VH 都返回 404；公开同次聚焦与 AIS 不足以恢复原生回波。保持独立整景未评分。 [实际交付核验](houston_056f_packed_delivery_recheck/RESULT_ZH.md)
 
 西非原候选只准实际 64×17 VH 可读处双向 ±1 logit，允许一个有利共阈并完整计费，晚日三次预算内上界 116／165，目标 132；全位置可调同幅为 140，短窗最小可行约 ±1.9414。前次明确非船参考的保护 100 m 门保留 136 艘且 631→584 次额外，位移对照 630 次；独立地理子域无真实名录支持。丹麦以外部 BSCD2000 与 DMI 预设 −10.08 格，同一九格盲位置条件复验从原点 0／2 提升为 2／2，旧 −7 格为 1／2。正式整景仍未评分。 [改分限制](west_residual_edit_budget/RESULT_ZH.md) · [历史非船](west_nonship_geographic_veto/RESULT_ZH.md) · [丹麦水文实测](denmark_0674b9_hydrographic_echo_replay/RESULT_ZH.md)
