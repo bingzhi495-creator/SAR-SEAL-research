@@ -1,0 +1,1419 @@
+{
+  "area_km2": 3207.8956,
+  "reference_ships": 165,
+  "original_high": {
+    "cut": -2.3752784729003906,
+    "tp": 136,
+    "fp": 631,
+    "breakdown": {
+      "tp": 136,
+      "explicit_nonship": 210,
+      "ignored": 21,
+      "unmatched": 420,
+      "duplicate": 1
+    },
+    "days": {
+      "20200824": {
+        "role_counts": {
+          "tp": 36,
+          "explicit_nonship": 91,
+          "ignored": 14,
+          "unmatched": 65,
+          "duplicate": 1
+        },
+        "no_candidate": 1,
+        "only_below_threshold": 4,
+        "eligible_unassigned": 1
+      },
+      "20200910": {
+        "role_counts": {
+          "explicit_nonship": 119,
+          "tp": 100,
+          "unmatched": 355,
+          "ignored": 7
+        },
+        "no_candidate": 5,
+        "only_below_threshold": 13,
+        "eligible_unassigned": 5
+      }
+    },
+    "recall": 0.8242424242424242,
+    "precision": 0.1773142112125163,
+    "fp_per_1000_km2": 196.70216200302778,
+    "meets_engineering_goal": false
+  },
+  "late_input_support": {
+    "20200824": {
+      "rows": 7591,
+      "learned_fallback_or_readout": 7591,
+      "physical_readout": 7342,
+      "original_scale_mask": 4288,
+      "high_by_role": {
+        "duplicate": {
+          "total": 1,
+          "spread_supported": 1
+        },
+        "explicit_nonship": {
+          "total": 91,
+          "spread_supported": 89
+        },
+        "ignored": {
+          "total": 14,
+          "spread_supported": 14
+        },
+        "tp": {
+          "total": 36,
+          "spread_supported": 35
+        },
+        "unmatched": {
+          "total": 65,
+          "spread_supported": 63
+        }
+      }
+    },
+    "20200910": {
+      "rows": 23015,
+      "learned_fallback_or_readout": 23015,
+      "physical_readout": 22156,
+      "original_scale_mask": 16661,
+      "high_by_role": {
+        "explicit_nonship": {
+          "total": 119,
+          "spread_supported": 116
+        },
+        "ignored": {
+          "total": 7,
+          "spread_supported": 7
+        },
+        "tp": {
+          "total": 100,
+          "spread_supported": 91
+        },
+        "unmatched": {
+          "total": 355,
+          "spread_supported": 335
+        }
+      }
+    }
+  },
+  "arms": {
+    "original": {
+      "july_high_recall": {
+        "cut": -2.3752784729003906,
+        "tp": 136,
+        "fp": 631,
+        "breakdown": {
+          "tp": 136,
+          "explicit_nonship": 210,
+          "ignored": 21,
+          "unmatched": 420,
+          "duplicate": 1
+        },
+        "days": {
+          "20200824": {
+            "role_counts": {
+              "tp": 36,
+              "explicit_nonship": 91,
+              "ignored": 14,
+              "unmatched": 65,
+              "duplicate": 1
+            },
+            "no_candidate": 1,
+            "only_below_threshold": 4,
+            "eligible_unassigned": 1
+          },
+          "20200910": {
+            "role_counts": {
+              "explicit_nonship": 119,
+              "tp": 100,
+              "unmatched": 355,
+              "ignored": 7
+            },
+            "no_candidate": 5,
+            "only_below_threshold": 13,
+            "eligible_unassigned": 5
+          }
+        },
+        "recall": 0.8242424242424242,
+        "precision": 0.1773142112125163,
+        "fp_per_1000_km2": 196.70216200302778,
+        "meets_engineering_goal": false,
+        "against_original_high": {
+          "20200824": {
+            "retained": 36,
+            "recovered": 0,
+            "lost": 0,
+            "neither": 6,
+            "extra_retained": 157,
+            "extra_removed": 0,
+            "extra_added": 0
+          },
+          "20200910": {
+            "retained": 100,
+            "recovered": 0,
+            "lost": 0,
+            "neither": 23,
+            "extra_retained": 474,
+            "extra_removed": 0,
+            "extra_added": 0
+          }
+        }
+      },
+      "july_strict": {
+        "cut": -0.6399296522140503,
+        "tp": 5,
+        "fp": 4,
+        "breakdown": {
+          "tp": 5,
+          "explicit_nonship": 3,
+          "unmatched": 1
+        },
+        "days": {
+          "20200824": {
+            "role_counts": {
+              "tp": 1
+            },
+            "no_candidate": 1,
+            "only_below_threshold": 40,
+            "eligible_unassigned": 0
+          },
+          "20200910": {
+            "role_counts": {
+              "explicit_nonship": 3,
+              "tp": 4,
+              "unmatched": 1
+            },
+            "no_candidate": 5,
+            "only_below_threshold": 114,
+            "eligible_unassigned": 0
+          }
+        },
+        "recall": 0.030303030303030304,
+        "precision": 0.5555555555555556,
+        "fp_per_1000_km2": 1.2469233724439162,
+        "meets_engineering_goal": false,
+        "against_original_high": {
+          "20200824": {
+            "retained": 1,
+            "recovered": 0,
+            "lost": 35,
+            "neither": 6,
+            "extra_retained": 0,
+            "extra_removed": 157,
+            "extra_added": 0
+          },
+          "20200910": {
+            "retained": 4,
+            "recovered": 0,
+            "lost": 96,
+            "neither": 23,
+            "extra_retained": 4,
+            "extra_removed": 470,
+            "extra_added": 0
+          }
+        }
+      },
+      "late_same_recall_diagnostic": {
+        "cut": -1.8843388557434082,
+        "tp": 132,
+        "fp": 370,
+        "breakdown": {
+          "tp": 132,
+          "explicit_nonship": 204,
+          "ignored": 18,
+          "unmatched": 165,
+          "duplicate": 1
+        },
+        "days": {
+          "20200824": {
+            "role_counts": {
+              "tp": 34,
+              "explicit_nonship": 90,
+              "ignored": 12,
+              "unmatched": 22,
+              "duplicate": 1
+            },
+            "no_candidate": 1,
+            "only_below_threshold": 6,
+            "eligible_unassigned": 1
+          },
+          "20200910": {
+            "role_counts": {
+              "explicit_nonship": 114,
+              "tp": 98,
+              "unmatched": 143,
+              "ignored": 6
+            },
+            "no_candidate": 5,
+            "only_below_threshold": 15,
+            "eligible_unassigned": 5
+          }
+        },
+        "recall": 0.8,
+        "precision": 0.26294820717131473,
+        "fp_per_1000_km2": 115.34041195106225,
+        "meets_engineering_goal": false,
+        "against_original_high": {
+          "20200824": {
+            "retained": 34,
+            "recovered": 0,
+            "lost": 2,
+            "neither": 6,
+            "extra_retained": 113,
+            "extra_removed": 44,
+            "extra_added": 0
+          },
+          "20200910": {
+            "retained": 98,
+            "recovered": 0,
+            "lost": 2,
+            "neither": 23,
+            "extra_retained": 257,
+            "extra_removed": 217,
+            "extra_added": 0
+          }
+        }
+      },
+      "late_strict_diagnostic": {
+        "cut": null,
+        "tp": 0,
+        "fp": 0,
+        "breakdown": {},
+        "days": {
+          "20200824": {
+            "role_counts": {},
+            "no_candidate": 1,
+            "only_below_threshold": 41,
+            "eligible_unassigned": 0
+          },
+          "20200910": {
+            "role_counts": {},
+            "no_candidate": 5,
+            "only_below_threshold": 118,
+            "eligible_unassigned": 0
+          }
+        },
+        "recall": 0.0,
+        "precision": null,
+        "fp_per_1000_km2": 0.0,
+        "meets_engineering_goal": false,
+        "against_original_high": {
+          "20200824": {
+            "retained": 0,
+            "recovered": 0,
+            "lost": 36,
+            "neither": 6,
+            "extra_retained": 0,
+            "extra_removed": 157,
+            "extra_added": 0
+          },
+          "20200910": {
+            "retained": 0,
+            "recovered": 0,
+            "lost": 100,
+            "neither": 23,
+            "extra_retained": 0,
+            "extra_removed": 474,
+            "extra_added": 0
+          }
+        }
+      },
+      "known_original_high_auroc": {
+        "20200824": 0.373015873015873,
+        "20200910": 0.4557983193277311
+      }
+    },
+    "score_and_coverage": {
+      "july_high_recall": {
+        "cut": -0.32720753964114646,
+        "tp": 126,
+        "fp": 30352,
+        "breakdown": {
+          "unmatched": 30184,
+          "ignored": 37,
+          "tp": 126,
+          "explicit_nonship": 165,
+          "duplicate": 3
+        },
+        "days": {
+          "20200824": {
+            "role_counts": {
+              "unmatched": 7433,
+              "ignored": 24,
+              "tp": 32,
+              "explicit_nonship": 66,
+              "duplicate": 1
+            },
+            "no_candidate": 1,
+            "only_below_threshold": 8,
+            "eligible_unassigned": 1
+          },
+          "20200910": {
+            "role_counts": {
+              "unmatched": 22751,
+              "tp": 94,
+              "explicit_nonship": 99,
+              "ignored": 13,
+              "duplicate": 2
+            },
+            "no_candidate": 5,
+            "only_below_threshold": 19,
+            "eligible_unassigned": 5
+          }
+        },
+        "recall": 0.7636363636363637,
+        "precision": 0.004134129536058797,
+        "fp_per_1000_km2": 9461.654550104437,
+        "meets_engineering_goal": false,
+        "against_original_high": {
+          "20200824": {
+            "retained": 28,
+            "recovered": 4,
+            "lost": 8,
+            "neither": 2,
+            "extra_retained": 129,
+            "extra_removed": 28,
+            "extra_added": 7371
+          },
+          "20200910": {
+            "retained": 81,
+            "recovered": 13,
+            "lost": 19,
+            "neither": 10,
+            "extra_retained": 439,
+            "extra_removed": 35,
+            "extra_added": 22413
+          }
+        }
+      },
+      "july_strict": {
+        "cut": null,
+        "tp": 0,
+        "fp": 0,
+        "breakdown": {},
+        "days": {
+          "20200824": {
+            "role_counts": {},
+            "no_candidate": 1,
+            "only_below_threshold": 41,
+            "eligible_unassigned": 0
+          },
+          "20200910": {
+            "role_counts": {},
+            "no_candidate": 5,
+            "only_below_threshold": 118,
+            "eligible_unassigned": 0
+          }
+        },
+        "recall": 0.0,
+        "precision": null,
+        "fp_per_1000_km2": 0.0,
+        "meets_engineering_goal": false,
+        "against_original_high": {
+          "20200824": {
+            "retained": 0,
+            "recovered": 0,
+            "lost": 36,
+            "neither": 6,
+            "extra_retained": 0,
+            "extra_removed": 157,
+            "extra_added": 0
+          },
+          "20200910": {
+            "retained": 0,
+            "recovered": 0,
+            "lost": 100,
+            "neither": 23,
+            "extra_retained": 0,
+            "extra_removed": 474,
+            "extra_added": 0
+          }
+        }
+      },
+      "late_same_recall_diagnostic": {
+        "cut": -0.3821451210697562,
+        "tp": 132,
+        "fp": 30370,
+        "breakdown": {
+          "unmatched": 30187,
+          "ignored": 37,
+          "tp": 132,
+          "explicit_nonship": 180,
+          "duplicate": 3
+        },
+        "days": {
+          "20200824": {
+            "role_counts": {
+              "unmatched": 7433,
+              "ignored": 24,
+              "tp": 35,
+              "explicit_nonship": 76,
+              "duplicate": 1
+            },
+            "no_candidate": 1,
+            "only_below_threshold": 5,
+            "eligible_unassigned": 1
+          },
+          "20200910": {
+            "role_counts": {
+              "unmatched": 22754,
+              "tp": 97,
+              "explicit_nonship": 104,
+              "ignored": 13,
+              "duplicate": 2
+            },
+            "no_candidate": 5,
+            "only_below_threshold": 16,
+            "eligible_unassigned": 5
+          }
+        },
+        "recall": 0.8,
+        "precision": 0.004327585076388434,
+        "fp_per_1000_km2": 9467.265705280433,
+        "meets_engineering_goal": false,
+        "against_original_high": {
+          "20200824": {
+            "retained": 31,
+            "recovered": 4,
+            "lost": 5,
+            "neither": 2,
+            "extra_retained": 139,
+            "extra_removed": 18,
+            "extra_added": 7371
+          },
+          "20200910": {
+            "retained": 84,
+            "recovered": 13,
+            "lost": 16,
+            "neither": 10,
+            "extra_retained": 447,
+            "extra_removed": 27,
+            "extra_added": 22413
+          }
+        }
+      },
+      "late_strict_diagnostic": {
+        "cut": null,
+        "tp": 0,
+        "fp": 0,
+        "breakdown": {},
+        "days": {
+          "20200824": {
+            "role_counts": {},
+            "no_candidate": 1,
+            "only_below_threshold": 41,
+            "eligible_unassigned": 0
+          },
+          "20200910": {
+            "role_counts": {},
+            "no_candidate": 5,
+            "only_below_threshold": 118,
+            "eligible_unassigned": 0
+          }
+        },
+        "recall": 0.0,
+        "precision": null,
+        "fp_per_1000_km2": 0.0,
+        "meets_engineering_goal": false,
+        "against_original_high": {
+          "20200824": {
+            "retained": 0,
+            "recovered": 0,
+            "lost": 36,
+            "neither": 6,
+            "extra_retained": 0,
+            "extra_removed": 157,
+            "extra_added": 0
+          },
+          "20200910": {
+            "retained": 0,
+            "recovered": 0,
+            "lost": 100,
+            "neither": 23,
+            "extra_retained": 0,
+            "extra_removed": 474,
+            "extra_added": 0
+          }
+        }
+      },
+      "known_original_high_auroc": {
+        "20200824": 0.6495726495726495,
+        "20200910": 0.5567226890756302
+      }
+    },
+    "target_contrast": {
+      "july_high_recall": {
+        "cut": -0.4085240622251495,
+        "tp": 136,
+        "fp": 30368,
+        "breakdown": {
+          "unmatched": 30189,
+          "ignored": 38,
+          "tp": 136,
+          "explicit_nonship": 176,
+          "duplicate": 3
+        },
+        "days": {
+          "20200824": {
+            "role_counts": {
+              "unmatched": 7433,
+              "ignored": 24,
+              "tp": 36,
+              "explicit_nonship": 69,
+              "duplicate": 1
+            },
+            "no_candidate": 1,
+            "only_below_threshold": 4,
+            "eligible_unassigned": 1
+          },
+          "20200910": {
+            "role_counts": {
+              "unmatched": 22756,
+              "tp": 100,
+              "explicit_nonship": 107,
+              "ignored": 14,
+              "duplicate": 2
+            },
+            "no_candidate": 5,
+            "only_below_threshold": 13,
+            "eligible_unassigned": 5
+          }
+        },
+        "recall": 0.8242424242424242,
+        "precision": 0.0044584316810910045,
+        "fp_per_1000_km2": 9466.642243594211,
+        "meets_engineering_goal": false,
+        "against_original_high": {
+          "20200824": {
+            "retained": 32,
+            "recovered": 4,
+            "lost": 4,
+            "neither": 2,
+            "extra_retained": 132,
+            "extra_removed": 25,
+            "extra_added": 7371
+          },
+          "20200910": {
+            "retained": 87,
+            "recovered": 13,
+            "lost": 13,
+            "neither": 10,
+            "extra_retained": 452,
+            "extra_removed": 22,
+            "extra_added": 22413
+          }
+        }
+      },
+      "july_strict": {
+        "cut": null,
+        "tp": 0,
+        "fp": 0,
+        "breakdown": {},
+        "days": {
+          "20200824": {
+            "role_counts": {},
+            "no_candidate": 1,
+            "only_below_threshold": 41,
+            "eligible_unassigned": 0
+          },
+          "20200910": {
+            "role_counts": {},
+            "no_candidate": 5,
+            "only_below_threshold": 118,
+            "eligible_unassigned": 0
+          }
+        },
+        "recall": 0.0,
+        "precision": null,
+        "fp_per_1000_km2": 0.0,
+        "meets_engineering_goal": false,
+        "against_original_high": {
+          "20200824": {
+            "retained": 0,
+            "recovered": 0,
+            "lost": 36,
+            "neither": 6,
+            "extra_retained": 0,
+            "extra_removed": 157,
+            "extra_added": 0
+          },
+          "20200910": {
+            "retained": 0,
+            "recovered": 0,
+            "lost": 100,
+            "neither": 23,
+            "extra_retained": 0,
+            "extra_removed": 474,
+            "extra_added": 0
+          }
+        }
+      },
+      "late_same_recall_diagnostic": {
+        "cut": -0.3773817388915014,
+        "tp": 132,
+        "fp": 30361,
+        "breakdown": {
+          "unmatched": 30189,
+          "ignored": 38,
+          "tp": 132,
+          "explicit_nonship": 169,
+          "duplicate": 3
+        },
+        "days": {
+          "20200824": {
+            "role_counts": {
+              "unmatched": 7433,
+              "ignored": 24,
+              "tp": 35,
+              "explicit_nonship": 66,
+              "duplicate": 1
+            },
+            "no_candidate": 1,
+            "only_below_threshold": 5,
+            "eligible_unassigned": 1
+          },
+          "20200910": {
+            "role_counts": {
+              "unmatched": 22756,
+              "tp": 97,
+              "explicit_nonship": 103,
+              "ignored": 14,
+              "duplicate": 2
+            },
+            "no_candidate": 5,
+            "only_below_threshold": 16,
+            "eligible_unassigned": 5
+          }
+        },
+        "recall": 0.8,
+        "precision": 0.00432886236185354,
+        "fp_per_1000_km2": 9464.460127692435,
+        "meets_engineering_goal": false,
+        "against_original_high": {
+          "20200824": {
+            "retained": 31,
+            "recovered": 4,
+            "lost": 5,
+            "neither": 2,
+            "extra_retained": 129,
+            "extra_removed": 28,
+            "extra_added": 7371
+          },
+          "20200910": {
+            "retained": 84,
+            "recovered": 13,
+            "lost": 16,
+            "neither": 10,
+            "extra_retained": 448,
+            "extra_removed": 26,
+            "extra_added": 22413
+          }
+        }
+      },
+      "late_strict_diagnostic": {
+        "cut": null,
+        "tp": 0,
+        "fp": 0,
+        "breakdown": {},
+        "days": {
+          "20200824": {
+            "role_counts": {},
+            "no_candidate": 1,
+            "only_below_threshold": 41,
+            "eligible_unassigned": 0
+          },
+          "20200910": {
+            "role_counts": {},
+            "no_candidate": 5,
+            "only_below_threshold": 118,
+            "eligible_unassigned": 0
+          }
+        },
+        "recall": 0.0,
+        "precision": null,
+        "fp_per_1000_km2": 0.0,
+        "meets_engineering_goal": false,
+        "against_original_high": {
+          "20200824": {
+            "retained": 0,
+            "recovered": 0,
+            "lost": 36,
+            "neither": 6,
+            "extra_retained": 0,
+            "extra_removed": 157,
+            "extra_added": 0
+          },
+          "20200910": {
+            "retained": 0,
+            "recovered": 0,
+            "lost": 100,
+            "neither": 23,
+            "extra_retained": 0,
+            "extra_removed": 474,
+            "extra_added": 0
+          }
+        }
+      },
+      "known_original_high_auroc": {
+        "20200824": 0.644993894993895,
+        "20200910": 0.500672268907563
+      }
+    },
+    "shuffled_619": {
+      "july_high_recall": {
+        "cut": -0.7334240532952999,
+        "tp": 124,
+        "fp": 30352,
+        "breakdown": {
+          "unmatched": 30188,
+          "ignored": 37,
+          "explicit_nonship": 160,
+          "tp": 124,
+          "duplicate": 4
+        },
+        "days": {
+          "20200824": {
+            "role_counts": {
+              "unmatched": 7432,
+              "ignored": 24,
+              "explicit_nonship": 64,
+              "tp": 31,
+              "duplicate": 1
+            },
+            "no_candidate": 1,
+            "only_below_threshold": 9,
+            "eligible_unassigned": 1
+          },
+          "20200910": {
+            "role_counts": {
+              "unmatched": 22756,
+              "tp": 93,
+              "ignored": 13,
+              "explicit_nonship": 96,
+              "duplicate": 3
+            },
+            "no_candidate": 5,
+            "only_below_threshold": 20,
+            "eligible_unassigned": 5
+          }
+        },
+        "recall": 0.7515151515151515,
+        "precision": 0.004068775429846436,
+        "fp_per_1000_km2": 9461.654550104437,
+        "meets_engineering_goal": false,
+        "against_original_high": {
+          "20200824": {
+            "retained": 27,
+            "recovered": 4,
+            "lost": 9,
+            "neither": 2,
+            "extra_retained": 126,
+            "extra_removed": 31,
+            "extra_added": 7371
+          },
+          "20200910": {
+            "retained": 80,
+            "recovered": 13,
+            "lost": 20,
+            "neither": 10,
+            "extra_retained": 441,
+            "extra_removed": 33,
+            "extra_added": 22414
+          }
+        }
+      },
+      "july_strict": {
+        "cut": null,
+        "tp": 0,
+        "fp": 0,
+        "breakdown": {},
+        "days": {
+          "20200824": {
+            "role_counts": {},
+            "no_candidate": 1,
+            "only_below_threshold": 41,
+            "eligible_unassigned": 0
+          },
+          "20200910": {
+            "role_counts": {},
+            "no_candidate": 5,
+            "only_below_threshold": 118,
+            "eligible_unassigned": 0
+          }
+        },
+        "recall": 0.0,
+        "precision": null,
+        "fp_per_1000_km2": 0.0,
+        "meets_engineering_goal": false,
+        "against_original_high": {
+          "20200824": {
+            "retained": 0,
+            "recovered": 0,
+            "lost": 36,
+            "neither": 6,
+            "extra_retained": 0,
+            "extra_removed": 157,
+            "extra_added": 0
+          },
+          "20200910": {
+            "retained": 0,
+            "recovered": 0,
+            "lost": 100,
+            "neither": 23,
+            "extra_retained": 0,
+            "extra_removed": 474,
+            "extra_added": 0
+          }
+        }
+      },
+      "late_same_recall_diagnostic": {
+        "cut": -0.7969506232930205,
+        "tp": 132,
+        "fp": 30363,
+        "breakdown": {
+          "unmatched": 30192,
+          "ignored": 37,
+          "explicit_nonship": 167,
+          "tp": 132,
+          "duplicate": 4
+        },
+        "days": {
+          "20200824": {
+            "role_counts": {
+              "unmatched": 7433,
+              "ignored": 24,
+              "explicit_nonship": 69,
+              "tp": 33,
+              "duplicate": 1
+            },
+            "no_candidate": 1,
+            "only_below_threshold": 7,
+            "eligible_unassigned": 1
+          },
+          "20200910": {
+            "role_counts": {
+              "unmatched": 22759,
+              "tp": 99,
+              "ignored": 13,
+              "explicit_nonship": 98,
+              "duplicate": 3
+            },
+            "no_candidate": 5,
+            "only_below_threshold": 14,
+            "eligible_unassigned": 5
+          }
+        },
+        "recall": 0.8,
+        "precision": 0.004328578455484506,
+        "fp_per_1000_km2": 9465.083589378657,
+        "meets_engineering_goal": false,
+        "against_original_high": {
+          "20200824": {
+            "retained": 29,
+            "recovered": 4,
+            "lost": 7,
+            "neither": 2,
+            "extra_retained": 132,
+            "extra_removed": 25,
+            "extra_added": 7371
+          },
+          "20200910": {
+            "retained": 86,
+            "recovered": 13,
+            "lost": 14,
+            "neither": 10,
+            "extra_retained": 446,
+            "extra_removed": 28,
+            "extra_added": 22414
+          }
+        }
+      },
+      "late_strict_diagnostic": {
+        "cut": null,
+        "tp": 0,
+        "fp": 0,
+        "breakdown": {},
+        "days": {
+          "20200824": {
+            "role_counts": {},
+            "no_candidate": 1,
+            "only_below_threshold": 41,
+            "eligible_unassigned": 0
+          },
+          "20200910": {
+            "role_counts": {},
+            "no_candidate": 5,
+            "only_below_threshold": 118,
+            "eligible_unassigned": 0
+          }
+        },
+        "recall": 0.0,
+        "precision": null,
+        "fp_per_1000_km2": 0.0,
+        "meets_engineering_goal": false,
+        "against_original_high": {
+          "20200824": {
+            "retained": 0,
+            "recovered": 0,
+            "lost": 36,
+            "neither": 6,
+            "extra_retained": 0,
+            "extra_removed": 157,
+            "extra_added": 0
+          },
+          "20200910": {
+            "retained": 0,
+            "recovered": 0,
+            "lost": 100,
+            "neither": 23,
+            "extra_retained": 0,
+            "extra_removed": 474,
+            "extra_added": 0
+          }
+        }
+      },
+      "known_original_high_auroc": {
+        "20200824": 0.5634920634920635,
+        "20200910": 0.532016806722689
+      }
+    },
+    "shuffled_907": {
+      "july_high_recall": {
+        "cut": -0.4367361855223838,
+        "tp": 131,
+        "fp": 30371,
+        "breakdown": {
+          "unmatched": 30186,
+          "ignored": 37,
+          "tp": 131,
+          "explicit_nonship": 182,
+          "duplicate": 3
+        },
+        "days": {
+          "20200824": {
+            "role_counts": {
+              "unmatched": 7433,
+              "ignored": 23,
+              "tp": 39,
+              "explicit_nonship": 81,
+              "duplicate": 1
+            },
+            "no_candidate": 1,
+            "only_below_threshold": 1,
+            "eligible_unassigned": 1
+          },
+          "20200910": {
+            "role_counts": {
+              "unmatched": 22753,
+              "tp": 92,
+              "explicit_nonship": 101,
+              "ignored": 14,
+              "duplicate": 2
+            },
+            "no_candidate": 5,
+            "only_below_threshold": 21,
+            "eligible_unassigned": 5
+          }
+        },
+        "recall": 0.793939393939394,
+        "precision": 0.0042948003409612485,
+        "fp_per_1000_km2": 9467.577436123545,
+        "meets_engineering_goal": false,
+        "against_original_high": {
+          "20200824": {
+            "retained": 35,
+            "recovered": 4,
+            "lost": 1,
+            "neither": 2,
+            "extra_retained": 145,
+            "extra_removed": 12,
+            "extra_added": 7370
+          },
+          "20200910": {
+            "retained": 79,
+            "recovered": 13,
+            "lost": 21,
+            "neither": 10,
+            "extra_retained": 443,
+            "extra_removed": 31,
+            "extra_added": 22413
+          }
+        }
+      },
+      "july_strict": {
+        "cut": null,
+        "tp": 0,
+        "fp": 0,
+        "breakdown": {},
+        "days": {
+          "20200824": {
+            "role_counts": {},
+            "no_candidate": 1,
+            "only_below_threshold": 41,
+            "eligible_unassigned": 0
+          },
+          "20200910": {
+            "role_counts": {},
+            "no_candidate": 5,
+            "only_below_threshold": 118,
+            "eligible_unassigned": 0
+          }
+        },
+        "recall": 0.0,
+        "precision": null,
+        "fp_per_1000_km2": 0.0,
+        "meets_engineering_goal": false,
+        "against_original_high": {
+          "20200824": {
+            "retained": 0,
+            "recovered": 0,
+            "lost": 36,
+            "neither": 6,
+            "extra_retained": 0,
+            "extra_removed": 157,
+            "extra_added": 0
+          },
+          "20200910": {
+            "retained": 0,
+            "recovered": 0,
+            "lost": 100,
+            "neither": 23,
+            "extra_retained": 0,
+            "extra_removed": 474,
+            "extra_added": 0
+          }
+        }
+      },
+      "late_same_recall_diagnostic": {
+        "cut": -0.44907009136979775,
+        "tp": 132,
+        "fp": 30373,
+        "breakdown": {
+          "unmatched": 30186,
+          "ignored": 37,
+          "tp": 132,
+          "explicit_nonship": 184,
+          "duplicate": 3
+        },
+        "days": {
+          "20200824": {
+            "role_counts": {
+              "unmatched": 7433,
+              "ignored": 23,
+              "tp": 39,
+              "explicit_nonship": 82,
+              "duplicate": 1
+            },
+            "no_candidate": 1,
+            "only_below_threshold": 1,
+            "eligible_unassigned": 1
+          },
+          "20200910": {
+            "role_counts": {
+              "unmatched": 22753,
+              "tp": 93,
+              "explicit_nonship": 102,
+              "ignored": 14,
+              "duplicate": 2
+            },
+            "no_candidate": 5,
+            "only_below_threshold": 20,
+            "eligible_unassigned": 5
+          }
+        },
+        "recall": 0.8,
+        "precision": 0.004327159482052123,
+        "fp_per_1000_km2": 9468.200897809767,
+        "meets_engineering_goal": false,
+        "against_original_high": {
+          "20200824": {
+            "retained": 35,
+            "recovered": 4,
+            "lost": 1,
+            "neither": 2,
+            "extra_retained": 146,
+            "extra_removed": 11,
+            "extra_added": 7370
+          },
+          "20200910": {
+            "retained": 80,
+            "recovered": 13,
+            "lost": 20,
+            "neither": 10,
+            "extra_retained": 444,
+            "extra_removed": 30,
+            "extra_added": 22413
+          }
+        }
+      },
+      "late_strict_diagnostic": {
+        "cut": null,
+        "tp": 0,
+        "fp": 0,
+        "breakdown": {},
+        "days": {
+          "20200824": {
+            "role_counts": {},
+            "no_candidate": 1,
+            "only_below_threshold": 41,
+            "eligible_unassigned": 0
+          },
+          "20200910": {
+            "role_counts": {},
+            "no_candidate": 5,
+            "only_below_threshold": 118,
+            "eligible_unassigned": 0
+          }
+        },
+        "recall": 0.0,
+        "precision": null,
+        "fp_per_1000_km2": 0.0,
+        "meets_engineering_goal": false,
+        "against_original_high": {
+          "20200824": {
+            "retained": 0,
+            "recovered": 0,
+            "lost": 36,
+            "neither": 6,
+            "extra_retained": 0,
+            "extra_removed": 157,
+            "extra_added": 0
+          },
+          "20200910": {
+            "retained": 0,
+            "recovered": 0,
+            "lost": 100,
+            "neither": 23,
+            "extra_retained": 0,
+            "extra_removed": 474,
+            "extra_added": 0
+          }
+        }
+      },
+      "known_original_high_auroc": {
+        "20200824": 0.6636141636141637,
+        "20200910": 0.5030252100840336
+      }
+    },
+    "ring_spread": {
+      "july_high_recall": {
+        "cut": -0.5727168696639965,
+        "tp": 128,
+        "fp": 30106,
+        "breakdown": {
+          "unmatched": 29981,
+          "explicit_nonship": 121,
+          "tp": 128,
+          "ignored": 31,
+          "duplicate": 4
+        },
+        "days": {
+          "20200824": {
+            "role_counts": {
+              "unmatched": 7395,
+              "explicit_nonship": 51,
+              "tp": 34,
+              "ignored": 19,
+              "duplicate": 1
+            },
+            "no_candidate": 1,
+            "only_below_threshold": 6,
+            "eligible_unassigned": 1
+          },
+          "20200910": {
+            "role_counts": {
+              "unmatched": 22586,
+              "ignored": 12,
+              "tp": 94,
+              "explicit_nonship": 70,
+              "duplicate": 3
+            },
+            "no_candidate": 5,
+            "only_below_threshold": 19,
+            "eligible_unassigned": 5
+          }
+        },
+        "recall": 0.7757575757575758,
+        "precision": 0.004233644241582324,
+        "fp_per_1000_km2": 9384.968762699136,
+        "meets_engineering_goal": false,
+        "against_original_high": {
+          "20200824": {
+            "retained": 30,
+            "recovered": 4,
+            "lost": 6,
+            "neither": 2,
+            "extra_retained": 108,
+            "extra_removed": 49,
+            "extra_added": 7339
+          },
+          "20200910": {
+            "retained": 82,
+            "recovered": 12,
+            "lost": 18,
+            "neither": 11,
+            "extra_retained": 372,
+            "extra_removed": 102,
+            "extra_added": 22287
+          }
+        }
+      },
+      "july_strict": {
+        "cut": null,
+        "tp": 0,
+        "fp": 0,
+        "breakdown": {},
+        "days": {
+          "20200824": {
+            "role_counts": {},
+            "no_candidate": 1,
+            "only_below_threshold": 41,
+            "eligible_unassigned": 0
+          },
+          "20200910": {
+            "role_counts": {},
+            "no_candidate": 5,
+            "only_below_threshold": 118,
+            "eligible_unassigned": 0
+          }
+        },
+        "recall": 0.0,
+        "precision": null,
+        "fp_per_1000_km2": 0.0,
+        "meets_engineering_goal": false,
+        "against_original_high": {
+          "20200824": {
+            "retained": 0,
+            "recovered": 0,
+            "lost": 36,
+            "neither": 6,
+            "extra_retained": 0,
+            "extra_removed": 157,
+            "extra_added": 0
+          },
+          "20200910": {
+            "retained": 0,
+            "recovered": 0,
+            "lost": 100,
+            "neither": 23,
+            "extra_retained": 0,
+            "extra_removed": 474,
+            "extra_added": 0
+          }
+        }
+      },
+      "late_same_recall_diagnostic": {
+        "cut": -0.7513230260599089,
+        "tp": 132,
+        "fp": 30202,
+        "breakdown": {
+          "unmatched": 30054,
+          "explicit_nonship": 144,
+          "tp": 132,
+          "ignored": 32,
+          "duplicate": 4
+        },
+        "days": {
+          "20200824": {
+            "role_counts": {
+              "unmatched": 7407,
+              "explicit_nonship": 63,
+              "tp": 36,
+              "ignored": 19,
+              "duplicate": 1
+            },
+            "no_candidate": 1,
+            "only_below_threshold": 4,
+            "eligible_unassigned": 1
+          },
+          "20200910": {
+            "role_counts": {
+              "unmatched": 22647,
+              "ignored": 13,
+              "tp": 96,
+              "explicit_nonship": 81,
+              "duplicate": 3
+            },
+            "no_candidate": 5,
+            "only_below_threshold": 17,
+            "eligible_unassigned": 5
+          }
+        },
+        "recall": 0.8,
+        "precision": 0.004351552713127184,
+        "fp_per_1000_km2": 9414.89492363779,
+        "meets_engineering_goal": false,
+        "against_original_high": {
+          "20200824": {
+            "retained": 32,
+            "recovered": 4,
+            "lost": 4,
+            "neither": 2,
+            "extra_retained": 122,
+            "extra_removed": 35,
+            "extra_added": 7349
+          },
+          "20200910": {
+            "retained": 84,
+            "recovered": 12,
+            "lost": 16,
+            "neither": 11,
+            "extra_retained": 399,
+            "extra_removed": 75,
+            "extra_added": 22332
+          }
+        }
+      },
+      "late_strict_diagnostic": {
+        "cut": null,
+        "tp": 0,
+        "fp": 0,
+        "breakdown": {},
+        "days": {
+          "20200824": {
+            "role_counts": {},
+            "no_candidate": 1,
+            "only_below_threshold": 41,
+            "eligible_unassigned": 0
+          },
+          "20200910": {
+            "role_counts": {},
+            "no_candidate": 5,
+            "only_below_threshold": 118,
+            "eligible_unassigned": 0
+          }
+        },
+        "recall": 0.0,
+        "precision": null,
+        "fp_per_1000_km2": 0.0,
+        "meets_engineering_goal": false,
+        "against_original_high": {
+          "20200824": {
+            "retained": 0,
+            "recovered": 0,
+            "lost": 36,
+            "neither": 6,
+            "extra_retained": 0,
+            "extra_removed": 157,
+            "extra_added": 0
+          },
+          "20200910": {
+            "retained": 0,
+            "recovered": 0,
+            "lost": 100,
+            "neither": 23,
+            "extra_retained": 0,
+            "extra_removed": 474,
+            "extra_added": 0
+          }
+        }
+      },
+      "known_original_high_auroc": {
+        "20200824": 0.6422466422466422,
+        "20200910": 0.7145378151260504
+      }
+    }
+  },
+  "lock_sha256": "3be7a044765273d9963ae95e9473a6d183824544a0c81e555035a9895902cde4",
+  "formal_confirmation_scored": false
+}
