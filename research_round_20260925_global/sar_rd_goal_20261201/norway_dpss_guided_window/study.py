@@ -55,6 +55,8 @@ def evaluate(g, register, peaks, tapers, models, old_gate, score_fusion=None, wi
         np.put_along_axis(part["ranks"], order, np.arange(KEEP, dtype=np.int8)[None, :], axis=1)
         part["projected"] = np.full((len(ARMS), len(f), KEEP), np.nan)
         part["confirmed_order_sha256"] = primary.digest(order.astype("<i2").tobytes())
+        if window_aggregation is not None:
+            part["window_order"] = order
     using_frames = set()
     wins = np.hanning(128).astype(np.float32), *tapers
     for j, start in enumerate(starts):
@@ -101,7 +103,7 @@ def evaluate(g, register, peaks, tapers, models, old_gate, score_fusion=None, wi
                 collect("classical", arm, score)
         if window_aggregation is not None:
             sampled = dict(zip(ARMS, part["projected"], strict=True))
-            for arm, reduced in window_aggregation(sampled).items():
+            for arm, reduced in window_aggregation(sampled, part["window_order"]).items():
                 image = np.full(mask.shape, np.nan)
                 image[mask] = reduced.reshape(part["four_subpoints"]).mean(axis=0)
                 collect("classical", arm, score_grid(image, mask, core, rings))

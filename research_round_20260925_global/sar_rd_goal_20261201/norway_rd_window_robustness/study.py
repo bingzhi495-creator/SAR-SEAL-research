@@ -27,7 +27,7 @@ def read_base():
     return module
 
 
-def aggregate(powers):
+def aggregate(powers, _order=None):
     a = powers["hann"]
     b = powers["dpss_two"]
     if a.shape != b.shape or a.shape[1] != 16:
