@@ -1,6 +1,6 @@
 # 大贝尔特海峡的同期岸基相机与 Sentinel‑1 原始档案
 
-**2025‑11‑22 16:53 UTC 有一个可核对同期岸基图像的 Sentinel‑1A IW 候选。** 丹麦技术大学公开的两路图像在区域 IW1 突发时间包络中共有 3 帧，每帧实读到 1 条图像框。3 条框均关联 AIS，只有 Sprogø 的 1 条关联位置落入其拍摄时刻对应的单个 IW1 突发足迹。取得官方原始产品并完成雷达地理与时钟标定后，可用这一帧独立复核局部候选。原始雷达波形和足以评价误警的完整非 AIS 参照仍待取得。[DTU 作者档案及使用许可](https://zenodo.org/records/21218315) · [主要 RAW 的 CMR 记录](https://cmr.earthdata.nasa.gov/search/concepts/G3876531610-ASF.html)
+**2025‑11‑22 16:53 UTC 有一个可核对同期岸基图像的 Sentinel‑1A IW 候选。** 丹麦技术大学公开的两路图像在区域 IW1 突发时间包络中共有 3 帧，每帧实读到 1 条图像框。3 条框均关联 AIS，只有 Sprogø 的 1 条关联位置落入其拍摄时刻对应的单个 IW1 突发足迹。取得官方原始产品并完成雷达地理与时钟标定后，可用这一帧独立复核局部候选。原始雷达波形和足以评价误警的完整非 AIS 参照仍待取得。[DTU 作者档案及使用许可](https://zenodo.org/records/21218315) · [主要 RAW 科学文件的 CMR 条目](https://cmr.earthdata.nasa.gov/search/concepts/G3876521720-ASF.html)
 
 ## 成像产品与时钟
 
@@ -11,7 +11,7 @@
 | 061986 / 07C0D6 | 05:41:14.226–05:41:31.117 | `500D`、`4FA3` | 0／0／0 |
 | 061993 / 07C123 | 16:53:23.005–16:53:39.883 | `01CF`、`92CD` | 3／15／75 |
 
-晚间主要 RAW `S1A_IW_RAW__0SDV_20251122T165311_20251122T165343_061993_07C123_01CF.SAFE` 覆盖其区域突发包络，官方目录 ID 为 `ececc5b1-24e1-49ba-afbe-2acdf0c43ed7`。后续切片 `92CD` 同属一次采集。四个 CDSE RAW 的匿名精确 64 字节请求均返回 HTTP 401，实读波形总量 0 B。既有 RFInject 公开目录的 145 个原始数组在该日的匹配数为 0。[主要 RAW，CMR G3876531610‑ASF](https://cmr.earthdata.nasa.gov/search/concepts/G3876531610-ASF.html) · [后续 RAW，CMR G3876507332‑ASF](https://cmr.earthdata.nasa.gov/search/concepts/G3876507332-ASF.html) · [CDSE 官方下载访问方式](https://documentation.dataspace.copernicus.eu/APIs/OData.html#product-download)
+晚间主要 RAW `S1A_IW_RAW__0SDV_20251122T165311_20251122T165343_061993_07C123_01CF.SAFE` 覆盖其区域突发包络，CDSE 目录 ID 为 `ececc5b1-24e1-49ba-afbe-2acdf0c43ed7`。后续切片 `92CD` 同属一次采集。NASA CMR 的科学 ZIP 条目分别为 `G3876521720-ASF` 和 `G3876500033-ASF`，原核验回执记载的 `G3876531610-ASF` 与 `G3876507332-ASF` 则属于同产品 ISO XML 元数据集合。四个 CDSE RAW 的匿名精确 64 字节请求均返回 HTTP 401，实读波形总量 0 B。既有 RFInject 公开目录的 145 个原始数组在该日的匹配数为 0。[主要科学 ZIP](https://cmr.earthdata.nasa.gov/search/concepts/G3876521720-ASF.html) · [后续科学 ZIP](https://cmr.earthdata.nasa.gov/search/concepts/G3876500033-ASF.html) · [读取路径复核](../great_belt_raw_delivery_crosscheck/RESULT_ZH.md)
 
 ## 图像标签及其独立性
 

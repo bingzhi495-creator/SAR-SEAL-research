@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+丹麦双窗谱两次独立取得 32 个公开波形对象，各次复现原 Hann 承诺及所有分支匿名结果。西非多间隔相位闭合三臂各三种子的校准锁和回放逐字节复现。大贝尔特科学／元数据两个编号分别取同名 CMR 公共记录，匿名交付用 64 字节限额。 [丹麦复验](denmark_iw2_multitaper/verification.json) · [西非复验](west_rd_lag_phase_closure/verification.json) · [交付回执](great_belt_raw_delivery_crosscheck/receipt.json)
+
 大贝尔特用公开相机 ZIP 范围目录和小标签成员复核同期计数，同时核对 CDSE、CMR 及分突发时空条件。丹麦第 30、33 组以原冻结候选复算峰值和两种质心，固定计数与半径，先锁中心再读官方 AIS。 [相机复算](great_belt_camera_raw_admission/screen.py) · [定位复验](denmark_nms_centroid_ablation/verification.json)
 
 十月 IW2 复算 11 个公开回波元数据、ASF 同次聚焦几何和官方 AIS 窗口。Ai2 两次独立读取固定 SQLite 快照，匿名聚合逐字节一致。西非 300 等效轮四臂各三种子独立重训，冻结锁和回放字节一致。 [十月复算](denmark_october_iw2_refcheck/check.py) · [Ai2 复算](ai2_manual_reference_join/verification.json) · [训练复算](west_rd_neighbor_score_stability/verification.json)
