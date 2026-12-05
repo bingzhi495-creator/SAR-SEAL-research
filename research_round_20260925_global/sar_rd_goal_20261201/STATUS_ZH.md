@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+十月另一次丹麦过境的 11 个 IW2/VV 组完成包头配对，仅第 3 组在丹麦水面有约 10.54 km² 名义交集，官方紧时序民用 AIS 参照为 0。Ai2 专家点检测标注的 2,913 个聚焦产品与 145 个匿名 RFInject 母产品没有合格的同次采集时钟配对。西非邻峰竞争 300 等效轮四臂高召冻结均为 136／165 艘及 538 次计费额外报警，真实邻峰与错配严格点均为 30／58。正式独立验收仍未评分。 [十月 IW2](denmark_october_iw2_refcheck/RESULT_ZH.md) · [Ai2 交叉](ai2_manual_reference_join/RESULT_ZH.md) · [300 轮排序对照](west_rd_neighbor_score_stability/RESULT_ZH.md)
+
 丹麦同次采集核完其余十个 IW2 组的公开包头，第 30 组新增一条不同同期 AIS 参照。复用第 33 组固定规则覆盖第 30 组 6.00 km²，得到 2 条报警，最近距同期参照 275.73 m，在主口径 200 m 未配对。去重前有 7 个通过门槛的格点在主半径内。两组合计一匹配一漏配，缺完整真值和独立采集验收。原生 RD 的 300／500 等效轮继续按公开 ESA 同链配方和近期训练对照记录。 [第 30 组](denmark_iw2_group30_blind/RESULT_ZH.md) · [十组几何](denmark_other_iw2_admission/RESULT_ZH.md) · [作者配方](PEER_TRAINING_BUDGET_ZH.md)
 
 丹麦第 33 组已在 4.5 km² 条件支持区执行只输入原生 RD 的预定盲搜索。1,800 格均可测，去重 5 条，其中 1 条距唯一同期 AIS 23.32 m。其余四条身份未核实，完整误报与正式验收尚未评分。已知位置的原生峰比三臂控制高 11.38–11.83 dB，短注记法复核两极化成像。西非强脉冲删样 300 轮保持冻结高召点 136／631，独立影像目录未补齐全船清单。 [丹麦盲搜索](denmark_april_iw2_focused_reference/BLIND_DIAGNOSTIC_ZH.md) · [双域读出](denmark_april_iw2_focused_reference/RD_VISIBILITY_ZH.md) · [西非对照](west_pulse_trim_leverage/RESULT_ZH.md) · [独立参照覆盖](denmark_iw2_independent_visibility/RESULT_ZH.md)
