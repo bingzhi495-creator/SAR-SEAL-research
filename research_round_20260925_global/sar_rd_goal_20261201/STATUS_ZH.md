@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西非同角色歧义参考按候选共享的 200 m 参考集合去重。50 个训练区明确非船参考对应 16 条可用角色候选、13 个不共用参考的组，均未触及已用的 68 个身份。50 m 且有实测特征的 8 组全部高于继承高召阈，预写的弱分训练准入未达。100 m 只新增一个阈下代表，距最近参照 75.76 m。本核查不产生新的正式评分。 [同角色组实测](west_rd_nonship_group_supervision/RESULT_ZH.md)
+
 西非七月训练区 97 个未能唯一关联的明确非船，83 个附近只有关联歧义，14 个无原候选。原候选的同类歧义参考有 50 个，尚需按空间组评估样本。重取 5×5 去重前实际峰，200 m 唯一关联新增 4 个带实测 VH 窗的参考。另沿标注位置回查并读取近距特征，在 50 m 和双特征支持下补进 2 个真实训练对象。每臂每种子 2,388 次更新，晚日事后同检 132 艘时新增样本臂 8,074 次计费额外，对应原样本 7,566、等频对照 7,308。法国 CLS 60 景时标全部核对，两近时交会均在内陆。波兰两处长期系泊的民用泊位在三景有同次突发，2024 年 10 月两个分组原始回波实读，尚无同期独立标注，正式验收未评分。 [候选关联](west_rd_train_proposal_admission/RESULT_ZH.md) · [近距训练](west_rd_missed_nonship_training/RESULT_ZH.md) · [CLS 时标](cls_label_archive_complete_screen/RESULT_ZH.md) · [波兰固定泊位](gdansk_gdynia_static_civil_pair/RESULT_ZH.md)
 
 西非双侧排序头的按整景幅度缩小，在七月锁定的高召点三个种子均保持晚日 136 艘，计费额外 538→502，全部差值为未关联。只在七月选固定系数时，两头的高召点均选原分，联合点分别得到晚日 25／43 与 29／46。增加明确负例的入口核查得到 165 个训练区非船参考，其中 68 个可唯一配到有测量支持的候选且都已经使用，阈下仅 2 个。用无身份候选加约束后同检 132 艘需 551 或 603 次额外，仍高于原排序 348。OpenAerialMap 和爱尔兰港区核查未补充独立同期真值，正式工程指标未评分。 [整景幅度](west_rd_residual_centering/RESULT_ZH.md) · [固定系数](west_rd_residual_centering/FIXED_RESULT_ZH.md) · [训练监督核查](west_rd_unknown_score_anchor/RESULT_ZH.md) · [公开光学](openaerialmap_rf_coastal_intake/RESULT_ZH.md) · [爱尔兰港区](ireland_d3c7_harbour_archive/RESULT_ZH.md)

@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+同角色分组只读取七月训练区候选与公开参考，用 200 m 同角色图及 50／100／200 m 代表检查，不使用校准或晚日成绩。匿名准入记录逐字节复算。 [分组复核](west_rd_nonship_group_supervision/verification.json)
+
 西非两日原训练去重前峰数与 240 m 候选位置精确复现，实读新峰短 VH 支持，独立核对匿名总量。近距补样从同一训练域核对真实双极化、共位上下文和短 VH，三种子配对及七月阈锁独立复跑。CLS 保存作者 60 景时标表对照和官方 5 个目录核验，波兰保存所读两个同次突发包时钟与复数支持。 [关联复核](west_rd_train_proposal_admission/verification.json) · [补样复验](west_rd_missed_nonship_training/verification.json) · [CLS 回执](cls_label_archive_complete_screen/table_receipt.json) · [波兰回波回执](gdansk_gdynia_static_civil_pair/receipt.json)
 
 西非两种原拟合头的中心校正、等幅度缩小及固定系数全量重跑。四份匿名锁和聚合逐字节一致。正式评估候选不参与。无身份改分约束累计相同的训练暴露，复跑核对批次、初值、早期已知标签匹配与整域结果。公开光学与爱尔兰港区保留服务时空交集、照片或资料读取字节及边界。 [中心与幅度](west_rd_residual_centering/RESULT_ZH.md) · [固定系数复验](west_rd_residual_centering/point_fixed_verification.json) · [无身份约束复验](west_rd_unknown_score_anchor/verification.json) · [光学查询回执](openaerialmap_rf_coastal_intake/oam_receipt.json) · [爱尔兰时空回执](ireland_d3c7_harbour_archive/receipt.json)
