@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非七月包络完整独立复跑，折中阈值、整数证书与晚日聚合逐字节相同。NASA Gulf 与 S-MODE 记录官方目录配对、实际图头和登录响应，供独立参考入场复查。 [七月复跑](west_early_shore_envelope/verification.json) · [NASA 回执](nasa_airborne_gulf_smode_reference/receipt.json)
+
 公开光学核查采用两组正式雷达突发元数据、四个匿名目录的成功阳性对照、原盲扫水域边界与 20 m SCL 像元中心实际相交。西非日期容量的整数证书第二次执行得到相同匿名结果。 [云分类读数](rfinject_mar2024_commercial_optical_admission/danish_scl.json) · [日期容量复验](west_geographic_date_control/verification.json)
 
 西非七月新包络复现三项先前无岸分区的每个整数证书，预锁新阈值后才重建八、九月。晚日三类岸区计数与原始分层逐项相符。 [七月锁](west_early_shore_envelope/lock.json) · [晚日回放](west_early_shore_envelope/results.json)
