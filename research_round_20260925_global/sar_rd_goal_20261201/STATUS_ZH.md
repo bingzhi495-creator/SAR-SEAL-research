@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+公开训练长度定为 300 等效轮主档与 500 轮延长档，本项目按实际样本数和批量换算每臂步数。ESA 同链距压蒸馏学生配方为 300 轮。复现外部方法保留各作者原配方。基于共享 33 个斜距采样位置的特征蒸馏已固定协议并进入训练。鹿特丹逐张航片时空索引和 Oceanside 952 个民用泊位几何均未为已有公开原生回波新增同期船舶参照，正式联合验收保持未评分。 [训练对照口径](TRAINING_COMPARISON_POLICY_ZH.md) · [特征蒸馏协议](native_rd_range_feature_distillation/PROTOCOL_ZH.md) · [独立参照覆盖](rotterdam_bmo_oceanside_civil_reference/RESULT_ZH.md)
+
 丹麦独立过境的两个原生 IW2 脉冲组完成 168 个预锁水域格、10.50 km² 盲扫。同多普勒背景保留 5 条告警，原规则与偏移频对照均为 7 条。完整 AIS 参考内容未取得，保留告警身份、实际误报及正式确认未评分。西非共测 2,891 个晚日短窗，按前半选择背景较强侧、以留出半窗评估的规则，七月锁定不改分。事后同检 132 艘时，固定真实同频扣分增加计费额外 370→448 次。 [丹麦盲扫](denmark_0674b9_signal_background_transfer/RESULT_ZH.md) · [西非固定同频对照](west_rd_directional_frequency_guard/RESULT_ZH.md)
 
 西非将七月冻结的真实斜距、相位对照和无短窗物理读数稳健排序逐个增轴，清理前后共享三次上界仍为 126／128 艘，同检 132 最少计费仍为 9／7。每种新轴解除一些支配关系，却无新的船候选进入三次单候选预算。主结果独立字节复现，西非历史三场正式确认仍未评分。 [冻结分数融合容量](west_rd_score_fusion_capacity/RESULT_ZH.md)

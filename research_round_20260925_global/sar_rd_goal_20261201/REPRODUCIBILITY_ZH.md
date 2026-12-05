@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+300 等效轮的主对照记录各臂真实更新数、样本槽位、初始化和选点。新增同斜距特征蒸馏使用同一母采集划分及早期校准，已通过斜距顺序和方位池化的合成核验，整组结果待实训。另核验荷兰政府曝光时刻索引、鹿特丹的两景公开 CPHD 和美国市政府泊位图层。 [预算规则](TRAINING_COMPARISON_POLICY_ZH.md) · [新训练协议](native_rd_range_feature_distillation/PROTOCOL_ZH.md) · [独立公开来源回执](rotterdam_bmo_oceanside_civil_reference/receipt.json)
+
 丹麦独立过境按预锁水域与时钟实际读取 32 个公开回波块，同多普勒和偏移多普勒使用同数量的参考格，盲票后再核对公开 AIS 档案索引。西非同频强侧全部早期锁及晚日聚合均独立逐字节复验。 [丹麦复算](denmark_0674b9_signal_background_transfer/PROTOCOL.md) · [西非复验](west_rd_directional_frequency_guard/verification.json)
 
 西非冻结分数融合先复现稳健排序的早锁、晚日分数聚合与既有轴系结果。逐候选位置与原分顺序精确匹配，重复继承轴不改变旧证书，融合主结果独立逐字节重放。 [复算回执](west_rd_score_fusion_capacity/verification.json) · [支配关系补充](west_rd_score_fusion_capacity/dominance.json)
