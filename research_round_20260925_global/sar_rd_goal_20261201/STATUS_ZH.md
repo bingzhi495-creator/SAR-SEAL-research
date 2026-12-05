@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西非原候选只准实际 64×17 VH 可读处双向 ±1 logit，允许一个有利共阈并完整计费，晚日三次预算内上界 116／165，目标 132；全位置可调同幅为 140，短窗最小可行约 ±1.9414。前次明确非船参考的保护 100 m 门保留 136 艘且 631→584 次额外，位移对照 630 次；独立地理子域无真实名录支持。丹麦以外部 BSCD2000 与 DMI 预设 −10.08 格，同一九格盲位置条件复验从原点 0／2 提升为 2／2，旧 −7 格为 1／2。正式整景仍未评分。 [改分限制](west_residual_edit_budget/RESULT_ZH.md) · [历史非船](west_nonship_geographic_veto/RESULT_ZH.md) · [丹麦水文实测](denmark_0674b9_hydrographic_echo_replay/RESULT_ZH.md)
+
 PANGAEA 三条民用科研船的 26 个完整定位表实读 51,678 条报位。以 145 个匿名原生母景中 29 个北欧足迹为范围，29 个实际有位置证据的航次母景对，只有两个在其他时刻抵达，没有一条同日同址或精确同期记录。14 个配对无公开定位链接，2 个匿名 401，均不计作负真值。正式新增可评分原生 RD 域仍为零。 [独立航迹核查](pangaea_northern_civil_navigation_join/RESULT_ZH.md) · [工程证据更新](ENGINEERING_READINESS_20261203_ZH.md)
 
 西非内外环八扇区方向三臂各 300 轮，晚日支持 30,513／30,606；三臂在七月高召和严格均选零改分。固定幅度同检 132 艘，方向真配 2,479、旋转 2,489、容量相同无方向 2,045、原排序 370 次计费。分角色重新验算，即使免计阈上所有 420 个未关联，固定原高召仍有 211 次明确非船及重复。丹麦两条同期 AIS 加海洋高程基准及 DMI 潮位后，理论斜距移动约 −10.08 格；原 −7 格回波与其尚差约 3.08 格，照射资格不变。正式独立验收未评分。 [等预算实训](west_multiscale_background_excess/RESULT_ZH.md) · [报警复核价值](west_annotation_priority/RESULT_ZH.md) · [丹麦潮位与时钟](denmark_0674b9_oeresund_tide_clock/RESULT_ZH.md)

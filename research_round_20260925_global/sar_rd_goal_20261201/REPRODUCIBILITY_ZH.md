@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非改分限制逐条复现原候选摘要和实际可测性，用最优一对一配对显式计入强制重复。实际过去名录剔警及纯错位对照独立复算。丹麦反查既有 32 个官方回波块并核水文投影，对每个九格形状统一 8 dB 和四个偏移对照。 [改分复算](west_residual_edit_budget/verification.json) · [名录复算](west_nonship_geographic_veto/verification.json) · [水文复测回执](denmark_0674b9_hydrographic_echo_replay/audit.json)
+
 PANGAEA 原作者船载主航迹逐表比对原生日期与官方足迹，逐表保留身份无关的汇总与源字节回执，未保存轨迹位置。 [匿名实读回执](pangaea_northern_civil_navigation_join/receipt.json)
 
 西非方向背景两环八扇区按 20 m 实测格计面积，候选级复算与 300 等效轮训练回执逐字节相同。报警身份计费免除为固定排名反事实另算；丹麦实读 DMI、官方海洋基准网格与旧实测包头校正几何。 [方向训练复跑](west_multiscale_background_excess/verification.json) · [身份计费核验](west_annotation_priority/verification.json) · [DMI 与海洋基准回执](denmark_0674b9_oeresund_tide_clock/audit.json)
