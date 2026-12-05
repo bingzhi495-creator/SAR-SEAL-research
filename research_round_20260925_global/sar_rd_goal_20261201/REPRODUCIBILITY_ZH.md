@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+挪威固定窗口与两尺度网格按先前条件计数重新复算；Kystverket 匿名查询重得同一历史范围的 91 条有效定位、10 个标识键与原 4 条去重参照。对照逐组时刻、窗口起止及插值门限；结果只留聚合。 [同期交集回执](norway_06685c_ais_grid_membership/audit.json)
+
 西非四臂依已发布三种子各 1,775 步和 42,600 样本槽，旧配对头各 2,363 步。全流程独立复现早期锁与开发回放。挪威两组真回波和 ASF、首行、地址与反号时钟用同一窗复核，精确生产 AUX_INS 与 AUX_CAL 通过官方校验。 [西非重跑](west_range_mode_locked_envelope/verification.json) · [挪威来源](norway_06685c_focused_clock_water/audit.json)
 
 远斜距探针独立重读、相位轴和错频控制、早期锁和晚日回放逐字节一致。丹麦和爱尔兰共实读 42 件公开 NetCDF，丹麦 39 件逐一独立重读并复现摘要。 [远翼复验](west_rd_far_range_carrier_probe/verification.json) · [船载实读回执](atlantic_baltic_ferrybox_raw_cohort/receipt.json)

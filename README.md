@@ -28,7 +28,9 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
-西非先锁后验表明，真实跨半窗输入的这套联合规则未形成低误报工作点。挪威独立过境的实际 64 脉冲窗在 ASF 时钟假设下有非零条件覆盖，范围对时钟和网格敏感。 [七月锁点回放](research_round_20260925_global/sar_rd_goal_20261201/west_range_mode_locked_envelope/RESULT_ZH.md) · [挪威水域覆盖](research_round_20260925_global/sar_rd_goal_20261201/norway_06685c_focused_clock_water/RESULTS_ZH.md)
+挪威 06685C 的固定实测条件域已与 Kystverket 同期档交叉核验，250 m 网格保留四条既有参照，500 m 保留三条。整景检测验收仍待评分。 [同期船位核验](research_round_20260925_global/sar_rd_goal_20261201/norway_06685c_ais_grid_membership/RESULTS_ZH.md)
+
+西非按七月冻结阈值回放显示，真实跨半窗输入的这套联合规则未形成低误报工作点。挪威独立过境的实际 64 脉冲窗在 ASF 时钟假设下有非零条件覆盖，范围对时钟和网格敏感。 [七月锁点回放](research_round_20260925_global/sar_rd_goal_20261201/west_range_mode_locked_envelope/RESULT_ZH.md) · [挪威水域覆盖](research_round_20260925_global/sar_rd_goal_20261201/norway_06685c_focused_clock_water/RESULTS_ZH.md)
 
 西非原生 VH 双远翼实测没有触发预定同频相位，七月选零扣分。丹麦 44A7 的公开船载档提供母景级近时正例，尚无七个已实测分段的同期参照。 [远翼结果](research_round_20260925_global/sar_rd_goal_20261201/west_rd_far_range_carrier_probe/RESULT_ZH.md) · [船载档](research_round_20260925_global/sar_rd_goal_20261201/atlantic_baltic_ferrybox_raw_cohort/RESULT_ZH.md)
 
