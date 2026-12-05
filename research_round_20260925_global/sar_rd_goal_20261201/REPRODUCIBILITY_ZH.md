@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+新共享额度诊断复现既有配对头每个种子 2,363 次更新、原冻结点、旧条件闭包和同一关联图。逐候选宽松额度单独记录，真实及错配均采用同支持分层和 0–3 次全域共享额度。两次独立运行的匿名计数逐字节一致。 [共享额度覆盖与复核](west_pair_evidence_shared_budget/verification.json)
+
 芬兰光学数据实读 2,629,632 B 并逐个核对源标注 MD5，18 个精确 Sentinel-2 产品均核验原时标与足迹。14 个光学时钟的四批全球 Sentinel-1 RAW 目录查询完整并比对地理交集。发布范围为来源、计数和脚本。 [公开目录核查](finnish_manual_optical_native_admission/screen.json)
 
 格丁尼亚六块公开回波、1,409 个包头与跨相邻同次生产切片的实际姿态完成核验，固定海图水域两网格及三个错频读数均保存聚合。西非只用公布的固定物坐标和已有历史搜索支持，预定圆和同支撑错位对照独立重跑逐字节相同。 [原始回执](gdynia_2ae9_water_steering/audit.json) · [独立复算](west_chart_nonship_linkage/verification.json)
