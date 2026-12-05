@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+挪威 06685C 的四条同期 AIS 中，有两条位置附近的原生 RD 响应达到预设门限并超过等搜索范围的移位对照。西非同景分位校正在同检 132 艘时优于来源分位，未超过同景 Hann 或相位对照。 [挪威回波实测](research_round_20260925_global/sar_rd_goal_20261201/norway_06685c_fixed_AIS_echo_response/RESULTS_ZH.md) · [同次聚焦复核](research_round_20260925_global/sar_rd_goal_20261201/norway_06685c_focused_review_admission/RESULT_ZH.md) · [西非匹配训练](research_round_20260925_global/sar_rd_goal_20261201/west_rd_scene_percentile_transfer/RESULT_ZH.md)
+
 西非奇偶镜像实测在 2,899 个晚日短窗未观察到既定的连续复相位预测通过。已登记新的同景分位匹配对照试验。 [奇偶镜像实测](research_round_20260925_global/sar_rd_goal_20261201/west_rd_pulse_parity_alias/RESULT_ZH.md) · [同景分位协议](research_round_20260925_global/sar_rd_goal_20261201/west_rd_scene_percentile_transfer/PROTOCOL_ZH.md)
 
 挪威 06685C 的固定实测条件域已与 Kystverket 同期档交叉核验，250 m 网格保留四条既有参照，500 m 保留三条。整景检测验收仍待评分。 [同期船位核验](research_round_20260925_global/sar_rd_goal_20261201/norway_06685c_ais_grid_membership/RESULTS_ZH.md)

@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+挪威 06685C 四条同期 AIS、五次固定原生窗口，移动预测最近格有一条达到预设 8 dB 并超过全部 48 个同预算移位对照，同中心 85 格搜索有两条；局部回波归属及整景分母仍未知。两份同次聚焦 VV 源实际覆盖 19,303/19,508 个名义海面中心，公开 Sentinel-2/Landsat 未见同期交集。西非约 300 等效轮的真实同景分位同检 132 艘为 352 次计费，来源分位 363，同景 Hann/相位对照 345/344。各冻结点及正式联合目标仍未达标。 [挪威固定回波](norway_06685c_fixed_AIS_echo_response/RESULTS_ZH.md) · [聚焦复核范围](norway_06685c_focused_review_admission/RESULT_ZH.md) · [西非分位回放](west_rd_scene_percentile_transfer/RESULT_ZH.md)
+
 西非 2,899 个实测晚日短窗有 16 个出现半采样率镜像功率，真实分半复预测与正负四分之一错频对照均零触发。扣除错频读数后，已知船与明确非船的同分配对差异未跨日复现。原冻结高召仍 136 艘/631 次计费。已预写并运行同景无标签分位小头，本批只发布其协议。正式确认场未评分。 [奇偶脉冲实测](west_rd_pulse_parity_alias/RESULT_ZH.md) · [同景分位预案](west_rd_scene_percentile_transfer/PROTOCOL_ZH.md)
 
 挪威 06685C 的四条已知同期 AIS 以匿名官方历史档重新读入。固定条件域的 250 m 网格保留 4/4，500 m 保留 3/4。通过者在已锁原生 64 脉冲窗接收首、中、末时刻进入相同合格格。海面总体船数、回波身份及正式工程得分仍待核验。 [同期 AIS 与条件真实域](norway_06685c_ais_grid_membership/RESULTS_ZH.md)

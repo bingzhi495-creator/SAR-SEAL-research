@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+挪威四条参照、五次组合先固定，再读取 32 个实际回波分块，等面积和等选优预算按 48 个位移比较。两份同次 VV 聚焦图复核使用 35 个严格验证的字节范围。西非分位小头三种子两折分别 413 与 863 步，整轮装配、锁点和结果独立复现。 [挪威回波回执](norway_06685c_fixed_AIS_echo_response/audit.json) · [聚焦实读](norway_06685c_focused_review_admission/receipt.json) · [分位复算](west_rd_scene_percentile_transfer/verification.json)
+
 西非奇偶脉冲探针独立复读原位真实短窗，重现主早期锁、晚日汇总及使用相同船/非船配对的错频连续读数对照。 [主复算](west_rd_pulse_parity_alias/verification.json) · [连续对照复算](west_rd_pulse_parity_alias/paired_controls_verification.json)
 
 挪威固定窗口与两尺度网格按先前条件计数重新复算；Kystverket 匿名查询重得同一历史范围的 91 条有效定位、10 个标识键与原 4 条去重参照。对照逐组时刻、窗口起止及插值门限；结果只留聚合。 [同期交集回执](norway_06685c_ais_grid_membership/audit.json)
