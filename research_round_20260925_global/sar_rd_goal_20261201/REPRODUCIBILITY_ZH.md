@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+挪威固定航标关联先通过既有预锁回执、扫描数值和候选数组摘要核验，再读取航标。公共几何目录回应有四处传输摘要变化，计算字段和波形核验信息相同。官方航标应答复现先前独立检查。 [重放与海图回执](norway_06685c_blind_chart_match/chart_join.json)
+
 西非稳健缩放的五个匹配头复用既有模型和三种子 413/863 步。主实验和共用旧阈结果独立逐字节复现，无物理读数分支保留同可测性及继承总分。 [旧来源校验](west_rd_robust_scale_controls/existing_arm_check.json) · [复算回执](west_rd_robust_scale_controls/verification.json)
 
 挪威两组各 256 公开来源块按原始条件窗重放，分别有独立公有波形字节见证。盲扫匿名汇总 SHA 在首次 AIS 请求前保存。固定航标图层重读及现有 250 m 几何精确复算，保留日期和匿名计数。 [盲扫承诺](norway_06685c_blind_OS_CFAR/blind.json) · [航标来源](norway_06685c_chart_controls/receipt.json)
