@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+丹麦独立过境按预锁水域与时钟实际读取 32 个公开回波块，同多普勒和偏移多普勒使用同数量的参考格，盲票后再核对公开 AIS 档案索引。西非同频强侧全部早期锁及晚日聚合均独立逐字节复验。 [丹麦复算](denmark_0674b9_signal_background_transfer/PROTOCOL.md) · [西非复验](west_rd_directional_frequency_guard/verification.json)
+
 西非冻结分数融合先复现稳健排序的早锁、晚日分数聚合与既有轴系结果。逐候选位置与原分顺序精确匹配，重复继承轴不改变旧证书，融合主结果独立逐字节重放。 [复算回执](west_rd_score_fusion_capacity/verification.json) · [支配关系补充](west_rd_score_fusion_capacity/dominance.json)
 
 挪威四个已公开组件的盲峰数组摘要复现，四条固定顺序组合的盲统计先于 AIS 与海图查询再提交。西非新增冻结分数的支配关系核查另登记为补充。 [组合盲扫提交](norway_06685c_signal_spatial_followup/blind_combined.json) · [西非支配核查协议](west_rd_score_fusion_capacity/DOMINANCE_ZH.md)
