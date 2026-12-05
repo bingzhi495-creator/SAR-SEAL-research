@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+休斯敦 27 个同次突发核得 NOAA 制图水面 8,688.97 km²，港湾小域 1,181.69 km²。西非真实第二距离模板未超过扰时对照，同支持短 VH 无法影响的 130 次计费额外已高于 3 次预算。正式 Sentinel‑1 IW 独立评分仍待实测回波和完整参照。 [休斯敦水域](houston_iw_burst_area/RESULT_ZH.md) · [西非短窗](west_range_psf_persistence/RESULT_ZH.md)
+
 西非 500 轮原序 Mamba 复训一致，同检 132 艘的计费额外从 300 轮的 651 降至 496，原检测器为 370。各自冻结高召点为 137／1,162 和 136／1,237。纽约湾 10 艘地图水域参照均不落在 5.4706 km² 实测三窗并集。正式独立 Sentinel‑1 IW 未评分。 [500 轮复验](west_mamba_500_extension/RESULT_ZH.md) · [纽约湾支撑](ny_bight_oct01_wide_reference/RESULT_ZH.md)
 
 挪威在同一 641.6043 km² 实测支持上加入径向速度和斜距修正，历史 z≥4、240 m 条件由静止 12 次报警、匹配 2／4 条变为 32 次、匹配 1／4 条。近期训练预算新增核对聚焦 GRD 的 OSSDD 25 轮和 StreamAZ 聚焦学生的 300 轮上限、57 轮选点。正式独立工程评分未完成。 [挪威实测](norway_rd_velocity_bank/RESULT_ZH.md) · [训练配方](PEER_TRAINING_BUDGET_ZH.md) 休斯敦已从官方聚焦清单确认对应原始采集，原始数据目录可查，波形仍待取得。[同次配对](houston_056f_exact_grd_pair/RESULT_ZH.md)

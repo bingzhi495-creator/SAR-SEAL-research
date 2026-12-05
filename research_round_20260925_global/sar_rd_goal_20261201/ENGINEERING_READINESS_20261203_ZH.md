@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 的工程可用性评估
 
+休斯敦官方制图水面超过 2,996 km² 统计需求的名义门槛。已验证搜索面积仍待原始波形。西非 631 次固定计费额外中短 VH 只能覆盖 501 次，不可测的 47 次明确非船和 83 次未关联组成 130 次计费下界。满足工程预算的排序须覆盖这些报警，并维持足够召回。 [几何核验](houston_iw_burst_area/RESULT_ZH.md) · [闭集下界](west_range_psf_persistence/RESULT_ZH.md)
+
 西非 500 轮模型的同检排序改善，但原序 Mamba 仍多于原检测的计费额外，在预锁高召点的查准率为 9.91%，召回 82.42%。纽约湾三窗 5.4706 km² 只有支撑证据和零同期已知参照。休斯敦源配对核验已开启独立真实 IW 入口，实际波形和可评分区域待取得。 [西非训练](west_mamba_500_extension/RESULT_ZH.md) · [纽约湾](ny_bight_oct01_wide_reference/RESULT_ZH.md) · [休斯敦](houston_056f_exact_grd_pair/RESULT_ZH.md)
 
 挪威在现有固定 16 照射窗中，五速度物理方向修正的 z≥4 给出 32 次报警和 1／4 条历史参照匹配，同支持静止为 12 次和 2／4 条。速度扫描并未提高该场历史检出，完整船舶和报警身份仍待核验。 [等支持对照](norway_rd_velocity_bank/RESULT_ZH.md)
