@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+追加匹配容量的匿名二分图回执独立逐字节相同。丹麦两点复用同一普通官方日档且在回波前锁定参照，随后重新读 32 个官方原生波形块。Lund 未保存原始轨迹，范围查询只保留明细计数和官方数据指纹。 [追加复算](west_july_append_reach_bound/verification.json) · [丹麦预锁](denmark_0674b9_sparse_motion_local_transfer/prelock.json) · [GPS 回执](lund_experimental_sail_trajectory_join/receipt.json)
+
 双半窗留出验证维持同一裁片、输入能量和 31,069 个有效窗。三来源的原始和整窗功率排名及匿名值逐项重放，新增各组先冻结再匹配。独立复算逐字节相同。 [半窗复验](west_july_half_window_confirmation/verification.json)
 
 等量双来源位置确认复现原 31,069 合法短窗及功率基线的名单摘要，先冻结两路最佳邻近名次与移位分支再进行两日原匹配。 [独立复算](west_july_polar_vote/verification.json)
