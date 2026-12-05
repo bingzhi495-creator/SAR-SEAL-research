@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+公开光学核查采用两组正式雷达突发元数据、四个匿名目录的成功阳性对照、原盲扫水域边界与 20 m SCL 像元中心实际相交。西非日期容量的整数证书第二次执行得到相同匿名结果。 [云分类读数](rfinject_mar2024_commercial_optical_admission/danish_scl.json) · [日期容量复验](west_geographic_date_control/verification.json)
+
 西非七月新包络复现三项先前无岸分区的每个整数证书，预锁新阈值后才重建八、九月。晚日三类岸区计数与原始分层逐项相符。 [七月锁](west_early_shore_envelope/lock.json) · [晚日回放](west_early_shore_envelope/results.json)
 
 西非重新核验全部 30,606 条历史普通分数、实际模式支撑、原共享预算以及 200 米一对一匹配。单次固定种子置换逐组保持地理类别计数，同时计算取消日期条件的精确共享预算。 [整数结果](west_geographic_date_control/results.json)

@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+丹麦 10.50 km² 已实测雷达水域的同日 20 m 光学分类全部为高概率云，且雷达与图幅时刻相隔逾五小时。两个 RFInject 案例仍缺同期独立船舶参照。 [公开光学核验](research_round_20260925_global/sar_rd_goal_20261201/rfinject_mar2024_commercial_optical_admission/RESULT_ZH.md)
+
 西非七月多轴分数按岸线分层后，一次计费的历史上界为 49／88 艘，所需 71 艘在 32 次预算内仍不可达。跨日冻结的严格档在晚日均为零检出。 [七月岸线与冻结负例包络](research_round_20260925_global/sar_rd_goal_20261201/west_early_shore_envelope/RESULT_ZH.md)
 
 西非历史岸线后验容量的日期对照表明，跨日期共用排序时三次预算最多匹配 124 艘，原带日期分层为 132 艘。 [日期与岸线对照](research_round_20260925_global/sar_rd_goal_20261201/west_geographic_date_control/RESULT_ZH.md)
