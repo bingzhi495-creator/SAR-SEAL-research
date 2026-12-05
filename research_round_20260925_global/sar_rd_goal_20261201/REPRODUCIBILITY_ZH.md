@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非两种原拟合头的中心校正、等幅度缩小及固定系数全量重跑。四份匿名锁和聚合逐字节一致。正式评估候选不参与。无身份改分约束累计相同的训练暴露，复跑核对批次、初值、早期已知标签匹配与整域结果。公开光学与爱尔兰港区保留服务时空交集、照片或资料读取字节及边界。 [中心与幅度](west_rd_residual_centering/RESULT_ZH.md) · [固定系数复验](west_rd_residual_centering/point_fixed_verification.json) · [无身份约束复验](west_rd_unknown_score_anchor/verification.json) · [光学查询回执](openaerialmap_rf_coastal_intake/oam_receipt.json) · [爱尔兰时空回执](ireland_d3c7_harbour_archive/receipt.json)
+
 西非 ±1 logit 双向改分与三个等预算排序损失的早日锁及晚日汇总均逐字节复算，排序臂及点损失配对检查相同批顺序、初始权重、数据覆盖与基线。NOAA 船载测深核验实际母景几何、三个时间窗及公开查询阳性对照。Limhamn 核验 9 个公开媒体地址的目标日档案，并实读非同期参照的 JPEG 页首。 [双向复验](west_rd_signed_union/verification.json) · [排序预算比对](west_rd_tail_objective/comparison.json) · [测深回执](noaa_csb_native_coastal_reference/receipt.json) · [相机回执](oresund_limhamn_camera_archive/receipt.json)
 
 西非三种覆盖的 200 m 一对一乐观上界独立重放，逐项对齐旧共同支持的有限幅度结果。锁与完整聚合逐字节一致，并按只计明确非船复核相同上界。 [支持边界复验](west_rd_support_expansion_envelope/verification.json)

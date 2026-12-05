@@ -148,7 +148,7 @@ def predicted(models, axes, union):
     return np.vstack((output.mean(axis=0), output))
 
 
-def ranked(r, frames, arm, replica):
+def ranked(r, frames, arm, replica, gates=GATES):
     scored = {}
     options = {}
     for day, (graph, ordinary, deltas, supports) in frames.items():
@@ -156,7 +156,7 @@ def ranked(r, frames, arm, replica):
             corrected = ordinary
             options[day] = {"scored": 0, "raises": 0, "lowers": 0}
         else:
-            _, support = GATES[arm]
+            _, support = gates[arm]
             mask = supports[support]
             delta = np.where(mask, deltas[arm][replica], 0.)
             corrected = score_copy(ordinary, delta, mask)
@@ -166,12 +166,16 @@ def ranked(r, frames, arm, replica):
 
 
 def run(project, data, output, *, loss_fn=point_loss, objective="point_bce",
-        protocol=HERE / "PROTOCOL_ZH.md", fit_arms=FIT_ARMS):
+        protocol=HERE / "PROTOCOL_ZH.md", fit_arms=FIT_ARMS, union_readouts=None, select_early=None):
     check()
     prior.check()
     if not fit_arms or any(arm not in FIT_ARMS for arm in fit_arms):
         raise ValueError("Please use the registered feature branches")
-    arms = ("baseline", *(arm for arm, (model, _) in GATES.items() if model in fit_arms))
+    readouts = union_readouts or {}
+    if readouts and ("union_physical" not in fit_arms or set(readouts) & (GATES.keys() | {"baseline"})):
+        raise ValueError("New union readouts require the physical model and unused arm names.")
+    gates = GATES | {name: ("union_physical", "union") for name in readouts}
+    arms = ("baseline", *(arm for arm, (model, _) in gates.items() if model in fit_arms))
     replicas = ("ensemble", *(str(seed) for seed in base.SEEDS))
     os.environ["SAR_RD_RESEARCH_ROOT"] = str(project)
     sys.path[:0] = [str(project / name) for name in ("tools_local", "power_rd_projection", "local_rd_input", "")]
@@ -250,14 +254,19 @@ def run(project, data, output, *, loss_fn=point_loss, objective="point_bce",
     def date(day, early):
         design, ordinary, calls, supports = prepared(day, "full", upstream_inputs(day, "full"))
         master = {arm: predicted(heads, design[arm], supports["union"]) for arm, heads in models.items()}
-        deltas = {arm: master[GATES[arm][0]] for arm in arms if arm != "baseline"}
+        deltas = {arm: master[gates[arm][0]] for arm in arms if arm != "baseline"}
+        if readouts:
+            diagnostics = {}
+            for arm, readout in readouts.items():
+                deltas[arm], diagnostics[arm] = readout(master["union_physical"], ordinary[:, 0] - high, supports)
+            coverage[f"{day}_full"]["union_readouts"] = diagnostics
         graph, _, _ = cfar.attach(r, data, project, day, "full", (calls, calls, None), early)
         return graph, ordinary, deltas, supports
 
     api = r.engine.earlier_score
     n, area = r.engine.EXPECTED_TRAIN_AND_LOCK
     early = {day: date(day, True) for day in local.EARLY}
-    early_baseline = ranked(r, early, "baseline", 0)[0]
+    early_baseline = ranked(r, early, "baseline", 0, gates)[0]
     base.neighbors.alignment.baseline_difference(inherited["point"], api.snapshot(early_baseline, high, n, area))
 
     def variants(arm):
@@ -266,23 +275,24 @@ def run(project, data, output, *, loss_fn=point_loss, objective="point_bce",
     def calibration(arm):
         out = {}
         for idx, replica in variants(arm):
-            ranking = ranked(r, early, arm, idx)[0]
+            ranking = ranked(r, early, arm, idx, gates)[0]
             selected_cuts = api.summarize(ranking, n, area)
             out[replica] = {key: api.snapshot(ranking, selected_cuts[value], n, area)
                             for key, value in CAL_TARGETS.items()}
         return out
 
     calibrated = {arm: calibration(arm) for arm in arms}
+    selection = {} if select_early is None else {"selected_early": select_early(calibrated)}
     assert calibrated["baseline"]["ensemble"]["high"]["threshold"] == high
     assert calibrated["baseline"]["ensemble"]["strict"]["threshold"] == strict
     lock = output / "lock.json"
     shared.write(lock, dict(
         protocols_sha256=sha256(protocol.read_bytes()).hexdigest(), objective=objective,
-        width=WIDTH, training=training, arms=arms, gates={arm: GATES[arm] for arm in arms[1:]},
+        width=WIDTH, training=training, arms=arms, gates={arm: gates[arm] for arm in arms[1:]},
         calibration=calibrated, early_coverage=coverage.copy(), early_reference_ships=n,
         early_area_km2=area, baseline_high=high, baseline_strict=strict,
         inherited_model_width=inherited_width, old_local_width=local_width,
-        late_reference_read_before_lock=False, formal_confirmation_scored=False,
+        late_reference_read_before_lock=False, formal_confirmation_scored=False, **selection,
     ))
     print("July-only high, strict and joint thresholds locked before late access.", flush=True)
 
@@ -296,7 +306,7 @@ def run(project, data, output, *, loss_fn=point_loss, objective="point_bce",
     def replay(arm):
         out = {}
         for idx, replica in variants(arm):
-            ranking, calls = ranked(r, late, arm, idx)
+            ranking, calls = ranked(r, late, arm, idx, gates)
             thresholds = api.summarize(ranking, n, area)
             same132 = cfar.prefix_metrics(ranking, ceil(.8*n))[1]
             out[replica] = dict(modifications=calls, inherited_high=api.snapshot(ranking, high, n, area),

@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西非双侧排序头的按整景幅度缩小，在七月锁定的高召点三个种子均保持晚日 136 艘，计费额外 538→502，全部差值为未关联。只在七月选固定系数时，两头的高召点均选原分，联合点分别得到晚日 25／43 与 29／46。增加明确负例的入口核查得到 165 个训练区非船参考，其中 68 个可唯一配到有测量支持的候选且都已经使用，阈下仅 2 个。用无身份候选加约束后同检 132 艘需 551 或 603 次额外，仍高于原排序 348。OpenAerialMap 和爱尔兰港区核查未补充独立同期真值，正式工程指标未评分。 [整景幅度](west_rd_residual_centering/RESULT_ZH.md) · [固定系数](west_rd_residual_centering/FIXED_RESULT_ZH.md) · [训练监督核查](west_rd_unknown_score_anchor/RESULT_ZH.md) · [公开光学](openaerialmap_rf_coastal_intake/RESULT_ZH.md) · [爱尔兰港区](ireland_d3c7_harbour_archive/RESULT_ZH.md)
+
 西非扩大双向改分支持的实际训练每臂每种子 2,363 次更新，约 300 等效轮。并集物理读数在原严格点由 28 艘／46 额外变为 53／70，七月冻结联合点晚日为 13／7。三种同预算排序损失在七月都未能锁定非空联合点。事后同检 132 艘，最佳排序损失需 4,762 次计费额外，点损失需 8,254 次，原排序需 348 次。NOAA／IHO 的 36 个公开母产品同期测深航线查询均未命中，Limhamn 无过境当天公开相机记录。正式工程确认仍未评分。 [双向实测](west_rd_signed_union/RESULT_ZH.md) · [同预算排序](west_rd_tail_objective/RESULT_ZH.md) · [船载测深](noaa_csb_native_coastal_reference/RESULT_ZH.md) · [港区相机](oresund_limhamn_camera_archive/RESULT_ZH.md)
 
 西非同池扩大可改分覆盖。当前 17,884 个候选在任意有利双向改分和事后共享阈下，3 次计费预算内最多关联 116 艘。允许全短 VH 25,437 个候选双向改分 ±2 logit，乐观上界到 135 艘。短 VH 与旧物理支持并集 25,537 个候选双向 ±1 时到 134 艘，足以检验达到 132 艘的可能。原七月阈上并集仍至少保留 14 个明确非船。均为使用晚日参考身份的机会边界，正式工程指标未评分。 [支持扩展复算](west_rd_support_expansion_envelope/RESULT_ZH.md)
