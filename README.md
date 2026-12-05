@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+芬兰公开人工光学船艇标注的 18 景全部与现有原始资料及官方目录核对，新增同地同时配对为零。 [真实标注和原始采集核验](research_round_20260925_global/sar_rd_goal_20261201/finnish_manual_optical_native_admission/RESULT_ZH.md)
+
 格丁尼亚另一采集得到 21.50 km² 的标称 −6 dB 条件水域，250 m 网格的保守轴偏共同面积为 4.75 km²，现场整景标注仍缺。西非三处独立航海固定物的实测支持可说明三条历史明确非船报警的局部来源，固定高召仍为 136 艘。 [格丁尼亚独立回波](research_round_20260925_global/sar_rd_goal_20261201/gdynia_2ae9_water_steering/RESULTS_ZH.md) · [西非独立非船核验](research_round_20260925_global/sar_rd_goal_20261201/west_chart_nonship_linkage/RESULT_ZH.md)
 
 在相同旧候选量下，西非配对改分回放 135 艘及 540 次计费额外，未改善继承工作点。NOAA 航测与 PANGAEA 导航实读核查没有新增同期域内标签。 [配对排序额度复核](research_round_20260925_global/sar_rd_goal_20261201/west_rd_pair_quota_transfer/RESULT_ZH.md) · [独立航线与船位核查](research_round_20260925_global/sar_rd_goal_20261201/marine_geophysics_navigation_admission/RESULT_ZH.md)

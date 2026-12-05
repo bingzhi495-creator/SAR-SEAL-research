@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+芬兰光学数据实读 2,629,632 B 并逐个核对源标注 MD5，18 个精确 Sentinel-2 产品均核验原时标与足迹。14 个光学时钟的四批全球 Sentinel-1 RAW 目录查询完整并比对地理交集。发布范围为来源、计数和脚本。 [公开目录核查](finnish_manual_optical_native_admission/screen.json)
+
 格丁尼亚六块公开回波、1,409 个包头与跨相邻同次生产切片的实际姿态完成核验，固定海图水域两网格及三个错频读数均保存聚合。西非只用公布的固定物坐标和已有历史搜索支持，预定圆和同支撑错位对照独立重跑逐字节相同。 [原始回执](gdynia_2ae9_water_steering/audit.json) · [独立复算](west_chart_nonship_linkage/verification.json)
 
 西非在读取晚日参照前锁定两套逐日要求和已有配对头约 300 等效轮，复核同一批序、初始权重和冻结原点。额度锁和匿名结果独立重跑逐字节一致。NOAA 多波束、MGD77、PANGAEA 和 Eurofleets 航测核查留存成功响应、阳性对照、航期和全日几何。 [额度复核](west_rd_pair_quota_transfer/verification.json) · [地球物理档案回执](marine_geophysics_navigation_admission/receipt.json)
