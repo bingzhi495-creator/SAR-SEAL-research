@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+格丁尼亚六块公开回波、1,409 个包头与跨相邻同次生产切片的实际姿态完成核验，固定海图水域两网格及三个错频读数均保存聚合。西非只用公布的固定物坐标和已有历史搜索支持，预定圆和同支撑错位对照独立重跑逐字节相同。 [原始回执](gdynia_2ae9_water_steering/audit.json) · [独立复算](west_chart_nonship_linkage/verification.json)
+
 西非在读取晚日参照前锁定两套逐日要求和已有配对头约 300 等效轮，复核同一批序、初始权重和冻结原点。额度锁和匿名结果独立重跑逐字节一致。NOAA 多波束、MGD77、PANGAEA 和 Eurofleets 航测核查留存成功响应、阳性对照、航期和全日几何。 [额度复核](west_rd_pair_quota_transfer/verification.json) · [地球物理档案回执](marine_geophysics_navigation_admission/receipt.json)
 
 Swansea 全连续包头和同次生产姿态、精轨、地球定向及两套突发钟均保留匿名证据。原始首包吻合 ASF，CDSE 同标识时钟早 1 小时的差异另记。复用 Swansea 上一已核网格，保持正向、反向和固定时钟对照。西非峰间连通的锁和晚日匿名聚合独立重跑逐字节相同。 [波束回执](swansea_iw2_absolute_steering/audit.json) · [连通复核](west_rd_interpeak_bridge/verification.json)
