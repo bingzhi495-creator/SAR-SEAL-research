@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+威尔士同一 CMR 母景用于 NASA 地图瓦片、S2／Landsat 目录、两套 VIIRS 阳性对照和 M5 小时站点校验。West 同极化内外环的真实、幅度、相位和匹配错置在同一原候选及固定日期重放，锁及汇总独立复跑字节一致。 [光学回执](wales_optical_support/verification.json) · [位置回执](wales_external_nonship_sites/verification.json) · [尾部复验](west_rd_antipodal_tail/verification.json)
+
 `houston_full_scene_ais/scan_scene.py` 用单个连续 HTTP 响应独立复读 NOAA 同一日档，与离散连续范围所获完整源指纹相同。保持 27 个候选地理形状和原时间检查，匿名复算全部同次突发。 [字节与结果核验](houston_full_scene_ais/verification.json)
 
 `houston_full_ais_time/full_day.py` 核对官方日档连续范围、ETag 和完整压缩帧，并在绑定海图后仅保存聚合。 `wales_icoads_reference/evaluate.py` 独立读取官方五字段 DAP，复现日档源指纹与 威尔士母景时序统计。西非主试与原分锚定的锁和回放均独立逐字节复现。 [完整 AIS 复验](houston_full_ais_time/verification.json) · [ICOADS 复验](wales_icoads_reference/verification.json) · [西非复验](west_rd_ring_spread/anchored_verification.json)
