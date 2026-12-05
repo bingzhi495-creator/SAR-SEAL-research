@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+波罗的海 5996 同次两个原生突发得到 3,153.75 km² 的海图、实测斜距与静态相位覆盖。两种波束时钟在轴偏约束下分歧，完整同期参照仍缺。挪威和美国的新增岸基相机档案未提供同期独立标签。 [实测全距离水域](research_round_20260925_global/sar_rd_goal_20261201/baltic_5996_whole_water_steering/RESULTS_ZH.md) · [岸基影像核查](research_round_20260925_global/sar_rd_goal_20261201/ofotfjord_corpscam_clock_admission/RESULT_ZH.md)
+
 西非单 VH 跨半窗模态四臂各完成三个种子、300 等效轮。真实模态事后同检 132 艘时额外报警比共同 Hann 对照少 7 次，七月冻结点仍维持 136 艘及 538 次计费额外。 [跨半窗相位和排序](research_round_20260925_global/sar_rd_goal_20261201/west_rd_single_vh_range_mode_transfer/RESULT_ZH.md)
 
 西非共享三次计费额度的后验匹配上限在计入未关联时由 105 增至 125 艘，同支持错配为 124。目标仍需 132 艘，正式独立海域未评分。 [真实与错配读数容量](research_round_20260925_global/sar_rd_goal_20261201/west_pair_evidence_shared_budget/RESULT_ZH.md)
