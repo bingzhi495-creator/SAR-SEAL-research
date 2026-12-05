@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西非同池扩大可改分覆盖。当前 17,884 个候选在任意有利双向改分和事后共享阈下，3 次计费预算内最多关联 116 艘。允许全短 VH 25,437 个候选双向改分 ±2 logit，乐观上界到 135 艘。短 VH 与旧物理支持并集 25,537 个候选双向 ±1 时到 134 艘，足以检验达到 132 艘的可能。原七月阈上并集仍至少保留 14 个明确非船。均为使用晚日参考身份的机会边界，正式工程指标未评分。 [支持扩展复算](west_rd_support_expansion_envelope/RESULT_ZH.md)
+
 西非原冻结点的 29 艘漏检分解为无候选 6、仅阈下 17、阈上争用 6。全候选跨过境最大匹配 153 艘。在现有 17,884 个可改候选和 ±2 logit 的最乐观补分／扣分下，事后统一阈且计费额外不超过 3 时最多关联 17 艘。挪威不同脉冲双窗取算术均值，z≥4 报警 12→7，200 m 仍只匹配一条，240 m 由两条到一条。亚得里亚海岸基公开入口仅有近期影像，厄瓜多尔港口记录只有日／月级时钟，可评分船舶真值尚未扩大。 [西非可恢复性](west_rd_missed_ship_opportunity/RESULT_ZH.md) · [挪威不重叠双窗](norway_rd_disjoint_pair/RESULT_ZH.md) · [亚得里亚海岸站](adriatic_e642_camera_archive/RESULT_ZH.md) · [厄瓜多尔港口覆盖](ecuador_adc5_independent_port_scope/RESULT_ZH.md)
 
 西非用约 300 等效轮、每臂三个配对种子比较点分类、实际配对与错配。15 艘早期阈下船只有 2 艘满足配对要求。提高弱船权重后，晚日冻结高召仍为 136／165 艘与 538 次计费额外，严格 28／46。挪威固定 16 窗去掉最高四窗后，第三条已知航迹的事后排名由 2,088 提前到 1,729，预写工作点在 200 m 仍匹配 1／4。核心海面每子点最多含两个不共享脉冲的完整窗。Labrador 2022 独立船载定位在过境内全部位于母景外，厄瓜多尔 ADC5 确认可读原始块与港口几何交集，缺同期船位。均未新增可评分船舶真值。 [弱船训练](west_rd_weak_positive_pair_weight/RESULT_ZH.md) · [挪威稳健汇聚](norway_rd_window_robustness/RESULT_ZH.md) · [Labrador 导航](labrador_sep2022_independent_nav/RESULT_ZH.md) · [ADC5 港口](ecuador_adc5_port_admission/RESULT_ZH.md)

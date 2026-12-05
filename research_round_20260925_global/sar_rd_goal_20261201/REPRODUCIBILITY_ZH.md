@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非三种覆盖的 200 m 一对一乐观上界独立重放，逐项对齐旧共同支持的有限幅度结果。锁与完整聚合逐字节一致，并按只计明确非船复核相同上界。 [支持边界复验](west_rd_support_expansion_envelope/verification.json)
+
 挪威不重叠双窗按 128 脉冲的起点间隔锁定，并与同数量重叠双窗及 16 窗原分比较，双窗和上轮裁剪的完整锁与聚合均通过独立复算。西非在原 30,606 候选、200 m 关联和冻结分数上复算漏检分类及单阈乐观上界。亚得里亚海使用两个相机机构和 CMR 的同次聚焦突发，ADC5 使用官方统计成员、PortWatch 船次日统计及光学查询。 [双窗复验](norway_rd_disjoint_pair/verification.json) · [漏船上界复验](west_rd_missed_ship_opportunity/verification.json) · [相机回执](adriatic_e642_camera_archive/receipt.json) · [港口回执](ecuador_adc5_independent_port_scope/receipt.json)
 
 西非弱船配对在共同 30,606 候选和每种子 1,988 次更新下独立重训，七月锁与整域聚合逐字节一致。挪威七臂和核心海面窗重叠统计各独立复算。Labrador 使用 Amundsen 公开船载导航与近时固定站档，ADC5 使用 NASA 足迹、同轨聚焦突发和公开原始 Zarr 实读回执。 [弱船复验](west_rd_weak_positive_pair_weight/verification.json) · [挪威复验](norway_rd_window_robustness/verification.json) · [脉冲支持](norway_rd_window_robustness/window_overlap.json) · [导航回执](labrador_sep2022_independent_nav/receipt.json) · [ADC5 回执](ecuador_adc5_port_admission/receipt.json)
