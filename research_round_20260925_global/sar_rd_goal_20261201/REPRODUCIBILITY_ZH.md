@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+波兰 44A7 原生 RD 按精轨、格点及实际包头锁定两个泊位读出，保留合并前范围和七块负载校验值。直接匹配滤波内积及 DFT 与正常计算相符。 [几何锁](gdansk_gdynia_native_geometry/LOCK.json) · [实测回执](gdansk_gdynia_native_geometry/receipt.json)
+
 西非三种子分差比较锁定相同候选、等 RMS 及同原分档和支持的权重交换，重新验证固定 0.25 倍分支，完整结果逐字节一致。五月与七月初的既有候选以球面与 WGS84 同日唯一身份核查复算。VENµS 和 ShipWakes 保留完整索引边界和公开时空查询。 [三种子复验](west_rd_residual_seed_spread/both_tails_verification.json) · [较早候选复验](west_rd_pre_july_input_admission/verification.json) · [光学回执](venus_shipwakes_native_clock_screen/receipt.json)
 
 同角色分组只读取七月训练区候选与公开参考，用 200 m 同角色图及 50／100／200 m 代表检查，不使用校准或晚日成绩。匿名准入记录逐字节复算。 [分组复核](west_rd_nonship_group_supervision/verification.json)

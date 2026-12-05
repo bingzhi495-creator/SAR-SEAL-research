@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+波兰 44A7 已按两个公开固定民用泊位的几何，实读各 64 脉冲的原生 RD 窗。两个预定中心均弱于正偏频对照，仍待独立船体真值。 [真实原生 RD 几何](research_round_20260925_global/sar_rd_goal_20261201/gdansk_gdynia_native_geometry/RESULT_ZH.md)
+
 西非三种子分差的等幅对照中，一致权未稳定改善冻结点；较早三日期 54 个明确非船的旧特征已核对，仍缺当前模型的完整输入。VENµS 和 ShipWakes 未增加同期标签。 [种子分差](research_round_20260925_global/sar_rd_goal_20261201/west_rd_residual_seed_spread/RESULT_ZH.md) · [较早过境准入](research_round_20260925_global/sar_rd_goal_20261201/west_rd_pre_july_input_admission/RESULT_ZH.md) · [光学时钟](research_round_20260925_global/sar_rd_goal_20261201/venus_shipwakes_native_clock_screen/RESULT_ZH.md)
 
 西非训练非船同角色歧义的 50 个参考合为 13 组，50 m 有实测特征的 8 组均在原阈上，弱分监督仍未增加。 [同角色训练组核查](research_round_20260925_global/sar_rd_goal_20261201/west_rd_nonship_group_supervision/RESULT_ZH.md)
