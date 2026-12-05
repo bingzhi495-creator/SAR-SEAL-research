@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非固定岸线转移试验使用同一 11,012 条七月与 30,606 条后续普通候选，先测试分数同值和共享计费规则，再复算 300 等效轮来源读数。 [待执行完的早锁试验](west_shore_frozen_transfer/PROTOCOL_ZH.md)
+
 同斜距蒸馏首训用三个工作进程，独立复训用四个，锁及完整匿名聚合逐字节匹配。西非岸线分层完整复现旧候选、原生读数、原共享预算和 55 条已核实非船的缩小范围，再进行同一工程约束的历史容量计算。 [训练复跑](native_rd_range_feature_distillation/verification.json) · [历史整数结果](west_geographic_multiaxis_budget/results.json)
 
 丹麦新 AIS 补查先复现完全一致的盲扫回执，再从既有普通官方日档核验完整 CRC 并流式检查共同时间前缀。两次独立进程得到相同锁和聚合，无附加归档。 [独立复验](denmark_0674b9_ais_stream_followup/verification.json)
