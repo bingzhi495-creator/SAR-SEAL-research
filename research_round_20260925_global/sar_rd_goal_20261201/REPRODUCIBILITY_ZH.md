@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非在读取晚日参照前锁定两套逐日要求和已有配对头约 300 等效轮，复核同一批序、初始权重和冻结原点。额度锁和匿名结果独立重跑逐字节一致。NOAA 多波束、MGD77、PANGAEA 和 Eurofleets 航测核查留存成功响应、阳性对照、航期和全日几何。 [额度复核](west_rd_pair_quota_transfer/verification.json) · [地球物理档案回执](marine_geophysics_navigation_admission/receipt.json)
+
 Swansea 全连续包头和同次生产姿态、精轨、地球定向及两套突发钟均保留匿名证据。原始首包吻合 ASF，CDSE 同标识时钟早 1 小时的差异另记。复用 Swansea 上一已核网格，保持正向、反向和固定时钟对照。西非峰间连通的锁和晚日匿名聚合独立重跑逐字节相同。 [波束回执](swansea_iw2_absolute_steering/audit.json) · [连通复核](west_rd_interpeak_bridge/verification.json)
 
 西非可调整船／非船配对与全部配对重跑同预算训练和两晚日评分，锁与匿名结果逐字节一致。三个损失测试检查同梯度、分差门槛和无入场对。Swansea 实读五个回波块并独立复核包头，以官方海图深度和两种时钟作 250／500 m 栅格复算。 [训练预算与对照](west_rd_reversible_pair_ranking/comparison.json) · [公开源回执](swansea_iw2_water_support/receipts.json)
