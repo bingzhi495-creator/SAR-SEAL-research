@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+格丁尼亚当期设施通告及随后生效的通告已实读复核，核验十个固定位置进入两个旧几何模型的差异。数据回执仅存聚合和来源。 [固定参照](baltic_5996_dated_nongeneric_reference/RESULT_ZH.md)
+
 墨西哥湾公开目录、五个同次 ASF 原始入口、对应 NOAA 文件头和唯一公有 RFInject 时钟冲突已经独立实读逐字节复现。 [原始数据准入](gulf_ship_scene_admission/RESULT_ZH.md)
 
 强局部 RD 同候选处复做原五门、窄双极化 K 和局部叠加高召的已发布工作点，另外复测共同支持上的真实与错时振幅平稳读数。两项数值均独立字节核验。 [工作点组合](west_existing_gate_stack/RESULT_ZH.md) · [短窗平稳性](west_vh_local_envelope_stationarity/RESULT_ZH.md)
