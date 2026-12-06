@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 的工程可用性评估
 
+Ancona E642 原报位和水面对照的配对输出现在完整获得逐字节独立复核。已测负反差仍限于单一固定报位和控制，不能证明过境时的船体位置。 [完整复算](ancona_e642_paired_transport_replay/RESULT_ZH.md)
+
 5996 三类公开目录查询未见清单绑定的生产 AUX_INS。早、晚两个公开重发版本 23 个子波束开展实物比较，标称 IW3 扫速相同，原两种时钟的覆盖差异仍待绝对标定，独立整域没有新增正式面积。 [参数版本读出](baltic_5996_aux_ins_archive_check/RESULT_ZH.md)
 
 E642 已两次复取并核实回波字节一致。该复读未重取独立船位与水面对照归属，正式整域仍未评分。 [E642 复读](ancona_e642_public_echo_replay/RESULT_ZH.md)

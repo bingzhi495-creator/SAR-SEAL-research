@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+Ancona 两次年度档案连接中断之后，`ancona_e642_paired_transport_replay/replay.py` 成功从原正式站点重取七段，校验各段与原 7z 成员 SHA，再按原几何锁完成六次围定回波对象读取。 [完整成功回执](ancona_e642_paired_transport_replay/verification.json)
+
 `rfinject_terrasar_noaa_flight_admission/verify.py` 核验 DLR 145 个时空查询、NGS 航摄日期与五个 NOAA InPort 地理外框的对接。独立实测水面保持未评分。 [目录回执](rfinject_terrasar_noaa_flight_admission/receipt_final.json)
 
 两次公开重读波罗的海 5996 的两个 AUX_INS 重发版、两份清单和三个目录查询，逐字节复现聚合。长滩 NOAA 航图和两版 USCG PDF 的位置审核也独立重算。 [生产版本回执](baltic_5996_aux_ins_archive_check/verification.json) · [航标回执](long_beach_independent_chart_scope/verification.json)
