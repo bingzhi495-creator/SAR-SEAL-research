@@ -1,6 +1,10 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
 
+Harmaja 精确联结可覆盖岸机名义区域的日间 IW 过境，匿名波形不可取，视频需登录与科研合同。Jarosławiec 公开岸机进入 44A7 IW2 第18组，实查11个历史索引未获目标日。两处均未增加整景真值、净空面积或检测评分。 [Harmaja](harmaja_civil_camera_raw_coverage/RESULT_ZH.md) · [Jarosławiec](civil_shore_camera_new_admission/RESULT_ZH.md)
+
+
+
 西非冻结 602 条晚日报警均得到五列实测原生窗口，其中 21 条用八脉冲、六条实际后移一脉冲。196 个早期对象各做 300／500 等效轮，所有 16 档均在七月回退，晚日 136／165 艘、446 次计费不变。 [短窗训练](west_adaptive_short_phase_training/RESULT_ZH.md)
 
 

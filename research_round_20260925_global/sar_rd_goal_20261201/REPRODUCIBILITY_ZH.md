@@ -1,6 +1,10 @@
 # 两条 SAR–RD 路线的复现入口
 
 
+[Harmaja](harmaja_civil_camera_raw_coverage/RESULT_ZH.md)和[Jarosławiec](civil_shore_camera_new_admission/RESULT_ZH.md)保存公开独立观测与同次原始目录交会，保留匿名查询状态与实际读取字节。
+
+
+
 [五列八脉冲适配和训练](west_adaptive_short_phase_training/RESULT_ZH.md)保存三次拟合来源、实际训练步数、公开父级掩膜、原静态对照和字节一致的独立回放。
 
 
