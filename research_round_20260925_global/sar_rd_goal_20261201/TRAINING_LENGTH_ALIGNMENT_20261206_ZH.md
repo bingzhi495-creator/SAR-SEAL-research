@@ -1,5 +1,7 @@
 # 2026 年 12 月 6 日 SAR→同链 RD 训练长度对照
 
+103 等效轮同对象斜距顺序蒸馏每臂每种子 588 步。历史已定位窗同检 96 艘时，有序、乱序、均值为 24／28／27 个明确非船，固定功率护带为 12。 [103 轮实训](native_rd_range_order_control_103/RESULT_ZH.md)
+
 已执行 ESA 实际停训长度的 **103 等效轮**额外对照。三臂各三个配对种子，每臂每种子实际 **717 次更新**，历史锁定结果均为 **136／165 艘及 538 次计费额外报警**。其独立 103 轮余弦日程用于对齐经历的轮数，ESA 原模型从 300 轮学习率日程上早停。 [实测对照](west_rd_equal_103_epochs/RESULT_ZH.md)
 
 原生斜距 × 方位多普勒（RD）学习对照采用 **300 等效轮作为主表，500 等效轮作为延长档**。最贴近的是 ESA OpenSAR Insight 的 Sentinel-1 同链距压慢时间特征蒸馏学生。发布模型卡标注 300 轮，作者固定配置也设置 300 轮、640 像素、有效批量 16、AdamW、余弦学习率和 30 轮早停耐心。固定发布权重内附记录已核实实际到第 **103 轮**，第 **73 轮**与权重内八项验证指标唯一匹配。若 405 条记录各装载一次且保留尾批，末轮累计约 2,678 次优化器调用，7,800 次是跑满 300 轮的名义上限。实际成功更新数待核。 [权重内记录](esa_opensar_student_training_trace/RESULT_ZH.md) [ESA 发布模型](https://huggingface.co/opensar-insight/vessel-detection-model/resolve/d585f64625f03d7240f554a78eaec1f462139e65/README.md) · [固定配置](https://github.com/ESA-PhiLab/OpenSARInsight/blob/192ded687391b536180af29d59c07ace9cb0344f/backend/pipeline/dvd_use_case/small_model/config.yaml#L33-L95) · [更新估算及实测](west_rd_update_count_anchor/RESULT_ZH.md)

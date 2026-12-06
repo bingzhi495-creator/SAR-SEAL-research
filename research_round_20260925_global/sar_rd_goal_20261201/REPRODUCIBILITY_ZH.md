@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+[103 等效轮有序蒸馏](native_rd_range_order_control_103/RESULT_ZH.md)复用五个拟合母采集、四个历史留出和三个配对种子。两项预算测试通过，独立重训核对锁和匿名结果字节。
+
 [稳健复中心回放](west_adaptive_complex_robust_location/RESULT_ZH.md)复用候选及实测孔径校验，比较复平均、径向截尾与 Huber。独立重读后锁与晚日聚合逐字节一致。
 
 [103 等效轮重训](west_rd_equal_103_epochs/RESULT_ZH.md)在原数据、采样及开发锁点上独立复跑，锁与历史聚合逐字节相同；两项步数测试通过。
