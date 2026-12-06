@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+欧洲三艘科研船 21 张 PANGAEA 同期位置表及 Pelagia 站位聚合，21/21 离线验算。 [可复算记录](pangaea_large_research_vessel_native_join/RESULT_ZH.md)
+
 原双侧和峰门的同母波形连续脉冲截短与 44 项复核。 [检查与复算](west_pooled_ridge_nested_aperture/RESULT_ZH.md)
 
 三套公开资料的官方成像身份重建与地理及日期约束，匿名回执另经离线重核。 [聚合与脚本](dartis_macvi_acquisition_label_join/RESULT_ZH.md)

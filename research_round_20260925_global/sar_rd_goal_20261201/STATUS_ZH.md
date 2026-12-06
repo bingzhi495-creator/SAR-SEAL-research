@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+PANGAEA 三艘新增科研船的 21 张导航表实际读取 109,512 条位置。12 条近时均景外，54 条景内最接近也距过境 5.19 天。荷兰 Pelagia 公开站位未增加同期船位，独立整景未评分。 [科研船实测位置核查](pangaea_large_research_vessel_native_join/RESULT_ZH.md)
+
 纯 RD 同一波形最多 64 脉冲时双侧仍 136／430，旧两门联合变为 135／426。最多 32 脉冲联合变 98／404，沿用原阈会少 38 艘。要求最长与短窗同时支持复现 136／427，正式整景仍未评分。 [同源窗长消融](west_pooled_ridge_nested_aperture/RESULT_ZH.md)
 
 三组公开海事数据实读。新加坡重建 18 景官方 Sentinel‑1 身份，15 景候选均无匿名 RAW 同次；DARTIS 的 1,063 个 IW 产品无同条带且标签是油膜；MaCVi 船摄有 1,136 个实船框，公开帧索引缺 UTC/GNSS。独立工程评分保持未评分。 [元数据复接及船框范围](dartis_macvi_acquisition_label_join/RESULT_ZH.md)
