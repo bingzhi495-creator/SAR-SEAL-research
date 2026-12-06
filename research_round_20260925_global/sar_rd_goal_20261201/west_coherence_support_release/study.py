@@ -5,9 +5,11 @@ import json
 from pathlib import Path
 import runpy
 from tempfile import TemporaryDirectory
+from time import sleep
 from types import SimpleNamespace
 
 import numpy as np
+import requests
 
 
 HERE = Path(__file__).resolve().parent
@@ -39,6 +41,34 @@ def extended_masks(curve, east_observed):
 
 def run(project, data, output):
     parent = runpy.run_path(str(COHERENCE / "study.py"))
+    inherited_run_path = runpy.run_path
+    facility_script = parent["FACILITY"] / "facility.py"
+
+    def load_with_directory_retry(path):
+        loaded = inherited_run_path(path)
+        if Path(path) != facility_script:
+            return loaded
+        reader = loaded["read_json"]
+
+        def read_json(url, *args, **kwargs):
+            if not url.startswith(("https://api.daac.asf.alaska.edu/services/search/param",
+                                   "https://services.arcgis.com/P3ePLMYs2RVChkJx/")):
+                return reader(url, *args, **kwargs)
+            for attempt in range(4):
+                try:
+                    return reader(url, *args, **kwargs)
+                except requests.exceptions.HTTPError as error:
+                    if attempt == 3 or error.response.status_code not in (408, 429, 500, 502, 503, 504):
+                        raise
+                except (requests.exceptions.ConnectionError, requests.exceptions.Timeout):
+                    if attempt == 3:
+                        raise
+                sleep(attempt + 1)
+
+        loaded["read_json"] = read_json
+        return loaded
+
+    parent["run"].__globals__["runpy"] = SimpleNamespace(run_path=load_with_directory_retry)
     # The previous independently verified public map receipt provides sizes.
     # Every 206 segment still checks the current size and the full object SHA.
     original_atlas = parent["Atlas"]

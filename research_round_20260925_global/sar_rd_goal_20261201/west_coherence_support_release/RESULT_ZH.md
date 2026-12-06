@@ -14,3 +14,5 @@
 这项回放继承强 RD、早期非船目录与回顾性春季合成，筛选只改变原报警输出。原搜域和面积不动。即便所有 177 条未关联都获得有利解释，29 条明确非船和 1 条重复仍超过 3 次面积预算。没有新增训练和正式独立整景评分。 [原冻点](../west_residual_coherence/RESULT_ZH.md) · [ASF 春季资料](https://asf.alaska.edu/datasets/daac/global-seasonal-sentinel-1-interferometric-coherence-and-backscatter-dataset/)
 
 复用原 60 个公共相干对象和普通 RD 候选，原七月锁及历史完整聚合均逐字节重现后保存新增工作点。执行 `python -B study.py PROJECT DATA`，`--verify` 让独立进程重读并核对两份新增文件。两个合成测试核查只对新增支撑生效、缺测和长短相干条件。临时相干读取只驻内存，普通执行临时目录自动移除。 [程序](study.py) · [测试](test_support.py)
+
+复跑的原公开相干对象已有完整对象长度与 SHA 回执。匿名目录的 HEAD 请求遇到超时后，复跑入口改从已验证的七月、晚日公开回执分别读取对象长度，晚日清单在七月写锁后装载。仍重新读全部实际地图段并核验原相干完整回执，已有科学判据、原始文件及两份首轮输出保持原样。

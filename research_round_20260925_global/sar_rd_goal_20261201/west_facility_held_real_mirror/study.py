@@ -7,9 +7,12 @@ from pathlib import Path
 import re
 import runpy
 from tempfile import TemporaryDirectory
+from time import sleep
+from unittest.mock import patch
 from xml.etree import ElementTree
 
 import numpy as np
+import requests
 from scipy.spatial import cKDTree
 
 
@@ -22,10 +25,29 @@ SAFE = PUBLIC / "west_short_vh_parent_support"
 ROLES = ("tp", "explicit_nonship", "unmatched", "duplicate", "ignored")
 WIDTHS = (128, 64, 32)
 ARMS = ("facility_dominant", "mirror_dominant", "facility_protected", "mirror_protected")
+CATALOGUE_ORIGINS = ("https://api.daac.asf.alaska.edu/services/search/param",
+                     "https://services.arcgis.com/P3ePLMYs2RVChkJx/")
+ORIGINAL_GET = requests.get
 
 
 def read(path):
     return json.loads(path.read_bytes())
+
+
+def catalogue_get(url, *args, **kwargs):
+    """Retry transient transport failures on the inherited public catalogues only."""
+    if not url.startswith(CATALOGUE_ORIGINS):
+        return ORIGINAL_GET(url, *args, **kwargs)
+    for attempt in range(4):
+        try:
+            response = ORIGINAL_GET(url, *args, **kwargs)
+            if response.status_code not in (408, 429, 500, 502, 503, 504) or attempt == 3:
+                return response
+            response.close()
+        except (requests.exceptions.ConnectionError, requests.exceptions.Timeout):
+            if attempt == 3:
+                raise
+        sleep(attempt + 1)
 
 
 def measures(records):
@@ -237,7 +259,8 @@ def main():
         raise ValueError("Existing receipt does not match execution mode")
     with TemporaryDirectory(prefix="west_facility_held_", dir=args.data) as scratch:
         working = Path(scratch)
-        run(args.project, args.data, working)
+        with patch.object(requests, "get", catalogue_get):
+            run(args.project, args.data, working)
         for name in files:
             if args.verify:
                 assert (working / name).read_bytes() == (HERE / name).read_bytes()
