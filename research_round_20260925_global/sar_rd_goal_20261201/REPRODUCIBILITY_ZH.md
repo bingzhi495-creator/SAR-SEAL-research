@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+长滩 2 月 2 日的 NOAA 全日范围流并独立核验旧货船油轮计数，处理仅在内存。依旧中央 64 矢量窗、时钟、建模水域记录和匿名类型。 [公开数据复算](long_beach_feb02_official_ais_all_types/RESULT_ZH.md)
+
 在固定 788 个高分候选上重建共享误报警约束，完整保留缺测与可测位置的一对一匹配。另一轮用已公开对齐的复合功率产品和真实斜距方向，对双图暗侧、镜像和错轴作同支持对照。两份匿名结果均逐字节核验。 [能力上界](west_rd_crossfit_spectral_capacity/RESULT_ZH.md) · [有向暗带](west_signed_range_dark_pair/RESULT_ZH.md)
 
 真实同频背景跨半窗估计首复谱模态，用相同频带无投影和等秩频移作控制。七月先锁，630 个晚日可测候选重现已有共同支持。两次匿名聚合一致。 [投影和复算](west_rd_crossfit_spectral_subspace/RESULT_ZH.md)
