@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西非短 VH 的 64／32／16 脉冲累计实测 481／534／570 个原报警，在固定高召点的理想剩余计费为 108／62／34 次，三次预算尚未满足，现行评分保持 136／165 艘及 447 次。显式计入重复和原分顺序后，西非历史分层接纳的事后几何与固定匹配证书仍可用 3 次计费达到 132 艘，跨日期共用边界需至少 9 次。GFW 公开 11,965 条标签与 145 个匿名原生母景未得到同时空配对。正式独立验收保持未评分。 [West 短窗覆盖](west_pulse_support_downshift/RESULT_ZH.md) · [历史计费证书](west_shore_operating_witness/RESULT_ZH.md) · [GFW 原始对照](industrial_ship_label_raw_join/RESULT_ZH.md)
+
 丹麦十月 604.5625 km² 双组实扫在固定斜距门后，102 条分组告警跨组去重至 101，重叠域要求共现后为 100。240 m 保留同 4／6 条 AIS 参考和同告警，96 条未关联。西非 64 脉冲短 VH 压限已共测 481／603 条报警，七月各支均不启用，晚日冻结仍为 136／165 艘、447 次计费额外。正式独立验收未评分。 [丹麦跨组](baltic_44a7_cross_group_alarm_union/RESULT_ZH.md) · [西非短脉冲](west_native_pulse_influence/RESULT_ZH.md)
 
 补核波罗的海独立船载站位、岸基事件时钟和港口档案。四个 CTD 航次实读 188 条有效记录，六个官方 L0 足迹内有记录，±180 秒为零。最近的 1C24 时差 270.617 秒，匿名未获得实测回波，新增正式参考零。 [回执](baltic_nonais_log_frontier/RESULT_ZH.md)
