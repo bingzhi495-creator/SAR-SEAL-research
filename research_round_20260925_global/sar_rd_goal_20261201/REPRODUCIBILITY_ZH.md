@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+纽约湾固定粗／细取样、选窗、真实稀疏 CPHD 回波和 NOAA 当日回执按先后链校验；长滩沿用同一 64×2048 真窗、三物理方向和共同掩膜，锁后才关联逐船参照。 [纽约湾](ny_bight_oct01_geometry_blind_looks/RESULT_ZH.md) · [长滩盲锁](long_beach_feb02_static_rd_blind_replay/lock.json)
+
 长滩 2 月 2 日的 NOAA 全日范围流并独立核验旧货船油轮计数，处理仅在内存。依旧中央 64 矢量窗、时钟、建模水域记录和匿名类型。 [公开数据复算](long_beach_feb02_official_ais_all_types/RESULT_ZH.md)
 
 在固定 788 个高分候选上重建共享误报警约束，完整保留缺测与可测位置的一对一匹配。另一轮用已公开对齐的复合功率产品和真实斜距方向，对双图暗侧、镜像和错轴作同支持对照。两份匿名结果均逐字节核验。 [能力上界](west_rd_crossfit_spectral_capacity/RESULT_ZH.md) · [有向暗带](west_signed_range_dark_pair/RESULT_ZH.md)

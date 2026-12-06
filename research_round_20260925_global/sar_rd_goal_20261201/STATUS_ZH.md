@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+纽约湾 Capella 在 NOAA 独立参考之前锁定两处新增窗口，实测有效面 5.47058→15.79477 km²，名义同次参考 10 艘、扩展可测海面 0 艘。长滩 2 月 2 日的 11.446 km² 三分支盲锁已落盘，冻结 z≥4 筛出 3／2／1 条，独立全日船位匹配仍进行中。 [新增有效面](ny_bight_oct01_geometry_blind_looks/RESULT_ZH.md) · [长滩固定候选](long_beach_feb02_static_rd_blind_replay/lock.json)
+
 长滩 2025-02-02 完整 NOAA 日档 208,756,063 B 已按数据版本和 MD5 实读核验。既有 11.446 km² 共同建模水面的民用双侧 120 秒参考从 1 增至 9 艘，60 秒从 0 增至 3，30 秒最近报位从 1 增至 7。新增实际匹配能力需要另做候选盲锁。 [全日船位与波形范围](long_beach_feb02_official_ais_all_types/RESULT_ZH.md)
 
 真实背景投影的共享三次计费额度，在原 630 个可测高分候选最多匹配 69 艘，与同频带无投影、频移一致。免费纳入全部缺测匹配后最大为 94／165 艘。RD 与聚焦 VH 的双图近距暗带覆盖 192 个明确非船，共同暗差达 1 dB 仅 6 个。两条机制在现有证据下未缩小冻结低误报差距。 [共享容量](west_rd_crossfit_spectral_capacity/RESULT_ZH.md) · [双图暗带](west_signed_range_dark_pair/RESULT_ZH.md)
