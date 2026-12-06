@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+CSIRO 的独立船载 5 秒 GPS 与三次澳洲过境、五个名义母切片匹配，按 UTC 去重 29 条。8603 同批 IW1 的局部时窗由相邻 GPS 夹逼，实读同批聚焦 VH 9,409 个像元。局部未定标功率对比 11.068 dB，尚未作亮点身份匹配。原始回波匿名 0 字节，正式面积仍为零。 [独立船位和同批聚焦实读](csiro_public_ownship_iw_admission/RESULT_ZH.md)
+
 挪威 2BCB LoVe 站匹配一物理 IW3 突发。第 12 组真实首包与官方突发相差 9 μs，实读 657,906 B 压缩回波并计算 16×512 原生 RD。站位目前只建立名义足迹对应，LoVe 与 SmartBay 均未取得同期可读声学文件，正式仍未评分。 [独立原始产品实测](norway_2bcb_love_acoustic_admission/RESULT_ZH.md)
 
 纯 RD 同一波形最多 64 脉冲时双侧仍 136／430，旧两门联合变为 135／426。最多 32 脉冲联合变 98／404，沿用原阈会少 38 艘。要求最长与短窗同时支持复现 136／427，正式整景仍未评分。 [窗长稳健性实测](west_pooled_ridge_nested_aperture/RESULT_ZH.md)

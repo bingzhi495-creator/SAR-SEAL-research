@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+CSIRO 的独立船载 5 秒 GPS 与三次澳洲过境、五个名义母切片匹配，按 UTC 去重 29 条。8603 同批 IW1 的局部时窗由相邻 GPS 夹逼，实读同批聚焦 VH 9,409 个像元。局部未定标功率对比 11.068 dB，尚未作亮点身份匹配。原始回波匿名 0 字节，正式面积仍为零。 [三次真实船载定位及近窗](csiro_public_ownship_iw_admission/RESULT_ZH.md)
+
 挪威 2BCB LoVe 站匹配一物理 IW3 突发。第 12 组真实首包与官方突发相差 9 μs，实读 657,906 B 压缩回波并计算 16×512 原生 RD。站位目前只建立名义足迹对应，LoVe 与 SmartBay 均未取得同期可读声学文件，正式仍未评分。 [原位突发和声学范围](norway_2bcb_love_acoustic_admission/RESULT_ZH.md)
 
 PANGAEA 三艘新增科研船的 21 张导航表实际读取 109,512 条位置。12 条近时均景外，54 条景内最接近也距过境 5.19 天。荷兰 Pelagia 公开站位未增加同期船位，独立整景未评分。 [科研船实测位置核查](pangaea_large_research_vessel_native_join/RESULT_ZH.md)

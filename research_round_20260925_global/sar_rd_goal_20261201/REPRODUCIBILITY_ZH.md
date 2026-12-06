@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+CSIRO 民用航次两种采样间隔、实际同窗、局部聚焦原像元及标准 RAW 请求回执。 [公开复算](csiro_public_ownship_iw_admission/RESULT_ZH.md)
+
 2BCB 的第 12 组距压和实际 RD 算法对直接卷积核验，另有两个官方声学的近时访问记录。 [重算入口](norway_2bcb_love_acoustic_admission/RESULT_ZH.md)
 
 欧洲三艘科研船 21 张 PANGAEA 同期位置表及 Pelagia 站位聚合，21/21 离线验算。 [可复算记录](pangaea_large_research_vessel_native_join/RESULT_ZH.md)
