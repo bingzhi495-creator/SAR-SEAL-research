@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+挪威用原 512 块普通公开来源开始重建原盲测告警，原范围、阈及摘要精确通过才重读船位。已有四条参照和同年船籍确认的一条候选不提供完整分母。 [原盲锁复配预案](norway_06685c_verified_civil_match/PROTOCOL_ZH.md)
+
 挪威两个固定突发原四条 AIS 参照重现，2024 年官方船籍五条登记中，一条唯一参照匹配水产养殖支持船类型。没有新增轨迹或给既有报警重新赋身份，正式独立验收未评分。 [船籍及海域](norway_06685c_civil_ferrybox_join/RESULT_ZH.md)
 
 西非三种细频或跨半窗残差保护均未经七月启用，所有晚日诊断 132／259，实际冻结 133／264，两次结果逐字节一致。挪威两类船载档案实读 3,509 个同日位置，无新增同期覆盖。正式独立验收未评分。 [实测负结果](west_facility_native_fine_residual/RESULT_ZH.md) · [挪威船载档案](norway_06685c_civil_ferrybox_join/RESULT_ZH.md)

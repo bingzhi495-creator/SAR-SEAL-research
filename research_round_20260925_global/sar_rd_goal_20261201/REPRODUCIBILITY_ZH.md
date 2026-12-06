@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+挪威复配只用已登记的两个普通原始组，不固化逐船或雷达候选坐标。关联前先用原 SHA-256 核准波形缓存、物理搜索和全表顺序。 [运行实现](norway_06685c_verified_civil_match/match_civil.py)
+
 挪威在原告警不变的情况下重算两组 250 m 几何、固定窗口和既有 AIS 位置信息，再用 Kystverket 同年度报告交叉查证，输出无标识聚合。 [船籍回执](norway_06685c_civil_ferrybox_join/static_result.json) · [入口](norway_06685c_civil_ferrybox_join/known_ais.py)
 
 细频和真实／错频跨半窗消除共同使用原设施与候选波形，核对原粗频角色、范围和冻结结果后再匹配复跑摘要。挪威公开月档与整日点位说明读取范围。 [细频复验](west_facility_native_fine_residual/verification.json) · [挪威重建](norway_06685c_civil_ferrybox_join/RESULT_ZH.md)
