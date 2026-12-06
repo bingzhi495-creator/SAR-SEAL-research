@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+OpenSAR 作者留出 4681 的 11 艘船、16 个明确非船实测对象重新应用四档高保留率阈。在两个相邻中心共 72 个点均未排除明确非船。95% 目标的真相位单长窗在两中心均漏同一船，其他点保留全部船。 [对象窗独立拒识复核](opensar_test_selective_phase/RESULT_ZH.md)
+
 对 347 条同源长短窗共同可测西非报警，以八景折外 99% 已知船保留率先锁一致性撤回。真实相位保住 133 艘但仍为 207 条计费。63 项回放中 24 项保住至少 132 艘，均未去掉任何明确非船，最少计费 206。 [一致性与高召回对照](west_mixed_aperture_selective_confirmation/RESULT_ZH.md)
 
 格陵兰 F263 同次 IW1 HH 第 3 组实际读出 64 个连续脉冲、230,208 个复值和 64×226 RD。Kapisillit 港图三处名义模型可共窗，加入 ±0.05° 指向扰动后共窗最差 −4.97 dB，且没有同期船舶查全。 [原始 HH 与港区几何](greenland_f263_kapisillit_native_support/RESULT_ZH.md)
