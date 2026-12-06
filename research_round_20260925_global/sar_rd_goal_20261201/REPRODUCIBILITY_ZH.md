@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+两个五月场景非船重新读取双极化并加入相同原分、相同采样索引的独立身份与复制对照，训练锁和晚日回放独立复现逐字节一致。挪威配对只沿预锁几何在两个原窗内小范围实读。 [五月复算](west_may11_near_identity_training/verification.json) · [岸水实测](norway_2bcb_terrain_matched_RD/audit.json)
+
 按几何及全部当地参考锁定一个五月新中心和两个原分控制后，实际读取局部所需的八个双极化成员。独立复跑匿名入场回执逐字节一致。 [测格复验](west_may11_below_high_admission/verification.json)
 
 两个五月对象从已有公开压缩归档按局部裁片重建，中心 5×5 与旧上下文逐值一致，新窗的独立重跑匿名聚合逐字节一致。挪威 2BCB 从公开包头、原始回波、精轨、高程与同源聚焦影像核实同场址窗口。 [五月复验](west_may11_surface_admission/verification.json) · [挪威波形和图幅回执](norway_2bcb_survey_geometry/receipt.json)
