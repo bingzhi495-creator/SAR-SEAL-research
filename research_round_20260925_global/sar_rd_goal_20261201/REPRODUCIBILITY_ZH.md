@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+独立运行重读完整地图和原普通候选，已有及新增两个阶段的科学回执逐字节通过，目录暂态网络故障和移除临时件的结果均保留。[复算回执](./west_coherence_support_release/verification.json)
+
 长滩原盲锁及中央代表评分规则保留，严格逐窗另行输出时须核对同一候选对每个实际孔径的参考距离。[程序](./long_beach_feb02_disjoint_support/joint_matching.py) · [测试](./long_beach_feb02_disjoint_support/test_joint_matching.py)
 
 仅普通 ASF 与 ArcGIS 公共目录的已知连接异常或指定暂态状态做有限原样重试；原地图段、匿名汇总及判别条件不变。[原位代码](./west_coherence_support_release/study.py) · [近设施代码](./west_facility_held_real_mirror/study.py)

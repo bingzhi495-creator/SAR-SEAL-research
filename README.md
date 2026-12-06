@@ -88,6 +88,8 @@ E1 长窗公开回波独立复读，两份匿名回执逐字节一致。[复验]
 
 长滩追加逐窗同船位置的复合匹配，可执行但暂无新窗真实位置评分。[诊断](./research_round_20260925_global/sar_rd_goal_20261201/long_beach_feb02_disjoint_support/JOINT_APERTURE_ZH.md)
 
+西非 133／207 工作点完成独立公开地图重读，匿名锁与结果逐字节一致。[复验](./research_round_20260925_global/sar_rd_goal_20261201/west_coherence_support_release/verification.json)
+
 丹麦 44A7 第 1 组双向留出实际从 29 个告警减至 18，但丢一艘在航船。高度相位一致的固定门丢掉原 4 个配对。 [同期实船留出对照](research_round_20260925_global/sar_rd_goal_20261201/baltic_44a7_held_ship_gate/RESULT_ZH.md)
 
 挪威同频背景和同频两半相位联用保留 479／2,686 个告警，保留原 68.80 m 民船配对，但 200 m 时少一条其他已知配对。丹麦 44A7 第 4 组独立档案补核没有增加参考。 [挪威实测](research_round_20260925_global/sar_rd_goal_20261201/norway_06685c_civil_fixed_filters/RESULT_ZH.md) · [丹麦档案](research_round_20260925_global/sar_rd_goal_20261201/baltic_44a7_group4_civil_registry/RESULT_ZH.md)
