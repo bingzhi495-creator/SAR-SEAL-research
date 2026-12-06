@@ -646,6 +646,8 @@ iVision-MRSSD 的 Harvard 完整归档目录和有界 Sentinel 图头已查原�
 
 [西非 32×17 原生短窗](research_round_20260925_global/sar_rd_goal_20261201/west_mixed_32x17_spectral/RESULT_ZH.md) 实测新增 31 条支持。新支持范围等量删 20% 的三臂均为 133 艘、202 条计费，正式独立整景仍未评分。
 
+[格陵兰 F263 原始回波与实测船载航迹](research_round_20260925_global/sar_rd_goal_20261201/greenland_f263_civil_navigation_screen/RESULT_ZH.md) 独立真实回波已解码，公开导航暂无共时空参考。
+
 [Escravos 通告点实读回波](research_round_20260925_global/sar_rd_goal_20261201/west_ukho_wreck_1406_measured_echo/RESULT_ZH.md) 已实测原位、平移、同轨重复及独立角度，限制将最近原生 RD 提议归到公开沉船位置的判断。
 
 [西非残余非船的水深分层](research_round_20260925_global/sar_rd_goal_20261201/west_mixed_bathymetry_recheck/RESULT_ZH.md) 已核实固定点 29 条非船的设施邻域和浅水分布，等支持移位对照约束浅水剔警。
