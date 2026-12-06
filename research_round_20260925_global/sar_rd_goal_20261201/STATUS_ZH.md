@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+黄海与法国真实等距对照按已测三处共同支持锁，只有回退，原风机和水面配对均不变。 [实测构型](native_rd_row_context/RESULT_ZH.md)
+
 芬兰唯一漏船的实际覆盖与频距阈差诊断已冻结方案，并重现此前全部盲报警数，再开启独立 AIS 时钟与运动检查。 [事后诊断方案](finland_eb0c_partial_reference_diagnosis/PROTOCOL_ZH.md)
 
 法国 CAB1 原生 IW3/VH 独立日期盲扫 630.875 km²，基线／同频／错频为 76／75／0 条。五个外部手标水面中的三个实测可用，三种半径均无关联。 [跨场盲扫](cab1_independent_water_blind/RESULT_ZH.md)

@@ -132,6 +132,8 @@ DeepOWT 的 3244 采集 15 个手标已建风机实际进入两个公开 IW1/VH 
 
 西非零附近与离零子带双保护五臂在七月均未选中规则，实际历史点不变。共测 481 条中，固定 0 dB 诊断真实离零臂比只用零频多保 18 条匹配船，也多保 26 条明确非船；等删报警数未提高船舶检出。 [双频带留出](research_round_20260925_global/sar_rd_goal_20261201/west_dual_lane_range_prominence/RESULT_ZH.md)
 
+黄海 554 条和法国 75 条真盲告警中，两个过境皆无符合固定等距、±30° 预测三处共同搜索格的报警。三组全部回退。 [实测构型与回执](research_round_20260925_global/sar_rd_goal_20261201/native_rd_row_context/RESULT_ZH.md)
+
 丹麦 44A7 第 1 组双向留出实际从 29 个告警减至 18，但丢一艘在航船。高度相位一致的固定门丢掉原 4 个配对。 [同期实船留出对照](research_round_20260925_global/sar_rd_goal_20261201/baltic_44a7_held_ship_gate/RESULT_ZH.md)
 
 挪威同频背景和同频两半相位联用保留 479／2,686 个告警，保留原 68.80 m 民船配对，但 200 m 时少一条其他已知配对。丹麦 44A7 第 4 组独立档案补核没有增加参考。 [挪威实测](research_round_20260925_global/sar_rd_goal_20261201/norway_06685c_civil_fixed_filters/RESULT_ZH.md) · [丹麦档案](research_round_20260925_global/sar_rd_goal_20261201/baltic_44a7_group4_civil_registry/RESULT_ZH.md)

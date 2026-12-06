@@ -2,6 +2,7 @@
 from argparse import ArgumentParser
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+import json
 import runpy
 
 import numpy as np
@@ -63,7 +64,7 @@ def run(cache, verify):
                 verify)
     observed = engine["associate"](cache,plan,arms,digest(PILOT/"blind.json"))
     previous = read(PILOT/"association.json")
-    assert observed["arm_proximity"]["inherited"] == previous["arm_proximity"]["same_frequency"]
+    assert json.loads(json.dumps(observed["arm_proximity"]["inherited"])) == previous["arm_proximity"]["same_frequency"]
     observed.pop("expert_receipts")
     save(HERE/FILES[1],dict(new_context_blind_sha256=lock,water_controls=observed,
                              formal_confirmation_scored=False),verify)
@@ -75,6 +76,6 @@ if __name__=="__main__":
     parser.add_argument("cache",type=Path)
     parser.add_argument("--verify",action="store_true")
     args=parser.parse_args()
-    if any((HERE/f).exists()!=args.verify for f in FILES):
+    if (HERE/FILES[1]).exists()!=args.verify:
         raise ValueError("Check the comparison outputs")
     run(args.cache,args.verify)

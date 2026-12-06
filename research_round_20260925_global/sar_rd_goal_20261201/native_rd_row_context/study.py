@@ -55,7 +55,7 @@ def digest(path):
 
 def save(path, item, verify):
     body = (json.dumps(item, sort_keys=True, indent=2, allow_nan=False)+"\n").encode()
-    if verify:
+    if verify or path.exists():
         if not path.exists() or path.read_bytes() != body:
             raise ValueError("Anonymous replay diverged: "+path.name)
     else:
@@ -131,7 +131,7 @@ def replay_china(cache, verify):
 
     # The existing association function checks the untouched upstream blind receipt.
     results = engine["check_truth"](cache,plans,filtered,digest(CHINA/"blind.json"))
-    assert results["arms"]["inherited"] == parent_truth["arms"]["same_frequency"]
+    assert json.loads(json.dumps(results["arms"]["inherited"])) == parent_truth["arms"]["same_frequency"]
     results.pop("expert_receipts")
     save(HERE/"association.json",dict(new_blind_sha256=guard,result=results,
                                      formal_confirmation_scored=False),verify)
@@ -144,7 +144,7 @@ def main():
     ap.add_argument("cache",type=Path)
     ap.add_argument("--verify",action="store_true")
     args=ap.parse_args()
-    if any((HERE/f).exists()!=args.verify for f in FILES):
+    if (HERE/FILES[1]).exists()!=args.verify:
         raise ValueError("Check current row-context evidence")
     replay_china(args.cache,args.verify)
 
