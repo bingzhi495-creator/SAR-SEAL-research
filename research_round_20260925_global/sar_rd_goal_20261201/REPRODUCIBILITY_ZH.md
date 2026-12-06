@@ -1,6 +1,10 @@
 # 两条 SAR–RD 路线的复现入口
 
 
+[跨半窗静止线残能实测](west_held_stationary_line_residual/RESULT_ZH.md)包括保船校准锁、同支持错频和功率对照、原窗复读与逐字节核验。
+
+
+
 [3244／CAB1 独立夜光及船载气象核查](deepowt_cab1_3244_independent_night_marine/RESULT_ZH.md)记录完整公共日档字节、时空筛选规则、同日正对照及匿名结果。
 
 
