@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+DSSDD 全部 2,472 个公开标注 XML 中追溯 50 个 SLC，三件裁片最多的母景在 ASF 和 Copernicus 有同次 RAW，匿名波形仍要求认证。已公开 RFInject 无同次匹配。 [四来源实查](sar_ship_public_source_lineage/RESULT_ZH.md)
+
 丹麦试阅 200 m 三方复核得到 3 条对应同一同组同窗 AIS 与 RD 的聚焦标记，其中 2 条为两位共同判船状。当前结论为点级空间对应，独立整域仍未评分。 [同一三方复核](baltic_44a7_paired_reader_pilot/RESULT_ZH.md)
 
 丹麦聚焦图两次分开的模型试阅共同覆盖 148.1370 km²。50 m 内配对 10 个图像标记，2 个同时判船状。两两空间检查中在 200 m 有 2 处各自接近原生报警和严格 AIS，是否为同一三方对应另行核验。 [试阅汇总](baltic_44a7_paired_reader_pilot/RESULT_ZH.md)

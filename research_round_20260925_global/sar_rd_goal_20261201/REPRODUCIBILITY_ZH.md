@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`sar_ship_public_source_lineage/dssdd_acquisition_join.py` 按作者固定版 XML 恢复完整 SLC 键，并核实三件同次原始产品、轮廓交集和实际匿名状态。 [可复查回执](sar_ship_public_source_lineage/dssdd_acquisition_join.json)
+
 `baltic_44a7_paired_reader_pilot/triad.py` 第二次复现 117 块回波和原 AIS 结果，并排除只在两两分配中成立的不同报位—报警组合。 [三方回执](baltic_44a7_paired_reader_pilot/triad.json)
 
 丹麦双读者试点保存两份本地标记表的哈希，以及匿名位置对照。实读 117 个原始回波对象后复现原定位锁及评分，未发布逐对象坐标。 [试阅与原生复算](baltic_44a7_paired_reader_pilot/RESULT_ZH.md)
