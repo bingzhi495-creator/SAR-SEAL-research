@@ -79,7 +79,7 @@ def run(data):
 
     def evaluate(fi,src,geo,prod,native,broad,strict,plans,nor,gate,candidates,data):
         slices = shared["_CAPTURE"]
-        from pyproj import TransformDirection
+        from pyproj.enums import TransformDirection
         inverse = lambda x,y: fi["GRID_LOCAL"].transform(x,y,direction=TransformDirection.INVERSE)
         base = {}
         receipt = {}

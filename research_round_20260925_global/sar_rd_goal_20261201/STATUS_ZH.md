@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+原生 RD 工作稿新增地面几何遮罩及去重代表格导致的芬兰漏配、法国同口径盲扫、黄海空间归因限制和双频保护对照。 [论文工作稿](paper_native_rd_comparison_20261203/RESULTS_UPDATE_ZH.md)
+
 黄海后验 200 m 风机名录排除只删 6 条告警，同频门仍保留 548 条。四组同窗同保护海格的目标／两侧分别关联 3／4／2，地理共现未能单独指认散射体。 [海面镜像对照](deepowt_3244_geographic_reference_diagnostic/RESULT_ZH.md)
 
 已登记芬兰原报警峰的两种无 AIS 地面重定位，阈值、频距峰及报警数量固定，分别核验两传播时钟与速度假设。 [预登记](finland_native_peak_ground_inversion/PROTOCOL_ZH.md)
