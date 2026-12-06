@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+OpenSAR Insight 作者留出测试的公开距压档案首次在 48 MiB 前缀实解码 22 个 VH 复数裁片，均来自 4681 的 IW1；11 艘船和 14 个明确非船名义中心有真实 64×33 支持。前缀局部实验无独立多普勒真值，正式整景新增零。 [公开留出复数和匿名回执](opensar_test_vh_prefix_rd/RESULT_ZH.md)
+
 黄海 3244 的 531.75 km² 已有原生 RD 实扫。韩国海洋水产部可匿名读取的 AIS 附件 55 条均出自 2022 年 1 月 1 日，与 3244 原采集相差至少 16 天，同期船舶及正式评分水域新增均为零。 [匿名实读和比例核查](korea_public_ais_3244_admission/RESULT_ZH.md)
 
 NOAA 肯奈六个 UTC 日的 19 段航拍共 59,545 个位置索引，六日同域官方 IW RAW 目录均为零；扩大日期的同区正对照有 5 景。该分支未增加可独立评分的海面。 [航拍与雷达目录](noaa_shorezone_kenai_native_iw/RESULT_ZH.md)
