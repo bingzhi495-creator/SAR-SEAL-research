@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`ls_ssdd_gibraltar_institutional_routes/probe.py` 按同次 RAW 精确身份限量核查官方目录、实际原始对象响应和原 xView3 路径。 [公开请求回执](ls_ssdd_gibraltar_institutional_routes/RESULT_ZH.md)
+
 `annaba_473c_native_jetty_controls/study.py` 读取 473C 原始回波并复查发射时钟、同次轨道、真实距离支持及两处历史固定物邻域。用直接内积与独立公开复读核验。 [方案与实现](annaba_473c_native_jetty_controls/RESULT_ZH.md)
 
 `annaba_473c_grd_fixed_check/measure.py` 限量读取同次 VV TIFF 与完整注记，利用独立历史光学中心和九个等支撑海侧对照复查局部振幅。 [复算和证据](annaba_473c_grd_fixed_check/RESULT_ZH.md)

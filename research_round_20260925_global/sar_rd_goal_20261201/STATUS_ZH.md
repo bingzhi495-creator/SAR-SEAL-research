@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+LS‑SSDD 直布罗陀第 15 景同次 RAW 8D3A 在 NASA、CODE-DE 和 CDSE 官方目录均可核，实际匿名测量请求分别返回 403／401／401。xView3 可识别的 200 个验证及公开榜单场景均已查同次源。无新增评分。 [机构实测](ls_ssdd_gibraltar_institutional_routes/RESULT_ZH.md)
+
 安纳巴 473C 第 25 组用 18 个公开清洁 VH 对象复查九海侧对照和两处防波堤。两个时钟在主读数下精确预测 0／3 与 0／3、局部峰 1／3 与 0／3，南堤错频一次反差达 18.10 dB。两次独立复算逐字节，未新增正式评分。 [真实原生与错频实测](annaba_473c_native_jetty_controls/RESULT_ZH.md)
 
 安纳巴 E297 同次 VV 聚焦图的 11×11 窗口中，两处历史防波堤的第 90 分位振幅分别高出九个等支撑海侧对照中位值 8.95 和 10.38 dB。7／17 像元和两种位置解均保留局部排名。 [同次聚焦实读](annaba_473c_grd_fixed_check/RESULT_ZH.md)
