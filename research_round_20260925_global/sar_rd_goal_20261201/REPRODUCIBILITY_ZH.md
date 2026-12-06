@@ -1,6 +1,10 @@
 # 两条 SAR–RD 路线的复现入口
 
 
+[黄海 3244 的精轨定位迁移](deepowt_3244_native_peak_geolocation/RESULT_ZH.md)保存完整原生报警、首轮和最终的匿名位置锁、原定对照、已知非船配对及离线验证入口。
+
+
+
 训练配方新增 DTKDP 三种子蒸馏设置及 YOLO-RC 固定版本。记录有效批量、实际更新、选点轮次与分阶段配方。 [可复核训练预算](TRAINING_LENGTH_ALIGNMENT_20261206_ZH.md)
 
 
