@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`annaba_473c_optical_water_context/scene_context.py` 重读旧两个公开光学窗并在内存核对相对固定岸界，输出分景叠加摘要和距离量化。 [核验方法](annaba_473c_optical_water_context/RESULT_ZH.md)
+
 `annaba_473c_peak_focused_transfer/study.py` 在内存重建两个已验证错频事件的静止解，并以同次 VV／VH 原生图块和九个旧水面位置测量，公开复读字节相同。 [聚焦转移对照](annaba_473c_peak_focused_transfer/RESULT_ZH.md)
 
 `44a7_socat_civil_utc/probe.py` 从公开 NOAA SOCAT 时间空间限量查与原生母景可能同期的民用科学船载和固定观测，`verify.py` 核对实际范围。 [工作记录](44a7_socat_civil_utc/RESULT_ZH.md)
