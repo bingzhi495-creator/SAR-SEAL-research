@@ -654,6 +654,8 @@ iVision-MRSSD 的 Harvard 完整归档目录和有界 Sentinel 图头已查原�
 
 [西非浅水测深来源](research_round_20260925_global/sar_rd_goal_20261201/west_mixed_bathymetry_provenance/RESULT_ZH.md) 17 条明确非船在两个公开产品均属浅水，资料来源匹配同时覆盖真船。
 
+[西非 8×9 复相位闭合](research_round_20260925_global/sar_rd_goal_20261201/west_mixed_8x9_phase_closure/RESULT_ZH.md) 八景拟合后在 357 条实测报警上检验，冻结门少报但未维持所需召回。
+
 [Escravos 通告点实读回波](research_round_20260925_global/sar_rd_goal_20261201/west_ukho_wreck_1406_measured_echo/RESULT_ZH.md) 已实测原位、平移、同轨重复及独立角度，限制将最近原生 RD 提议归到公开沉船位置的判断。
 
 [西非残余非船的水深分层](research_round_20260925_global/sar_rd_goal_20261201/west_mixed_bathymetry_recheck/RESULT_ZH.md) 已核实固定点 29 条非船的设施邻域和浅水分布，等支持移位对照约束浅水剔警。
