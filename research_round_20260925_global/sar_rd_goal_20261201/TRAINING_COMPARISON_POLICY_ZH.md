@@ -1,5 +1,7 @@
 # 原生 RD 船检训练预算与论文对照
 
+本轮按用户要求再次核对公开训练长度，继续执行同链 ESA 的 300 等效轮主表与 500 等效轮延长档。复现外部基线保留作者的长度、初始化、有效批量、预热、最佳检查点规则。内部同档比较需同时共享独立训练对象、实际更新和选点规则。现有同数据预算曲线的历史冻结结果在 300、500 轮均为 136／165 艘及 538 次计费额外。此次新增固定门、方位几何及正式确认以外的盲扫不拟合模型，登记为零更新。 [作者配方复核](PEER_TRAINING_BUDGET_ZH.md) · [四档历史对照](west_rd_training_length_profile/RESULT_ZH.md) · [固定门迁移](west_baltic_range_gate_transfer/RESULT_ZH.md)
+
 2026 年 12 月 5 日核对公开论文实验设置、作者配置及项目匿名回执。训练主表在项目的 Sentinel-1 原生斜距 × 方位多普勒数据上用 **300 等效轮**。最直接的同链星载参照是 ESA OpenSAR Insight 的距压慢时间蒸馏学生。作者发布的权重标明 300 轮，固定配置为 AdamW、余弦学习率、有效批量 16、640 像素、早停耐心 30。实际结束轮、选中检查点的具体轮次及逐步日志仍待核实。机载实测 RD 的 Loran 等 Faster R-CNN 用 60 轮，保留为输入坐标直接相符的外部先例。 [ESA 固定模型卡](https://huggingface.co/opensar-insight/vessel-detection-model/resolve/d585f64625f03d7240f554a78eaec1f462139e65/README.md) · [作者配置](https://github.com/ESA-PhiLab/OpenSARInsight/blob/192ded687391b536180af29d59c07ace9cb0344f/backend/pipeline/dvd_use_case/small_model/config.yaml#L33-L95) · [Loran 等 §III](https://elib.dlr.de/189078/1/Ship_Detection_Based_on_Faster_R-CNN_Using_Range-Compressed_Airborne_Radar_Data.pdf#page=2)
 
 | 近期作者资料 | 训练配方与使用范围 |

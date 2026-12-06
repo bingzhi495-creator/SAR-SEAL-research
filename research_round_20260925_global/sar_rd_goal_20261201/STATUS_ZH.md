@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+按近期同链公开提供的 300 轮维持原生 RD 学生主档，500 等效轮延长复查。西非丹麦固定 VV 斜距门在晚日由 136／165 艘、447 计费变为 134／165、435，七月丢三船，保护规则禁用。三点方位复制的共同实测只覆盖 31／603 个晚日阈上候选，未在七月启用。丹麦 44A7 同次第 4 组 412.625 km² 盲扫 105→73 告警，240 m 匹配 0／1。波兰 5996 两组 3,153.75 km² 条件盲扫共六条告警，两条近固定设施，真实性及完整船舶真值待核。正式独立验收未评分。 [训练配方](PEER_TRAINING_BUDGET_ZH.md) · [西非斜距迁移](west_baltic_range_gate_transfer/RESULT_ZH.md) · [同支持方位复制](west_azimuth_triplet/RESULT_ZH.md) · [丹麦第 4 组](baltic_44a7_group4_blind_transfer/RESULT_ZH.md) · [波兰两组盲扫](baltic_5996_two_group_blind/RESULT_ZH.md)
+
 丹麦 44A7 完全相同的 206.875 km² 实搜域复读第二接收档。合格广播一条，与官方五条之一为同一键、同一窗、同位置，未新增。 [第二档复核](baltic_44a7_group1_second_ais/RESULT_ZH.md)
 
 丹麦 44A7 盲扫独立复读取 39 个相同回波块并核验原告警摘要。37→29 后，在 120／200／240 m 关联相同 0／2／4 条参考和完全相同的对应告警。两种错频门均为零。参照分母五艘，正式验收仍未评分。 [逐船匿名配对](baltic_44a7_group1_paired_identity/RESULT_ZH.md)
