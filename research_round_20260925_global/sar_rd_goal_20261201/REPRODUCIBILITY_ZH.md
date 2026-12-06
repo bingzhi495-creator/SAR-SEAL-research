@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+[公开光学目录核查](rfinject_new_optical_flightline_admission/RESULT_ZH.md)登记 526 条成功、10 组正反控制。重复的 381 条科学查询结果相同，其中 236 条原响应相同，NASA 145 条的动态 feed 时间另计。
+
 [Ancona 钟差和实际 ITU 船台记录](ancona_reference_clock_support/RESULT_ZH.md)以独立年度 7z 网络读件和归档解码复现，匹配字段、设备无采集日时钟证明。
 
 [全谱早期固定门复算](west_early_full_spectrum_guard/RESULT_ZH.md)验证了相同早期名册、实测孔径、原峰门与全谱门分项。两次逐字节相同。
