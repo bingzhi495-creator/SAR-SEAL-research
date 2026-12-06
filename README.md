@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+同链 RD 蒸馏三臂训练至 500 个全批更新。真实配对比原 160 轮少 132 次未关联报警，固定 132 艘时仍较原 RD 多 4 次。独立复算一致。 [训练长度](research_round_20260925_global/sar_rd_goal_20261201/west_distill_training_length/RESULT_ZH.md) · [丹麦局部实测](research_round_20260925_global/sar_rd_goal_20261201/denmark_0674b9_groups21_24_new_looks/RESULT_ZH.md)
+
 西非五个已有物理门联合检出相同的 136／165 艘，计费 631→539。萨凡纳实际相位历史共同水域获得更多独立民船参考，未作报警匹配。 [五门互补](research_round_20260925_global/sar_rd_goal_20261201/west_rd_registered_gate_complement/RESULT_ZH.md) · [萨凡纳参考](research_round_20260925_global/sar_rd_goal_20261201/savannah_aug03_official_ais_scope/RESULT_ZH.md)
 
 旧金山湾扩展真正实测水域至 1.803456 km²。九个固定原生窗口下未增加原 −3 dB 同期船位。 [实读与同期核对](research_round_20260925_global/sar_rd_goal_20261201/sf_dec05_nonconcentric_physical_looks/RESULT_ZH.md)

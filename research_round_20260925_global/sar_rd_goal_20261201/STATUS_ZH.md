@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+三臂 RD 监督用同一训练轨迹跑到 500 次全批更新。真配高召从 139／968 降到 139／836，132 次减少均为未关联。事后固定 132 艘，真配 374、原 RD 370。丹麦同次 IW2 新组实测两条严格民船参照均未通过旧固定读数。正式独立验收未评分。 [500 轮对照](west_distill_training_length/RESULT_ZH.md) · [丹麦两组](denmark_0674b9_groups21_24_new_looks/RESULT_ZH.md)
+
 五个既有原生 RD 门用七月锁定任一拒绝即剔除，西非晚日保留相同 136／165 艘，计费 631→539，其中减少 5 条明确非船和 87 条未关联。两处新增海图设施在搜域外，旧 55 条恒定。萨凡纳全天公开 AIS 在 3.068814 km² 内把双侧 120 秒民船参考从 1 增至 3，本次未作匹配。 [五门互补](west_rd_registered_gate_complement/RESULT_ZH.md) · [海图核查](west_additional_nav_notice_fixed/RESULT_ZH.md) · [萨凡纳参考](savannah_aug03_official_ais_scope/RESULT_ZH.md)
 
 旧金山 12 月 5 日两个新非同中心实际窗让原 −3 dB 实测物理区从 1.538496 扩至 1.803456 km²，仍覆盖 4／5 艘民船，其中 1／2 有运动证据。预写的九个实测 PVP 窗联合主域也是 3,131 格，补查无新增同窗参照。完成独立验证后已清理本轮不再使用的 0.43 MB 临时 PyShp 环境。 [覆盖和参照](sf_dec05_nonconcentric_physical_looks/RESULT_ZH.md)
