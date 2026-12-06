@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+HELCOM 匿名实读 2,247 条 2019–2024 海事事故；同名义日 133 对、前后一天 373 对均无事故点在对应的 145 个 RAW 足迹。四种时区解释有 7 对钟点命中、空间交为零。 [独立事故时钟核查](helcom_casualty_native_join/RESULT_ZH.md)
+
 法国 OpenSpot 开放 1.5 m 全色目录实读 1,718 图幅，与 5 个 RFInject 候选母景有 634 对正面积交，但同日为零。CAB1 最近实际光学图幅晚 116 日，已从匿名档案实取浏览图头部。 [实拍日和范围核查](rfinject_openspot_france_admission/RESULT_ZH.md)
 
 短谱两路撤回并集 23 个位置经真实五视图重读。三段短谱与真实异轨只共同去掉 2 条未关联，重配仍 133／205／29，旋转与固定平均交集均为空。按原角色后验并集同时触及八月和九月各 1 艘已匹配船。本轮正式面积仍为零。 [逐报警交集](west_mixed_cross_track_short_overlap/RESULT_ZH.md)
