@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+安纳巴两套时钟的中央原位亮峰在两侧独立脉冲未同时过九对照。南堤正、负两频偏各有一组在两侧保持原固定格，对应最强侧读数达 20.50 dB。已逐字节独立复读，峰归属与正式评分不变。 [相邻脉冲复算](annaba_473c_native_wrong_bin_repeat/RESULT_ZH.md)
+
 NOAA 公共商船科研 GPS 与中美洲 8693 原生窗前后 ±180 秒有 2 条报位，均距名义足迹约 2,838 km。当日反向目录查零件，邻日对照有 2 件。iVision 官方记录未取得十景完备产品号，交集保留未知。 [时空负对照](noaa_0315137_8693_science_clock/RESULT_ZH.md) · [iVision 目录结果](embed2scale_rfinject_annotation_join/ivision_access.json)
 
 Embed2Scale 的 2,010 条人工核验单船元数据及两列公开标签完整实读，与 145 个公开 RFInject RAW 名义足迹的点和船框相交均为零。最近时差 3,613 秒，两个公开日期口径也无时空重合。 [完整联表](embed2scale_rfinject_annotation_join/RESULT_ZH.md)
