@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+五门互补和两处海图核查已独立字节复算。萨凡纳按原雷达盲规则重放银行摘要，并用完整 NOAA 日档核验五种参照窗。 [五门](west_rd_registered_gate_complement/RESULT_ZH.md) · [海图](west_additional_nav_notice_fixed/RESULT_ZH.md) · [萨凡纳](savannah_aug03_official_ais_scope/RESULT_ZH.md)
+
 旧金山三处独立中心的真实波形范围、原天线条件、匿名同船分母与全部九个既定 PVP 支撑均有前置锁及复算回执。 [三实读九核验](sf_dec05_nonconcentric_physical_looks/RESULT_ZH.md)
 
 纽瓦克 64×2048 同一回波范围复验雷达锁，固定三个频率分支与长滩一致。部位锁后复读 2025-09-21 NOAA 全日，验明 ETag、官方 MD5 及五个同期定义的计数。 [匿名核验](newark_sep21_static_rd_blind_replay/verification.json)
