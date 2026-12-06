@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+[Ancona 五秒和十秒窗口](ancona_e642_terrestrial_ais/TIGHT_WINDOWS_ZH.md)独立第四次网络读取和流式解码复现 0／1／1／2 个突发报位的紧时钟敏感性。
+
 [Ancona 实际陆基位置上报](ancona_e642_terrestrial_ais/RESULT_ZH.md)两次完整独立范围请求及 2022 年 SQL 流式解码的结果逐字节一致。用独立包头对齐 37 个官方突发。
 
 [独立港区档案与原始回波准入](nonais_harbor_archive_admission/RESULT_ZH.md)保存受限前缀、官方 STAC/CMR 查询、匿名响应和独立网络重复的可比回执。
