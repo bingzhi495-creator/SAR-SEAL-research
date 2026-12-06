@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+NOAA 2025 三个科研航次实读核查四个公开原始场景。4BEE 一条科学仪器定位恰在 32 秒采集窗内，仍距母片约 6,256 km，四景均无同期同域。复核 44A7 去重条件面积，正式误报仍无可评分分母。 [航次与面积审计](reverse_0315161_false_alarm_audit/RESULT_ZH.md)
+
 安纳巴两套时钟的中央原位亮峰在两侧独立脉冲未同时过九对照。南堤正、负两频偏各有一组在两侧保持原固定格，对应最强侧读数达 20.50 dB。已逐字节独立复读，峰归属与正式评分不变。 [相邻脉冲复算](annaba_473c_native_wrong_bin_repeat/RESULT_ZH.md)
 
 NOAA 公共商船科研 GPS 与中美洲 8693 原生窗前后 ±180 秒有 2 条报位，均距名义足迹约 2,838 km。当日反向目录查零件，邻日对照有 2 件。iVision 官方记录未取得十景完备产品号，交集保留未知。 [时空负对照](noaa_0315137_8693_science_clock/RESULT_ZH.md) · [iVision 目录结果](embed2scale_rfinject_annotation_join/ivision_access.json)

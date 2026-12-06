@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`reverse_0315161_false_alarm_audit/verify_2025_and_area.py` 从 NOAA 限量读七段、确认原始过境的真实时空边界，并复算既有误报面积。 [复现记录](reverse_0315161_false_alarm_audit/RESULT_ZH.md)
+
 `annaba_473c_native_wrong_bin_repeat/study.py` 在一组公开真实回波用中央窗定峰、两个不重合脉冲窗读冻结索引，用前序细网格读数和独立公开重复做校验。 [实现与范围](annaba_473c_native_wrong_bin_repeat/RESULT_ZH.md)
 
 `noaa_0315137_8693_science_clock/screen_science_gps.py` 从 NOAA 逐文件用有限范围定位真实时钟，查原生同窗名义足迹和反向 Sentinel-1 公开目录。 [复算与范围](noaa_0315137_8693_science_clock/RESULT_ZH.md)
