@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+丹麦两幅聚焦图逐像元对比官方注记零多普勒时刻与原始脉冲包时标，完整范围的像元空间覆盖和时间相交分别报告。 [时标核验](baltic_44a7_focused_blind_corpus/time_scope.json)
+
 `baltic_44a7_focused_blind_corpus` 仅按固定实际扫描海面的网格生成双极化盲审底图，两切片实读 25,740,958 B，预览和空白读者表留在本地。 [复现入口](baltic_44a7_focused_blind_corpus/RESULT_ZH.md)
 
 `rfinject_geodes_venus_and_planet_tanager/verify.py` 复核 CNES 实拍时钟筛选、Tanager 单项记录及八个 AGEA 公共航片目录项。未验证的 PRISMA 与 GUGiK 匿名入口保留未评分。 [公共目录复算](rfinject_geodes_venus_and_planet_tanager/RESULT_ZH.md)
