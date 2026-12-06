@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+原生 RD 的三个 300 等效轮学生在真实历史候选中心完成回放。最近候选组同检 82 艘时，纯 RD／同址蒸馏／同对象乱序／护带的明确非船分别 19／21／21／16，原中心 25／20／23／12。旧阈未调整，原中心和原护带结果逐项复现。当前候选诊断不包含整域未知身份，正式独立验收未评分。 [真实候选回放](native_rd_proposal_feature_replay/RESULT_ZH.md)
+
 原生 RD 继续以 300 等效轮为主，500 为延长档。补做与机载实测 RD 先例同长度的 60 等效轮，418 更新／臂／种子。60–500 等效轮的西非排序头冻结高召均为 136／165 艘、538 计费额外。双半窗另用首级原分比较，同频／偏频／整频门保住 136 个匹配身份，计费额外分别 615／606／592，原为 631。已知后备报警的 64 个明确非船中 60 个在 100 m 内。丹麦组 27 重现 73 盲告警，8 个身份未决候选有稳定同频条带但缺共同局部峰。DD75 历史航线与足迹相交，同次身份仍无。正式联合验收未评分。 [主档与对照](west_rd_sixty_round_anchor/BUDGET_ZH.md) · [半窗](west_rd_half_local_ridge_gate/RESULT_ZH.md) · [定位](west_fallback_reference_axis/RESULT_ZH.md) · [丹麦](denmark_0674b9_group27_disjoint_pulse_morphology/RESULT_ZH.md) · [爱琴海](aegean_dd75_ferrybox_clock_audit/RESULT_ZH.md)
 
 五月 14 日用两个真实阈下近邻做同分、同槽、等更新补训。晚日严格点 31／165 艘、9 次计费，同分七月复制为 32／9。同幅度 0.5 的同检 132 艘均 454 次，固定幅度 1 五月 492 对七月 490。四组高召锁统一保留原分 136／631。正式联合验收未评分。 [五月阈下补训](west_may14_threshold_negative_training/RESULT_ZH.md)

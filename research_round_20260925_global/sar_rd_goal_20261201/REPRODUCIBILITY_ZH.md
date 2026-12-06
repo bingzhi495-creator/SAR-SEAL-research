@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+300 等效轮同址、同对象乱序和纯 RD 按原配方独立重训并反复重抽实际 128×33 候选窗。两种候选读取分别复现 136 和 137 个共同对象，原中心和四种护带读数复现。 [复算及匿名回执](native_rd_proposal_feature_replay/RESULT_ZH.md)
+
 新增 60 等效轮三臂三种子实训与复训，沿用既有 167 个对象、首 418 步、完全余弦日程与历史回放。首级 630 个共测候选的同频、偏频及整频独立重放、后备报警公开 VH 几何和丹麦 84 个公开录波块的分半复算均有匿名回执。爱琴海只读公开母景目录、航线表及参考时间元数据。 [60 轮](west_rd_sixty_round_anchor/RESULT_ZH.md) · [双半窗](west_rd_half_local_ridge_gate/RESULT_ZH.md) · [后备测量](west_fallback_reference_axis/RESULT_ZH.md) · [丹麦复算](denmark_0674b9_group27_disjoint_pulse_morphology/RESULT_ZH.md) · [爱琴海核验](aegean_dd75_ferrybox_clock_audit/RESULT_ZH.md)
 
 五月 14 日两个峰按相同原数据重建，完整训练独立复跑逐字节重现七月锁与晚日匿名聚合。同分的真实七月负例对照保留同一 2,375 步、替换槽和三种子。 [复验](west_may14_threshold_negative_training/verification.json)
