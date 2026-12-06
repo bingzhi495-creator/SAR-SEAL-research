@@ -192,7 +192,13 @@ def main():
         run(args.ordinary_raw, args.ordinary_domain, root)
         for name in FILES:
             if args.verify:
-                assert (root/name).read_bytes() == (HERE/name).read_bytes(), name
+                if (root/name).read_bytes() != (HERE/name).read_bytes():
+                    original, rebuilt = read(HERE/name), read(root/name)
+                    differences = [key for key in sorted(original.keys() | rebuilt.keys())
+                                   if original.get(key) != rebuilt.get(key)]
+                    print(json.dumps({"byte_comparison_failure": name, "changed_top_level_fields": differences,
+                                      "original_values_not_printed": True}), flush=True)
+                    raise ValueError(f"Independent verification changed {name}")
             else:
                 (root/name).replace(HERE/name)
     if args.verify:

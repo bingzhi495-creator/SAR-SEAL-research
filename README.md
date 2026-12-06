@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+挪威同频背景和同频两半相位联用保留 479／2,686 个告警，保留原 68.80 m 民船配对，但 200 m 时少一条其他已知配对。丹麦 44A7 第 4 组独立档案补核没有增加参考。 [挪威实测](research_round_20260925_global/sar_rd_goal_20261201/norway_06685c_civil_fixed_filters/RESULT_ZH.md) · [丹麦档案](research_round_20260925_global/sar_rd_goal_20261201/baltic_44a7_group4_civil_registry/RESULT_ZH.md)
+
 挪威把已固定的同频背景与分半相干分别重放，并按预定两种等支持错频加入交集诊断，先锁候选再查已确认民船。 [规则与复算](research_round_20260925_global/sar_rd_goal_20261201/norway_06685c_civil_fixed_filters/PROTOCOL_ZH.md)
 
 挪威 06685C 原 2,686 条 RD 盲测告警摘要精确复现，同年船籍核验的一艘民用养殖支持船在固定匹配规则下距报警 68.80 m。 [独立民船匹配](research_round_20260925_global/sar_rd_goal_20261201/norway_06685c_verified_civil_match/RESULT_ZH.md)

@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+挪威各后筛先用旧摘要验证五个基准分支，再存三个联用锁，AIS 与年度船籍随后获取。丹麦第 4 组以官方几何摘要和两套公开档案选择相同真实搜索海格。 [挪威代码](norway_06685c_civil_fixed_filters/compare.py) · [丹麦代码](baltic_44a7_group4_civil_registry/study.py)
+
 同频与异频背景、相位错频及其组合在原 512 块真实回波上运行。匿名候选摘要先于 AIS 和船籍查询锁定。 [复算实现](norway_06685c_civil_fixed_filters/compare.py)
 
 挪威民船复配同时核对原两组波形的有序摘要、搜索收据、全体告警摘要、旧全局匹配和三种半径。只保存匿名计数与匹配距离。 [实际复算](norway_06685c_verified_civil_match/result.json)
