@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西班牙 Langosteira 港 21 艘船的 304 个小时泊位记录与 92 个同域 Sentinel‑1 IW RAW 核对。2021‑12‑01 两个切片处于同一匿名船和泊位的相邻时标内，确切时间和时区待核，两件科学档均匿名 401。新增正式海域零。 [港口实测入场](langosteira_moored_ship_raw_admission/RESULT_ZH.md)
+
 1406／2020 原版 PDF 图例已重新渲染核对，形状与最浅深度未知的 K28 一致，另标 PA。通告未提供过境时水面暴露状态。 [原图例](west_ukho_wreck_1406_admission/CHART_SYMBOL_ZH.md)
 
 南非 SARmaps 交互地图原始源产品元数据实读并连接 1,598 条记录，25 个母产品中 22 个 Sentinel-1 全为 EW，其余 3 个 RADARSAT-2。作者公开下载档只有 README，无新 IW 评分。 [模式实读](sarmaps_za_mode_admission/RESULT_ZH.md)

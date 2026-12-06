@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+独立现场泊位运动工作簿与西班牙港口 92 个公开原始目录按 UTC 和马德里时钟复算，保留三种每小时区间约定及实际匿名读取状态。 [程序与回执](langosteira_moored_ship_raw_admission/RESULT_ZH.md)
+
 南非 SARmaps 下载档、交互点数据及 25 个源产品范围同时实际读取和核对，历史图面记录均沉淀匿名聚合。 [入场复算](sarmaps_za_mode_admission/RESULT_ZH.md)
 
 沉船约略点按原海面格取同支持比较，复读六幅公开 VH 的真实 GeoTIFF 瓦片，三组同轨对照及600 m 位移，双进程回执逐字节一致。 [实读和复算](west_ukho_wreck_1406_measured_echo/RESULT_ZH.md)
