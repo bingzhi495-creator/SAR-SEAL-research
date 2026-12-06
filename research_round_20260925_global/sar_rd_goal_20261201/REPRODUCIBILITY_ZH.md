@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+E1 第二次真实运行核对几何锁、源段摘要与整份结果，同时清理临时原始件。[复验](./adriatic_e1_long_aperture/verification.json)
+
 先锁 E1 锚点、四固定移位和实读块，再核对旧 64 及新 256 脉冲响应，共 1,962,277 B 原生回波。[锁](./adriatic_e1_long_aperture/lock.json) · [结果](./adriatic_e1_long_aperture/results.json)
 
 长滩复用完整相位史元数据，传输前锁定窗口与水面，通过 ETag 比对三段实际源数据。[入口](./long_beach_feb02_disjoint_support/study.py)

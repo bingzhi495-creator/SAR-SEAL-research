@@ -16,3 +16,5 @@
 独立仪器资料支持该日锚泊监测设备的存在。实际相干峰未满足预锁的原位主导门，新增可归因的雷达非船为 **0**。不能从这些局部测量推出设备缺乏雷达回波，也没有取得四个偏移处的同期空场真值。正式独立整景验收未评分。 [观测管理方](https://www.ismar.cnr.it/cosa-facciamo/infrastrutture-oceanografiche/costa-romagnola-boa-meteo-oceanografica-e1/)
 
 在原有普通公共来源及项目依赖下执行 `python -B aperture.py`，加 `--verify` 重建原始公开实读并核对全部匿名结果。用 `python -B -m unittest test_steer` 核查正号追踪相对固定和反号的预期方向。临时原始波形与影像区段由程序自动删除。
+
+独立进程从原公开入口重新读取并复算，几何锁和完整匿名汇总逐字节一致。第一次复跑遇到单个回波块的网络连接重置，在新临时目录原样重试后通过。成功和中断执行均已清理临时原始件。 [独立复核](verification.json)

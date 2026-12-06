@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+四个新 E1 窗重新公开实读得到相同预锁和结果，新增可归因的雷达非船仍为 0。[长窗实测](./adriatic_e1_long_aperture/RESULT_ZH.md)
+
 E1 9 个实际公开回波块，256 脉冲。正号跟踪的绝对中央峰增加 0.292 dB，同时背景增加 0.901 dB。相对环峰仍低于最强偏移与反号，三个分段均未通过归因门。[实测](./adriatic_e1_long_aperture/RESULT_ZH.md)
 
 长滩分离短窗按预定水域支撑入场，先锁告警再读独立公开货船／油轮位置，按新增、原域与跨窗重叠分别核对。[方案](./long_beach_feb02_disjoint_support/PROTOCOL_ZH.md)
