@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+Ålesund 新公开高频民用 AIS 日档已实际和六个同日 Sentinel-1 IW 母景相交。8AD9 名义足迹内最近报告距过境 44 秒，接收站未同步且官方匿名 RAW 请求返回 401。没有取得正式可评分水域。 [挪威日档](alesund_2020_native_clock_admission/RESULT_ZH.md)
+
 136／439 历史保留报警的几何与实读覆盖审计完成。五档半径 191 个明确非船恒定。范围限定在 128×33 时完美筛查仍残留 94 次，按实测缩至 8 脉冲时覆盖 592／594，完美筛查的反事实剩 2 次。没有新增准确率或正式评分。 [实读审计](west_retained_alarm_audit/RESULT_ZH.md)
 
 单格复斜距曲率七月减少 3 次计费但冻结晚日损失 13 艘，召回 74.55%。保留父历史点 136／439。已登记剩余报警的几何与实测孔径审计。 [真实曲率](west_native_range_curvature/RESULT_ZH.md) · [剩余报警预案](west_retained_alarm_audit/PROTOCOL_ZH.md)
