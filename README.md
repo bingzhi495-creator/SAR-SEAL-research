@@ -32,6 +32,8 @@
 
 西非纯 RD 的七月双侧门保持 136 艘并把固定名单计费从 439 降至 430，与原峰门联合为 136／427。联合比原峰门再少的五条均未关联。三个早期名册未重现旧全谱的四艘错删，双侧也未减少已知非船。历史计费查准 24.16%，正式独立整景仍未评分。 [实测与限制](./research_round_20260925_global/sar_rd_goal_20261201/west_adaptive_two_flank_transfer/RESULT_ZH.md)
 
+比雷埃夫斯覆盖图层与时段内五个公开 RFInject 精确母景无交集，CEDA 四天 540 个归档不含对应的两片或同 datatake 切片。瑞典 SHARK 实读 13,400 行和 103 个时空采样点，三景无同日采样，第四景所查月档为空。独立评分面积未增加。 [精确 AIS 覆盖](./research_round_20260925_global/sar_rd_goal_20261201/harbor_piraeus_public_raw_catalogue/RESULT_ZH.md) · [SHARK 实测](./research_round_20260925_global/sar_rd_goal_20261201/smhi_ship_sample_native_join/RESULT_ZH.md)
+
 [SAR→RD 当前实测成效与验收差距](./research_round_20260925_global/sar_rd_goal_20261201/RD_EFFECTIVENESS_20261207_ZH.md)。同源共享斜距表征已有实证；丹麦真实回波筛查和西非历史重放均减少报警，独立整景仍未评分。
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。

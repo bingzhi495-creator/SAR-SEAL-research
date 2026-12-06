@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+补录精确大学覆盖和 CEDA 目录试读，以及瑞典官方完整月表聚合。 [Piraeus](harbor_piraeus_public_raw_catalogue/RESULT_ZH.md) · [SHARK](smhi_ship_sample_native_join/RESULT_ZH.md)
+
 原生 RD 双侧模板的七月锁、完整历史回放和三次早期名册支持复核。[脚本和双次复跑回执](west_adaptive_two_flank_transfer/RESULT_ZH.md)
 
 比雷埃夫斯两景的 ASF SLC 突发目录、相邻 RAW 访问和全月 AIS 完整重算。 [程序与 CRC 回执](harbor_piraeus_burst_pairing/RESULT_ZH.md)
