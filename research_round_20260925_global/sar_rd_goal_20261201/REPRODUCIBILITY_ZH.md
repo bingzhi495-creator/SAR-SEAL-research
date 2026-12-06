@@ -1,6 +1,10 @@
 # 两条 SAR–RD 路线的复现入口
 
 
+[完整公共原始母景同期光学核验](rfinject_full_optical_catalogue_join/RESULT_ZH.md)含实际目录、正对照、原时窗和公开许可来源，使用无像元的元数据复现。
+
+
+
 [跨半窗双极化协方差实验](west_crosspol_covariance_holdout/RESULT_ZH.md)含预登记、相同照射的两个极化、错时和对角对照、单测及独立字节一致回执。
 
 

@@ -1,6 +1,10 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
 
+已对 145 个有效 RFInject 原始 IW 母景完整检查独立光学近时档案。Sentinel‑2／Landsat、Maxar／Vantor 的 67 个事件集合及 104 个可疑子项，以及五景沿岸 EarthView 和福建手标 14 景，均无可用 ±180 秒同期交集。正式工程真值未新增。 [目录与独立核验](rfinject_full_optical_catalogue_join/RESULT_ZH.md)
+
+
+
 西非同步 VV/VH 局部极化协方差白化及等支持控制均未过七月保船规则，晚日为 136／165 艘、446 次计费额外。固定 64×17 支持 481／602，协方差真实臂与对角方差、错时对照相近。 [实测和复跑](west_crosspol_covariance_holdout/RESULT_ZH.md)
 
 
