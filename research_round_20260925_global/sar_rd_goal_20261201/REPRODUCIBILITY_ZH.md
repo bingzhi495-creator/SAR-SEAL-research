@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`fixed_echo_spatial_phase_transfer/study.py` 重读 3244 和 3AED 的 50 个固定公开回波对象，固定校准并检验另一采集的相位与等容量对照。 [锁、复验及适用范围](fixed_echo_spatial_phase_transfer/RESULT_ZH.md)
+
 `west_mixed133_two_key_gate_bounds/bounds.py` 重算设施内原位及反射对照的整数字段边界。`baltic_44a7_opera_weather/probe.py` 复读同期 ODIM 合成，`baltic_44a7_dea_fixed_register/verify.py` 检查固定物登记的距离、日期与范围。 [双证据](west_mixed133_two_key_gate_bounds/RESULT_ZH.md) · [时间窗口](baltic_44a7_opera_weather/RESULT_ZH.md) · [固定物](baltic_44a7_dea_fixed_register/RESULT_ZH.md)
 
 `baltic_44a7_focus_window_detector/study.py` 用原真实回波和公开 AIS 日档回放原窗、近时窗及反向窗。三份匿名摘要由几何锁到报警汇总逐级关联，并复现整组既有原始告警摘要。 [命令、分母和结果](baltic_44a7_focus_window_detector/RESULT_ZH.md)

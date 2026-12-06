@@ -620,6 +620,8 @@ iVision-MRSSD 的 Harvard 完整归档目录和有界 Sentinel 图头已查原�
 
 公开海事 RD 的固定设施双证据与丹麦过境环境核验 [查看状态](research_round_20260925_global/sar_rd_goal_20261201/STATUS_ZH.md)。
 
+固定设施斜距空间相位的跨采集真实回波对照 [查看实测](research_round_20260925_global/sar_rd_goal_20261201/fixed_echo_spatial_phase_transfer/RESULT_ZH.md)。
+
 西非同支撑下按原 RD 分剔警，一船损失档在晚日仍检出 136／165 艘，计费额外由 631 降至 554。两船档同检 134 艘时原分 483 次、真实时序交互 628 次。婆罗洲新增两个同轨独立日期，4／5 个固定登记点在两日两极化均超过各自最亮水面对照。 [剔警对照](research_round_20260925_global/sar_rd_goal_20261201/west_guard_timing_loss_budget/RESULT_ZH.md) · [跨日期固定散射](research_round_20260925_global/sar_rd_goal_20261201/borneo_two_date_focused_persistence/RESULT_ZH.md)
 
 婆罗洲五个登记设施用同次双极化聚焦图复核，VV、VH 各四处强于所有当地水面对照。真实非重叠脉冲复测保留四处中三处的正向相干差。西非四个冻结剔警臂均无可用七月阈，新奥尔良公开原始相位与 NOAA 档案前缀已实读。 [同次 GRD](research_round_20260925_global/sar_rd_goal_20261201/borneo_3aed_grd_fixed_crosscheck/RESULT_ZH.md) · [不重叠脉冲](research_round_20260925_global/sar_rd_goal_20261201/borneo_disjoint_facility_echo/RESULT_ZH.md) · [西非门槛](research_round_20260925_global/sar_rd_goal_20261201/west_guard_timing_interaction/RESULT_ZH.md) · [新奥尔良](research_round_20260925_global/sar_rd_goal_20261201/new_orleans_feb09_official_reference/RESULT_ZH.md)
