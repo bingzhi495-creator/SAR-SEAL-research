@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+英文实验记录对照已核对的 300／500 轮真实候选与静态设施冲突，直接链接匿名汇总、阈值及面积限制。 [英文稿复现依据](paper_native_rd_comparison_20261203/MANUSCRIPT_RESULTS_EN.md)
+
 沿用九月原同一设施四条，在本地普通同次 10 m 振幅和 20 m 原水面掩膜比对实际峰位，不另读影像或保存坐标。 [复算](west_facility_current_peak_alignment/RESULT_ZH.md)
 
 巴尔的摩重复核实同一 NOAA 日源及 NTSB 事故身份，在内存重建同版 CPHD 排名。保留每个分支匿名计数、版本、归档核验状态和没有执行关联的标记。 [复算与阶段回执](baltimore_20240328_civil_ais/RESULT_ZH.md)
