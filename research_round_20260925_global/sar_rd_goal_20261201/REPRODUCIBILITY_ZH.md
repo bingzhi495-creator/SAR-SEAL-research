@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+按作者原配置核对近期训练长度，用 4 项单元测试复核原生学生的样本曝光、采样前缀、余弦调度及同对象斜距控制。双门限真实父级窗复算、威尔士三个孔径和格丁尼亚公共参考单独保存锁、匿名聚合与复现入口。 [训练预算](TRAINING_LENGTH_ALIGNMENT_20261206_ZH.md) · [双门短窗](west_short_empirical_tail/RESULT_ZH.md) · [威尔士复算](wales_82c1_blind_water/README_ZH.md) · [独立档案空间覆盖](wales_marine_institute_underway/RESULT_ZH.md) · [格丁尼亚配准](gdynia_2ae9_civil_berth_reference/RESULT_ZH.md)
+
 重建原强点的父级中心、真实斜距和旧掩膜，最后缺测六条的真实 VH／VV 回波分别核验。原地微移和理想删减两次独立运行的匿名回执相同。 [实际回波](west_last_short_support/RESULT_ZH.md)
 
 同源五列真实斜距、四档父级时窗以及两个侧列错频控制从普通资料独立重读，锁与回放逐字节一致。 [父级同频斜距](west_parent_range_compactness/RESULT_ZH.md)

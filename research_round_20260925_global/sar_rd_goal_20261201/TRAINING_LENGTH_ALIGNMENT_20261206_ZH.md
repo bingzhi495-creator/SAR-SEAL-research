@@ -1,0 +1,30 @@
+# 2026 年 12 月 6 日 SAR→同链 RD 训练长度对照
+
+原生斜距 × 方位多普勒（RD）学习对照采用 **300 等效轮作为主表，500 等效轮作为延长档**。最贴近的是 ESA OpenSAR Insight 的 Sentinel-1 同链距压慢时间特征蒸馏学生。发布模型卡标注 300 轮，作者固定配置也设置 300 轮、640 像素、有效批量 16、AdamW、余弦学习率和 30 轮早停耐心。逐步日志及最终选中的检查点轮次尚未核实。若 405 条训练清单记录各装载一次、保留每轮尾批并跑满，名义为 7,800 次更新。 [ESA 发布模型](https://huggingface.co/opensar-insight/vessel-detection-model/resolve/d585f64625f03d7240f554a78eaec1f462139e65/README.md) · [固定配置](https://github.com/ESA-PhiLab/OpenSARInsight/blob/192ded687391b536180af29d59c07ace9cb0344f/backend/pipeline/dvd_use_case/small_model/config.yaml#L33-L95) · [更新估算及实测](west_rd_update_count_anchor/RESULT_ZH.md)
+
+## 公开原文与预算
+
+| 研究 | 输入、训练与可比范围 |
+| --- | --- |
+| OpenSAR Insight | 同一 Sentinel-1 链的斜距 × 方位慢时间。学生发布为 300 轮，作为本项目 RD 训练长度的同链参照。 |
+| MEGFNet，2026-11-24 | 聚焦 SAR。在 SSDD 同一 812／116／232 划分上，八个对照从头训练 300 轮，输入 640×640。YOLO 组批量 16、SGD 和线性衰减，Faster R-CNN 使用不同批量与累积。论文未列单轮更新数或早停规则。 [原文 §3.2](https://www.mdpi.com/2072-4292/18/23/4043#sec3dot2-remotesensing-18-04043) |
+| FIHL-Net，2026-11-28 | 聚焦 SAR。SSDD 300 轮，HRSID 500 轮。输入 640×640、批量 4、AdamW。 [原文 §3.2](https://www.mdpi.com/1424-8220/26/23/7529#sec3dot2-sensors-26-07529) |
+| TLTA，2026 年 10 月卷期 | 聚焦 SAR。SGD 320 轮，第 280 和第 300 轮将学习率乘 0.1。SSDD 批量 4、800×800，HRSID 批量 2、1024×1024。正式复现 TLTA 保留其 320 轮。 [原文 §4.2](https://doi.org/10.3390/rs18193268) · [作者代码](https://github.com/RUIZHU1217/TLTA#training) |
+| SeaMamba，2026-09-16 | 聚焦 SAR。SeaMamba 与 YOLOv8n 在固定的 SSDD／HRSID 五折用同配方训练 100 轮，批量 16、SGD、640×640。 [原文 §4.1](https://www.mdpi.com/2079-9292/15/18/4213#sec4dot1) |
+| FM-DETR，2026 年 10 月 | 逆处理的距压慢时间图。最多 100 轮，有效批量 32、预训练骨干、StepLR 和 15 轮早停耐心。 [原文 §2.6](https://www.mdpi.com/2072-4292/18/21/3669) |
+| Loran 等，Faster R-CNN | 飞机采集的实测斜距 × 方位多普勒，训练 60 轮。坐标与本项目直接对应，传感器和训练规模分别报告。 [作者全文 §III](https://elib.dlr.de/189078/1/Ship_Detection_Based_on_Faster_R-CNN_Using_Range-Compressed_Airborne_Radar_Data.pdf#page=2) |
+| Li 等，2026 年 TGRS | 成像前距离压缩数据，经距离徙动校正及双门限自适应 CFAR 检测。分布参数在检测时估计，无优化器训练轮数。 [原文](https://doi.org/10.1109/TGRS.2026.3712415) |
+| CAPR-Net，2026 年 12 月 | 出版方摘要公开聚焦 SAR 的 HRSID 方法与成绩。当前训练长度仍待核实。 [出版方记录](https://signalprocessingsociety.org/publications-resources/ieee-signal-processing-letters/2026/12/capr-net-clutter-aware-polyphase-and-receptive-field-routing-sar-ship-detection) |
+
+复现公开基线沿用各自的官方划分、可核初始化、训练日程和选点。内部做等预算比较时，纯 RD、真实同址蒸馏、错配／乱序教师和对照组训练使用同一母采集切分、可见对象、有效批量、配对种子、初始化、学习率与实际更新数。检查点和工作阈值根据开发验证确定。教师预训练、学生训练、特征生成和整域推理分别计时。平衡抽样有放回时，等效轮等于实际送入模型的样本槽位除以不同拟合对象数，可能反复看见同一候选。跨研究另记实际更新数、训练对象与母采集数量、硬件和时间。
+
+## 已执行的预算对照
+
+| 项目分支 | 每臂每种子 300 → 500 的实际更新 | 经核验的适用范围 |
+| --- | ---: | --- |
+| 原生 RD 整域排序头，167 对象、批量 24 | 2,088 → 3,480 | 西非历史开发域高召点，两档均为 136／165 艘及 538 次计费。加到实际 42,800 步的最好同锁结果为 136／165 艘及 534 次。 [轮数对照](west_rd_training_length_profile/RESULT_ZH.md) · [步数对照](west_rd_update_count_anchor/RESULT_ZH.md) |
+| 纯 RD、同址与错配教师的分类分数蒸馏，137 对象、批量 24 | 1,713 → 2,855 | 四次历史留出的已定位候选窗。在事后同检 96／119 艘时，同址教师误判 26 → 27 个明确非船，两档冻结阈值均为 119 艘及 36 个明确非船。 [蒸馏长度对照](native_rd_distillation_length/RESULT_ZH.md) |
+| 同对象斜距特征蒸馏有序／乱序／均值，137 对象、批量 24 | 1,713 → 待测 | 300 轮三臂都完成。同检 96 艘时明确非船分别 23、25、28 个。固定护带为 12 个。有序冻结点为 118 艘及 37 个明确非船。四次历史留出均为已定位窗。 [斜距顺序对照](native_rd_range_order_control/RESULT_ZH.md) |
+| 原序与乱序 Mamba、卷积，204 对象、全批 | 300 → 500 | 原序 Mamba 事后同检 132 艘，计费额外由 651 降至 496。该试验的原检测器为 370，预锁主点依然未达面积预算。 [Mamba 延长对照](west_mamba_500_extension/RESULT_ZH.md) |
+
+本次重跑斜距顺序单元测试、蒸馏轮数与采样前缀测试、整域排序头调度测试，共 4 项通过。表中训练结果来自已有独立复算的收据。这次核对没有新增完整训练。独立整景验收仍未评分。成像图框检测 mAP、已定位 RD 窗分类和原生 RD 海面扫描使用各自评估口径。
