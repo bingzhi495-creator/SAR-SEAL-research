@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+Kapisillit 已实读 68 分钟后 DMI 官方冰图与五个局部 SIGRID‑3 冰多边形，三个港图点及邻点未落入已读冰区。局部水位实测与同期公开逐船均未获得，正式面积为零。 [格陵兰海冰与观测时钟](greenland_f263_kapisillit_reference_window/RESULT_ZH.md)
+
 西非同一混合母点的七族 357 个历史实测分支复算。保留至少 132 艘时最低 195 条计费，早期固定最低 199 条，均余 28 条明确非船和 1 条重复。即暂免全部未关联，预算至多 3 条的已测诊断最高 115／165。 [跨族联合核算](west_mixed_empirical_operating_frontier/RESULT_ZH.md)
 
 OpenSAR 作者留出 4681 的 11 艘船、16 个明确非船实测对象重新应用四档高保留率阈。在两个相邻中心共 72 个点均未排除明确非船。95% 目标的真相位单长窗在两中心均漏同一船，其他点保留全部船。 [对象窗独立拒识复核](opensar_test_selective_phase/RESULT_ZH.md)
