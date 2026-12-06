@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非原生 VH 设施真／镜像对照复用相干回放的普通候选，确认真实列、最长可测脉冲与固定护带，已通过三项算法检查。[程序](./west_facility_held_real_mirror/study.py) · [检查](./west_facility_held_real_mirror/test_study.py)
+
 E1 扩展通过合成复相位和等支持读数检查，实际资格和两次执行另存。[实现](./adriatic_e1_long_aperture/aperture.py) · [测试](./adriatic_e1_long_aperture/test_steer.py)
 
 可选回调在原相干回放中复用实际地图与候选状态，原输出格式保持原协议。新增测试核对范围和缺测。[入口](./west_coherence_support_release/study.py) · [测试](./west_coherence_support_release/test_support.py)
