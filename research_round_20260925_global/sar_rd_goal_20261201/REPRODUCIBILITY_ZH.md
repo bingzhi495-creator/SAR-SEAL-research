@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+核对公开发布完整页、145 商品名、56 个日期合格项、海区相交及唯一相交与三个最近排除景的官方几何。仅保留匿名目录验算。 [复算和校验](norway_rfinject_fresh_2024_coast/RESULT_ZH.md)
+
 偏心增强复训已逐字节复现训练锁和结果，完成后退出有界临时目录。 [核验回执](native_rd_offset_robust_distill/verification.json)
 
 偏心增强共用原始窗口及五种真实斜距偏移支持，单元检查已通过。首次训练保留五个早期留一折、各样本槽、阈值和两类真实候选的结果，复训回执待补。 [复现入口](native_rd_offset_robust_distill/study.py)
