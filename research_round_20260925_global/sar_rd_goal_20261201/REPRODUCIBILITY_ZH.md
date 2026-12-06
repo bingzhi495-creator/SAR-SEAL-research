@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`embed2scale_rfinject_annotation_join/probe.py` 限量读取作者三份固定表，对 291,450 对地理和采集时钟做匹配，核查替代日期但只留匿名聚合。 [核查结果](embed2scale_rfinject_annotation_join/RESULT_ZH.md)
+
 `annaba_473c_dualpol_grd/measure.py` 从同次公开 VH 读取等支撑聚焦窗口，对齐旧 VV 掩膜及原生 RD 地面中心，验收脚本复查原数值。 [结果与范围](annaba_473c_dualpol_grd/RESULT_ZH.md)
 
 `annaba_473c_native_aperture_control/study.py` 用两个发射时钟、固定原三个中心和等物理频率网格，独立读 36 个公开对象，复现 64 脉冲并增加 128／256 与等脉冲非相干控制。 [方案和执行](annaba_473c_native_aperture_control/RESULT_ZH.md)
