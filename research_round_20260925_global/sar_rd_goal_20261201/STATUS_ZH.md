@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+三段不重叠局部 RD 的验证对照重新读两次作者验证母景的 87 船、111 明确非船共同 128×33 窗。固定阈值由亮度 75 船／88 非船改善到真实几何补偿 77／83。跨组 AUC 0.618→0.579，等召回 70 艘时的非船为 83→81，反号为 79。几何对齐的稳定区分收益尚无证据，新增正式海域 0 km²。 [模型与冻结对照](rd_disjoint_spectral_rank/RESULT_ZH.md)
+
 丹麦大贝尔特 01CF 整片名义时间内核对两个公开岸相机共七个文件时刻，实读六个有船框的标签和一个空表。与既有三帧区域审阅采用不同时间范围，真实曝光时间待核。VV／VH 六个 DAT 均匿名 401，正式海域仍为零。 [独立档案实读](great_belt_01cf_dual_camera_admission/RESULT_ZH.md)
 
 公开 train／val 前缀已实解码 4 个 RAW、26 个距压复数成员。作者两次验证母景的全部 311 个 VH 裁片复算，船／明确非船 127／157 个去重中心中，104／128 有严格 64×33 支持。同母景同波束的原位亮度 AUC 0.606，四错位均有支持的同对减背景降至 0.578。全量验证 XML 的慢时及距离索引另核；新增正式海域 0 km²。 [复数实读、几何和负结果](opensar_public_signal_prefix/RESULT_ZH.md) · [验证 XML](opensar_val_coordinate_audit/RESULT_ZH.md) · [ISS 高光谱同期复查](rfinject_iss_hsi_catalogue_join/RESULT_ZH.md)
