@@ -1,12 +1,8 @@
 """Recheck the only two near-time E642 positions against independent coast products."""
 from argparse import ArgumentParser
-from collections import Counter
 from hashlib import sha256
 from io import BytesIO
-from itertools import groupby
 from pathlib import Path
-from tempfile import TemporaryDirectory
-from unittest.mock import patch
 import json
 import math
 
@@ -24,20 +20,23 @@ CTR="https://wmscartografia.regione.marche.it/geoserver/CTR/wms"
 BOUNDS=(13.47,43.60,13.54,43.64)
 
 
-def sample_raster(buf, lon, lat):
+def sample_raster(buf, lon, lat, include_center=False):
     with tifffile.TiffFile(BytesIO(buf)) as obj:
         tile=obj.pages[0]
-        dx,dy,_=tile.tags[33550].value
-        i,j,_,west,north,_=tile.tags[33922].value
-        if i!=j or i!=0 or not (dx>0 and dy>0):
-            raise ValueError("GeoTIFF is not an anchored north-up raster")
+        matrix=np.asarray(tile.tags[34264].value).reshape(4,4)
+        if int(obj.geotiff_metadata["GeographicTypeGeoKey"]) != 4326 or int(obj.geotiff_metadata["GTRasterTypeGeoKey"]) != 1:
+            raise ValueError("Expected geographic WGS84 pixel-area map")
+        if matrix[0,1]!=0 or matrix[1,0]!=0 or not (matrix[0,0]>0 and matrix[1,1]<0):
+            raise ValueError("Expected the official untwisted north-up raster")
+        dx,dy,west,north=matrix[0,0],-matrix[1,1],matrix[0,3],matrix[1,3]
         data=tile.asarray()
         row,col=int(math.floor((north-lat)/dy)),int(math.floor((lon-west)/dx))
         if not (1<=row<data.shape[0]-1 and 1<=col<data.shape[1]-1):
             return None
         patch=data[row-1:row+2,col-1:col+2]
         valid=np.isfinite(patch)&(abs(patch)<500)
-        return dict(grid_step_degrees=[dx,dy],center_m_binned_to_5m=(int(np.floor(patch[1,1]/5))*5
+        return dict(**({"center_m_value":float(patch[1,1])} if include_center else {}),
+                    grid_step_degrees=[dx,dy],center_m_binned_to_5m=(int(np.floor(patch[1,1]/5))*5
                     if valid[1,1] else None),center_sign=int(np.sign(patch[1,1])) if valid[1,1] else None,
                     valid_3x3=int(valid.sum()),below_zero_3x3=int((valid&(patch<0)).sum()),
                     above_zero_3x3=int((valid&(patch>0)).sum()))
@@ -57,14 +56,6 @@ def local_bounds(point):
         return BOUNDS
     x,y=(math.floor(v/.05)*.05 for v in (lon,lat))
     return tuple(round(n,5) for n in (x-.005,y-.005,x+.055,y+.055))
-
-
-def colour_kind(row, counts):
-    if row.tolist()==[255,255,255]:
-        return "white"
-    if row.tolist() in counts:
-        return "mapped_palette"
-    return "other"
 
 
 def map_sample(image,bounds,point):
