@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+原样迁移七月右侧提前错时门，5 月 11 日和 14 日各损失 2 个原本已关联的船，三早期母采集合计只减 2 个明确非船。原四时块门损失 9 个船且减去相同两非船。保住 136 艘的历史读数限定八、九月；正式未评分。 [早期跨景复核](west_quarter_early_transport/RESULT_ZH.md)
+
 在具有错时护带的历史 136／439 继承点上，奇偶交错、成对交错、连续分半与全窗四臂未获得七月门，晚日船和计费均保持。八、九月的区分能力方向反转。早期名册另登记固定错时门迁移。 [等样本时间对照](west_interleaved_native_look/RESULT_ZH.md) · [早期迁移预案](west_quarter_early_transport/PROTOCOL_ZH.md)
 
 威尔士 82C1 新实测两组连续各 64 脉冲。11 块公开回波 2,194,360 B，两个名义波浪浮标站比同频背景约 +2.14 至 +2.27 dB。固定响应受距离原点影响，Scarweather 部分近水对照更强。无独立回波归属和整域评分。 [双站原生实测](wales_82c1_wavenet_native_control/RESULT_ZH.md)
