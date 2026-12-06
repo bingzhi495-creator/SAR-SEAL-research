@@ -3,6 +3,7 @@ import argparse
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from hashlib import sha256
 from importlib.util import module_from_spec, spec_from_file_location
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import perf_counter
@@ -103,7 +104,7 @@ def evaluate(project, data, work, workers):
                                                    length.minimum_ship_hits(int(labels.sum())))
             rules[arm] = dict(threshold=cutoff, fit_fold_out_point=point)
         lock = work / "lock.json"
-        length.write_json(lock, dict(epochs_equivalent=500, folds=receipts, rules=rules,
+        length.write_json(lock, dict(epochs_equivalent=500, folds=dict(sorted(receipts.items())), rules=rules,
             shifts=old.SHIFTS, early_support=ready.sum(axis=0).tolist(), batch=length.BATCH,
             teacher_updates=length.STEPS, seed_order=length.SEEDS,
             protocol_sha256=sha256((HERE / "PROTOCOL_ZH.md").read_bytes()).hexdigest(),
@@ -136,6 +137,24 @@ def evaluate(project, data, work, workers):
         formal_confirmation_scored=False))
 
 
+def check_replay(original, replayed):
+    locks, results, hashes = [], [], []
+    for root in (original, replayed):
+        payloads = {name: (root / name).read_bytes() for name in FILES}
+        digests = {name: sha256(payload).hexdigest() for name, payload in payloads.items()}
+        lock = json.loads(payloads["lock.json"])
+        result = json.loads(payloads["results.json"])
+        if result.pop("lock_sha256") != digests["lock.json"]:
+            raise ValueError("Results refer to a different calibration lock")
+        locks.append(lock)
+        results.append(result)
+        hashes.append(digests)
+    if locks[0] != locks[1] or results[0] != results[1]:
+        raise ValueError("Independent replay changed a calibration or result value")
+    return dict(semantic_match=True, byte_exact_against_original=hashes[0] == hashes[1],
+                original_sha256=hashes[0], rebuilt_sha256=hashes[1],
+                formal_confirmation_scored=False)
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project", type=Path)
@@ -150,12 +169,8 @@ def main():
         out = Path(scratch)
         evaluate(args.project, args.data, out, args.workers)
         if args.verify:
-            for name in FILES:
-                if (out / name).read_bytes() != (HERE / name).read_bytes():
-                    raise ValueError(f"Independent replay changed {name}")
-            length.write_json(HERE / "verification.json", dict(
-                byte_exact={name: sha256((out / name).read_bytes()).hexdigest() for name in FILES},
-                formal_confirmation_scored=False))
+            receipt = check_replay(HERE, out)
+            length.write_json(HERE / "verification.json", receipt)
         else:
             for name in FILES:
                 (out / name).replace(HERE / name)

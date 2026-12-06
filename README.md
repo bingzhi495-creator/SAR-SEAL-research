@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+九月缺测补齐后，设施附近的两期同位亮峰规则在历史回放会误删 1 艘真船，综合为 132 艘及 252 次计费。七月未选中该规则，冻结历史混合点保持 133／264。 [读数补齐](research_round_20260925_global/sar_rd_goal_20261201/west_residual_facility_two_keys_recovery/RESULT_ZH.md)
+
 巴尔的摩双星盲扫的 16.739136 km² 实测水域，完整 NOAA 日档提供三条近时独立民船参照。雷达匹配与整域验收仍待核验。 [独立民船参照](research_round_20260925_global/sar_rd_goal_20261201/baltimore_20240328_civil_ais/RESULT_ZH.md)
 
 西非既有油气设施邻域的两期真实亮峰在八月实测筛去 10 条明确非船和 1 条未关联，但七月和九月全部缺共同输入，冻结规则保持原工作点。 [两期实测](research_round_20260925_global/sar_rd_goal_20261201/west_residual_facility_two_keys/RESULT_ZH.md)
