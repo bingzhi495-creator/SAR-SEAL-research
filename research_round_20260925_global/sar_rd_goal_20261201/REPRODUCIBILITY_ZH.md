@@ -1,5 +1,9 @@
 # 两条 SAR–RD 路线的复现入口
 
+
+[丹麦 44A7 同告警定位对照](baltic_44a7_native_peak_ground_transfer/RESULT_ZH.md)保存固定协议、回放及标签前摘要、来源字节核对、检查脚本与评分摘要。
+
+
 芬兰 68.00 m 地面反演从头重读的独立回执已核验，定位锁及后关联逐字节一致。 [地面反演独立回执](finland_native_peak_ground_inversion/verification.json)
 
 芬兰固定原生峰的地面反演封存每臂重新选点的匿名摘要，使用两传播钟和固定速度诊断，仅最后计算关联。 [检验与工程范围](finland_native_peak_ground_inversion/RESULT_ZH.md)
