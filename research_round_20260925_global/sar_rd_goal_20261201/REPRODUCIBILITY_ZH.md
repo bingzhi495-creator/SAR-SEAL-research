@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+DeepOWT 目录联结记录可核产品、精确时间、Parquet 有界分块回执和四个原生 RD 已扫支持组的匿名对比。 [联结方法与复算](deepowt_native_iw_admission/RESULT_ZH.md)
+
 重访两次独立重建发布的 631／447 点，随后计算三位置共同支持和双期同址非船诊断，锁与聚合逐字节核验。 [重访协议](west_locked_gate_revisit/PROTOCOL_ZH.md) · [复验回执](west_locked_gate_revisit/verification.json)
 
 训练长度与作者配方汇总新增 300／500 等效轮的实测计时以及两条近期文献。丹麦第 15、18 组保留规划 SHA、盲扫、AIS、七组去重和独立重复回执。纯 RD 多窗谱线报告按聚合校正 568 条中匹配的 135 条船位，其中 64 脉冲组占 133 条。 [训练预算](TRAINING_LENGTH_ALIGNMENT_20261206_ZH.md) · [丹麦复算](denmark_0674b9_groups15_18_blind_rd/RESULT_ZH.md) · [谱线](west_held_multitaper_line/RESULT_ZH.md)
