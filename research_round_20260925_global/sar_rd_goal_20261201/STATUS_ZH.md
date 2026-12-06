@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+安纳巴南堤两次错频重复读数在同一静止、单频率分支内反算后分别距原参照约 519／612 m，两反算解释相隔 1.13 km。两个时钟、三高度及量化四角均不覆盖南堤 100 m。峰的实际身份仍未知。 [公开几何复算](annaba_473c_residual_peak_geolocation/RESULT_ZH.md)
+
 安纳巴 473C 的两张平台同日照片经 EXIF 排除同期，IMF 当天只有日级靠泊记录，母域当日 NOAA 漂流档无观测。公开验潮未交付过境水位，OSMC 未获得有效数据。无新增评分。 [公开时钟核查](annaba_473c_external_maritime_clock/RESULT_ZH.md)
 
 iVision-MRSSD 经 DataONE 找到 Harvard 实际匿名归档，用 2.75 MB 公开区间复核完整 23,180 个普通成员目录。无源景映射，复查 34 个可实读 Sentinel JPEG 元数据段也未发现完整产品号；未检查的压缩图保留未知。 [归档与裁片核查](ivision_archive_source_provenance/RESULT_ZH.md)
