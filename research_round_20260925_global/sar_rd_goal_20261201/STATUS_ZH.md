@@ -1,6 +1,10 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
 
+黄海 3244 与海峡 CAB1 完整实读时空核对的两份 ICOADS 日档和两星夜光目录。两个原生 RD 实扫均无 ±180 秒的新增明确船报或夜光定位图幅。最近异时记录和受登录限制的目录保留，海面真值仍未补齐。 [独立参照核验](deepowt_cab1_3244_independent_night_marine/RESULT_ZH.md)
+
+
+
 登记西非强纯 RD 点的跨半窗静止谱线扣除，用实时 VH 原生窗比较扣线后的保护功率、正负错频和原功率。七月只启用逐日保全原船且减少明确非船的阈值，正式独立采集不评分。 [预登记](west_held_stationary_line_residual/PROTOCOL_ZH.md)
 
 

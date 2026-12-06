@@ -1,6 +1,10 @@
 # 两条 SAR–RD 路线的复现入口
 
 
+[3244／CAB1 独立夜光及船载气象核查](deepowt_cab1_3244_independent_night_marine/RESULT_ZH.md)记录完整公共日档字节、时空筛选规则、同日正对照及匿名结果。
+
+
+
 [挪威 06685C 地面定位](norway_06685c_peak_ground_transfer/RESULT_ZH.md)含锁定物理几何、匿名计数和测地距离、两项测试与实际完整复算。独立复算区分官方 AIS 传输摘要与科学结果。
 
 
