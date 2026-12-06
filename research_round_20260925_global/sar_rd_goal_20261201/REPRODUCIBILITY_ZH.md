@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+在相同六组和同一真实原始裁片上从 65×65 读数同时复现 ±2 局部峰统计并执行 ±6 局部搜索。训练原分数值控制、锁和核心匿名聚合逐字节复现，事后只统计对称分带。 [拓窗复验](west_may11_nonship_group_wide/verification.json) · [分带](west_may11_nonship_group_wide/bands.json)
+
 300 等效轮成对排名与跨阈比较独立重训，配对预测和所有工作点计数一致，损失及阈的浮点尾差最大 5.96×10⁻⁸。日期、三种子和窗口不变。 [完整复验](west_margin_pair_crossing_training/verification.json)
 
 五月分六个 512 地块的同类身份群由公开原始裁片重建，旧分数控制误差 2.38×10⁻⁷，独立复跑逐字节相同。瓦伦西亚以真实 AIS 归档字节及卫星原生读数核对。 [群复验](west_may11_nonship_group_admission/verification.json) · [原生回波与 AIS 回执](valencia_ec7f_upc_ais/receipt.json)

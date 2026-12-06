@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+五月补测得到 4 个实际非船群候选峰，其中一个仅低于原高召阈不到 0.25 logit。 [局部测量与身份范围](research_round_20260925_global/sar_rd_goal_20261201/west_may11_nonship_group_wide/RESULT_ZH.md)
+
 近阈明确身份的配对优化已经重训验证。训练配对有局部作用，冻结高召未改善。 [结果与口径](research_round_20260925_global/sar_rd_goal_20261201/west_margin_pair_crossing_training/RESULT_ZH.md)
 
 五月预锁的六个明确非船群中心实际可测，局部窗口没有合格原生候选峰。瓦伦西亚验证同次 Sentinel‑1 IW 原始 VH 可读、UPC AIS 参考无场内当时位置。 [五月群监督](research_round_20260925_global/sar_rd_goal_20261201/west_may11_nonship_group_admission/RESULT_ZH.md) · [瓦伦西亚核验](research_round_20260925_global/sar_rd_goal_20261201/valencia_ec7f_upc_ais/RESULT_ZH.md)
