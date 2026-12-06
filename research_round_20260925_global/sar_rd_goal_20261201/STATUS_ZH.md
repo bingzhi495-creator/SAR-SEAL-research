@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西非真实五列的跨半窗谱形在七月保住 71 艘并减少一次计费。后来固定回放由 136／447 小幅至 136／446，减量只有未关联，197 次明确非船不变。 [跨半窗谱形](west_split_spectrum_affinity/RESULT_ZH.md)
+
 波罗的海 44A7 原盲扫重现 37→29，固定门在 200／240 m 均保留双公开 AIS 接收档共同的一条同期船位，实距 161.32 m，120 m 不匹配。整域工程仍未评分。 [双档关联](baltic_44a7_dual_ais_fixed_score/RESULT_ZH.md)
 
 DeepOWT 的 3244 采集 15 个手标已建风机实际进入两个公开 IW1/VH burst 名义足迹，预列回波不足 13 MB；CAB1 五处水面有一组。入场核验实读原始回波 0 B，实际物理归因待查。 [原生分组入场](deepowt_older_iw_burst_admission/RESULT_ZH.md)
