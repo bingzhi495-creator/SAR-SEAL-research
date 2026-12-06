@@ -1,12 +1,25 @@
 """Bounded public VH reads and fixed historical contrasts for the exact West replay."""
+from collections import Counter
 import importlib.util
+import json
 from pathlib import Path
 import runpy
 import sys
 
 import numpy as np
 
-from study import HERE, PUBLIC, load_json, role_counts, save
+HERE = Path(__file__).resolve().parent
+PUBLIC = HERE.parent
+ROLES = ("tp", "explicit_nonship", "unmatched", "duplicate", "ignored")
+
+
+def role_counts(role, selected):
+    counts = Counter(role[selected])
+    return {name: counts[name] for name in ROLES}
+
+
+def save(path, obj):
+    path.write_bytes((json.dumps(obj, indent=2, sort_keys=True, allow_nan=False) + "\n").encode("utf-8"))
 
 MIB = 1 << 20
 SCIENTIFIC_CAP = 550 * MIB
@@ -107,7 +120,7 @@ def opposite_common(diagnose, profiles):
 
 
 def acquire(scene, diagnose, reader):
-    catalogue = load_json(PUBLIC / "west_opposite_track_assets/assets.json")
+    catalogue = json.loads((PUBLIC / "west_opposite_track_assets/assets.json").read_bytes())
     views = diagnose["VIEWS"]
     days = list(diagnose["LATE"])
     shapes = {d: scene[d]["points"].shape[:-1] for d in days}
