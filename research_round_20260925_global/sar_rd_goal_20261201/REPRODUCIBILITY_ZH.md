@@ -1,6 +1,10 @@
 # 两条 SAR–RD 路线的复现入口
 
 
+[四时块与长短窗条件保护](west_guard_block_long_protection/RESULT_ZH.md)逐字节核对底层四时块、早期锁与晚日匿名回放及等补数对照。
+
+
+
 [四时块护带变化](west_quarter_guard_exchange/RESULT_ZH.md)保留七月阈值、错块和等量对照、角色变化、定向测试及锁与结果逐字节独立复算。
 
 
