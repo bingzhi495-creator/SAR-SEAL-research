@@ -1,6 +1,10 @@
 # 两条 SAR–RD 路线的复现入口
 
 
+[五列八脉冲适配和训练](west_adaptive_short_phase_training/RESULT_ZH.md)保存三次拟合来源、实际训练步数、公开父级掩膜、原静态对照和字节一致的独立回放。
+
+
+
 [双极化联合尾率等量替代](west_empirical_polarimetric_admission/RESULT_ZH.md)含 RD 派生输入及掩膜溯源、同支撑控制、七月锁和独立精确复算。
 
 
