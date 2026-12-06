@@ -1,6 +1,10 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
 
+波士顿 MIT Sea Grant 20 段有码头或河港区域的民用船载影像时钟，联结官方九个独立 UTC 日的全部匹配位置产品。9 个官方 Sentinel‑1 IW 原始条目中无 ±180 秒同窗，最近差 17,397.351 秒。第二进程独立复查科学字段一致。 [公开岸近参照](mit_civil_video_level0_join/RESULT_ZH.md)
+
+
+
 以 MIT Sea Grant 民用船载近岸视频的公开 UTC 秒为独立入口，登记对已核验 RFInject 清单和官方 Sentinel‑1 IW Level-0 目录做波士顿位置及时序核验。 [预定规则](mit_civil_video_level0_join/PROTOCOL_ZH.md)
 
 

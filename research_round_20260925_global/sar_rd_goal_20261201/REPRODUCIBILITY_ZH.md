@@ -1,6 +1,10 @@
 # 两条 SAR–RD 路线的复现入口
 
 
+[波士顿船载公开视频目录](mit_civil_video_level0_join/RESULT_ZH.md)保留固定时钟边界、官方计数、正对照及重新获取的响应散列。
+
+
+
 [完整公共原始母景同期光学核验](rfinject_full_optical_catalogue_join/RESULT_ZH.md)含实际目录、正对照、原时窗和公开许可来源，使用无像元的元数据复现。
 
 
