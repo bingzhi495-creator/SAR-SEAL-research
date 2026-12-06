@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+英吉利海峡 CAB1 对两组真实回波分别用直接距压及 DFT 与批量变换核对，在场时间与官方同突发记录实测。逐船参考的来源准入条件各自登记。 [独立复算](manche_cab1_timestamp_reference/probe.py) · [回执](manche_cab1_timestamp_reference/receipt.json)
+
 丹麦第 27 组的同窗匹配在盲告警摘要后才打开同期官方 AIS。固定原生窗、块总量、逐窗有效面积和位移抑制、AIS 时空绑定均可单独检查。 [盲扫回执](denmark_0674b9_group27_blind_rd/blind.json) · [验证入口](denmark_0674b9_group27_blind_rd/verify.py)
 
 五月 14 日原生候选及背景面读取用旧三个归档原分控制，最大绝对误差 4.77×10⁻⁷，实测锁和匿名聚合独立复跑逐字节一致。 [复跑](west_may14_hard_background_admission/verification.json)
