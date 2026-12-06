@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+可选回调在原相干回放中复用实际地图与候选状态，原输出格式保持原协议。新增测试核对范围和缺测。[入口](./west_coherence_support_release/study.py) · [测试](./west_coherence_support_release/test_support.py)
+
 相干独立复跑用时 548.409 秒，匿名两份科学回执逐字节相同。两套临时目录已清理，作者季节归组及日历上界的限制单列。[核验](./west_residual_coherence/verification.json)
 
 共同支撑可达性由相干匿名总览与共同覆盖逐日差分独立复算，固定角色和原一对一匹配边界写入工程表。[工程证据](./ordinary_progress_west_20261206_ZH.md)

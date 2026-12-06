@@ -178,7 +178,7 @@ def compare(baseline, revised):
     return dict(lost=len(orig-now), gained=len(now-orig))
 
 
-def run(project, data, output):
+def run(project, data, output, *, downstream=None):
     stack = runpy.run_path(str(STACK / "study.py"))
     history = runpy.run_path(str(HISTORY / "study.py"))
     historic_src = runpy.run_path(str(history["CATALOGUE"]))
@@ -199,6 +199,7 @@ def run(project, data, output):
             inherited["atlas"] = Atlas(sampling)
         cut = cuts["stacked"]
         branches, scope = {method: {} for method in ARMS}, {}
+        extension_frames = []
         for day, (graph, scores, rejected) in frames.items():
             calls = scores["stacked"]
             if not all(graph.order[tuple(row[1:])] == i for i, row in enumerate(calls)):
@@ -219,6 +220,9 @@ def run(project, data, output):
             peer_inside = domain.contains(domain.cells(xy + OFFSETS[1]), "full")
             levels, curve = inherited["atlas"].sample(xy, zone)
             source, shared, reject = classify(levels, curve, peer_inside)
+            if downstream is not None:
+                extension_frames.append((day, graph, calls, kept, ids, curve, peer_inside, reject))
+
 
             def full(mask):
                 grid_mask = np.zeros(len(calls), dtype=bool)
@@ -264,6 +268,9 @@ def run(project, data, output):
                        late_reference_read_before_lock=False, positions_persisted=False,
                        formal_confirmation_scored=False, **previous_lock)
         r.engine.save(target, receipt)
+        if downstream is not None:
+            downstream(phase, r, extension_frames, cut, n, area, receipt)
+
         print(phase, chosen, {k: (v["tp"], v["fp"]) for k, v in points.items()}, flush=True)
 
     with TemporaryDirectory(prefix="west_residual_coh_upstream_", dir=data) as scratch:
