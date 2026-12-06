@@ -9,7 +9,6 @@ import runpy
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
-from types import SimpleNamespace
 from unittest.mock import patch
 
 import numpy as np
@@ -175,9 +174,8 @@ def run(project, data, output):
                                                         "ARMS": affinity["ARMS"]}):
                 fixed, _, _ = span["measure"](parent, compact, reader, r, project, data, day, calls)
             known = calls[~(fixed[:, 0] < -.20)]
-            native = SimpleNamespace(native=r.native)
             with patch.object(guard_iq, "estimates", measured_features):
-                vals = guard_iq.measure(native, project, data, day, known)
+                vals = guard_iq.measure(r, project, data, day, known)
             old[day] = graph.mark(known)
             live = np.isfinite(vals).all(axis=1)
             by_id = {q[3]: q[1] for q in old[day]}

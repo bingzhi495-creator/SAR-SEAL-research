@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+早期 300／500 等效轮实验与历史强点复算共用匹配种子、批量与逐母景留一。独立重训和回放逐字节核验，临时依赖及候选矩阵已清理。 [训练复现](west_early_spectrum_transfer/RESULT_ZH.md)
+
 3244 先封存 221 对象与盲报警，后读 DeepOWT，报告同组同窗与三距配对。复算链验证预锁、回波、告警和参照计数。 [盲扫与回执](deepowt_3244_blind_fixed_controls/RESULT_ZH.md)
 
 芬兰分块接力从公共仪器时标核对采样连续，盲封后才读船参照。西非静止补偿两次重读和三项控制逐字节与冻结锁一致。 [芬兰复算](finland_eb0c_partial_native_blind/RESULT_ZH.md) · [西非复算](west_stationary_center_coherence/RESULT_ZH.md)
