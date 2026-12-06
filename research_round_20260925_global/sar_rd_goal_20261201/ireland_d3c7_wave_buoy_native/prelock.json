@@ -1,0 +1,61 @@
+{
+  "source_raw_concept": "G3157867652-ASF",
+  "source_absolute_orbit": 54746,
+  "source_datatake_decimal": 436849,
+  "source_pol": "VH",
+  "sites": {
+    "mace_head": {
+      "station": "Mace Head",
+      "site_wgs84": [-9.934167, 53.332283],
+      "native_group": 11,
+      "asf_focused_concept": "G3157889352-ASF",
+      "swath": "IW1",
+      "range_decimation": 8,
+      "range_sample_ratio": [3, 7]
+    },
+    "amets_b": {
+      "station": "AMETS Berth B Wave Buoy",
+      "site_wgs84": [-10.15275, 54.225517],
+      "native_group": 26,
+      "asf_focused_concept": "G3157889339-ASF",
+      "swath": "IW1",
+      "range_decimation": 8,
+      "range_sample_ratio": [3, 7]
+    }
+  },
+  "independent_source": {
+    "data": "https://erddap.marine.ie/erddap/info/IWaveBNetwork/index.html",
+    "declaration": "https://data.gov.ie/dataset/wave-buoy-deployment-at-amets-b-from-july-2023-present",
+    "query_utc": ["2024-07-13T18:12:00Z", "2024-07-13T18:34:00Z"],
+    "status": "Timestamped station reports near the exact burst, with time-invariant archive positions. No proof that every row records a fresh onboard GNSS fix.",
+    "auxiliary_amets_b_station_coordinate_hypotheses": {
+      "deployment_description": [-11.84901,54.22519],
+      "deployment_geojson": [-10.1429,54.233932],
+      "uk_hydrographic_office_2025_chart": [-10.155,54.227]
+    }
+  },
+  "controls": {
+    "cardinal_geodesic_offset_metres": 800,
+    "bearings_degrees": [0, 90, 180, 270],
+    "range_origin_sensitivity_metres": [-50, 0, 50],
+    "range_background_offsets_samples": [[-96,-48],[48,96]],
+    "doppler_control_offsets_bins": [-8,8],
+    "pointing_sensitivity_degrees": [-0.05,0,0.05],
+    "shore_buffer_epsg6933_metres": 350
+  },
+  "selection": {
+    "pulses": 64,
+    "pulse_windows_per_site": 1,
+    "rule": "Among all continuous stored 64 pulse windows, choose the closest midpoint to zero relative angle at the station under the rank clock and centred linear sweep. Do not use waveform for placement.",
+    "nominal_sweep_warning": "Centred linear steering uses midpoint of stored group; inspect ±0.05 degrees and absolute reference deficiency.",
+    "tx_clock_definitions": ["packet_clock_minus_rank_pri", "packet_clock_minus_rank_pri_and_swst"]
+  },
+  "limits": {
+    "max_echo_objects_per_site": 10,
+    "max_total_wire_echo_bytes": 6500000,
+    "header_prefix_each_bytes": 3800000,
+    "max_total_metadata_bytes": 25000000,
+    "waveforms_written_to_disk": false,
+    "independent_ship_sample_scoring": false
+  }
+}
