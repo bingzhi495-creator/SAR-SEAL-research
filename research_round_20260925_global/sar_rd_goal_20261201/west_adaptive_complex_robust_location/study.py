@@ -124,8 +124,9 @@ def run(project, data, output):
         def point(method=None, gate=None, same_count=False):
             # The original judge uses the first column as the matched deletion quota.
             if same_count:
-                reordered = {d: (g, rows, score[:, [2, 0, 1]]) for d, (g, rows, score) in retained.items()}
-                with patch.dict(quarter.score.__globals__, {"ARMS": (ARMS[2], *ARMS[:2])}):
+                order = (2, 0, 1, *range(3, len(ARMS)))
+                reordered = {d: (g, rows, score[:, order]) for d, (g, rows, score) in retained.items()}
+                with patch.dict(quarter.score.__globals__, {"ARMS": tuple(ARMS[index] for index in order)}):
                     return quarter.score(core, rank, reordered, marks, cut, count, area, method, gate, True)
             with patch.dict(quarter.score.__globals__, {"ARMS": ARMS}):
                 return quarter.score(core, rank, retained, marks, cut, count, area, method, gate)
