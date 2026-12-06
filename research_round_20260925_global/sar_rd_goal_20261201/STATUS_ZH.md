@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西非原位 32×17 实测覆盖 320／359，较 64×33 新增 31 条，含 7 个已知非船。冻结平均门只作用于这 31 条时为 132 艘、199 条计费、28 条已知非船。该范围等量删 20% 时，亮度、三段与时间平均均为 133／202／28，三段去除的是九月一条，而两对照均去除八月一条。36 项独立聚合核验通过，正式独立面积仍为零。 [短窗三臂对照](west_mixed_32x17_spectral/RESULT_ZH.md)
+
 墨西哥湾 194 个标签 GRD 母产品与 145 个公开 RFInject 母切片无同采集时间交集，最近同数据带切片相隔 321 秒；五个同期官方 ZIP 无匿名科学字节。ESA 样本桶实际实读 SLC 档头且未列 L0，Kattegat 49 个公开模型输出母景同公开 RAW 零重合。独立评分面积未增加。 [墨西哥湾](gulf_ship_grd_rfinject_exact_admission/RESULT_ZH.md) · [ESA 样本桶](esa_eof_sample_bucket_iw_raw_boundary/RESULT_ZH.md) · [Kattegat](kattegat_public_reference_raw_join/RESULT_ZH.md)
 
 西非九月 5 条已确认非船缺 128×33 的首因均为作者裁片聚焦行边缘，64 仍有 2 条行边缘和 3 条 SAFE 父掩膜限制，原位 32×17 实测补足 3 条支持。阈下补检的等量对照中，亮度、错频及移位同样补到原 1 艘，无法归因三段或同址护带。 [缺测成因](west_mixed_spectral_support_causes/RESULT_ZH.md) · [补检控制](west_mixed_narrow_joint_controls/RESULT_ZH.md)
