@@ -38,6 +38,8 @@
 
 在同一批 592 个原生波形候选上，同侧、异侧和功率平衡控制均未通过七月保船减报门。原合并近轨联合点 136／427 精确复现。中心分支多去 1 条明确非船并漏 1 艘原船。 [纯 RD 复算](./research_round_20260925_global/sar_rd_goal_20261201/west_directional_flank_holdout/RESULT_ZH.md) · [民用独立参照筛查](./research_round_20260925_global/sar_rd_goal_20261201/haxr_utc_native_iw_admission/RESULT_ZH.md)
 
+巴斯海峡 2025 年 10 月官方 PDF 记载 512,595 条逐船报位及 15 分钟抽稀。与 5A44 名义足迹约 44,325 km² 几何相交，并实际读到同批次聚焦 VH 的 TIFF 首段。实际 AIS 行及可用原始回波未获得，正式评分面积未增加。 [公开数据核对](./research_round_20260925_global/sar_rd_goal_20261201/amsa_bass_strait_subarea_admission/RESULT_ZH.md)
+
 [SAR→RD 当前实测成效与验收差距](./research_round_20260925_global/sar_rd_goal_20261201/RD_EFFECTIVENESS_20261207_ZH.md)。同源共享斜距表征已有实证；丹麦真实回波筛查和西非历史重放均减少报警，独立整景仍未评分。
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。

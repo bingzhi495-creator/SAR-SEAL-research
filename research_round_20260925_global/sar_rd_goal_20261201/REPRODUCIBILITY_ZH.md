@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+巴斯海峡官方当月元数据、5A44 名义足迹和同期同批次聚焦影像阳性对照。 [实际范围读数](amsa_bass_strait_subarea_admission/RESULT_ZH.md)
+
 西非同侧近轨与反向控制三项数值测试、冻结点二次复跑。 [脚本与复算](west_directional_flank_holdout/RESULT_ZH.md)
 
 岸基 HAXR 档实读与 15 件候选母景精确足迹。 [查询复现](haxr_utc_native_iw_admission/RESULT_ZH.md)
