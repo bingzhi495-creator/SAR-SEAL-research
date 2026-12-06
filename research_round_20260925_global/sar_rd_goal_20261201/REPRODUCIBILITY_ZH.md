@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+芬兰 EB0C 原始数据实际重建两个完整突发，同一网格比较 OS-CFAR 和固定十月同频门，后续两个同期时钟的分母核验按匿名链记录。 [复算与回执](finland_eb0c_fixed_positive_blind/RESULT_ZH.md)
+
 芬兰 EB0C 的公开全支持组已按固定面积和数据上限核验入场，先锁后读波形与同期参照。 [盲扫入口](finland_eb0c_fixed_positive_blind/study.py)
 
 固定窄 K 值与真实、错位角度三臂，经两次公开历史回放及同删报警数检查；最终实测锁和回执逐字节核验。 [复算](west_incidence_k_guard_transport/RESULT_ZH.md)
