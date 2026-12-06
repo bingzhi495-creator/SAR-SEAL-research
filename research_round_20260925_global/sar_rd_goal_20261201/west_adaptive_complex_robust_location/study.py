@@ -15,6 +15,8 @@ AUDIT = HERE.parent / "west_retained_alarm_audit"
 ARMS = ("mean", "magnitude_clip", "complex_huber")
 LIMITS = (-12., -9., -6., -3., 0., 3., 6., 9.)
 MATCHED = (-6., -3., 0.)
+ACTIVE_ARMS = None
+EXTRA_REPORT = None
 COLUMNS = np.r_[15:18, 0:5, 28:33]
 STEPS = 6
 
@@ -134,7 +136,8 @@ def run(project, data, output):
         baseline = point()
         if baseline["point"] != original["final"]["right_earlier"]["point"]:
             raise ValueError("Original retained point differs")
-        trials = {a: {str(-t): point(a, -t) for t in LIMITS} for a in ARMS}
+        active_arms = ARMS if ACTIVE_ARMS is None else ACTIVE_ARMS
+        trials = {a: {str(-t): point(a, -t) for t in LIMITS} for a in active_arms}
         lock = output / audit.FILES[0]
         if development:
             chosen = parent.calibrate(trials, baseline)
@@ -142,12 +145,16 @@ def run(project, data, output):
         else:
             chosen = audit.read(lock)["selected"]
             report = {"lock_sha256": audit.digest(lock), "matched_deletion": {
-                str(t): {a: point(a, -t, True) for a in ARMS} for t in MATCHED
+                str(t): {a: point(a, -t, True) for a in active_arms} for t in MATCHED
             }}
         final = {a: baseline if k is None else trials[a][k] for a, k in chosen.items()}
         report.update(baseline=baseline, selected=chosen, final=final, trials=trials,
                       aperture_support=read_support, formal_confirmation_scored=False,
                       optimization_updates=0, protocol_sha256=audit.digest(HERE / "PROTOCOL_ZH.md"))
+        if EXTRA_REPORT is not None:
+            report["additional"] = EXTRA_REPORT(dict(core=core, rank=rank, retained=retained,
+                                                      marks=marks, cut=cut, count=count, area=area,
+                                                      selected=chosen, filename=filename, read=audit.read))
         rank.engine.save(output / filename, report)
         print(filename, chosen, {a: (x["point"]["tp"], x["point"]["fp"]) for a, x in final.items()}, flush=True)
         return ancestor
