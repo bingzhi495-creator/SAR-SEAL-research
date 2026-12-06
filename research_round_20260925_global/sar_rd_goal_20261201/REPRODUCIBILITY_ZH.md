@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+公开双极化聚焦图只读取候选附近字节区间。七月已知非船完整 50 m 网格复算以及设施目录的当前索引和日期过滤均两次独立重跑逐字节相同。两个挪威独立来源保留原生波形的受限位置检查与轨道包头核对。 [近邻复验](west_closegrid_nonship_supervision/verification.json) · [设施复验](west_july_facility_label_admission/verification.json) · [航标回执](norway_06685c_historical_marks_native/audit.json) · [养殖场回执](norway_2bcb_aquaculture_raw_admission/receipt.json)
+
 双极化两类单向误报约束按同一批序和初始化完整复跑，锁定及晚日汇总逐字节复现。阈值附近已知标签计数重新生成三个训练批次序列并独立核对。挪威仅检查既有盲扫告警在更新几何下是否存留，墨西哥湾保留匿名来源与母景配对回执。 [训练复验](west_ground_one_sided_guard/verification.json) · [曝光复验](west_train_margin_exposure/verification.json) · [挪威回执](norway_06685c_blind_hydrographic_retention/audit.json) · [墨西哥湾](gulf_shaya_194_raw_admission/receipt.json)
 
 挪威逐格逐窗复现已发布的几何和原生 RD 测格，再独立引入官方水文高度和潮位并保持原读取掩膜。 [几何与测格复算](norway_06685c_hydrographic_matched_water/audit.json)
