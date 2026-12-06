@@ -1,0 +1,139 @@
+{
+  "domain": "DSSDD BA1E only, model geometry residual relative to same-acquisition RTC matches",
+  "same_original_reference_matches_replayed": true,
+  "training_chip_ids_in_both_models": [
+    "000333",
+    "000336",
+    "000330",
+    "000332",
+    "000346"
+  ],
+  "number_of_chips_in_original_holdout": 6,
+  "number_of_original_valid_matches": 5,
+  "rejected_original_holdout_chips": [
+    "000337"
+  ],
+  "models": {
+    "five_control_no_step": {
+      "slant_range_m_per_pixel": 9.318140290420914,
+      "azimuth_seconds_per_pixel": 0.001983837180266427,
+      "first_large_row_boundary_fixed_offset_px": 0,
+      "continuous_fitted_parameter_count": 4,
+      "fitted_controls": [
+        "000333",
+        "000336",
+        "000330",
+        "000332",
+        "000346"
+      ]
+    },
+    "five_control_fixed_step": {
+      "slant_range_m_per_pixel": 9.318140290420914,
+      "azimuth_seconds_per_pixel": 0.00205387442941636,
+      "first_large_row_boundary_fixed_offset_px": -50,
+      "continuous_fitted_parameter_count": 4,
+      "fitted_controls": [
+        "000333",
+        "000336",
+        "000330",
+        "000332",
+        "000346"
+      ]
+    }
+  },
+  "matched_held_out_residual_summary_m": {
+    "five_control_no_step": {
+      "minimum": 59.10808461330517,
+      "median": 419.3218948921577,
+      "maximum": 2613.329984209614
+    },
+    "five_control_fixed_step": {
+      "minimum": 15.262080296187419,
+      "median": 22.604436283403153,
+      "maximum": 64.54672451234701
+    }
+  },
+  "paired_residual_reductions_for_fixed_step_m": {
+    "000347": 42.87179331975359,
+    "000351": 288.20998688079266,
+    "000362": 404.05981459597024,
+    "000365": 848.4562602716628,
+    "000390": 2548.783259697267
+  },
+  "full_held_out_chip_results": {
+    "000347": {
+      "accepted_original_image_match": true,
+      "coarse_row": 1,
+      "both_polarization_minimum_ncc": 0.6966036420545324,
+      "residual_m": {
+        "five_control_no_step": 59.10808461330517,
+        "five_control_fixed_step": 16.236291293551574
+      }
+    },
+    "000337": {
+      "accepted_original_image_match": false,
+      "coarse_row": 0,
+      "both_polarization_minimum_ncc": null,
+      "residual_m": {}
+    },
+    "000351": {
+      "accepted_original_image_match": true,
+      "coarse_row": 1,
+      "both_polarization_minimum_ncc": 0.5826639602209719,
+      "residual_m": {
+        "five_control_no_step": 310.81442316419583,
+        "five_control_fixed_step": 22.604436283403153
+      }
+    },
+    "000362": {
+      "accepted_original_image_match": true,
+      "coarse_row": 2,
+      "both_polarization_minimum_ncc": 0.7126665821308146,
+      "residual_m": {
+        "five_control_no_step": 419.3218948921577,
+        "five_control_fixed_step": 15.262080296187419
+      }
+    },
+    "000365": {
+      "accepted_original_image_match": true,
+      "coarse_row": 3,
+      "both_polarization_minimum_ncc": 0.7157133843651562,
+      "residual_m": {
+        "five_control_no_step": 872.6144860599096,
+        "five_control_fixed_step": 24.158225788246792
+      }
+    },
+    "000390": {
+      "accepted_original_image_match": true,
+      "coarse_row": 5,
+      "both_polarization_minimum_ncc": 0.6685690416365236,
+      "residual_m": {
+        "five_control_no_step": 2613.329984209614,
+        "five_control_fixed_step": 64.54672451234701
+      }
+    }
+  },
+  "public_orbit_source_receipt": {
+    "url": "https://s1-orbits.s3.amazonaws.com/AUX_POEORB/S1A_OPER_AUX_POEORB_OPOD_20210415T121716_V20210325T225942_20210327T005942.EOF",
+    "bytes": 4409851,
+    "sha256": "999354d5c13af1cef4e98d8521350272ddc7c90ff7bcc0d9518e4923fe2b5ccd",
+    "state_vectors_within_120_s": 24
+  },
+  "ordinary_input_receipts": [
+    {
+      "receipt_file": "refined_masked.json",
+      "sha256": "6465d61e04c23abe95f5d874559bd8a4ea07c40b17bebf707dd91f74fc360c1b"
+    },
+    {
+      "receipt_file": "orbit_control_check.json",
+      "sha256": "a8c48d870569f08a16a037255a87f65b18722a5b73b655402ab9fa20c28ffa06"
+    },
+    {
+      "receipt_file": "common_holdout.json",
+      "sha256": "e9cba12d94164969361f2914aa8bc468d84a9eefcdc9f692ffdac9398793dddc"
+    }
+  ],
+  "new_image_bytes": 0,
+  "radar_waveform_bytes": 0,
+  "new_formal_rd_scoring_area_km2": 0
+}
