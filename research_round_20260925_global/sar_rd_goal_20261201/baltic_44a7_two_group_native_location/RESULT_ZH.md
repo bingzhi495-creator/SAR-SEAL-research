@@ -14,4 +14,6 @@
 
 实读取 **117 个公开 RFInject 对象、38,511,827 B**，两组对象摘要及原联合产出一致。第 1 组旧的独立定位实验的全部位置和拟合摘要亦精确复现。拟合使用五乘五子格、同窗原始提议格、正式精轨和实际 IW3 距采样率，位置承诺在官方 AIS 读取前记录。两项合成测试核验坐标改动不影响原生峰键，以及原生窗错误会导致核验停止。此次无需新训练。稀疏 AIS 参照未覆盖无 AIS 船等目标，正式独立海域查准、召回及误报密度仍未评分。 [几何和读前锁](lock.json) · [复算程序](study.py)
 
-运行 `python -B -m unittest test_study` 和 `python -B study.py OCEAN_GEOJSON OFFICIAL_DMA_ZIP`。源为原正式海面定义和匿名可公开读取的同一官方日档。复算以原普通读入路径和必要科学依赖运行，无需保存原始波形或参考船位。
+运行 `python -B -m unittest test_study` 和 `python -B study.py OCEAN_GEOJSON OFFICIAL_DMA_ZIP`。加 `--verify` 独立重读通过，三个匿名回执逐字节一致。 [复算结果](verification.json)
+
+源为原正式海面定义和匿名可公开读取的同一官方日档。复算以原普通读入路径和必要科学依赖运行，无需保存原始波形或参考船位。

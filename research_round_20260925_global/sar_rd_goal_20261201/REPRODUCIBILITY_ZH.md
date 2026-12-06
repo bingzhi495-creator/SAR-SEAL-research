@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+丹麦 44A7 联合重定位第二次实际读取全部旧波形及官方日档，同一三份几何、定位及关联匿名文件逐字节一致。 [两次读出核验](baltic_44a7_two_group_native_location/verification.json)
+
 `baltic_independent_ices_noise/probe.py` 从官方月档重建 22 个站点与原始时间对照，记录起／中／终三种时间戳口径和现行站点版本。 [匿名回执](baltic_independent_ices_noise/results.json)
 
 `baltic_44a7_two_group_native_location/study.py` 在第 1、4 组合计重取 117 个公开对象，先复核原组 1 地理摘要和原联合报警，再按两个既有定位法冻结结果并读取独立 AIS。 [定位与计数回执](baltic_44a7_two_group_native_location/RESULT_ZH.md)
