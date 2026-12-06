@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+偏心增强长档先验证 300／500 大小、逐曝光采样前缀和实测偏移掩膜。原配方日程继续独立保留，500 轮训练使用普通历史开发输入，当前训练中。 [复算入口](native_rd_offset_robust_500/duration.py) · [单元检查](native_rd_offset_robust_500/test_schedule.py)
+
 按作者原配置核对近期训练长度，用 4 项单元测试复核原生学生的样本曝光、采样前缀、余弦调度及同对象斜距控制。双门限真实父级窗复算、威尔士三个孔径和格丁尼亚公共参考单独保存锁、匿名聚合与复现入口。 [训练预算](TRAINING_LENGTH_ALIGNMENT_20261206_ZH.md) · [双门短窗](west_short_empirical_tail/RESULT_ZH.md) · [威尔士复算](wales_82c1_blind_water/README_ZH.md) · [独立档案空间覆盖](wales_marine_institute_underway/RESULT_ZH.md) · [格丁尼亚配准](gdynia_2ae9_civil_berth_reference/RESULT_ZH.md)
 
 重建原强点的父级中心、真实斜距和旧掩膜，最后缺测六条的真实 VH／VV 回波分别核验。原地微移和理想删减两次独立运行的匿名回执相同。 [实际回波](west_last_short_support/RESULT_ZH.md)
