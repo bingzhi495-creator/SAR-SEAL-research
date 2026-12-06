@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+挪威水文更新在原 14,478 格及固定 160 个实际窗中保留 ASF 照明假设下同一 904.875 km²，严格同窗原生 RD 位置交集保留原机会的 99.974%。包头地址照明假设及两者共识面积在此范围仍为零。未重读告警、回波或 AIS；正式评分不变。 [水文共测](norway_06685c_hydrographic_matched_water/RESULT_ZH.md)
+
 西非重建的两极化地图与短 VH 并集覆盖 30,535／30,606 个晚日候选。双向 ±1 且用晚日最有利共阈的三次预算内，可调整的真实地图位置允许 140／165 艘，短窗仅 116；原高召阈固定仍至少 243 次。五种冻结排序若逐七月日要求 80%，仅一个空间折有校准解；全七月得出的阈至晚日检出 152–153 艘，伴随 25,691–29,177 次计费。桑托斯群组若满足 9 个档案组与官方同产品内不同 IW2 突发的顺序对应，第七组仅可为 112916–112919，无法确认与设施相交的 112914/15，绝对时钟待证。正式联合确认未评分。 [可测覆盖](west_rd_observed_support_frontier/RESULT_ZH.md) · [地理阈值](west_block_date_calibration/RESULT_ZH.md) · [独立轨道时钟](santos_1684_orbit_burst_clock/RESULT_ZH.md)
 
 西非双极化地面背景外推覆盖晚日 30,415／30,606 个原候选，三臂 300 等效轮的七月高召锁仍保留原分。真实坡度晚日严格锁为 6 艘／6 次，原分 5／4。历史地理同额剔警保留 136 艘且 631→567 次，合格复现都来自同一对历史日期，不能分辨时间跨度。挪威 EGM96、水文高度与潮位的固定 3×3 均 3／5 通过，真正椭球零高 0／5。Santos 65 个公开回波行的 6,110 个量化块匹配作者第七组，但与官方突发的绝对时刻未绑定。正式确认未评分。 [西非训练](west_ground_background_surface/RESULT_ZH.md) · [历史条件](west_history_temporal_balance/RESULT_ZH.md) · [挪威独立过境](norway_06685c_hydrographic_echo_transfer/RESULT_ZH.md) · [桑托斯回波](santos_1684_brc_echo_alignment/RESULT_ZH.md)
