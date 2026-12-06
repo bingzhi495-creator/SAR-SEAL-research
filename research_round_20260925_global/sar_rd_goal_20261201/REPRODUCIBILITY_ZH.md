@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`44a7_socat_civil_utc/probe.py` 从公开 NOAA SOCAT 时间空间限量查与原生母景可能同期的民用科学船载和固定观测，`verify.py` 核对实际范围。 [工作记录](44a7_socat_civil_utc/RESULT_ZH.md)
+
 `west_mixed133_overlap_counterfactual/typed_overlap.py` 从已复算匿名角色和同支撑门计算补集，不读候选坐标，输出记录精确值与有界剩余量。 [可复算汇总](west_mixed133_overlap_counterfactual/RESULT_ZH.md)
 
 `baltic_44a7_professional_adjudication_dry_run/dry_run.py` 核验只读资料库、不携带个人坐标的合成匹配、以及既有模型试阅的资格边界。 [本轮回执](baltic_44a7_professional_adjudication_dry_run/RESULT_ZH.md)
