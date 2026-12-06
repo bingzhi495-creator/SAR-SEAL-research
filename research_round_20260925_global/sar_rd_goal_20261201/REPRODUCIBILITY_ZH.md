@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+44A7 同窗复算锁定原回波清单并在关联前验证盲告警。DeepOWT 早期原生组以精确传感时间、子波束和官方足迹核对，按首段包头与对象清单保留可复算回执。 [44A7](baltic_44a7_dual_ais_fixed_score/RESULT_ZH.md) · [DeepOWT](deepowt_older_iw_burst_admission/RESULT_ZH.md)
+
 DeepOWT 目录联结记录可核产品、精确时间、Parquet 有界分块回执和四个原生 RD 已扫支持组的匿名对比。 [联结方法与复算](deepowt_native_iw_admission/RESULT_ZH.md)
 
 重访两次独立重建发布的 631／447 点，随后计算三位置共同支持和双期同址非船诊断，锁与聚合逐字节核验。 [重访协议](west_locked_gate_revisit/PROTOCOL_ZH.md) · [复验回执](west_locked_gate_revisit/verification.json)
