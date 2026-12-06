@@ -662,6 +662,8 @@ iVision-MRSSD 的 Harvard 完整归档目录和有界 Sentinel 图头已查原�
 
 [Fishers Island 航空查船与原始回波](research_round_20260925_global/sar_rd_goal_20261201/fishers_aerial_2017_native_admission/RESULT_ZH.md) 公开航空调查与两次目录过境同日同域，具体曝光时刻和匿名回波仍缺。
 
+[Kapisillit 港区原生 HH](research_round_20260925_global/sar_rd_goal_20261201/greenland_f263_kapisillit_native_support/RESULT_ZH.md) 证实可在近港预测距离带取原始回波，3 dB 鲁棒支持与船舶真值仍待核。
+
 [Escravos 通告点实读回波](research_round_20260925_global/sar_rd_goal_20261201/west_ukho_wreck_1406_measured_echo/RESULT_ZH.md) 已实测原位、平移、同轨重复及独立角度，限制将最近原生 RD 提议归到公开沉船位置的判断。
 
 [西非残余非船的水深分层](research_round_20260925_global/sar_rd_goal_20261201/west_mixed_bathymetry_recheck/RESULT_ZH.md) 已核实固定点 29 条非船的设施邻域和浅水分布，等支持移位对照约束浅水剔警。

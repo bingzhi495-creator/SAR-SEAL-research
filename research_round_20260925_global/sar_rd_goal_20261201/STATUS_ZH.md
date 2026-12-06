@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+格陵兰 F263 同次 IW1 HH 第 3 组实际读出 64 个连续脉冲、230,208 个复值和 64×226 RD。Kapisillit 港图三处名义模型可共窗，加入 ±0.05° 指向扰动后共窗最差 −4.97 dB，且没有同期船舶查全。 [原始 HH 与港区几何](greenland_f263_kapisillit_native_support/RESULT_ZH.md)
+
 Fishers Island MPA Watch 作者报告实读 50 次岸基巡查的起止钟与船事活动，两年 62 条 IW Level-0 目录产品只有 6 条同当地日，最近与巡查仍相隔 7,837.404 秒。正式评分面积零。 [岸基巡查时钟](fishers_mpa_watch_native_admission/RESULT_ZH.md)
 
 实读西非九月港务局锚地、IMO 当月事件与船期媒体档。现行锚地涵盖 156 条未关联中的 1 条和 2 艘已匹配船，同面积移位未关联不减。13 条当月媒体文件没有船期，IMO 唯一当月尼日利亚事件早两天且位于有效搜索外。新增身份、正式面积均为零。 [航海参考验证](west_september_nautical_reference/RESULT_ZH.md)
