@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+OpenSAR Insight 三套发布分区共核对 4,047 个裁片，3 个测试母景与训练和验证分离。全测试标签覆盖的名义海面为 13,026.519 km²，可见性筛选覆盖 1,337.772 km²。作者的测试 RAW 和距压复数归档均完成匿名范围实读及 TAR 前缀校验，整景匿名入口尚未交付测量数据。新增正式可评分海域 0 km²。 [分区与档案核验](opensar_full_split_end_to_end_admission/RESULT_ZH.md)
+
 新增核对 HRSID 全部 5,604 条标签和 400 张背景索引，S1B 来源为 S3，缺逐母景标识；UEIKAP 的 162 个光学母产品、SpaceNet 6、WaterScenes、SeaDronesSee、Seatizen 的可核记录均未构成新同期真值。S1C／D 无压缩档案附录的 65 景中 IW 为 0，CDSE 匿名目录拒绝访问。 [HRSID](hrs_ship_label_provenance/RESULT_ZH.md) · [光学产品](spacenet6_ueikap_rfinject_admission/RESULT_ZH.md) · [水面航摄与标注](rfinject_public_maritime_annotation_metadata/RESULT_ZH.md) · [无压缩波形](esa_s1cd_uncompressed_mode_admission/RESULT_ZH.md)
 
 芬兰 EB0C 两个完整 IW2 组复读 187 个公开对象，复现 278.625 km² 内原 222／169 条。新增的有日期芬兰固定航标中 5 个落入实扫，同组同窗 200 m 原位／向西／向东为 1／1／0。近邻不能确认散射身份，正式评分面积未增加。 [同窗实测对照](finland_eb0c_fixed_aid_alerts/RESULT_ZH.md)
