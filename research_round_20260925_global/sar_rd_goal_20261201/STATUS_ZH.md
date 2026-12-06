@@ -1,6 +1,10 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
 
+登记针对同一 128 脉冲母窗的 8／16／32／64／128 脉冲实测裁取，按原母采集划分做 300／500 等效轮分长度和多长度增强，比较固定功率护带。结果限已知位置和历史普通数据。 [预登记](native_rd_equal_object_aperture/PROTOCOL_ZH.md)
+
+
+
 Harmaja 精确联结可覆盖岸机名义区域的日间 IW 过境，匿名波形不可取，视频需登录与科研合同。Jarosławiec 公开岸机进入 44A7 IW2 第18组，实查11个历史索引未获目标日。两处均未增加整景真值、净空面积或检测评分。 [Harmaja](harmaja_civil_camera_raw_coverage/RESULT_ZH.md) · [Jarosławiec](civil_shore_camera_new_admission/RESULT_ZH.md)
 
 
