@@ -15,6 +15,7 @@ from time import perf_counter
 import numpy as np
 from PIL import Image
 import requests
+from urllib3.exceptions import HTTPError as TransportError
 
 HERE = Path(__file__).resolve().parent
 PUBLIC = HERE.parent
@@ -40,12 +41,33 @@ def load_samples(tile, metric, nbytes, sampler):
     url = sampler.metric_url(tile, metric)
     with requests.Session() as session:
         session.trust_env = False
-        with session.get(url, headers={"Accept-Encoding": "identity"}, stream=True,
-                         timeout=(8, 18)) as response:
-            response.raise_for_status()
-            if response.status_code != 200 or int(response.headers["Content-Length"]) != nbytes:
-                raise ValueError("Public coherence file changed after preflight")
-            raw = response.raw.read(nbytes)
+        chunks, etag = [], None
+        for start in range(0, nbytes, 1 << 18):
+            finish = min(nbytes, start + (1 << 18)) - 1
+            headers = {"Accept-Encoding": "identity", "Range": f"bytes={start}-{finish}"}
+            expected = finish - start + 1
+            for attempt in range(3):
+                try:
+                    with session.get(url, headers=headers, stream=True, timeout=(8, 16)) as response:
+                        if response.status_code >= 500:
+                            response.raise_for_status()
+                        if (response.status_code != 206
+                                or int(response.headers["Content-Length"]) != expected
+                                or response.headers.get("Content-Range") != f"bytes {start}-{finish}/{nbytes}"):
+                            raise ValueError("Public coherence file changed after preflight")
+                        revision = response.headers.get("ETag")
+                        if not revision or (etag is not None and revision != etag):
+                            raise ValueError("Public coherence object revision changed")
+                        body = response.raw.read(expected)
+                    if len(body) != expected:
+                        raise OSError("Public coherence range truncated")
+                    chunks.append(body)
+                    etag = revision
+                    break
+                except (requests.exceptions.RequestException, TransportError, OSError, TimeoutError):
+                    if attempt == 2:
+                        raise
+        raw = b"".join(chunks)
     if len(raw) != nbytes:
         raise ValueError("Public coherence file truncated")
     with Image.open(BytesIO(raw)) as image:

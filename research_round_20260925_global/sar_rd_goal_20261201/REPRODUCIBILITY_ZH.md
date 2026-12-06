@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+相干地图读取从完整响应超时改为受限 HTTP 206 分段，60 个公开对象总 31,656,628 B，首次成功四日期 527.417 s。现有强 RD 的原锁与匿名评分逐字节复现。[执行](./west_residual_coherence/study.py) · [运行收据](./west_residual_coherence/runtime.json)
+
 月度读图复现校验对匿名科学字段逐项比较，原网传回执和可能随它改变的锁引用保留原样。原 SHA 及两项允许比较差异已记录。[核对回执](./west_monthly_water_control/verification.json)
 
 挪威与丹麦复跑在新普通临时目录重新读取原回波、重建三份收据并逐字节核对，临时目录均已清理。[复验入口](./norway_denmark_fractional_phase_gate/verify.py)

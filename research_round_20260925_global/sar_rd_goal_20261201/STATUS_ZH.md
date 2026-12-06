@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+春季长间隔相干经七月 71 艘身份保护锁定。晚日 133／165 艘、224 次计费，查准 37.25%、召回 80.61%、69.83 次计费每千平方公里；东移为 131／248。原点 133／264。正式独立整景未评分。[新冻结点](./west_residual_coherence/RESULT_ZH.md)
+
 月度水体回放用重新读取的公开瓦片复现当月原位 133／261、前月 133／201，七月保护选回 133／264 的原分支。[复核](./west_monthly_water_control/verification.json)
 
 跨景相位实验两地各第二次实读，先验协议、盲算候选和关联回执逐字节一致。真实校正无新增匹配，未改变预定工程工作点。[挪威复核](./norway_denmark_fractional_phase_gate/norway/verification.json) · [丹麦复核](./norway_denmark_fractional_phase_gate/denmark/verification.json)
