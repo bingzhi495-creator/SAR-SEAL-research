@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西非 133／207 固定混合点重建，明确非船 29 条中设施 50 米内 11、外 18。外层 17 条为 −25 至 0 m，原位同支撑浅水筛查删 8 非船也丢 40 艘，东西移位丢 41／38 艘且均删 8 非船，三臂皆未通过七月阈值。另 1406／2020 沉船通告的两个历史日最近提议均超过 100 米，未确定物源。 [地形对照](west_mixed_bathymetry_recheck/RESULT_ZH.md) · [通告入场](west_ukho_wreck_1406_admission/RESULT_ZH.md)
+
 8E49 已经从世界银行公开镜像读取 VIIRS DNB 同名义覆盖的辐亮度和标记，共 663,161 B。名义海面 51,636 格中有效 3,376 格，全属白天，48,260 格无数据。船灯与同期船舶真值未得。 [像元复查](viirs_public_nightlight_pixel_followup/RESULT_ZH.md) · [NOAA镜像覆盖](rfinject_viirs_dnb_nominal_admission/NOAA_NODD_ZH.md)
 
 两条 VIIRS 夜光名义交会的精确 NetCDF 路径均匿名跳转后 401，OPeNDAP 描述请求终点是登录 HTML，实际科学像元仍未取得。 [实际读取状态](rfinject_viirs_dnb_nominal_admission/DATA_ACCESS_ZH.md)
