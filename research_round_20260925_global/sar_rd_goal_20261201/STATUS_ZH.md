@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+固定相干筛预验对西非 34 个明确非船单列油气设施内 14／外 20，亚得里亚海 E1 锚泊监测浮标预验已固定真位置、方向对照及原生支持。正式独立验收未经评分。[相干预案](./west_residual_coherence/PROTOCOL_ZH.md) · [浮标预案](./adriatic_e1_buoy_native/PROTOCOL_ZH.md)
+
 西非同一混合工作点增加 Landsat 月度水体的固定复核。七月需同时保留原船并减少计费才启用，随后保留八、九月诊断，登记时尚未评分。[预案](./west_monthly_water_control/PROTOCOL_ZH.md)
 
 500 等效轮第二次独立执行结束，阈值锁和匿名评分逐字节一致。固定护带仍为这一历史窗同检点的最少明确非船误判，正式独立整景未评分。[独立复核](./native_rd_range_order_control_500/verification.json)

@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非月度回放按原入口延迟装载候选几何以保持模块解析顺序。固定相干与亚得里亚海浮标保留预登记代码，执行回执另记。[月度入口](./west_monthly_water_control/study.py) · [相干复算](./west_residual_coherence/study.py) · [浮标复算](./adriatic_e1_buoy_native/study.py)
+
 月度水体采用官方历史产品的匿名范围读取，精确核验瓦片索引、坐标及每个分段，只保存匿名汇总。[入口](./west_monthly_water_control/study.py) · [地图读取](./west_monthly_water_control/monthly.py)
 
 斜距三臂 500 档独立重训核验记录包含两份完整字节摘要及复跑时长，普通临时队列与重复回执已清理。[复核记录](./native_rd_range_order_control_500/verification.json)

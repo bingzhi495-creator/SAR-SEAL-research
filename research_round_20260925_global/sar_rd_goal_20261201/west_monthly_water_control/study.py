@@ -90,9 +90,7 @@ def run(project, data, output):
     h = runpy.run_path(str(HISTORY / "study.py"))
     hist = runpy.run_path(str(h["CATALOGUE"]))["catalogue"](project.resolve())
     prox = runpy.run_path(str(FACILITY / "facility.py"))
-    facilities = runpy.run_path(str(PUBLIC / "west_facility_conditional/catalog.py"))
-    facilities["catalogue"].__globals__["get"] = prox["read_json"]
-    geometry = runpy.run_path(str(PUBLIC / "west_grd_novelty/source_candidates.py"))["candidates"]
+    providers = {}
     annual_reader = from_path(PRIOR / "worldcover.py").WorldCover
     sys.path.insert(0, str(PRIOR))
     try:
@@ -106,6 +104,12 @@ def run(project, data, output):
     def observer(phase, rank, cfar, frames, cuts, n, area):
         early = phase == "calibration"
         prior = load(PRIOR / ("lock.json" if early else "results.json"))
+        if not providers:
+            facilities = runpy.run_path(str(PUBLIC / "west_facility_conditional/catalog.py"))
+            facilities["catalogue"].__globals__["get"] = prox["read_json"]
+            providers["facilities"] = facilities
+            providers["geometry"] = runpy.run_path(
+                str(PUBLIC / "west_grd_novelty/source_candidates.py"))["candidates"]
         cut = cuts["stacked"]
         marked = {arm: {} for arm in ARMS}
         daily = {}
@@ -114,11 +118,11 @@ def run(project, data, output):
             masks, _ = h["history_masks"](hist[0], hist[2], {"real": hist[1]}, graph.positions)
             keep = (calls[:, 0] >= cut) & ~reject["either"] & ~masks["real"][1]
             ids = np.flatnonzero(keep)
-            near, _ = prox["measure_sites"](facilities, rank, project, data, day, calls[ids])
+            near, _ = prox["measure_sites"](providers["facilities"], rank, project, data, day, calls[ids])
             selected = ids[~near["site50"]]
-            _, zone, origin = geometry(data, project, day, "full")
+            _, zone, origin = providers["geometry"](data, project, day, "full")
             xy = origin + 20 * (calls[selected, 1:][:, ::-1] + .5) * [1., -1.]
-            support = facilities["Support"](data, day, origin)
+            support = providers["facilities"]["Support"](data, day, origin)
             east = support.contains(support.cells(xy + [100., 0.]), "full")
             flags, actual, shifted = annual_flags(cover, xy, zone, east)
             baseline = graph.mark(calls[keep])
