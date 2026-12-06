@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+E1 扩展通过合成复相位和等支持读数检查，实际资格和两次执行另存。[实现](./adriatic_e1_long_aperture/aperture.py) · [测试](./adriatic_e1_long_aperture/test_steer.py)
+
 可选回调在原相干回放中复用实际地图与候选状态，原输出格式保持原协议。新增测试核对范围和缺测。[入口](./west_coherence_support_release/study.py) · [测试](./west_coherence_support_release/test_support.py)
 
 相干独立复跑用时 548.409 秒，匿名两份科学回执逐字节相同。两套临时目录已清理，作者季节归组及日历上界的限制单列。[核验](./west_residual_coherence/verification.json)
