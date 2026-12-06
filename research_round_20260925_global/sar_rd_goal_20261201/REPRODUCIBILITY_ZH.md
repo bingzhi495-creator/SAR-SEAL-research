@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`baltic_44a7_two_group_native_location/study.py` 在第 1、4 组合计重取 117 个公开对象，先复核原组 1 地理摘要和原联合报警，再按两个既有定位法冻结结果并读取独立 AIS。 [定位与计数回执](baltic_44a7_two_group_native_location/RESULT_ZH.md)
+
 `esa_mpc_raw_samples_admission/probe.py` 从发布者 ZIP 有界验证官方样例双极化数据包。`orthogonal.py` 复查 15,161 行 OSSDD 元数据、原 41 个产品及项目实际源划分的共同项。 [数据版本回执](esa_mpc_raw_samples_admission/RESULT_ZH.md)
 
 丹麦 44A7 单侧源原生距压旁瓣对照第二次从公开源复读 117 个对象，几何锁、匿名报警和稀疏 AIS 配对三个回执逐字节相同。 [独立复算](baltic_44a7_chirp_sidelobe_control/verification.json)

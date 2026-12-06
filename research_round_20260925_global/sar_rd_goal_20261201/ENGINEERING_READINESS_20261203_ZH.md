@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 的工程可用性评估
 
+丹麦 44A7 的原报警经共同海面重新定位后，240 m 从 4／6 关联至 6／6，报警仍为 101 条。第 4 组增加一条 AIS 对应，尚未建立回波散射归因与 95 条未关联身份。 [实测复核](baltic_44a7_two_group_native_location/RESULT_ZH.md)
+
 丹麦 44A7 同一海面上的单侧源复旁瓣实测在预锁两档均未将原 101 条报警减少。97 条仍未关联，工程面积虚警与整域精度待独立船舶清单。 [距压旁瓣对照](baltic_44a7_chirp_sidelobe_control/RESULT_ZH.md)
 
 Ancona E642 原报位和水面对照的配对输出现在完整获得逐字节独立复核。已测负反差仍限于单一固定报位和控制，不能证明过境时的船体位置。 [完整复算](ancona_e642_paired_transport_replay/RESULT_ZH.md)
