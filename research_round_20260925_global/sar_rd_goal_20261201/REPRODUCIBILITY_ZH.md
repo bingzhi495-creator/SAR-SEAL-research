@@ -1,6 +1,10 @@
 # 两条 SAR–RD 路线的复现入口
 
 
+[挪威 06685C 地面定位](norway_06685c_peak_ground_transfer/RESULT_ZH.md)含锁定物理几何、匿名计数和测地距离、两项测试与实际完整复算。独立复算区分官方 AIS 传输摘要与科学结果。
+
+
+
 [黄海 3244 的精轨定位迁移](deepowt_3244_native_peak_geolocation/RESULT_ZH.md)保存完整原生报警、首轮和最终的匿名位置锁、原定对照、已知非船配对及离线验证入口。
 
 

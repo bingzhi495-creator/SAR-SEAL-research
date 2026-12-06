@@ -50,6 +50,24 @@ def save(name,value):
     return filehash(path)
 
 
+def verify_scores(path, replay):
+    first = read(path)
+    replay = json.loads(json.dumps(replay, allow_nan=False))
+    field = "public_AIS_receipt"
+    if set(first) != set(replay):
+        raise ValueError("Replayed score fields changed")
+    changed = [key for key in first if first[key] != replay[key]]
+    for key in changed:
+        if key != field or {k: v for k, v in first[key].items() if k not in {"sha256", "bytes"}} != {
+            k: v for k, v in replay[key].items() if k not in {"sha256", "bytes"}
+        }:
+            raise ValueError("Replayed score changed: " + key)
+    return {
+        "changed_top_level_fields": changed,
+        "ais_receipts": {"first": first[field], "replay": replay[field]},
+        "first_result_sha256": filehash(path),
+    }
+
 def peak_key(row):
     return tuple(int(x) for x in row[1:5])
 
@@ -119,7 +137,7 @@ def match(distances,civ):
     return out
 
 
-def run(raw,ordinary_domain):
+def run(raw,ordinary_domain,verify=False):
     from pyproj import Geod
     civil=runpy.run_path(str(PARENT/"norway_06685c_verified_civil_match"/"match_civil.py"))
     blind=civil["BLIND"]
@@ -220,7 +238,10 @@ def run(raw,ordinary_domain):
             one_to_one_AIS_reference_count=len(order),matched_civil_registry_count=len(confirmed),
             public_AIS_receipt=transport, formal_confirmation_scored=False,
             candidate_positions_or_AIS_identities_persisted=False)
-    save("result.json",final)
+    if verify:
+        print(json.dumps(verify_scores(HERE/"result.json",final)),flush=True)
+    else:
+        save("result.json",final)
     print(json.dumps({k:{r:v["known_keys_matched"] for r,v in a.items()} for k,a in answer.items()}),flush=True)
 
 
@@ -228,5 +249,6 @@ if __name__=="__main__":
     ap=ArgumentParser(description=__doc__)
     ap.add_argument("raw",type=Path)
     ap.add_argument("domain",type=Path)
+    ap.add_argument("--verify",action="store_true",help="compare saved scores and allow changes in AIS response byte count and hash")
     args=ap.parse_args()
-    run(args.raw,args.domain)
+    run(args.raw,args.domain,args.verify)
