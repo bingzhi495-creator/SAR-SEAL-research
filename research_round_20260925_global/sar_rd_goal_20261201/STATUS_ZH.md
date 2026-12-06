@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+澳大利亚 Port Phillip 查询锚点的三个 2025 年 10 月 RAW 母景中，5A44 名义采集期间有一条民船 AIS 实报。全月 1,473,761 条民船记录的同船相邻间隔最短一小时，无法用作过境双侧连续见证。三个原始档案均无匿名回波，独立评分面积仍为零。 [澳大利亚逐船实读与原始回波访问](aodn_amsa_australasia_iw_admission/RESULT_ZH.md)
+
 比雷埃夫斯覆盖图层与时段内五个公开 RFInject 精确母景无交集，CEDA 四天 540 个归档不含对应的两片或同 datatake 切片。瑞典 SHARK 实读 13,400 行和 103 个时空采样点，三景无同日采样，第四景所查月档为空。独立评分面积未增加。 [比雷埃夫斯其他档案](harbor_piraeus_public_raw_catalogue/RESULT_ZH.md) · [瑞典船载采样](smhi_ship_sample_native_join/RESULT_ZH.md)
 
 西非纯 RD 的七月双侧门保持 136 艘并把固定名单计费从 439 降至 430，与原峰门联合为 136／427。联合比原峰门再少的五条均未关联。三个早期名册未重现旧全谱的四艘错删，双侧也未减少已知非船。历史计费查准 24.16%，正式独立整景仍未评分。 [纯 RD 跨半窗同条件复算](west_adaptive_two_flank_transfer/RESULT_ZH.md)
