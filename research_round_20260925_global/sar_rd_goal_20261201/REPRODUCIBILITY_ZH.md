@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+丹麦固定原生报警的双极化聚焦反差从公开源完全独立复读。两个聚焦产品相同字节范围和原 117 块回波均复现，方案、测量与关联回执逐字节一致。 [独立核验](baltic_44a7_focused_alarm_audit/verification.json)
+
 `baltic_44a7_offline_blind_review/prepare.py` 以原波段测量字节和发布者 LUT 重建掩膜及汇总。两套盲审数据的签发与完整性核验在本地，未同步影像。 [准备和操作](baltic_44a7_offline_blind_review/RESULT_ZH.md)
 
 `dssdd_crop_geometry/check_crop_geometry.py` 从作者固定版本逐像素核实两阶段裁剪步幅和错轴控制，独立查询同次 RTC 读取及原 burst 注记访问结果。 [相对坐标与官方源](dssdd_crop_geometry/RESULT_ZH.md)

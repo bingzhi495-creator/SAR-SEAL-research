@@ -11,4 +11,4 @@
 
 6 条匹配报警的聚焦图注记零多普勒时刻距对应原生接收窗的中位数为 **0.679 秒**，95 条未关联为 **0.760 秒**。该量比较两种不同的时标，不确定实际照射窗或移动船体偏移。上轮 200 m 的三方目视关联允许更大的空间范围。两者可同时成立，眼下的 3×3 算法只验证原生位置近旁的聚焦强度。 [三方小样观察](../baltic_44a7_paired_reader_pilot/RESULT_ZH.md)
 
-从官方双极化 COG 读取原有 **25,740,958 B** 的测量字节，逐对象汇总摘要与原聚焦语料相同。从 RFInject 实读原有 117 块原生回波和官方日档，重建原定位、覆盖锁与官方关联三份文件，均与已发布版本逐字节一致。先写入聚焦测量摘要，再读入 AIS。两项解析测试通过。执行 `python -B -m unittest test_audit` 及 `python -B study.py GEOMETRY_JSON OCEAN_GEOJSON OFFICIAL_DMA_ZIP`。仅保存匿名汇总和普通程序。正式整景仍未评分。 [读前锁](lock.json) · [聚焦测量摘要](focus.json) · [实现](study.py)
+从官方双极化 COG 读取原有 **25,740,958 B** 的测量字节，逐对象汇总摘要与原聚焦语料相同。从 RFInject 实读原有 117 块原生回波和官方日档，重建原定位、覆盖锁与官方关联三份文件，均与已发布版本逐字节一致。先写入聚焦测量摘要，再读入 AIS。两项解析测试通过。执行 `python -B -m unittest test_audit` 及 `python -B study.py GEOMETRY_JSON OCEAN_GEOJSON OFFICIAL_DMA_ZIP`。使用 `--verify` 完成第二次独立读取，反差锁、支持及分项评分逐字节一致。仅保存匿名汇总和普通程序。正式整景仍未评分。 [读前锁](lock.json) · [聚焦测量摘要](focus.json) · [实现](study.py) · [复算核验](verification.json)
