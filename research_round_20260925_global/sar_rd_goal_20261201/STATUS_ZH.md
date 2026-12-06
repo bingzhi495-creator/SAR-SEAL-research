@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+在具有错时护带的历史 136／439 继承点上，奇偶交错、成对交错、连续分半与全窗四臂未获得七月门，晚日船和计费均保持。八、九月的区分能力方向反转。早期名册另登记固定错时门迁移。 [等样本时间对照](west_interleaved_native_look/RESULT_ZH.md) · [早期迁移预案](west_quarter_early_transport/PROTOCOL_ZH.md)
+
 威尔士 82C1 新实测两组连续各 64 脉冲。11 块公开回波 2,194,360 B，两个名义波浪浮标站比同频背景约 +2.14 至 +2.27 dB。固定响应受距离原点影响，Scarweather 部分近水对照更强。无独立回波归属和整域评分。 [双站原生实测](wales_82c1_wavenet_native_control/RESULT_ZH.md)
 
 英国 BODC 的公开 OG1 镜像三个早期部署均在威尔士 82C1 和英吉利海峡 CAB1 之前结束。两景前后各 24 小时无档内定位候选，保留为时间覆盖限制。 [档案回查](bodc_og1_celtic_channel_admission/RESULT_ZH.md)
