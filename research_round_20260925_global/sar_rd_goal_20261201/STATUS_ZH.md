@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+5996 的独立核验筹备中，公开 ASF 名义几何给出原地理窗同形 IW3 组的最宽面积 5,978.75 km²。若两条近邻报警最终证为误报，两次单侧 95% 上界所需 6,295.79 km²，即使纳入同母剩余三组也至少缺 317.04 km²，现有正式验收仍无分母。 [面积界](baltic_5996_false_alarm_certification_frontier/RESULT_ZH.md)
+
 真实回波斜距空间相位实验在 3244 的 15 个风机处做固定训练及留一校准。换到 3AED 的 4 处海图设施及两个无共享脉冲的窗系列，真实相位、错相位和仅幅度臂在原阈均无设施通过，排序汇总也相同。实读 10,195,396 字节并逐字节独立复算，正式计分不变。 [跨景实测](fixed_echo_spatial_phase_transfer/RESULT_ZH.md)
 
 西非 133／207 的固定设施双证据边界显示，局部相干与真实两期亮峰可共同覆盖 5–8 条明确非船，反射对照 0–3，七月两臂均无减量。丹麦两组实扫区未发现所查在役风机或固定海洋站登记邻近，过境期间两张 OPERA 合成在两组名义足迹无数值反射率。无新增可评分船或海域。 [西非双证据](west_mixed133_two_key_gate_bounds/RESULT_ZH.md) · [天气雷达](baltic_44a7_opera_weather/RESULT_ZH.md) · [固定物目录](baltic_44a7_dea_fixed_register/RESULT_ZH.md)
