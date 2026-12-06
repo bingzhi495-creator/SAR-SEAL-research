@@ -16,3 +16,5 @@
 七月北海的同位置当月规则少保留一艘原已匹配船，按预定保护条件未启用。七月西非没有年度原位或东移候选进入该规则。历史实际冻结保持 **133／165 艘、264 次计费**，含 34 次明确非船、229 次未关联和 1 次重复。WorldCover 的年度地表类别及 JRC 的月度 Landsat 非水分类都不足以提供过境时刻的船舶身份。正式独立工程验收未评分。 [七月阈锁](lock.json)
 
 先复现原强 RD 分数、面积、工作点及年度两分支的全部匿名覆盖计数，再添加月度分支。运行 `python -B study.py PROJECT DATA`。月度图共读 **1,493,124 B**，全部 106 个精确 HTTP 206 分段由内存解码，缺测条件保留原工作点。 [JRC 产品](https://global-surface-water.appspot.com/download) · [2020 年输入版本](https://source.coop/epoch/jrc-global-surface-water-monthly) · [回放代码](study.py) · [稀疏读取](monthly.py)
+
+独立复跑重新读取公开地图并通过原年度门及强 RD 回执核对。月度工作点、逐日覆盖、类别、身份变化和先验选择逐项一致；允许网传回执及其导致的结果锁引用变化。两次运行临时数据均已清理。 [复核记录](verification.json)
