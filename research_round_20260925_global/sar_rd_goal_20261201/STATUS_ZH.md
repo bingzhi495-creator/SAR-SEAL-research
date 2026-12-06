@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+三种自适应实测短窗复中心覆盖 592／594 条晚日报警。七月未获兼顾原船及明确非船的有效阈，晚日冻结仍为 136／165 艘及 439 次计费额外。 [稳健滤波试验](west_adaptive_complex_robust_location/RESULT_ZH.md)
+
 按 ESA 公开实跑长度匹配的排序头对照已完成。103 等效轮为每臂每种子 717 步，历史晚日冻结点仍是 136／165 艘、538 次计费额外，与 100／300／500 轮相同。 [同长度对照](west_rd_equal_103_epochs/RESULT_ZH.md)
 
 ESA OpenSAR Insight 学生的实际训练记录为 103 轮，八项验证指标匹配第 73 轮。正式对照分别记 103／300／500 等效轮及实际更新。独立整域验收仍未评分。 [公开权重核验](esa_opensar_student_training_trace/RESULT_ZH.md)

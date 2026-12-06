@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+[稳健复中心回放](west_adaptive_complex_robust_location/RESULT_ZH.md)复用候选及实测孔径校验，比较复平均、径向截尾与 Huber。独立重读后锁与晚日聚合逐字节一致。
+
 [103 等效轮重训](west_rd_equal_103_epochs/RESULT_ZH.md)在原数据、采样及开发锁点上独立复跑，锁与历史聚合逐字节相同；两项步数测试通过。
 
 [公开 ESA 学生的训练记录复算](esa_opensar_student_training_trace/RESULT_ZH.md)读取固定版公开权重的标量统计，核验 300 上限、103 末轮、73 选点及名义步数的条件。四项项目训练预算单元测试通过。
