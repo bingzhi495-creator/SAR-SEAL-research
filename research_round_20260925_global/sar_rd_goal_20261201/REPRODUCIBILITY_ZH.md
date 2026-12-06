@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+斜距三臂 500 档独立重训核验记录包含两份完整字节摘要及复跑时长，普通临时队列与重复回执已清理。[复核记录](./native_rd_range_order_control_500/verification.json)
+
 斜距三臂执行完整 500 等效轮与 180 步聚焦教师。保存五折各预算、长档选点锁、匿名评分和实际本机 CPU 用时。[500 档训练锁](./native_rd_range_order_control_500/lock.json) · [结果](./native_rd_range_order_control_500/results.json)
 
 作者配方记录已区分 ESA 的 300 轮发布配置、真实未距压回波的 500 轮、机载双轴原生 RD 的 60 轮及近期聚焦方法。以各自公开输入和可核日程复现，项目学习消融继续对齐实际步数与母采集。[作者资料](./TRAINING_LENGTH_ALIGNMENT_20261206_ZH.md)

@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+500 等效轮第二次独立执行结束，阈值锁和匿名评分逐字节一致。固定护带仍为这一历史窗同检点的最少明确非船误判，正式独立整景未评分。[独立复核](./native_rd_range_order_control_500/verification.json)
+
 500 等效轮的原生 RD 同对象斜距顺序三臂初次实训完成。三臂同检 96 艘的明确非船误判由 300 档 23／25／28 变为 23／28／24，固定护带保持 12。有序组同采集同子波束 AUROC 对乱序的差缩至 +.008。工程正式独立验收未评分。[续档实测](./native_rd_range_order_control_500/RESULT_ZH.md) · [总预算](./TRAINING_LENGTH_ALIGNMENT_20261206_ZH.md)
 
 原生 RD 主档沿用 ESA 同链距压学生的 300 等效轮，真实 Sentinel-1 早一阶段的原始回波研究提供 500 轮参照。12 月 CAPR-Net 与 FSARNet 的可查出版材料仍未给出训练轮数。[对照来源](./TRAINING_LENGTH_ALIGNMENT_20261206_ZH.md)
