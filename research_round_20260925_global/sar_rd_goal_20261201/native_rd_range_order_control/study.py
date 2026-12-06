@@ -44,7 +44,14 @@ def order_controls(description, ids):
     return scrambled.flatten(1), F.normalize(pooled.reshape(len(ids), -1), dim=1)
 
 
-def fit_predict(path, total, days, fit_ids, query_ids):
+def training_budget(fit_count, rounds):
+    index = {300: 1, 500: 2}[rounds]
+    updates = length.exposures(fit_count)[index]
+    return dict(fit_count=fit_count, updates_per_seed_per_arm=updates,
+                slots_per_seed_per_arm=updates * length.BATCH)
+
+
+def fit_predict(path, total, days, fit_ids, query_ids, rounds=300):
     fit_total = len(days)
     with zipfile.ZipFile(path) as archive:
         roles = length.read_prefix(archive, "y", total_n=total, take_n=fit_total,
@@ -52,7 +59,8 @@ def fit_predict(path, total, days, fit_ids, query_ids):
         rd = length.load_power(archive, "rd", total, max(fit_total, int(max(query_ids)) + 1))
         focused = length.load_power(archive, "focused", total, fit_total)[fit_ids]
     fit, query = rd[fit_ids], rd[query_ids]
-    updates = length.exposures(len(fit_ids))[1]
+    receipt = training_budget(len(fit_ids), rounds)
+    updates = receipt["updates_per_seed_per_arm"]
     output = {name: [] for name in ARMS}
     for seed in length.SEEDS:
         batches = length.shared_batches(roles, seed, updates)
@@ -66,14 +74,12 @@ def fit_predict(path, total, days, fit_ids, query_ids):
     scores = {name: np.asarray(value) for name, value in output.items()}
     guard = length.guard_scores(query.numpy()[:, 0])[1]
     scores[GUARD] = np.broadcast_to(guard, (len(length.SEEDS), len(query_ids)))
-    receipt = dict(fit_count=len(fit_ids), updates_per_seed_per_arm=updates,
-                   slots_per_seed_per_arm=updates * length.BATCH)
     return scores, receipt
 
 
-def by_date(path, total, days, excluded):
+def by_date(path, total, days, excluded, rounds=300):
     query = np.flatnonzero(days == excluded)
-    scores, receipt = fit_predict(path, total, days, np.flatnonzero(days != excluded), query)
+    scores, receipt = fit_predict(path, total, days, np.flatnonzero(days != excluded), query, rounds)
     return str(excluded), query, scores, receipt
 
 
@@ -94,13 +100,16 @@ def add_guard_residual(scores, scales):
             (scores[name] - median) / spread)
 
 
-def same_controls(value, reference):
-    for name in (ALIGNED, GUARD):
+def same_controls(value, reference, rounds):
+    controls = (ALIGNED, GUARD) if rounds == 300 else (GUARD,)
+    for name in controls:
         if value[name] != reference[name]:
             raise ValueError(f"Prior same-budget control changed: {name}")
 
 
-def run(cohort, work, workers):
+def run(cohort, work, workers, rounds=300, protocol=None, provenance=None):
+    if protocol is None:
+        protocol = HERE / "PROTOCOL_ZH.md"
     meta, n_fit = length.cohort_metadata(cohort)
     days = meta["day"][:n_fit]
     total = len(meta["day"])
@@ -110,7 +119,7 @@ def run(cohort, work, workers):
     length.require_parent_counts(roles, days, length.FIT, (93, 44))
     oof, folds = {}, {}
     with ProcessPoolExecutor(max_workers=workers, initializer=length.configure_torch) as pool:
-        jobs = [pool.submit(by_date, cohort, total, days, day) for day in np.unique(days)]
+        jobs = [pool.submit(by_date, cohort, total, days, day, rounds) for day in np.unique(days)]
         for job in jobs:
             day, query, scores, facts = job.result()
             for name, values in scores.items():
@@ -128,15 +137,18 @@ def run(cohort, work, workers):
         threshold, point = length.best_at_recall(roles, mean, length.minimum_ship_hits(int(roles.sum())))
         loss = None if name == GUARD or name.endswith("/guard_residual") else length.balanced_loss(roles, mean)
         rules[name] = dict(threshold=threshold, fit_fold_out_point=point, oof_balanced_log_loss=loss)
-    same_controls(rules, previous.read_json(PRIOR / "lock.json")["rules"])
+    same_controls(rules, previous.read_json(PRIOR / "lock.json")["rules"], rounds)
     lock = work / "lock.json"
-    length.write_json(lock, dict(protocol_sha256=sha256((HERE / "PROTOCOL_ZH.md").read_bytes()).hexdigest(),
+    ledger = dict(protocol_sha256=sha256(protocol.read_bytes()).hexdigest(),
                                  folds=folds, rules=rules, scales=scales, fusion_weight=FUSION_WEIGHT,
                                  seed_order=length.SEEDS, batch=length.BATCH, teacher_updates=length.STEPS,
-                                 permutation_seed=PERMUTATION_SEED, formal_confirmation_scored=False))
+                                 permutation_seed=PERMUTATION_SEED, formal_confirmation_scored=False)
+    if provenance is not None:
+        ledger["training_provenance"] = provenance
+    length.write_json(lock, ledger)
     print("All fitting-acquisition thresholds locked.", flush=True)
     held = meta["split"] == "held"
-    scores, receipt = fit_predict(cohort, total, days, np.arange(n_fit), np.flatnonzero(held))
+    scores, receipt = fit_predict(cohort, total, days, np.arange(n_fit), np.flatnonzero(held), rounds)
     add_guard_residual(scores, scales)
     with np.load(cohort, allow_pickle=False) as archive:
         actual = archive["y"][held]
@@ -144,7 +156,7 @@ def run(cohort, work, workers):
     length.require_parent_counts(actual, held_days, length.HELD, (119, 37))
     result = {name: length.checkpoint(actual, value, held_days, iw, rules[name]["threshold"])
               for name, value in scores.items()}
-    same_controls(result, previous.read_json(PRIOR / "results.json")["held"])
+    same_controls(result, previous.read_json(PRIOR / "results.json")["held"], rounds)
     length.write_json(work / "results.json", dict(lock_sha256=sha256(lock.read_bytes()).hexdigest(),
                                                  full_fit=receipt, held=result,
                                                  reproduced_existing_controls=True,
