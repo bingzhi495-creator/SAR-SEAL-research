@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`rfinject_geodes_venus_and_planet_tanager/verify.py` 复核 CNES 实拍时钟筛选、Tanager 单项记录及八个 AGEA 公共航片目录项。未验证的 PRISMA 与 GUGiK 匿名入口保留未评分。 [公共目录复算](rfinject_geodes_venus_and_planet_tanager/RESULT_ZH.md)
+
 ICES 旧站和当前站均按完整 ASF 多边形复核，旧站 13698 位于 5996 第 31 组外约 0.636 km，实读 HDF5 的 13703 在外约 2.406 km。登记已核正式启停日期。 [站号与空间复核](baltic_independent_ices_noise/RESULT_ZH.md)
 
 丹麦 44A7 联合重定位第二次实际读取全部旧波形及官方日档，同一三份几何、定位及关联匿名文件逐字节一致。 [两次读出核验](baltic_44a7_two_group_native_location/verification.json)

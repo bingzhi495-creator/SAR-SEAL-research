@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+CNES VENµS 151 次曝光范围请求均成功返回零项。Planet Tanager 23 对同日候选均无足迹交集。Ancona 新找到八个真正的 20 cm 航摄图幅，但公开记录仍缺逐图曝光时刻。 [独立光学路径](rfinject_geodes_venus_and_planet_tanager/RESULT_ZH.md)
+
 11 份 ICES 同期水声月档支持邻域实际监测。最接近的现行站号在波罗的海 5996 第 31 组名义足迹外 2.406 km，单通道平均无可定位的逐船参考。 [水声时空核实](baltic_independent_ices_noise/RESULT_ZH.md)
 
 丹麦 44A7 联合回放保留原 101 条报警及同组同窗规则。归一化频距盒中心在 200／240 m 均配对 6 条同次 AIS，原格心为 2／4，零速精轨为 3／6。第 4 组原未配对的唯一民船进入匹配，95 条报警身份仍未定。 [实际定位对照](baltic_44a7_two_group_native_location/RESULT_ZH.md)
