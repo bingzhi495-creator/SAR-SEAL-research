@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+丹麦 VDS2RAW 的 166 个人工标注图索引均缺采集 UTC。八日实读 GeoTIFF 代表与同年 5 个可读 IW 母景的 40 次空间比较均不相交。服务限流后其余 158 幅未逐幅核查，正式面积零。 [有界光学准入核查](vds2raw_danish_optical_iw_admission/RESULT_ZH.md)
+
 父级 SAFE 内真实 8×9 矩形原位覆盖西非 355／359 个历史候选，前后各一脉冲并集达 357／359，含全 29 条明确非船。使用事后身份的完美删除只剩 2 条未关联，实际冻结点仍为 133 艘和 207 条计费；独立评分面积不变。 [短窗覆盖与计费下界](west_mixed_nested_window_oracle/RESULT_ZH.md)
 
 新增实读西格陵兰 F263 一块公开 IW HH 原始回波，345,990 字节解码 234,314 个有效复样本。哥本哈根发布的 Kapisillit 岸边点在名义足迹内。爱尔兰和瑞典公开船载导航未在所查母景上形成同期同海域证据，独立可评分面积未增加。 [格陵兰及船载档](greenland_f263_civil_navigation_screen/RESULT_ZH.md)

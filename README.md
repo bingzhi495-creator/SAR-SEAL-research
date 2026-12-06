@@ -650,6 +650,8 @@ iVision-MRSSD 的 Harvard 完整归档目录和有界 Sentinel 图头已查原�
 
 [西非短回波覆盖与计费下界](research_round_20260925_global/sar_rd_goal_20261201/west_mixed_nested_window_oracle/RESULT_ZH.md) 8×9 实测覆盖 357／359，全部明确非船有实测窗口，固定工程工作点未达标。
 
+[丹麦 VDS2RAW 同景光学参考](research_round_20260925_global/sar_rd_goal_20261201/vds2raw_danish_optical_iw_admission/RESULT_ZH.md) 对 166 幅标签索引与八日真实 GeoTIFF 头的核查尚无同期配对。
+
 [Escravos 通告点实读回波](research_round_20260925_global/sar_rd_goal_20261201/west_ukho_wreck_1406_measured_echo/RESULT_ZH.md) 已实测原位、平移、同轨重复及独立角度，限制将最近原生 RD 提议归到公开沉船位置的判断。
 
 [西非残余非船的水深分层](research_round_20260925_global/sar_rd_goal_20261201/west_mixed_bathymetry_recheck/RESULT_ZH.md) 已核实固定点 29 条非船的设施邻域和浅水分布，等支持移位对照约束浅水剔警。
