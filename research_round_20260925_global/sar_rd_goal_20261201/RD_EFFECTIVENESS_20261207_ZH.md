@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+短谱和异轨在 23 条可测筛除对象上的逐报警交集实证。真实交集保住全部 133 艘，仅去掉 2 条未关联，29 条明确非船不变。 [双机制对照](west_mixed_cross_track_short_overlap/RESULT_ZH.md)
+
 在同一西非混合母点的七族 357 个实测分支上核验，早期冻结门在召回 ≥80% 时至少 199 条计费，历史固定等量最少 195。该回顾仍余 28 条明确非船和 1 条重复。 [跨族达标边界](west_mixed_empirical_operating_frontier/RESULT_ZH.md)
 
 同源长短窗共同可测 347 条。在八个早期母景折外锁定保船门后，西非高召分支均未减少明确非船。最少计费只由 207 降至 206，减少项未关联。 [高保留率撤回诊断](west_mixed_aperture_selective_confirmation/RESULT_ZH.md)

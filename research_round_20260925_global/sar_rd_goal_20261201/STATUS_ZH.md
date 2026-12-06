@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+短谱两路撤回并集 23 个位置经真实五视图重读。三段短谱与真实异轨只共同去掉 2 条未关联，重配仍 133／205／29，旋转与固定平均交集均为空。按原角色后验并集同时触及八月和九月各 1 艘已匹配船。本轮正式面积仍为零。 [逐报警交集](west_mixed_cross_track_short_overlap/RESULT_ZH.md)
+
 CorpsCam 的 36 个实际站点部署地域与 145 个 RFInject 匿名 IW 母景未得交集，实读 JPEG 和原始包头作两边访问对照。Labuan 两处示意地块在 3AED 同次名义突发范围，实解 146,373 个复值，公开报道中的船事件比过境早约 40.1 小时，仍无同时真值。 [相机反向筛查](rfinject_corpscam_inverse_admission/RESULT_ZH.md) · [Labuan 实际事件时钟](borneo_3aed_labuan_actual_vessel_clock/RESULT_ZH.md)
 
 西非 39 条严格 32×17 缺测报警中，由实测边际可推出 35–39 条具五视图支持，包括全部 3 条明确非船。原异轨有限降分在这 39 条上不能去明确非船。硬门至少触及 2 条明确非船，可能涉及 0–5 艘原匹配船，联合重配待实测。 [缺测域的已有观测界](west_mixed_existing_complement_bounds/RESULT_ZH.md)
