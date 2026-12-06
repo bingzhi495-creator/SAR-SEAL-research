@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+月度水体采用官方历史产品的匿名范围读取，精确核验瓦片索引、坐标及每个分段，只保存匿名汇总。[入口](./west_monthly_water_control/study.py) · [地图读取](./west_monthly_water_control/monthly.py)
+
 斜距三臂 500 档独立重训核验记录包含两份完整字节摘要及复跑时长，普通临时队列与重复回执已清理。[复核记录](./native_rd_range_order_control_500/verification.json)
 
 斜距三臂执行完整 500 等效轮与 180 步聚焦教师。保存五折各预算、长档选点锁、匿名评分和实际本机 CPU 用时。[500 档训练锁](./native_rd_range_order_control_500/lock.json) · [结果](./native_rd_range_order_control_500/results.json)
