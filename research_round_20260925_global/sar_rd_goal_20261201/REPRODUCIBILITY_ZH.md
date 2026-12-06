@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+同源五列真实斜距、四档父级时窗以及两个侧列错频控制从普通资料独立重读，锁与回放逐字节一致。 [父级同频斜距](west_parent_range_compactness/RESULT_ZH.md)
+
 格丁尼亚两次独立重读同六块公开回波，几何、实际告警摘要及后置九个固定灯标的结果一致。西非受限日期、候选密度、同景分位及错配条件以固定原评分顺序重算 16 臂历史证书。 [格丁尼亚盲扫](gdynia_2ae9_blind_ocean/RESULT_ZH.md) · [西非跨日证书](west_shore_scene_transport/RESULT_ZH.md)
 
 父级 SAFE 逐行有效位使普通候选短窗新增可测支持，原档角色与范围核对，四个脉冲长度的匿名回执逐字节相同；跨日模型按训练区两个实际日期的固定配对采样与三种子完全重跑。 [父级短窗](west_short_vh_parent_support/RESULT_ZH.md) · [跨日训练](west_cross_date_phase_guard/RESULT_ZH.md)
