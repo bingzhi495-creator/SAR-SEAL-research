@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+ICES 旧站和当前站均按完整 ASF 多边形复核，旧站 13698 位于 5996 第 31 组外约 0.636 km，实读 HDF5 的 13703 在外约 2.406 km。登记已核正式启停日期。 [站号与空间复核](baltic_independent_ices_noise/RESULT_ZH.md)
+
 丹麦 44A7 联合重定位第二次实际读取全部旧波形及官方日档，同一三份几何、定位及关联匿名文件逐字节一致。 [两次读出核验](baltic_44a7_two_group_native_location/verification.json)
 
 `baltic_independent_ices_noise/probe.py` 从官方月档重建 22 个站点与原始时间对照，记录起／中／终三种时间戳口径和现行站点版本。 [匿名回执](baltic_independent_ices_noise/results.json)
