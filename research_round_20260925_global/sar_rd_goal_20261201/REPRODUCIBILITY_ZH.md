@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+南非 SARmaps 下载档、交互点数据及 25 个源产品范围同时实际读取和核对，历史图面记录均沉淀匿名聚合。 [入场复算](sarmaps_za_mode_admission/RESULT_ZH.md)
+
 沉船约略点按原海面格取同支持比较，复读六幅公开 VH 的真实 GeoTIFF 瓦片，三组同轨对照及600 m 位移，双进程回执逐字节一致。 [实读和复算](west_ukho_wreck_1406_measured_echo/RESULT_ZH.md)
 
 复现最强历史混合点后，公开 ETOPO2022 四片高程实读 2,921,852 B，对全部残余报警按高程和油气设施分层，保留同覆盖东西偏移和正式面积状态。英国航海通告单独保存公开源和实际水格窗口。 [双重复算](west_mixed_bathymetry_recheck/RESULT_ZH.md) · [航海通告范围](west_ukho_wreck_1406_admission/RESULT_ZH.md)

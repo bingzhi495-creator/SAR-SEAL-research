@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+南非 SARmaps 交互地图原始源产品元数据实读并连接 1,598 条记录，25 个母产品中 22 个 Sentinel-1 全为 EW，其余 3 个 RADARSAT-2。作者公开下载档只有 README，无新 IW 评分。 [模式实读](sarmaps_za_mode_admission/RESULT_ZH.md)
+
 Escravos 1406 沉船位九月 120 m 上的原位 RD 仅胜过 7 个同覆盖位移对照中的 3 个。独立公开 VH 精确实读 17,658,211 B，三组同轨重复均无 8 dB 加 20 m 共址，旧最近提议两日相隔 216.33 m。未将报警归到通告沉船，新增可评分海域零。 [实测明细](west_ukho_wreck_1406_measured_echo/RESULT_ZH.md)
 
 西非 133／207 固定混合点重建，明确非船 29 条中设施 50 米内 11、外 18。外层 17 条为 −25 至 0 m，原位同支撑浅水筛查删 8 非船也丢 40 艘，东西移位丢 41／38 艘且均删 8 非船，三臂皆未通过七月阈值。另 1406／2020 沉船通告的两个历史日最近提议均超过 100 米，未确定物源。 [地形对照](west_mixed_bathymetry_recheck/RESULT_ZH.md) · [通告入场](west_ukho_wreck_1406_admission/RESULT_ZH.md)
