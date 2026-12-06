@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+纽瓦克 64×2048 同一回波范围复验雷达锁，固定三个频率分支与长滩一致。部位锁后复读 2025-09-21 NOAA 全日，验明 ETag、官方 MD5 及五个同期定义的计数。 [匿名核验](newark_sep21_static_rd_blind_replay/verification.json)
+
 新增纽瓦克独立采集的原 64 矢量、ETag、全日 AIS MD5 和时间范围。西非同边纹理使用现有合规普通同格功率和对侧读数，复查逐字节一致。 [纽瓦克](newark_sep21_native_civil_reference/RESULT_ZH.md) · [边纹理](west_dualpol_edge_texture/RESULT_ZH.md)
 
 用普通 128×97 双极化复距压核验四个 32 脉冲段的留出频谱及时序错位。七月先冻结，后日 630 个可测高分保持共用输入，两次结果逐字节一致。 [复算记录](west_rd_quarter_spectral_trajectory/RESULT_ZH.md)
