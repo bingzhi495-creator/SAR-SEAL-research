@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+强局部 RD 同候选处复做原五门、窄双极化 K 和局部叠加高召的已发布工作点，另外复测共同支持上的真实与错时振幅平稳读数。两项数值均独立字节核验。 [工作点组合](west_existing_gate_stack/RESULT_ZH.md) · [短窗平稳性](west_vh_local_envelope_stationarity/RESULT_ZH.md)
+
 萨凡纳先复现候选银行摘要，再打开 NOAA 全天档做固定工作点与前 20 匹配。原货船对照逐项精确复现，匹配由两种方法独立核对。500 轮蒸馏的四个再生裁片核验后释放 38,354,793 B。 [萨凡纳匹配](savannah_aug03_fixed_noaa_alignment/RESULT_ZH.md) · [蒸馏复算](west_distill_training_length/RESULT_ZH.md)
 
 同址聚焦蒸馏 100、160、300、500 个全批检查点走同一训练轨迹，独立复跑锁和结果逐字节一致，160 全部旧字段精确复现。丹麦组 21／24 回执以同真实组摘要与固定对照核验。 [训练长度与论文配方](west_distill_training_length/RESULT_ZH.md) · [丹麦两组](denmark_0674b9_groups21_24_new_looks/RESULT_ZH.md)

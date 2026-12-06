@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西非五门联合窄 K 在强局部 RD 工作点保持原 136／165 艘，将计费 538→447，减 10 条明确非船和 81 条未关联。64×17 VH 振幅平稳性门少报 12 条明确非船也少检 10 艘，未过召回线。两项已独立复算，正式独立未评分。 [强点联合](west_existing_gate_stack/RESULT_ZH.md) · [振幅稳定性](west_vh_local_envelope_stationarity/RESULT_ZH.md)
+
 RD 论文主档沿用 ESA 同链距压学生公开配置的 300 等效轮，500 轮作延长档，补核 FIHL-Net 的 SSDD／HRSID 为 300／500。萨凡纳 3.068814 km² 在固定 z≥4 三臂无报警，200 m、双侧 120 秒、前 20 的真实／反号／错频为 2／3／1 艘，分母三艘。 [训练配方](west_distill_training_length/PROTOCOL_ZH.md) · [萨凡纳匹配](savannah_aug03_fixed_noaa_alignment/RESULT_ZH.md)
 
 三臂 RD 监督用同一训练轨迹跑到 500 次全批更新。真配高召从 139／968 降到 139／836，132 次减少均为未关联。事后固定 132 艘，真配 374、原 RD 370。丹麦同次 IW2 新组实测两条严格民船参照均未通过旧固定读数。正式独立验收未评分。 [500 轮对照](west_distill_training_length/RESULT_ZH.md) · [丹麦两组](denmark_0674b9_groups21_24_new_looks/RESULT_ZH.md)
