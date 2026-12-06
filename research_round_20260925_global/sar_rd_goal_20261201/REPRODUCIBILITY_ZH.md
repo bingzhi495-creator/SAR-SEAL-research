@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+JRC 船长量测的五个精确起始秒、官方同次 RAW 尾号和匿名范围请求结果已记录。 [逐景跟踪](jrc_ais_size_raw_screen/RESULT_ZH.md)
+
 用普通训练 VH 参考做十母景留出锁定，再在作者两次公开验证采集复算三段 40 脉冲、多普勒环形对齐以及亮度／反号／不对齐／平均比较。独立两轮回执逐字节一致。 [协议、实现、复验](rd_disjoint_spectral_rank/RESULT_ZH.md)
 
 从大贝尔特 DTU 同日发布档案按区间实读 17,491 个中心目录成员并 CRC 验证相关标签。重新核实 01CF 两极化各三件 DAT 请求状态。 [程序与回执](great_belt_01cf_dual_camera_admission/RESULT_ZH.md)
