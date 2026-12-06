@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+[爱尔兰 D3C7 波况与原生 RD](ireland_d3c7_wave_buoy_native/RESULT_ZH.md)核对预锁站位、来源时间、实际回波与独立重读，保留 AMETS B 公布站位互相不一致的地面证据。
+
 [错时护带向三个早期采集迁移](west_quarter_early_transport/RESULT_ZH.md)无重新拟合或选阈。基于既有独立于错时门选择的名册重建 183 个实测窗，固定锁和汇总在二次实际回波复算中逐字节一致。
 
 [威尔士两处名义浮标站](wales_82c1_wavenet_native_control/RESULT_ZH.md)保存回波前几何计划，两次独立匿名读的实际波形摘要一致，并区分 NASA CMR 动态 HTTP 字节附随变化与稳定的官方几何、身份和时钟字段。

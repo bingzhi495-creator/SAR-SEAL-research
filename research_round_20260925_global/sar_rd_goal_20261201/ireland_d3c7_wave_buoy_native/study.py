@@ -15,6 +15,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 from shapely.geometry import Point, Polygon, box, shape
 from shapely.ops import transform, unary_union
+from urllib3.exceptions import HTTPError
 
 
 HERE = Path(__file__).resolve().parent
@@ -111,9 +112,14 @@ def station_reports(lock):
 
 def water_and_heights(points, limit):
     with ThreadPoolExecutor(max_workers=2) as pool:
-        ocean = pool.submit(REF.read, REF.OCEAN_GIT, 10_200_000)
         datum = pool.submit(BASE["read_public_grid"])
-        water, wp = ocean.result()
+        for attempt in range(3):
+            try:
+                water, wp = REF.read(REF.OCEAN_GIT,10_200_000)
+                break
+            except (HTTPError, RuntimeError):
+                if attempt == 2:
+                    raise
         geo, gp = datum.result()
     if sha256(water).hexdigest()!=REF.OCEAN_SHA or sha256(geo).hexdigest()!=BASE["GEOID_SHA"]:
         raise ValueError("Public sea mask or geoid does not match the fixed digest")
