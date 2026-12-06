@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+完成第三次 500 等效轮实训，对照两个校准锁和两个结果的全部数据值。稳定序列化保留原始摘要和独立摘要，可直接核验不同并行顺序未改变任何阈值和指标。 [复现方式](native_rd_offset_robust_500/RESULT_ZH.md)
+
 英文实验记录对照已核对的 300／500 轮真实候选与静态设施冲突，直接链接匿名汇总、阈值及面积限制。 [英文稿复现依据](paper_native_rd_comparison_20261203/MANUSCRIPT_RESULTS_EN.md)
 
 沿用九月原同一设施四条，在本地普通同次 10 m 振幅和 20 m 原水面掩膜比对实际峰位，不另读影像或保存坐标。 [复算](west_facility_current_peak_alignment/RESULT_ZH.md)
