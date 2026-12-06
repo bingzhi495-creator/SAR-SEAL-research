@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+GEBCO 对设施外 ETOPO 浅水的 17 条明确非船全部给出同一浅水带。10 条是间接来源，7 条是光学测深；仅凭浅水且间接来源的条件还会覆盖 10 艘已匹配船。九月未关联浅水标签随产品变化，身份未更新。 [测深来源核对](west_mixed_bathymetry_provenance/RESULT_ZH.md)
+
 丹麦 VDS2RAW 的 166 个人工标注图索引均缺采集 UTC。八日实读 GeoTIFF 代表与同年 5 个可读 IW 母景的 40 次空间比较均不相交。服务限流后其余 158 幅未逐幅核查，正式面积零。 [有界光学准入核查](vds2raw_danish_optical_iw_admission/RESULT_ZH.md)
 
 父级 SAFE 内真实 8×9 矩形原位覆盖西非 355／359 个历史候选，前后各一脉冲并集达 357／359，含全 29 条明确非船。使用事后身份的完美删除只剩 2 条未关联，实际冻结点仍为 133 艘和 207 条计费；独立评分面积不变。 [短窗覆盖与计费下界](west_mixed_nested_window_oracle/RESULT_ZH.md)
