@@ -548,6 +548,8 @@ Swansea 的两个民用历史泊位与公开 82C1 原始回波覆盖已配对。
 
 RD 原型已复现同源公开原始回波，并以两个官方仪器版本核验波罗的海的标称扫速。历史保船点为 136／165 艘和 432 次计费额外，3 次面积预算未达到。 [回波复读](research_round_20260925_global/sar_rd_goal_20261201/ancona_e642_public_echo_replay/RESULT_ZH.md) · [仪器核验](research_round_20260925_global/sar_rd_goal_20261201/baltic_5996_aux_ins_archive_check/RESULT_ZH.md) · [历史点与对照](research_round_20260925_global/sar_rd_goal_20261201/west_adaptive_full_spectrum_guard/RESULT_ZH.md)
 
+已复算 Ancona 报位与水面回波对照。丹麦实际 101 条报警的距压单侧旁瓣排查未产生减量。OSSDD 作者发布版发现四个母产品前缀跨训练／测试，本项目 14 个源产品均已排除。 [Ancona 完整复读](research_round_20260925_global/sar_rd_goal_20261201/ancona_e642_paired_transport_replay/RESULT_ZH.md) · [丹麦旁瓣](research_round_20260925_global/sar_rd_goal_20261201/baltic_44a7_chirp_sidelobe_control/RESULT_ZH.md) · [源域核查](research_round_20260925_global/sar_rd_goal_20261201/esa_mpc_raw_samples_admission/RESULT_ZH.md)
+
 西非同支撑下按原 RD 分剔警，一船损失档在晚日仍检出 136／165 艘，计费额外由 631 降至 554。两船档同检 134 艘时原分 483 次、真实时序交互 628 次。婆罗洲新增两个同轨独立日期，4／5 个固定登记点在两日两极化均超过各自最亮水面对照。 [剔警对照](research_round_20260925_global/sar_rd_goal_20261201/west_guard_timing_loss_budget/RESULT_ZH.md) · [跨日期固定散射](research_round_20260925_global/sar_rd_goal_20261201/borneo_two_date_focused_persistence/RESULT_ZH.md)
 
 婆罗洲五个登记设施用同次双极化聚焦图复核，VV、VH 各四处强于所有当地水面对照。真实非重叠脉冲复测保留四处中三处的正向相干差。西非四个冻结剔警臂均无可用七月阈，新奥尔良公开原始相位与 NOAA 档案前缀已实读。 [同次 GRD](research_round_20260925_global/sar_rd_goal_20261201/borneo_3aed_grd_fixed_crosscheck/RESULT_ZH.md) · [不重叠脉冲](research_round_20260925_global/sar_rd_goal_20261201/borneo_disjoint_facility_echo/RESULT_ZH.md) · [西非门槛](research_round_20260925_global/sar_rd_goal_20261201/west_guard_timing_interaction/RESULT_ZH.md) · [新奥尔良](research_round_20260925_global/sar_rd_goal_20261201/new_orleans_feb09_official_reference/RESULT_ZH.md)
