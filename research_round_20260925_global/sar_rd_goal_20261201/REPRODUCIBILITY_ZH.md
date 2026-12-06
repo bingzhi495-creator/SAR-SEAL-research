@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+[全谱和已有峰读数的同名单回放](west_adaptive_full_spectrum_guard/RESULT_ZH.md)独立实测重建并逐字节复核七月锁、晚日聚合、删量对照及并交集计费。
+
 [Ancona 五秒和十秒窗口](ancona_e642_terrestrial_ais/TIGHT_WINDOWS_ZH.md)独立第四次网络读取和流式解码复现 0／1／1／2 个突发报位的紧时钟敏感性。
 
 [Ancona 实际陆基位置上报](ancona_e642_terrestrial_ais/RESULT_ZH.md)两次完整独立范围请求及 2022 年 SQL 流式解码的结果逐字节一致。用独立包头对齐 37 个官方突发。
