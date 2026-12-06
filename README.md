@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+两次波罗的海原生盲扫的 576.625 km² 条件面积已计量。西非静止参考两侧频带试验未建立新的校准门。 [工程范围](research_round_20260925_global/sar_rd_goal_20261201/native_scope_after_baltic_blind/RESULT_ZH.md) · [频带对照](research_round_20260925_global/sar_rd_goal_20261201/west_static_sideband_handedness/RESULT_ZH.md)
+
 西非历史非船辅助在保持 80% 召回时压低明确非船，仍有 264 次计费。波罗的海两景完成实际水域盲扫与可确认参照的关联。 [目录辅助](research_round_20260925_global/sar_rd_goal_20261201/west_fixed_history_at_strong_point/RESULT_ZH.md) · [44A7 实搜](research_round_20260925_global/sar_rd_goal_20261201/baltic_44a7_group1_blind_water/RESULT_ZH.md) · [5996 实搜](research_round_20260925_global/sar_rd_goal_20261201/baltic_5996_group31_blind_pilot/RESULT_ZH.md)
 
 波罗的海 5996 十处固定非船参照完成同次原生回波读取。严格距格双时钟 5／10 优于四处偏位，等范围峰值算子 0／10。 [固定设施回波](research_round_20260925_global/sar_rd_goal_20261201/baltic_5996_fixed_foundation_echo/RESULT_ZH.md)

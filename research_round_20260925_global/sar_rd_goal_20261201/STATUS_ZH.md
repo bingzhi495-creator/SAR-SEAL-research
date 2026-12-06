@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+波罗的海两次原生盲扫实际条件面积合计 576.625 km²。即使都可正式计入而且零误报，齐次泊松单侧 95% 上限仍为每千平方公里 5.20 次。西非静止参考正负 Doppler 同向在晚日的已知身份 AUROC 0.509／0.534，七月所有门均选择关闭。 [面积计量](native_scope_after_baltic_blind/RESULT_ZH.md) · [双侧短窗](west_static_sideband_handedness/RESULT_ZH.md)
+
 西非早期非船目录叠加强点，七月选中单日后为 133／165 艘、264 次计费额外，明确非船 197→34，也少检 3 艘。丹麦 44A7 实搜 206.875 km²，固定门使 37→29 次报警，240 m 各匹配 4／5 官方 AIS。波兰 5996 连续实搜 369.75 km² 三报警，一条近固定设施。两景真值仍不足以验收。 [西非目录](west_fixed_history_at_strong_point/RESULT_ZH.md) · [44A7 盲扫](baltic_44a7_group1_blind_water/RESULT_ZH.md) · [5996 盲扫](baltic_5996_group31_blind_pilot/RESULT_ZH.md)
 
 波罗的海固定设施 5996 已实读 20 个原生对象。严格预测距格在两时钟都强于四偏位的有 5／10，统一 ±16 距格峰值为 0／10，尚不能稳定确认单体散射归属。 [固定设施回波](baltic_5996_fixed_foundation_echo/RESULT_ZH.md)
