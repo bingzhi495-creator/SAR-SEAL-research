@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+婆罗洲筛选斜距峰和复核相位分处真实互斥半孔径，12 个公开原始对象版本与既有回执一致。西非同次试验现有代码和合成方向案例支持原上游复算。 [婆罗洲复验](borneo_fixed_held_phase/verification.json) · [西非入口](west_facility_current_native_rd/study.py)
+
 完成第三次 500 等效轮实训，对照两个校准锁和两个结果的全部数据值。稳定序列化保留原始摘要和独立摘要，可直接核验不同并行顺序未改变任何阈值和指标。 [复现方式](native_rd_offset_robust_500/RESULT_ZH.md)
 
 英文实验记录对照已核对的 300／500 轮真实候选与静态设施冲突，直接链接匿名汇总、阈值及面积限制。 [英文稿复现依据](paper_native_rd_comparison_20261203/MANUSCRIPT_RESULTS_EN.md)

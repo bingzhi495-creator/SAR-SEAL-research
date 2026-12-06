@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+婆罗洲 3AED 四个有独立海图的设施与八处海面对照实读 12 原块。两档 32 脉冲留出的相干差 +16.06、+7.47 dB，四个方向全部为正仅 2／4。尚无同次船类对照。西非设施近邻同次复相位实验已按七月和晚日分阶段启动。 [独立设施实测](borneo_fixed_held_phase/RESULT_ZH.md) · [西非预案](west_facility_current_native_rd/PROTOCOL_ZH.md)
+
 500 等效轮独立复训完成，检查全部五折校准、完整拟合、三个对照输入范围与聚合指标。原锁只改折键顺序便精确复现复跑锁字节，原结果只改锁引用便精确复现复跑结果。原冻结科学记录保持完整，正式独立验收仍未评分。 [复训回执](native_rd_offset_robust_500/verification.json)
 
 RD 论文对照工作稿记录同斜距蒸馏的真实候选窗负结果及邻设施船误删，按候选级、历史整域与正式验收区分。正式验收未评分。 [英文稿](paper_native_rd_comparison_20261203/MANUSCRIPT_RESULTS_EN.md)
