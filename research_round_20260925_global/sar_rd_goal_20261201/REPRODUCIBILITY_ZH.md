@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+按普通发布归档独立复验 128×65 原生斜距跨半窗，晚日覆盖原高召 458／788 个候选，全域排序与冻结另列。挪威实读历史船位和锚泊，爱尔兰实读公开海洋设备轨迹与两个 HDF5，均仅保留匿名查询结果与覆盖。 [跨半窗](west_native_slant_crosslook_gate/RESULT_ZH.md) · [挪威](norway_d14f_2bcb_kystverket_archive/RESULT_ZH.md) · [爱尔兰](ireland_d3c7_noc_surface_audit/RESULT_ZH.md)
+
 300 等效轮同址、同对象乱序和纯 RD 按原配方独立重训并反复重抽实际 128×33 候选窗。两种候选读取分别复现 136 和 137 个共同对象，原中心和四种护带读数复现。 [复算及匿名回执](native_rd_proposal_feature_replay/RESULT_ZH.md)
 
 新增 60 等效轮三臂三种子实训与复训，沿用既有 167 个对象、首 418 步、完全余弦日程与历史回放。首级 630 个共测候选的同频、偏频及整频独立重放、后备报警公开 VH 几何和丹麦 84 个公开录波块的分半复算均有匿名回执。爱琴海只读公开母景目录、航线表及参考时间元数据。 [60 轮](west_rd_sixty_round_anchor/RESULT_ZH.md) · [双半窗](west_rd_half_local_ridge_gate/RESULT_ZH.md) · [后备测量](west_fallback_reference_axis/RESULT_ZH.md) · [丹麦复算](denmark_0674b9_group27_disjoint_pulse_morphology/RESULT_ZH.md) · [爱琴海核验](aegean_dd75_ferrybox_clock_audit/RESULT_ZH.md)

@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+真实原生单轴跨半窗选位提高有支撑样本的局部判别，整域冻结只匹配 134 艘、594 次额外，事后同检 132 艘需 377 次，原分 370，固定中心 368。两景挪威历史公开位置查询为空而同域同钟 2024 对照为 28／68 个键。爱尔兰 D3C7 实读 NOC 的 6,148 个有效轨迹采样均在母足迹外。正式独立工程验收未评分。 [跨半窗](west_native_slant_crosslook_gate/RESULT_ZH.md) · [挪威船位路径](norway_d14f_2bcb_kystverket_archive/RESULT_ZH.md) · [爱尔兰 NOC 路径](ireland_d3c7_noc_surface_audit/RESULT_ZH.md)
+
 原生 RD 的三个 300 等效轮学生在真实历史候选中心完成回放。最近候选组同检 82 艘时，纯 RD／同址蒸馏／同对象乱序／护带的明确非船分别 19／21／21／16，原中心 25／20／23／12。旧阈未调整，原中心和原护带结果逐项复现。当前候选诊断不包含整域未知身份，正式独立验收未评分。 [真实候选回放](native_rd_proposal_feature_replay/RESULT_ZH.md)
 
 原生 RD 继续以 300 等效轮为主，500 为延长档。补做与机载实测 RD 先例同长度的 60 等效轮，418 更新／臂／种子。60–500 等效轮的西非排序头冻结高召均为 136／165 艘、538 计费额外。双半窗另用首级原分比较，同频／偏频／整频门保住 136 个匹配身份，计费额外分别 615／606／592，原为 631。已知后备报警的 64 个明确非船中 60 个在 100 m 内。丹麦组 27 重现 73 盲告警，8 个身份未决候选有稳定同频条带但缺共同局部峰。DD75 历史航线与足迹相交，同次身份仍无。正式联合验收未评分。 [主档与对照](west_rd_sixty_round_anchor/BUDGET_ZH.md) · [半窗](west_rd_half_local_ridge_gate/RESULT_ZH.md) · [定位](west_fallback_reference_axis/RESULT_ZH.md) · [丹麦](denmark_0674b9_group27_disjoint_pulse_morphology/RESULT_ZH.md) · [爱琴海](aegean_dd75_ferrybox_clock_audit/RESULT_ZH.md)
