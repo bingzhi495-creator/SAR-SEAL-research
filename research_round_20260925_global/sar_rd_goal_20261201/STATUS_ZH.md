@@ -1,5 +1,9 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+芬兰 EB0C 截断组实测跨两个物理存储块恢复 64 个连续脉冲。全波形支持域 1,666.75 km² 内一艘同期移动民船在两个时钟和两档时间窗口下均适格，原探测器和固定同频门在 120／200／240 m 均漏检。 [芬兰实测](finland_eb0c_partial_native_blind/RESULT_ZH.md)
+
+静止几何零残频筛查在七月保住 71 艘且少一次明确非船，冻结 6 dB 后晚日损失 7 艘，136／446 变为 129／438，保留原点。 [静止几何](west_stationary_center_coherence/RESULT_ZH.md)
+
 3244 两组在不读取风机事件位置和实测回波前锁定 531.75 km² 支撑域、221 个对象／44,000,685 B，以及三臂盲探测。 [预登记](deepowt_3244_blind_fixed_controls/PROTOCOL_ZH.md) · [范围锁](deepowt_3244_blind_fixed_controls/prelock.json)
 
 早期 300／500 轮训练已验证 183 个真实对象的曝光数，初轮遇到历史代码同名导入，单独进程校验并继续整域回放。 [执行入口](west_early_spectrum_transfer/study.py)

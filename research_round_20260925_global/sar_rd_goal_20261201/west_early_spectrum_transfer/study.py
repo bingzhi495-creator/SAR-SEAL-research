@@ -1,5 +1,5 @@
 """Train matched short-window scores on early acquisitions and replay a fixed work point."""
-from argparse import ArgumentParser
+from argparse import ArgumentParser, SUPPRESS
 from collections import Counter
 from hashlib import sha256
 import json
@@ -238,7 +238,7 @@ def main():
     parser.add_argument("project",type=Path)
     parser.add_argument("data",type=Path)
     parser.add_argument("--verify",action="store_true")
-    parser.add_argument("--materialize-training", type=Path, help=argparse.SUPPRESS)
+    parser.add_argument("--materialize-training", type=Path, help=SUPPRESS)
     args = parser.parse_args()
     if args.materialize_training is not None:
         archive = args.materialize_training.resolve()
