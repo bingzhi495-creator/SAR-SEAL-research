@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+iVision-MRSSD 经 DataONE 找到 Harvard 实际匿名归档，用 2.75 MB 公开区间复核完整 23,180 个普通成员目录。无源景映射，复查 34 个可实读 Sentinel JPEG 元数据段也未发现完整产品号；未检查的压缩图保留未知。 [归档与裁片核查](ivision_archive_source_provenance/RESULT_ZH.md)
+
 NOAA 2025 三个科研航次实读核查四个公开原始场景。4BEE 一条科学仪器定位恰在 32 秒采集窗内，仍距母片约 6,256 km，四景均无同期同域。复核 44A7 去重条件面积，正式误报仍无可评分分母。 [航次与面积审计](reverse_0315161_false_alarm_audit/RESULT_ZH.md)
 
 安纳巴两套时钟的中央原位亮峰在两侧独立脉冲未同时过九对照。南堤正、负两频偏各有一组在两侧保持原固定格，对应最强侧读数达 20.50 dB。已逐字节独立复读，峰归属与正式评分不变。 [相邻脉冲复算](annaba_473c_native_wrong_bin_repeat/RESULT_ZH.md)

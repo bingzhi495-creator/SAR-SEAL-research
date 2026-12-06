@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`ivision_archive_source_provenance/probe.py` 限量重读 RAR5 快速目录、物理间隔及可核源图头，按 CRC 和公开来源承诺，不持久化临时交付链接。 [匿名复现](ivision_archive_source_provenance/RESULT_ZH.md)
+
 `reverse_0315161_false_alarm_audit/verify_2025_and_area.py` 从 NOAA 限量读七段、确认原始过境的真实时空边界，并复算既有误报面积。 [复现记录](reverse_0315161_false_alarm_audit/RESULT_ZH.md)
 
 `annaba_473c_native_wrong_bin_repeat/study.py` 在一组公开真实回波用中央窗定峰、两个不重合脉冲窗读冻结索引，用前序细网格读数和独立公开重复做校验。 [实现与范围](annaba_473c_native_wrong_bin_repeat/RESULT_ZH.md)
