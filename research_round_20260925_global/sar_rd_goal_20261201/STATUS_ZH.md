@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+公开 train／val 前缀已实解码 4 个 RAW、26 个距压复数成员。作者两次验证母景的全部 311 个 VH 裁片复算，船／明确非船 127／157 个去重中心中，104／128 有严格 64×33 支持。同母景同波束的原位亮度 AUC 0.606，四错位均有支持的同对减背景降至 0.578。全量验证 XML 的慢时及距离索引另核；新增正式海域 0 km²。 [复数实读、几何和负结果](opensar_public_signal_prefix/RESULT_ZH.md) · [验证 XML](opensar_val_coordinate_audit/RESULT_ZH.md) · [ISS 高光谱同期复查](rfinject_iss_hsi_catalogue_join/RESULT_ZH.md)
+
 OpenSAR Insight 三套发布分区共核对 4,047 个裁片，3 个测试母景与训练和验证分离。全测试标签覆盖的名义海面为 13,026.519 km²，可见性筛选覆盖 1,337.772 km²。作者的测试 RAW 和距压复数归档均完成匿名范围实读及 TAR 前缀校验，整景匿名入口尚未交付测量数据。新增正式可评分海域 0 km²。 [分区与档案核验](opensar_full_split_end_to_end_admission/RESULT_ZH.md)
 
 新增核对 HRSID 全部 5,604 条标签和 400 张背景索引，S1B 来源为 S3，缺逐母景标识；UEIKAP 的 162 个光学母产品、SpaceNet 6、WaterScenes、SeaDronesSee、Seatizen 的可核记录均未构成新同期真值。S1C／D 无压缩档案附录的 65 景中 IW 为 0，CDSE 匿名目录拒绝访问。 [HRSID](hrs_ship_label_provenance/RESULT_ZH.md) · [光学产品](spacenet6_ueikap_rfinject_admission/RESULT_ZH.md) · [水面航摄与标注](rfinject_public_maritime_annotation_metadata/RESULT_ZH.md) · [无压缩波形](esa_s1cd_uncompressed_mode_admission/RESULT_ZH.md)

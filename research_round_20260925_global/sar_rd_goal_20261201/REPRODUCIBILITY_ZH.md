@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+公开 OpenSAR Insight train／val 由精确 206 范围读入，保存复数 FFT、逆变换、同名缓存指纹、311 份名义锚定与分波束身份排序的可复算汇总。两份回执经独立联网读取和计算逐字节验证。 [协议与实测](opensar_public_signal_prefix/RESULT_ZH.md) · [XML 坐标核查](opensar_val_coordinate_audit/RESULT_ZH.md) · [ISS 同期目录](rfinject_iss_hsi_catalogue_join/RESULT_ZH.md)
+
 固定版本复核全量 OpenSAR Insight XML、人工可见性清单、测试 SLC 与原始候选、名义海面及作者裁片归档前缀。独立复算全部结构化结论一致，九项原始目录正文指纹变动单独记录。 [程序、回执与复算记录](opensar_full_split_end_to_end_admission/RESULT_ZH.md)
 
 新增了作者公开标注档案与 RFInject 的精确时空查询和发行格式筛选。 [HRSID 实读](hrs_ship_label_provenance/RESULT_ZH.md) · [光学整幅及船迹](spacenet6_ueikap_rfinject_admission/RESULT_ZH.md) · [GPS 全量核对](rfinject_public_maritime_annotation_metadata/RESULT_ZH.md) · [ESA 表 A1 复算](esa_s1cd_uncompressed_mode_admission/RESULT_ZH.md)

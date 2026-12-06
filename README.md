@@ -630,6 +630,8 @@ iVision-MRSSD 的 Harvard 完整归档目录和有界 Sentinel 图头已查原�
 
 公开海事标注逐景准入与 Sentinel‑1C／1D 原始档案模式核对 [查看状态](research_round_20260925_global/sar_rd_goal_20261201/STATUS_ZH.md)。
 
+OpenSAR Insight [公开复数实读与验证窗](research_round_20260925_global/sar_rd_goal_20261201/opensar_public_signal_prefix/RESULT_ZH.md) 已复算两次采集 311 张 VH，确认局部原位亮度区分船和明确非船的能力有限，并保留不同脉冲窗的严格支持范围。
+
 OpenSAR Insight 三套分区与原始裁片 [核验记录](research_round_20260925_global/sar_rd_goal_20261201/opensar_full_split_end_to_end_admission/RESULT_ZH.md) 已确认三个独立测试母景与匿名测试裁片入口。现有可见性筛选仅覆盖约一成名义测试海面，整海域正式验收仍待完整真值。
 
 西非同支撑下按原 RD 分剔警，一船损失档在晚日仍检出 136／165 艘，计费额外由 631 降至 554。两船档同检 134 艘时原分 483 次、真实时序交互 628 次。婆罗洲新增两个同轨独立日期，4／5 个固定登记点在两日两极化均超过各自最亮水面对照。 [剔警对照](research_round_20260925_global/sar_rd_goal_20261201/west_guard_timing_loss_budget/RESULT_ZH.md) · [跨日期固定散射](research_round_20260925_global/sar_rd_goal_20261201/borneo_two_date_focused_persistence/RESULT_ZH.md)
