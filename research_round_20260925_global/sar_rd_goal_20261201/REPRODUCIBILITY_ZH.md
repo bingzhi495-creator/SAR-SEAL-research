@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+父级 SAFE 逐行有效位使普通候选短窗新增可测支持，原档角色与范围核对，四个脉冲长度的匿名回执逐字节相同；跨日模型按训练区两个实际日期的固定配对采样与三种子完全重跑。 [父级短窗](west_short_vh_parent_support/RESULT_ZH.md) · [跨日训练](west_cross_date_phase_guard/RESULT_ZH.md)
+
 同一候选由真实 64、32、16 脉冲构造等频网格，重读并逐候选核对旧支撑角色，错频与同窗对照同源。两次匿名结果逐字节一致。 [短窗留出频率](west_adaptive_short_rd/RESULT_ZH.md)
 
 64／32／16 脉冲在相同普通中心和真实双半窗上重读，逐字节核对匿名覆盖。岸线后验整数复算加入重复及固定顺序，用穷举和原评分器独立核对。GFW 作者的测试 CSV 与基础 Zarr 测试标签精确一致，全量标签与普通原生目录的匹配两次匿名读回执一致。 [短窗覆盖](west_pulse_support_downshift/RESULT_ZH.md) · [历史计费证书](west_shore_operating_witness/RESULT_ZH.md) · [GFW 原始对照](industrial_ship_label_raw_join/RESULT_ZH.md)
