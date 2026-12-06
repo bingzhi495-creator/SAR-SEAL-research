@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+43 个 RFInject 涉海母景与三个 VIIRS DNB 定位集合的官方范围和时刻复查保留 109 次逐源回执、三套正负对照及两处名义交会。 [复现入口](rfinject_viirs_dnb_nominal_admission/RESULT_ZH.md)
+
 原强纯 RD 点的实测连续／交错等计数脉冲删样、非相干功率与原分对照已执行。两晚日波形 481／603 复现旧支持；独立进程的锁和聚合逐字节一致。 [协议、程序与回执](west_rd_pulse_block_rejection/RESULT_ZH.md)
 
 公开 ALOS‑2 ScanSAR 与 43 个 RFInject 母景的范围和时钟复算，保留已知相交、任务前空窗、逐景响应及状态。 [目录实现与回执](rfinject_alos2_scansar_joint_admission/RESULT_ZH.md)
