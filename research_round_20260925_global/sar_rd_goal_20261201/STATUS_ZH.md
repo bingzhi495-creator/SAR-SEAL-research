@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+145 个 RFInject 母景与 DLR TerraSAR-X SUPERSITES 时空联查全部成功，无近时同地候选。NOAA 航摄 12 对同日候选与对应官方事件地理范围均分离，另有 15 个预航摄目录缺具体日。 [新公开目录核查](rfinject_terrasar_noaa_flight_admission/RESULT_ZH.md)
+
 波罗的海 5996 两个 MPC 公开重发档的 IW3 扫速完全相同，生产版三路目录仍未命中，3,153.75 km² 实扫的绝对照射仍待核。长滩 Umbra 用两版 USCG 和 NOAA 验证两处共同搜索水域的固定航标，未增加独立船舶分母。 [方位版本](baltic_5996_aux_ins_archive_check/RESULT_ZH.md) · [长滩民用背景](long_beach_independent_chart_scope/RESULT_ZH.md)
 
 Ancona E642 两次独立从公开源复读同一六块回波，拼接字节摘要一致，重现 64×1,105 原生 RD。地理对应、AIS 和一对一反差没有纳入本次复读，独立整域仍未评分。 [回波复读](ancona_e642_public_echo_replay/RESULT_ZH.md)
