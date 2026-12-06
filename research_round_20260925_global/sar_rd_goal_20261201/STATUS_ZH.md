@@ -1,6 +1,10 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
 
+以 MIT Sea Grant 民用船载近岸视频的公开 UTC 秒为独立入口，登记对已核验 RFInject 清单和官方 Sentinel‑1 IW Level-0 目录做波士顿位置及时序核验。 [预定规则](mit_civil_video_level0_join/PROTOCOL_ZH.md)
+
+
+
 已对 145 个有效 RFInject 原始 IW 母景完整检查独立光学近时档案。Sentinel‑2／Landsat、Maxar／Vantor 的 67 个事件集合及 104 个可疑子项，以及五景沿岸 EarthView 和福建手标 14 景，均无可用 ±180 秒同期交集。正式工程真值未新增。 [目录与独立核验](rfinject_full_optical_catalogue_join/RESULT_ZH.md)
 
 

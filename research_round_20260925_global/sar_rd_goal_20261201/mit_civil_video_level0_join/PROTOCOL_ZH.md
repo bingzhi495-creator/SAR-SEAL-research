@@ -1,0 +1,3 @@
+# MIT Sea Grant 船载公开视频与官方 Sentinel-1 IW 原始目录联结
+
+MIT Sea Grant 原发布页明确提供民用船载现场视频与各段开始、结束 Unix UTC 秒。本轮枚举该原网页的所有有效时窗，而非只挑同一日视频。在同一 145 景匿名已核验 RFInject 清单之外，再对这些观察日向 Copernicus Data Space 官方查询 Sentinel-1 IW Level-0 的公开条目。用覆盖内港、河段和外港的保守矩形（−71.15、42.23、−70.78、42.44）作为候选上界，官方相交类型或波束有效面积另需核实。各日按 UTC 零点至次日零点 +180 秒搜索，前一日零点边界留 180 秒，主光学比较仍按每段有效开始／结束各 180 秒。同日较远雷达是档案访问正对照。用官方返回计数和分页证明响应是否完整；同名产品去重；另报每段最近同时空名义原始母产品的时间差。仅有满足主窗后才进一步进场光学和雷达信号。母景查询结果缺席不表示没有船。只发布公开来源、产品号、汇总和时间差，不发布视频、波形、船舶身份或精确逐船航迹。 [MIT 原发布页](https://seagrant.mit.edu/auvlab-datasets-marine-perception-2-3/) · [官方目录接口](https://documentation.dataspace.copernicus.eu/APIs/OData.html)
