@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+136／439 历史保留报警的几何与实读覆盖审计完成。五档半径 191 个明确非船恒定。范围限定在 128×33 时完美筛查仍残留 94 次，按实测缩至 8 脉冲时覆盖 592／594，完美筛查的反事实剩 2 次。没有新增准确率或正式评分。 [实读审计](west_retained_alarm_audit/RESULT_ZH.md)
+
 单格复斜距曲率七月减少 3 次计费但冻结晚日损失 13 艘，召回 74.55%。保留父历史点 136／439。已登记剩余报警的几何与实测孔径审计。 [真实曲率](west_native_range_curvature/RESULT_ZH.md) · [剩余报警预案](west_retained_alarm_audit/PROTOCOL_ZH.md)
 
 NOAA 船载热盐六个名单核读，八个过境均无支持 ±180 s 的母景内直接报位。威尔士一艘渡轮的 10 分钟插值进 G25 名义突发，夹持约 399／201 s，实际波形搜索格覆盖未知。 [民船档案](sumd_civil_trajectory_admission/RESULT_ZH.md)

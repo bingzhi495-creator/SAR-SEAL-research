@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+[剩余报警覆盖](west_retained_alarm_audit/RESULT_ZH.md)逐字节核验七月与晚日的真实宽窗、五档匹配和固定船身份的理想移除。无逐对象清单、波形或模型文件。
+
 [NOAA 民船船载热盐位置](sumd_civil_trajectory_admission/RESULT_ZH.md)保存公开目录、船位角色聚合、GOSUD 原来源替代、插值误差和精确名义几何，与宽时及实际搜索格的不确定性分开。
 
 [爱尔兰 D3C7 波况与原生 RD](ireland_d3c7_wave_buoy_native/RESULT_ZH.md)核对预锁站位、来源时间、实际回波与独立重读，保留 AMETS B 公布站位互相不一致的地面证据。
