@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+丹麦 44A7 完全相同的 206.875 km² 实搜域复读第二接收档。合格广播一条，与官方五条之一为同一键、同一窗、同位置，未新增。 [第二档复核](baltic_44a7_group1_second_ais/RESULT_ZH.md)
+
 丹麦 44A7 盲扫独立复读取 39 个相同回波块并核验原告警摘要。37→29 后，在 120／200／240 m 关联相同 0／2／4 条参考和完全相同的对应告警。两种错频门均为零。参照分母五艘，正式验收仍未评分。 [逐船匿名配对](baltic_44a7_group1_paired_identity/RESULT_ZH.md)
 
 波罗的海两次原生盲扫实际条件面积合计 576.625 km²。即使都可正式计入而且零误报，齐次泊松单侧 95% 上限仍为每千平方公里 5.20 次。西非静止参考正负 Doppler 同向在晚日的已知身份 AUROC 0.509／0.534，七月所有门均选择关闭。 [面积计量](native_scope_after_baltic_blind/RESULT_ZH.md) · [双侧短窗](west_static_sideband_handedness/RESULT_ZH.md)

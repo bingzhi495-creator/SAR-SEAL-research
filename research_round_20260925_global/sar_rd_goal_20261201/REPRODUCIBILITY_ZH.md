@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+44A7 第二 AIS 档实际读取限定投影，与盲搜域摘要、已发布官方日档及五条参照条件核验。在精确涉及时空范围内只确认一条重合广播。 [第二接收档](baltic_44a7_group1_second_ais/RESULT_ZH.md)
+
 44A7 同域逐船匿名配对复现真实回波、每窗统计和既有告警字节摘要。匹配先后顺序及集合去留由独立回执校验。 [复算](baltic_44a7_group1_paired_identity/RESULT_ZH.md)
 
 汇总脚本验证独立波罗的海两景的几何、报警与后置参照相互绑定。西非 64×17 VH 同向频带对照独立复跑与原强点逐字节一致。 [验收范围](native_scope_after_baltic_blind/RESULT_ZH.md) · [静止参考频带](west_static_sideband_handedness/RESULT_ZH.md)
