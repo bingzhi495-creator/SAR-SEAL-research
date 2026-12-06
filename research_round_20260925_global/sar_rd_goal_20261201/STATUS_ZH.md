@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+挪威 06685C 两实测原生组迁移既定地面反演，登记 904.875 km² 及原 2,686 盲报警，先全场锁定位再配公众同期船位。 [预案](norway_06685c_peak_ground_transfer/PROTOCOL_ZH.md)
+
 芬兰回放固定原 111／76 个探测后，先锁地面反演，再读唯一外部船位。原格心 776.04 m、频距盒近中心代表 253.10 m、静止精轨反演 68.00 m；原固定 0/1 保留，峰归属未确认。 [地面反演](finland_native_peak_ground_inversion/RESULT_ZH.md)
 
 原生 RD 工作稿新增地面几何遮罩及去重代表格导致的芬兰漏配、法国同口径盲扫、黄海空间归因限制和双频保护对照。 [论文工作稿](paper_native_rd_comparison_20261203/RESULTS_UPDATE_ZH.md)
