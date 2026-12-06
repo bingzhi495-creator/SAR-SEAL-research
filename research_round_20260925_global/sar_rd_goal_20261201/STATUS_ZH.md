@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+两条 VIIRS 夜光名义交会的精确 NetCDF 路径均匿名跳转后 401，OPeNDAP 描述请求终点是登录 HTML，实际科学像元仍未取得。 [实际读取状态](rfinject_viirs_dnb_nominal_admission/DATA_ACCESS_ZH.md)
+
 三套 NASA VIIRS DNB 的 109 次公开涉海范围查询获得两条新名义交会。2BCB 整个 RAW 窗在 NOAA20 定位条带目录包络内，8E49 后 14 秒进入 Suomi NPP 目录包络。逐行采集时刻、辐亮像元与船身份未核，新增正式海域零。 [目录新交会](rfinject_viirs_dnb_nominal_admission/RESULT_ZH.md)
 
 西非同一短 VH 共同支持下，连续块跨半窗删样在七月允许损失 0／1／2 个船身份均无可启用阈值，晚日保持 136／447。按原分同支持，允许 2 艘损失档晚日 136／437，少 10 未关联、明确非船仍 197。交错和仅功率晩日少留真船，新增正式海域为零。 [实测删样对照](west_rd_pulse_block_rejection/RESULT_ZH.md)
