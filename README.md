@@ -138,6 +138,10 @@ DeepOWT 的 3244 采集 15 个手标已建风机实际进入两个公开 IW1/VH 
 
 芬兰回放固定原 111／76 个探测后，先锁地面反演，再读唯一外部船位。原格心 776.04 m、频距盒近中心代表 253.10 m、静止精轨反演 68.00 m；原固定 0/1 保留，峰归属未确认。 [地面反演](research_round_20260925_global/sar_rd_goal_20261201/finland_native_peak_ground_inversion/RESULT_ZH.md)
 
+
+实测原生 RD 学习比较以 **300 等效轮**为主档、500 为延长档，逐臂记录参数更新和训练耗时。可核实的同链发布配置、聚焦 SAR 配方与项目训练回执见 [原生 RD 训练预算](research_round_20260925_global/sar_rd_goal_20261201/TRAINING_LENGTH_ALIGNMENT_20261206_ZH.md)。
+
+
 丹麦 44A7 第 1 组双向留出实际从 29 个告警减至 18，但丢一艘在航船。高度相位一致的固定门丢掉原 4 个配对。 [同期实船留出对照](research_round_20260925_global/sar_rd_goal_20261201/baltic_44a7_held_ship_gate/RESULT_ZH.md)
 
 挪威同频背景和同频两半相位联用保留 479／2,686 个告警，保留原 68.80 m 民船配对，但 200 m 时少一条其他已知配对。丹麦 44A7 第 4 组独立档案补核没有增加参考。 [挪威实测](research_round_20260925_global/sar_rd_goal_20261201/norway_06685c_civil_fixed_filters/RESULT_ZH.md) · [丹麦档案](research_round_20260925_global/sar_rd_goal_20261201/baltic_44a7_group4_civil_registry/RESULT_ZH.md)

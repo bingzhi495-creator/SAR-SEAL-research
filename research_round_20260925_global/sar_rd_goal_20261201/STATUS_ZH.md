@@ -1,6 +1,10 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
 
+训练主表固定 300 等效轮，500 单独重跑。新增核读 DTKDP 150／210 轮、另计 60 轮稀疏训练，以及 YOLO-RC 公开距压慢时间改版的 300 轮配置。两条按处理阶段与证据等级登记。 [训练预算](TRAINING_LENGTH_ALIGNMENT_20261206_ZH.md)
+
+
+
 西非历史目录的候选替位未获七月启用，纯 RD 仍为 136／165 艘、446 次计费额外。单日历史目录为混合输入，晚日 133／165 艘、263 次额外。向外替位事后恢复一艘但增加 100 次额外。丹麦 44A7 定位的五份运行回执已在完整复跑中逐字节复现。 [替位实验](west_history_neighbor_reassignment/RESULT_ZH.md) · [丹麦复跑](baltic_44a7_native_peak_ground_transfer/verification.json)
 
 

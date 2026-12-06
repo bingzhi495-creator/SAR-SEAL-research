@@ -1,6 +1,10 @@
 # 两条 SAR–RD 路线的复现入口
 
 
+训练配方新增 DTKDP 三种子蒸馏设置及 YOLO-RC 固定版本。记录有效批量、实际更新、选点轮次与分阶段配方。 [可复核训练预算](TRAINING_LENGTH_ALIGNMENT_20261206_ZH.md)
+
+
+
 [历史目录候选替位](west_history_neighbor_reassignment/RESULT_ZH.md)含校准锁、三项测试、晚日聚合和逐字节完整复算。
 
 
