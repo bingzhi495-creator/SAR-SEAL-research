@@ -1,0 +1,1610 @@
+{
+  "early": {
+    "high": {
+      "threshold": -2.3752784729003906,
+      "tp": 71,
+      "fp": 316,
+      "precision": 0.1834625322997416,
+      "recall": 0.8068181818181818,
+      "extra_per_1000_km2": 256.76928337318134,
+      "breakdown": {
+        "tp": 71,
+        "ignored": 9,
+        "unmatched": 297,
+        "explicit_nonship": 19
+      },
+      "days": {
+        "20200719": {
+          "tp": 22,
+          "ignored": 5,
+          "unmatched": 237,
+          "explicit_nonship": 1
+        },
+        "20200724": {
+          "tp": 49,
+          "explicit_nonship": 18,
+          "unmatched": 60,
+          "ignored": 4
+        }
+      },
+      "accepted": false
+    },
+    "strict": {
+      "threshold": -0.6399296522140503,
+      "tp": 2,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.022727272727272728,
+      "extra_per_1000_km2": 0.0,
+      "breakdown": {
+        "tp": 2
+      },
+      "days": {
+        "20200719": {
+          "tp": 1
+        },
+        "20200724": {
+          "tp": 1
+        }
+      },
+      "accepted": false
+    }
+  },
+  "training": {
+    "steps": 2375,
+    "batch": 24,
+    "identities": 190,
+    "label_slots": 57000,
+    "paired_exposure_per_step": 12,
+    "paired_design": {
+      "20200719": {
+        "eligible_ships": 7,
+        "possible_pairs": 7,
+        "admitted_pairs": 0,
+        "unique_ships": 0,
+        "unique_nonships": 0,
+        "same_block": 0,
+        "distances_m_min_median_max": [],
+        "nonship_threshold_sides": [
+          0,
+          0
+        ]
+      },
+      "20200724": {
+        "eligible_ships": 3,
+        "possible_pairs": 6,
+        "admitted_pairs": 6,
+        "unique_ships": 3,
+        "unique_nonships": 4,
+        "same_block": 1,
+        "distances_m_min_median_max": [
+          5580.226388094493,
+          30393.353637742144,
+          102034.50739664977
+        ],
+        "nonship_threshold_sides": [
+          2,
+          4
+        ]
+      }
+    },
+    "seeds": {
+      "11": {
+        "known_hash": "ffe65b3495e2b748c6440838f9c80db7245451ccdfeea0d5450dc338dbddbfba",
+        "anchor_hash": "3c55bf8afd12040642541d70670f8627bdcb900d23c8c70806683e9d48292f96",
+        "pair_hash": "9c4a0fc9ea2b6101fec256a97bfc51ecfa609ae6572c2d2038ca99305957b5ad",
+        "pair_slots": 28500,
+        "slot_by_date": {
+          "20200724": 28500
+        },
+        "last_losses": {
+          "old_center": {
+            "bce": 0.7333261966705322,
+            "loss": 0.7524962425231934
+          },
+          "near_both": {
+            "bce": 0.636467456817627,
+            "loss": 0.6515188813209534
+          },
+          "pair_rank": {
+            "bce": 0.6737560629844666,
+            "loss": 0.8141354322433472
+          },
+          "joint_threshold": {
+            "bce": 0.7248966097831726,
+            "loss": 0.9090837240219116
+          },
+          "shifted_joint": {
+            "bce": 0.7241917252540588,
+            "loss": 0.8903975486755371
+          }
+        },
+        "true_pair_prediction": {
+          "old_center": {
+            "ship_above": 0,
+            "nonship_below": 5,
+            "both": 0,
+            "ship_outranks": 2
+          },
+          "near_both": {
+            "ship_above": 0,
+            "nonship_below": 5,
+            "both": 0,
+            "ship_outranks": 2
+          },
+          "pair_rank": {
+            "ship_above": 2,
+            "nonship_below": 6,
+            "both": 2,
+            "ship_outranks": 5
+          },
+          "joint_threshold": {
+            "ship_above": 4,
+            "nonship_below": 6,
+            "both": 4,
+            "ship_outranks": 5
+          },
+          "shifted_joint": {
+            "ship_above": 4,
+            "nonship_below": 5,
+            "both": 3,
+            "ship_outranks": 5
+          }
+        },
+        "init_hash": "d09aa72c3e55d54ab982e561e8b7b0430d56fd1fc25580b35c4b5b5f3c513ede"
+      },
+      "29": {
+        "known_hash": "dbe0e83ef6a02e6e0f7ef2d65791da811fd21666544c217f581d3c2443b61999",
+        "anchor_hash": "6a37222290666359c55a34efbe2ee9aaa3094cebcbeac640370ff69e9649efcd",
+        "pair_hash": "bc3c6279bfb5301a546027c8af04370c1e174d025f5138e9ea1a0a4d14d82e17",
+        "pair_slots": 28500,
+        "slot_by_date": {
+          "20200724": 28500
+        },
+        "last_losses": {
+          "old_center": {
+            "bce": 0.8355834484100342,
+            "loss": 0.859887957572937
+          },
+          "near_both": {
+            "bce": 0.7609968185424805,
+            "loss": 0.7810542583465576
+          },
+          "pair_rank": {
+            "bce": 0.7338060736656189,
+            "loss": 0.8367296457290649
+          },
+          "joint_threshold": {
+            "bce": 0.776606559753418,
+            "loss": 0.9451982975006104
+          },
+          "shifted_joint": {
+            "bce": 0.7857673764228821,
+            "loss": 0.9303486347198486
+          }
+        },
+        "true_pair_prediction": {
+          "old_center": {
+            "ship_above": 0,
+            "nonship_below": 5,
+            "both": 0,
+            "ship_outranks": 2
+          },
+          "near_both": {
+            "ship_above": 0,
+            "nonship_below": 5,
+            "both": 0,
+            "ship_outranks": 2
+          },
+          "pair_rank": {
+            "ship_above": 2,
+            "nonship_below": 6,
+            "both": 2,
+            "ship_outranks": 5
+          },
+          "joint_threshold": {
+            "ship_above": 2,
+            "nonship_below": 6,
+            "both": 2,
+            "ship_outranks": 5
+          },
+          "shifted_joint": {
+            "ship_above": 2,
+            "nonship_below": 4,
+            "both": 1,
+            "ship_outranks": 4
+          }
+        },
+        "init_hash": "cd1bedb6b3b1e266ac09d5f9d98e77ca7e7eb21f3361612383d4632295c09791"
+      },
+      "47": {
+        "known_hash": "63a5f01c0541b1035b58d4c0ad7f8a7718786a61c5d01d7da7b9bdfce0c2f3ae",
+        "anchor_hash": "34c0bfb402f32f2a25f368b7ca2b933791f1ff59f9525f9d513165c44d079cef",
+        "pair_hash": "d59b4efe8d4dddddc66154f679e4883faee231faa3b4f1b9a753765670797125",
+        "pair_slots": 28500,
+        "slot_by_date": {
+          "20200724": 28500
+        },
+        "last_losses": {
+          "old_center": {
+            "bce": 0.6087802052497864,
+            "loss": 0.6091307997703552
+          },
+          "near_both": {
+            "bce": 0.5212780833244324,
+            "loss": 0.521330714225769
+          },
+          "pair_rank": {
+            "bce": 0.5463589429855347,
+            "loss": 0.6202811598777771
+          },
+          "joint_threshold": {
+            "bce": 0.5980799198150635,
+            "loss": 0.7229464650154114
+          },
+          "shifted_joint": {
+            "bce": 0.6285017132759094,
+            "loss": 0.7352649569511414
+          }
+        },
+        "true_pair_prediction": {
+          "old_center": {
+            "ship_above": 0,
+            "nonship_below": 5,
+            "both": 0,
+            "ship_outranks": 2
+          },
+          "near_both": {
+            "ship_above": 0,
+            "nonship_below": 5,
+            "both": 0,
+            "ship_outranks": 2
+          },
+          "pair_rank": {
+            "ship_above": 2,
+            "nonship_below": 6,
+            "both": 2,
+            "ship_outranks": 5
+          },
+          "joint_threshold": {
+            "ship_above": 2,
+            "nonship_below": 6,
+            "both": 2,
+            "ship_outranks": 5
+          },
+          "shifted_joint": {
+            "ship_above": 4,
+            "nonship_below": 4,
+            "both": 2,
+            "ship_outranks": 5
+          }
+        },
+        "init_hash": "0a9dd5d412776e08f54743ee5aad447e5fe626dc446dbf64cecce74bd4f7c950"
+      }
+    }
+  },
+  "intake": {
+    "20200719": {
+      "near_reference_sides": [
+        1,
+        1
+      ],
+      "paired_reference_sides": [
+        0,
+        1
+      ],
+      "paired_identities": 1,
+      "identities_both_sides": 0,
+      "ship": 53,
+      "nonship": 2,
+      "physical_views": 21
+    },
+    "20200724": {
+      "near_reference_sides": [
+        35,
+        43
+      ],
+      "paired_reference_sides": [
+        12,
+        39
+      ],
+      "paired_identities": 44,
+      "identities_both_sides": 7,
+      "ship": 69,
+      "nonship": 66,
+      "physical_views": 1116
+    }
+  },
+  "choices": {
+    "old_center": {
+      "picked": {
+        "high": {
+          "width": 0.0,
+          "point": {
+            "threshold": -2.3752784729003906,
+            "tp": 71,
+            "fp": 316,
+            "precision": 0.1834625322997416,
+            "recall": 0.8068181818181818,
+            "extra_per_1000_km2": 256.76928337318134,
+            "breakdown": {
+              "tp": 71,
+              "ignored": 9,
+              "unmatched": 297,
+              "explicit_nonship": 19
+            },
+            "days": {
+              "20200719": {
+                "tp": 22,
+                "ignored": 5,
+                "unmatched": 237,
+                "explicit_nonship": 1
+              },
+              "20200724": {
+                "tp": 49,
+                "explicit_nonship": 18,
+                "unmatched": 60,
+                "ignored": 4
+              }
+            },
+            "accepted": false
+          }
+        },
+        "strict": {
+          "width": 1.0,
+          "point": {
+            "threshold": -0.7538045247395834,
+            "tp": 12,
+            "fp": 1,
+            "precision": 0.9230769230769231,
+            "recall": 0.13636363636363635,
+            "extra_per_1000_km2": 0.8125610233328523,
+            "breakdown": {
+              "unmatched": 1,
+              "tp": 12
+            },
+            "days": {
+              "20200719": {
+                "unmatched": 1
+              },
+              "20200724": {
+                "tp": 12
+              }
+            },
+            "accepted": false
+          }
+        }
+      },
+      "trials": [
+        {
+          "width": 0.0,
+          "selected": {
+            "high": {
+              "threshold": -2.3752784729003906,
+              "tp": 71,
+              "fp": 316,
+              "precision": 0.1834625322997416,
+              "recall": 0.8068181818181818,
+              "extra_per_1000_km2": 256.76928337318134,
+              "breakdown": {
+                "tp": 71,
+                "ignored": 9,
+                "unmatched": 297,
+                "explicit_nonship": 19
+              },
+              "days": {
+                "20200719": {
+                  "tp": 22,
+                  "ignored": 5,
+                  "unmatched": 237,
+                  "explicit_nonship": 1
+                },
+                "20200724": {
+                  "tp": 49,
+                  "explicit_nonship": 18,
+                  "unmatched": 60,
+                  "ignored": 4
+                }
+              },
+              "accepted": false
+            },
+            "strict": {
+              "threshold": -0.6399296522140503,
+              "tp": 2,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 0.022727272727272728,
+              "extra_per_1000_km2": 0.0,
+              "breakdown": {
+                "tp": 2
+              },
+              "days": {
+                "20200719": {
+                  "tp": 1
+                },
+                "20200724": {
+                  "tp": 1
+                }
+              },
+              "accepted": false
+            }
+          }
+        },
+        {
+          "width": 0.25,
+          "selected": {
+            "high": {
+              "threshold": -2.616759012142817,
+              "tp": 71,
+              "fp": 356,
+              "precision": 0.16627634660421545,
+              "recall": 0.8068181818181818,
+              "extra_per_1000_km2": 289.2717243064954,
+              "breakdown": {
+                "tp": 71,
+                "ignored": 9,
+                "unmatched": 337,
+                "explicit_nonship": 19
+              },
+              "days": {
+                "20200719": {
+                  "tp": 22,
+                  "ignored": 5,
+                  "unmatched": 270,
+                  "explicit_nonship": 1
+                },
+                "20200724": {
+                  "tp": 49,
+                  "explicit_nonship": 18,
+                  "unmatched": 67,
+                  "ignored": 4
+                }
+              },
+              "accepted": false
+            },
+            "strict": {
+              "threshold": -1.0210486836731434,
+              "tp": 9,
+              "fp": 1,
+              "precision": 0.9,
+              "recall": 0.10227272727272728,
+              "extra_per_1000_km2": 0.8125610233328523,
+              "breakdown": {
+                "tp": 9,
+                "ignored": 1,
+                "explicit_nonship": 1
+              },
+              "days": {
+                "20200719": {
+                  "tp": 4,
+                  "ignored": 1
+                },
+                "20200724": {
+                  "tp": 5,
+                  "explicit_nonship": 1
+                }
+              },
+              "accepted": false
+            }
+          }
+        },
+        {
+          "width": 0.5,
+          "selected": {
+            "high": {
+              "threshold": -2.858239551385244,
+              "tp": 71,
+              "fp": 430,
+              "precision": 0.14171656686626746,
+              "recall": 0.8068181818181818,
+              "extra_per_1000_km2": 349.4012400331265,
+              "breakdown": {
+                "unmatched": 410,
+                "tp": 71,
+                "ignored": 9,
+                "explicit_nonship": 20
+              },
+              "days": {
+                "20200719": {
+                  "unmatched": 315,
+                  "tp": 22,
+                  "ignored": 5,
+                  "explicit_nonship": 2
+                },
+                "20200724": {
+                  "tp": 49,
+                  "explicit_nonship": 18,
+                  "unmatched": 95,
+                  "ignored": 4
+                }
+              },
+              "accepted": false
+            },
+            "strict": {
+              "threshold": -1.0327262580394745,
+              "tp": 9,
+              "fp": 1,
+              "precision": 0.9,
+              "recall": 0.10227272727272728,
+              "extra_per_1000_km2": 0.8125610233328523,
+              "breakdown": {
+                "unmatched": 1,
+                "tp": 9
+              },
+              "days": {
+                "20200719": {
+                  "unmatched": 1,
+                  "tp": 1
+                },
+                "20200724": {
+                  "tp": 8
+                }
+              },
+              "accepted": false
+            }
+          }
+        },
+        {
+          "width": 1.0,
+          "selected": {
+            "high": {
+              "threshold": -3.1714095771312714,
+              "tp": 71,
+              "fp": 652,
+              "precision": 0.09820193637621023,
+              "recall": 0.8068181818181818,
+              "extra_per_1000_km2": 529.7897872130197,
+              "breakdown": {
+                "unmatched": 632,
+                "tp": 71,
+                "ignored": 9,
+                "explicit_nonship": 20
+              },
+              "days": {
+                "20200719": {
+                  "unmatched": 400,
+                  "tp": 22,
+                  "ignored": 6,
+                  "explicit_nonship": 2
+                },
+                "20200724": {
+                  "tp": 49,
+                  "unmatched": 232,
+                  "explicit_nonship": 18,
+                  "ignored": 3
+                }
+              },
+              "accepted": false
+            },
+            "strict": {
+              "threshold": -0.7538045247395834,
+              "tp": 12,
+              "fp": 1,
+              "precision": 0.9230769230769231,
+              "recall": 0.13636363636363635,
+              "extra_per_1000_km2": 0.8125610233328523,
+              "breakdown": {
+                "unmatched": 1,
+                "tp": 12
+              },
+              "days": {
+                "20200719": {
+                  "unmatched": 1
+                },
+                "20200724": {
+                  "tp": 12
+                }
+              },
+              "accepted": false
+            }
+          }
+        }
+      ]
+    },
+    "near_both": {
+      "picked": {
+        "high": {
+          "width": 0.0,
+          "point": {
+            "threshold": -2.3752784729003906,
+            "tp": 71,
+            "fp": 316,
+            "precision": 0.1834625322997416,
+            "recall": 0.8068181818181818,
+            "extra_per_1000_km2": 256.76928337318134,
+            "breakdown": {
+              "tp": 71,
+              "ignored": 9,
+              "unmatched": 297,
+              "explicit_nonship": 19
+            },
+            "days": {
+              "20200719": {
+                "tp": 22,
+                "ignored": 5,
+                "unmatched": 237,
+                "explicit_nonship": 1
+              },
+              "20200724": {
+                "tp": 49,
+                "explicit_nonship": 18,
+                "unmatched": 60,
+                "ignored": 4
+              }
+            },
+            "accepted": false
+          }
+        },
+        "strict": {
+          "width": 0.5,
+          "point": {
+            "threshold": -1.0312499205271404,
+            "tp": 16,
+            "fp": 1,
+            "precision": 0.9411764705882353,
+            "recall": 0.18181818181818182,
+            "extra_per_1000_km2": 0.8125610233328523,
+            "breakdown": {
+              "unmatched": 1,
+              "tp": 16
+            },
+            "days": {
+              "20200719": {
+                "unmatched": 1,
+                "tp": 4
+              },
+              "20200724": {
+                "tp": 12
+              }
+            },
+            "accepted": false
+          }
+        }
+      },
+      "trials": [
+        {
+          "width": 0.0,
+          "selected": {
+            "high": {
+              "threshold": -2.3752784729003906,
+              "tp": 71,
+              "fp": 316,
+              "precision": 0.1834625322997416,
+              "recall": 0.8068181818181818,
+              "extra_per_1000_km2": 256.76928337318134,
+              "breakdown": {
+                "tp": 71,
+                "ignored": 9,
+                "unmatched": 297,
+                "explicit_nonship": 19
+              },
+              "days": {
+                "20200719": {
+                  "tp": 22,
+                  "ignored": 5,
+                  "unmatched": 237,
+                  "explicit_nonship": 1
+                },
+                "20200724": {
+                  "tp": 49,
+                  "explicit_nonship": 18,
+                  "unmatched": 60,
+                  "ignored": 4
+                }
+              },
+              "accepted": false
+            },
+            "strict": {
+              "threshold": -0.6399296522140503,
+              "tp": 2,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 0.022727272727272728,
+              "extra_per_1000_km2": 0.0,
+              "breakdown": {
+                "tp": 2
+              },
+              "days": {
+                "20200719": {
+                  "tp": 1
+                },
+                "20200724": {
+                  "tp": 1
+                }
+              },
+              "accepted": false
+            }
+          }
+        },
+        {
+          "width": 0.25,
+          "selected": {
+            "high": {
+              "threshold": -2.6206773022810617,
+              "tp": 71,
+              "fp": 347,
+              "precision": 0.16985645933014354,
+              "recall": 0.8068181818181818,
+              "extra_per_1000_km2": 281.95867509649975,
+              "breakdown": {
+                "tp": 71,
+                "ignored": 9,
+                "unmatched": 328,
+                "explicit_nonship": 19
+              },
+              "days": {
+                "20200719": {
+                  "tp": 22,
+                  "ignored": 5,
+                  "unmatched": 264,
+                  "explicit_nonship": 1
+                },
+                "20200724": {
+                  "tp": 49,
+                  "explicit_nonship": 18,
+                  "unmatched": 64,
+                  "ignored": 4
+                }
+              },
+              "accepted": false
+            },
+            "strict": {
+              "threshold": -0.9989881167809168,
+              "tp": 11,
+              "fp": 1,
+              "precision": 0.9166666666666666,
+              "recall": 0.125,
+              "extra_per_1000_km2": 0.8125610233328523,
+              "breakdown": {
+                "tp": 11,
+                "ignored": 1,
+                "explicit_nonship": 1
+              },
+              "days": {
+                "20200719": {
+                  "tp": 5,
+                  "ignored": 1
+                },
+                "20200724": {
+                  "tp": 6,
+                  "explicit_nonship": 1
+                }
+              },
+              "accepted": false
+            }
+          }
+        },
+        {
+          "width": 0.5,
+          "selected": {
+            "high": {
+              "threshold": -2.866076131661733,
+              "tp": 71,
+              "fp": 398,
+              "precision": 0.1513859275053305,
+              "recall": 0.8068181818181818,
+              "extra_per_1000_km2": 323.3992872864752,
+              "breakdown": {
+                "unmatched": 378,
+                "tp": 71,
+                "ignored": 9,
+                "explicit_nonship": 20
+              },
+              "days": {
+                "20200719": {
+                  "unmatched": 297,
+                  "tp": 22,
+                  "ignored": 5,
+                  "explicit_nonship": 2
+                },
+                "20200724": {
+                  "tp": 49,
+                  "unmatched": 81,
+                  "explicit_nonship": 18,
+                  "ignored": 4
+                }
+              },
+              "accepted": false
+            },
+            "strict": {
+              "threshold": -1.0312499205271404,
+              "tp": 16,
+              "fp": 1,
+              "precision": 0.9411764705882353,
+              "recall": 0.18181818181818182,
+              "extra_per_1000_km2": 0.8125610233328523,
+              "breakdown": {
+                "unmatched": 1,
+                "tp": 16
+              },
+              "days": {
+                "20200719": {
+                  "unmatched": 1,
+                  "tp": 4
+                },
+                "20200724": {
+                  "tp": 12
+                }
+              },
+              "accepted": false
+            }
+          }
+        },
+        {
+          "width": 1.0,
+          "selected": {
+            "high": {
+              "threshold": -3.356873790423075,
+              "tp": 71,
+              "fp": 680,
+              "precision": 0.09454061251664447,
+              "recall": 0.8068181818181818,
+              "extra_per_1000_km2": 552.5414958663396,
+              "breakdown": {
+                "unmatched": 660,
+                "tp": 71,
+                "ignored": 10,
+                "explicit_nonship": 20
+              },
+              "days": {
+                "20200719": {
+                  "unmatched": 420,
+                  "tp": 22,
+                  "ignored": 6,
+                  "explicit_nonship": 2
+                },
+                "20200724": {
+                  "tp": 49,
+                  "unmatched": 240,
+                  "explicit_nonship": 18,
+                  "ignored": 4
+                }
+              },
+              "accepted": false
+            },
+            "strict": {
+              "threshold": -0.7071788907051086,
+              "tp": 14,
+              "fp": 1,
+              "precision": 0.9333333333333333,
+              "recall": 0.1590909090909091,
+              "extra_per_1000_km2": 0.8125610233328523,
+              "breakdown": {
+                "unmatched": 1,
+                "tp": 14
+              },
+              "days": {
+                "20200719": {
+                  "unmatched": 1
+                },
+                "20200724": {
+                  "tp": 14
+                }
+              },
+              "accepted": false
+            }
+          }
+        }
+      ]
+    },
+    "pair_rank": {
+      "picked": {
+        "high": {
+          "width": 0.0,
+          "point": {
+            "threshold": -2.3752784729003906,
+            "tp": 71,
+            "fp": 316,
+            "precision": 0.1834625322997416,
+            "recall": 0.8068181818181818,
+            "extra_per_1000_km2": 256.76928337318134,
+            "breakdown": {
+              "tp": 71,
+              "ignored": 9,
+              "unmatched": 297,
+              "explicit_nonship": 19
+            },
+            "days": {
+              "20200719": {
+                "tp": 22,
+                "ignored": 5,
+                "unmatched": 237,
+                "explicit_nonship": 1
+              },
+              "20200724": {
+                "tp": 49,
+                "explicit_nonship": 18,
+                "unmatched": 60,
+                "ignored": 4
+              }
+            },
+            "accepted": false
+          }
+        },
+        "strict": {
+          "width": 0.25,
+          "point": {
+            "threshold": -0.8400767097870508,
+            "tp": 4,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.045454545454545456,
+            "extra_per_1000_km2": 0.0,
+            "breakdown": {
+              "tp": 4
+            },
+            "days": {
+              "20200719": {
+                "tp": 3
+              },
+              "20200724": {
+                "tp": 1
+              }
+            },
+            "accepted": false
+          }
+        }
+      },
+      "trials": [
+        {
+          "width": 0.0,
+          "selected": {
+            "high": {
+              "threshold": -2.3752784729003906,
+              "tp": 71,
+              "fp": 316,
+              "precision": 0.1834625322997416,
+              "recall": 0.8068181818181818,
+              "extra_per_1000_km2": 256.76928337318134,
+              "breakdown": {
+                "tp": 71,
+                "ignored": 9,
+                "unmatched": 297,
+                "explicit_nonship": 19
+              },
+              "days": {
+                "20200719": {
+                  "tp": 22,
+                  "ignored": 5,
+                  "unmatched": 237,
+                  "explicit_nonship": 1
+                },
+                "20200724": {
+                  "tp": 49,
+                  "explicit_nonship": 18,
+                  "unmatched": 60,
+                  "ignored": 4
+                }
+              },
+              "accepted": false
+            },
+            "strict": {
+              "threshold": -0.6399296522140503,
+              "tp": 2,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 0.022727272727272728,
+              "extra_per_1000_km2": 0.0,
+              "breakdown": {
+                "tp": 2
+              },
+              "days": {
+                "20200719": {
+                  "tp": 1
+                },
+                "20200724": {
+                  "tp": 1
+                }
+              },
+              "accepted": false
+            }
+          }
+        },
+        {
+          "width": 0.25,
+          "selected": {
+            "high": {
+              "threshold": -2.5817992190519967,
+              "tp": 71,
+              "fp": 370,
+              "precision": 0.16099773242630386,
+              "recall": 0.8068181818181818,
+              "extra_per_1000_km2": 300.6475786331554,
+              "breakdown": {
+                "tp": 71,
+                "unmatched": 351,
+                "ignored": 9,
+                "explicit_nonship": 19
+              },
+              "days": {
+                "20200719": {
+                  "tp": 22,
+                  "unmatched": 275,
+                  "ignored": 5,
+                  "explicit_nonship": 1
+                },
+                "20200724": {
+                  "tp": 49,
+                  "explicit_nonship": 18,
+                  "unmatched": 76,
+                  "ignored": 4
+                }
+              },
+              "accepted": false
+            },
+            "strict": {
+              "threshold": -0.8400767097870508,
+              "tp": 4,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 0.045454545454545456,
+              "extra_per_1000_km2": 0.0,
+              "breakdown": {
+                "tp": 4
+              },
+              "days": {
+                "20200719": {
+                  "tp": 3
+                },
+                "20200724": {
+                  "tp": 1
+                }
+              },
+              "accepted": false
+            }
+          }
+        },
+        {
+          "width": 0.5,
+          "selected": {
+            "high": {
+              "threshold": -2.7883199652036033,
+              "tp": 71,
+              "fp": 608,
+              "precision": 0.10456553755522828,
+              "recall": 0.8068181818181818,
+              "extra_per_1000_km2": 494.0371021863742,
+              "breakdown": {
+                "unmatched": 589,
+                "tp": 71,
+                "ignored": 9,
+                "explicit_nonship": 19
+              },
+              "days": {
+                "20200719": {
+                  "unmatched": 397,
+                  "tp": 22,
+                  "ignored": 5,
+                  "explicit_nonship": 1
+                },
+                "20200724": {
+                  "tp": 49,
+                  "unmatched": 192,
+                  "explicit_nonship": 18,
+                  "ignored": 4
+                }
+              },
+              "accepted": false
+            },
+            "strict": null
+          }
+        },
+        {
+          "width": 1.0,
+          "selected": {
+            "high": {
+              "threshold": -3.0858377615610757,
+              "tp": 72,
+              "fp": 1724,
+              "precision": 0.0400890868596882,
+              "recall": 0.8181818181818182,
+              "extra_per_1000_km2": 1400.8552042258375,
+              "breakdown": {
+                "unmatched": 1704,
+                "tp": 72,
+                "ignored": 11,
+                "explicit_nonship": 20
+              },
+              "days": {
+                "20200719": {
+                  "unmatched": 776,
+                  "tp": 23,
+                  "ignored": 6,
+                  "explicit_nonship": 2
+                },
+                "20200724": {
+                  "tp": 49,
+                  "unmatched": 928,
+                  "explicit_nonship": 18,
+                  "ignored": 5
+                }
+              },
+              "accepted": false
+            },
+            "strict": null
+          }
+        }
+      ]
+    },
+    "joint_threshold": {
+      "picked": {
+        "high": {
+          "width": 0.0,
+          "point": {
+            "threshold": -2.3752784729003906,
+            "tp": 71,
+            "fp": 316,
+            "precision": 0.1834625322997416,
+            "recall": 0.8068181818181818,
+            "extra_per_1000_km2": 256.76928337318134,
+            "breakdown": {
+              "tp": 71,
+              "ignored": 9,
+              "unmatched": 297,
+              "explicit_nonship": 19
+            },
+            "days": {
+              "20200719": {
+                "tp": 22,
+                "ignored": 5,
+                "unmatched": 237,
+                "explicit_nonship": 1
+              },
+              "20200724": {
+                "tp": 49,
+                "explicit_nonship": 18,
+                "unmatched": 60,
+                "ignored": 4
+              }
+            },
+            "accepted": false
+          }
+        },
+        "strict": {
+          "width": 0.25,
+          "point": {
+            "threshold": -0.8249642848968506,
+            "tp": 3,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.03409090909090909,
+            "extra_per_1000_km2": 0.0,
+            "breakdown": {
+              "tp": 3
+            },
+            "days": {
+              "20200719": {
+                "tp": 2
+              },
+              "20200724": {
+                "tp": 1
+              }
+            },
+            "accepted": false
+          }
+        }
+      },
+      "trials": [
+        {
+          "width": 0.0,
+          "selected": {
+            "high": {
+              "threshold": -2.3752784729003906,
+              "tp": 71,
+              "fp": 316,
+              "precision": 0.1834625322997416,
+              "recall": 0.8068181818181818,
+              "extra_per_1000_km2": 256.76928337318134,
+              "breakdown": {
+                "tp": 71,
+                "ignored": 9,
+                "unmatched": 297,
+                "explicit_nonship": 19
+              },
+              "days": {
+                "20200719": {
+                  "tp": 22,
+                  "ignored": 5,
+                  "unmatched": 237,
+                  "explicit_nonship": 1
+                },
+                "20200724": {
+                  "tp": 49,
+                  "explicit_nonship": 18,
+                  "unmatched": 60,
+                  "ignored": 4
+                }
+              },
+              "accepted": false
+            },
+            "strict": {
+              "threshold": -0.6399296522140503,
+              "tp": 2,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 0.022727272727272728,
+              "extra_per_1000_km2": 0.0,
+              "breakdown": {
+                "tp": 2
+              },
+              "days": {
+                "20200719": {
+                  "tp": 1
+                },
+                "20200724": {
+                  "tp": 1
+                }
+              },
+              "accepted": false
+            }
+          }
+        },
+        {
+          "width": 0.25,
+          "selected": {
+            "high": {
+              "threshold": -2.507875462373098,
+              "tp": 71,
+              "fp": 360,
+              "precision": 0.16473317865429235,
+              "recall": 0.8068181818181818,
+              "extra_per_1000_km2": 292.52196839982685,
+              "breakdown": {
+                "tp": 71,
+                "unmatched": 341,
+                "ignored": 9,
+                "explicit_nonship": 19
+              },
+              "days": {
+                "20200719": {
+                  "tp": 22,
+                  "unmatched": 266,
+                  "ignored": 5,
+                  "explicit_nonship": 1
+                },
+                "20200724": {
+                  "tp": 49,
+                  "explicit_nonship": 18,
+                  "unmatched": 75,
+                  "ignored": 4
+                }
+              },
+              "accepted": false
+            },
+            "strict": {
+              "threshold": -0.8249642848968506,
+              "tp": 3,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 0.03409090909090909,
+              "extra_per_1000_km2": 0.0,
+              "breakdown": {
+                "tp": 3
+              },
+              "days": {
+                "20200719": {
+                  "tp": 2
+                },
+                "20200724": {
+                  "tp": 1
+                }
+              },
+              "accepted": false
+            }
+          }
+        },
+        {
+          "width": 0.5,
+          "selected": {
+            "high": {
+              "threshold": -2.6634073654810586,
+              "tp": 71,
+              "fp": 507,
+              "precision": 0.12283737024221453,
+              "recall": 0.8068181818181818,
+              "extra_per_1000_km2": 411.9684388297561,
+              "breakdown": {
+                "unmatched": 488,
+                "tp": 71,
+                "ignored": 10,
+                "explicit_nonship": 19
+              },
+              "days": {
+                "20200719": {
+                  "unmatched": 343,
+                  "tp": 22,
+                  "ignored": 5,
+                  "explicit_nonship": 1
+                },
+                "20200724": {
+                  "tp": 49,
+                  "unmatched": 145,
+                  "explicit_nonship": 18,
+                  "ignored": 5
+                }
+              },
+              "accepted": false
+            },
+            "strict": null
+          }
+        },
+        {
+          "width": 1.0,
+          "selected": {
+            "high": {
+              "threshold": -3.021277745564779,
+              "tp": 73,
+              "fp": 2425,
+              "precision": 0.02922337870296237,
+              "recall": 0.8295454545454546,
+              "extra_per_1000_km2": 1970.460481582167,
+              "breakdown": {
+                "unmatched": 2405,
+                "tp": 73,
+                "ignored": 12,
+                "explicit_nonship": 20
+              },
+              "days": {
+                "20200719": {
+                  "unmatched": 945,
+                  "tp": 24,
+                  "ignored": 6,
+                  "explicit_nonship": 2
+                },
+                "20200724": {
+                  "unmatched": 1460,
+                  "tp": 49,
+                  "explicit_nonship": 18,
+                  "ignored": 6
+                }
+              },
+              "accepted": false
+            },
+            "strict": null
+          }
+        }
+      ]
+    },
+    "shifted_joint": {
+      "picked": {
+        "high": {
+          "width": 0.0,
+          "point": {
+            "threshold": -2.3752784729003906,
+            "tp": 71,
+            "fp": 316,
+            "precision": 0.1834625322997416,
+            "recall": 0.8068181818181818,
+            "extra_per_1000_km2": 256.76928337318134,
+            "breakdown": {
+              "tp": 71,
+              "ignored": 9,
+              "unmatched": 297,
+              "explicit_nonship": 19
+            },
+            "days": {
+              "20200719": {
+                "tp": 22,
+                "ignored": 5,
+                "unmatched": 237,
+                "explicit_nonship": 1
+              },
+              "20200724": {
+                "tp": 49,
+                "explicit_nonship": 18,
+                "unmatched": 60,
+                "ignored": 4
+              }
+            },
+            "accepted": false
+          }
+        },
+        "strict": {
+          "width": 0.0,
+          "point": {
+            "threshold": -0.6399296522140503,
+            "tp": 2,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.022727272727272728,
+            "extra_per_1000_km2": 0.0,
+            "breakdown": {
+              "tp": 2
+            },
+            "days": {
+              "20200719": {
+                "tp": 1
+              },
+              "20200724": {
+                "tp": 1
+              }
+            },
+            "accepted": false
+          }
+        }
+      },
+      "trials": [
+        {
+          "width": 0.0,
+          "selected": {
+            "high": {
+              "threshold": -2.3752784729003906,
+              "tp": 71,
+              "fp": 316,
+              "precision": 0.1834625322997416,
+              "recall": 0.8068181818181818,
+              "extra_per_1000_km2": 256.76928337318134,
+              "breakdown": {
+                "tp": 71,
+                "ignored": 9,
+                "unmatched": 297,
+                "explicit_nonship": 19
+              },
+              "days": {
+                "20200719": {
+                  "tp": 22,
+                  "ignored": 5,
+                  "unmatched": 237,
+                  "explicit_nonship": 1
+                },
+                "20200724": {
+                  "tp": 49,
+                  "explicit_nonship": 18,
+                  "unmatched": 60,
+                  "ignored": 4
+                }
+              },
+              "accepted": false
+            },
+            "strict": {
+              "threshold": -0.6399296522140503,
+              "tp": 2,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 0.022727272727272728,
+              "extra_per_1000_km2": 0.0,
+              "breakdown": {
+                "tp": 2
+              },
+              "days": {
+                "20200719": {
+                  "tp": 1
+                },
+                "20200724": {
+                  "tp": 1
+                }
+              },
+              "accepted": false
+            }
+          }
+        },
+        {
+          "width": 0.25,
+          "selected": {
+            "high": {
+              "threshold": -2.5074062074224153,
+              "tp": 71,
+              "fp": 379,
+              "precision": 0.15777777777777777,
+              "recall": 0.8068181818181818,
+              "extra_per_1000_km2": 307.96062784315103,
+              "breakdown": {
+                "tp": 71,
+                "unmatched": 360,
+                "ignored": 9,
+                "explicit_nonship": 19
+              },
+              "days": {
+                "20200719": {
+                  "tp": 22,
+                  "unmatched": 279,
+                  "ignored": 5,
+                  "explicit_nonship": 1
+                },
+                "20200724": {
+                  "tp": 49,
+                  "explicit_nonship": 18,
+                  "unmatched": 81,
+                  "ignored": 4
+                }
+              },
+              "accepted": false
+            },
+            "strict": {
+              "threshold": -0.823282519976298,
+              "tp": 2,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 0.022727272727272728,
+              "extra_per_1000_km2": 0.0,
+              "breakdown": {
+                "tp": 2
+              },
+              "days": {
+                "20200719": {
+                  "tp": 1
+                },
+                "20200724": {
+                  "tp": 1
+                }
+              },
+              "accepted": false
+            }
+          }
+        },
+        {
+          "width": 0.5,
+          "selected": {
+            "high": {
+              "threshold": -2.6395339419444404,
+              "tp": 71,
+              "fp": 549,
+              "precision": 0.11451612903225807,
+              "recall": 0.8068181818181818,
+              "extra_per_1000_km2": 446.0960018097359,
+              "breakdown": {
+                "unmatched": 530,
+                "tp": 71,
+                "ignored": 9,
+                "explicit_nonship": 19
+              },
+              "days": {
+                "20200719": {
+                  "unmatched": 364,
+                  "tp": 22,
+                  "ignored": 5,
+                  "explicit_nonship": 1
+                },
+                "20200724": {
+                  "tp": 49,
+                  "unmatched": 166,
+                  "explicit_nonship": 18,
+                  "ignored": 4
+                }
+              },
+              "accepted": false
+            },
+            "strict": null
+          }
+        },
+        {
+          "width": 1.0,
+          "selected": {
+            "high": {
+              "threshold": -2.967158555984497,
+              "tp": 72,
+              "fp": 2332,
+              "precision": 0.029950083194675542,
+              "recall": 0.8181818181818182,
+              "extra_per_1000_km2": 1894.8923064122116,
+              "breakdown": {
+                "unmatched": 2312,
+                "tp": 72,
+                "ignored": 12,
+                "explicit_nonship": 20
+              },
+              "days": {
+                "20200719": {
+                  "unmatched": 935,
+                  "tp": 23,
+                  "ignored": 6,
+                  "explicit_nonship": 2
+                },
+                "20200724": {
+                  "unmatched": 1377,
+                  "tp": 49,
+                  "explicit_nonship": 18,
+                  "ignored": 6
+                }
+              },
+              "accepted": false
+            },
+            "strict": null
+          }
+        }
+      ]
+    }
+  },
+  "late_read_before_lock": false,
+  "protocol_sha256": "861016d2cd02b60d407c55875e7bcfcc2f84182c0bc7ffdfbd2cde2c0aa3a828"
+}
