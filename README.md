@@ -30,6 +30,8 @@
 
 挪威同频背景与分半相位实验已独立复跑。候选锁逐字节一致，八个分支评分一致，官方 AIS 响应长度相差 1 B。[复配实测与复核](./research_round_20260925_global/sar_rd_goal_20261201/norway_06685c_civil_fixed_filters/RESULT_ZH.md)
 
+西非设施邻域外分类补查保留历史同一 133 艘，八九月诊断少 82 条未关联。七月少一艘，按保护准则冻结点仍为 133 艘、264 次计费。[WorldCover 分类补查](./research_round_20260925_global/sar_rd_goal_20261201/west_outside_oil_worldcover/RESULT_ZH.md)
+
 丹麦 44A7 第 1 组双向留出实际从 29 个告警减至 18，但丢一艘在航船。高度相位一致的固定门丢掉原 4 个配对。 [同期实船留出对照](research_round_20260925_global/sar_rd_goal_20261201/baltic_44a7_held_ship_gate/RESULT_ZH.md)
 
 挪威同频背景和同频两半相位联用保留 479／2,686 个告警，保留原 68.80 m 民船配对，但 200 m 时少一条其他已知配对。丹麦 44A7 第 4 组独立档案补核没有增加参考。 [挪威实测](research_round_20260925_global/sar_rd_goal_20261201/norway_06685c_civil_fixed_filters/RESULT_ZH.md) · [丹麦档案](research_round_20260925_global/sar_rd_goal_20261201/baltic_44a7_group4_civil_registry/RESULT_ZH.md)
