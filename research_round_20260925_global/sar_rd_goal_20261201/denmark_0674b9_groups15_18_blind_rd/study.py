@@ -35,12 +35,10 @@ def file_digest(path):
     return digest(path.read_bytes())
 
 
-def save(output, name, value, normalized_transport=False):
+def save(output, name, value):
     path = output / name
     payload = (json.dumps(value, sort_keys=True, indent=2, allow_nan=False)+"\n").encode()
     if path.exists() and path.read_bytes() != payload:
-        if normalized_transport and normalize(read(path)) == normalize(value):
-            return file_digest(path), False
         raise ValueError(f"Repeated derivation differed: {path}")
     if not path.exists():
         path.write_bytes(payload)
@@ -126,10 +124,10 @@ def overlap(dep, chart, new):
     groups[27] = set(mask27)
     if len(groups[27]) != sum(len(v["bounds"]) for v in qual27.values()):
         raise ValueError("Previously qualified group 27 does not reproduce")
-    packed_grid = read(transfer["GRID"])
+    grid_references = transfer["GRID"]
     offsets = np.array([[-125,-125],[-125,125],[125,-125],[125,125]])
     for number in (30,33):
-        raw = np.asarray(packed_grid["bursts"][str(number)]["parent_centers_m"])
+        raw = np.asarray(read(grid_references[number][0])["centers_6933"])
         groups[number] = set(map(tuple,np.floor_divide((raw[:,None,:]+offsets).reshape(-1,2),STEP)))
     old_union = set.union(*groups.values())
     if len(groups[21]|groups[24]) != old_two_count or len(old_union) != 4104:
@@ -146,13 +144,6 @@ def overlap(dep, chart, new):
         previous_detector_or_truth_replayed=False)
 
 
-def normalize(value):
-    # CMR concept search transport includes mutable request metadata. Its derived
-    # inventory, support and packet plans remain checked, including source path and byte count.
-    result = json.loads(json.dumps(value))
-    return result
-
-
 def run(args):
     dep = modules()
     fixed, old, b27, n27, prior, gate, transfer, nor, dan = dep
@@ -163,7 +154,7 @@ def run(args):
         with patch.object(src, "read", lambda *a,**k: retry(src_read, *a, **k)):
             if chart is None:
                 chart = Path(temporary) / "ocean.geojson"
-                chart.write_bytes(src.read(src.OCEAN_GIT, 10_200_000, class_="cartographic"))
+                chart.write_bytes(src.read(src.OCEAN_GIT, 10_200_000, class_="cartographic")[0])
             production, sources, receipts = prepare(dep, chart)
             union = len(set.union(*(set(v[1]) for v in sources.values())))
             if args.overlap:

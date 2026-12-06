@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+训练长度与作者配方汇总新增 300／500 等效轮的实测计时以及两条近期文献。丹麦第 15、18 组保留规划 SHA、盲扫、AIS、七组去重和独立重复回执。纯 RD 多窗谱线报告按聚合校正 568 条中匹配的 135 条船位，其中 64 脉冲组占 133 条。 [训练预算](TRAINING_LENGTH_ALIGNMENT_20261206_ZH.md) · [丹麦复算](denmark_0674b9_groups15_18_blind_rd/RESULT_ZH.md) · [谱线](west_held_multitaper_line/RESULT_ZH.md)
+
 论文增量链接冻结点、输入及回放版，列出纯 RD 计费 447 和跨期混合 207 的适用差异。[结果稿](./paper_native_rd_comparison_20261203/RESULTS_UPDATE_ZH.md)
 
 真实 VH 谱线两次实读取得相同锁与完整历史结果，普通临时件清理；丹麦分组计划限定 32 MiB／组、继承原实际水格和海区对照。[复核](./west_held_multitaper_line/verification.json) · [预案](./denmark_0674b9_groups15_18_blind_rd/PROTOCOL_ZH.md)
