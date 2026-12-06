@@ -1,5 +1,9 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+真实入射角加权窄 K 门三臂均未过七月逐船规则，晚日冻结留在 136／447。固定 α=4 的回顾诊断同删 26 条时，真实角 136／421，等量统一门 135／422，错址角 134／424；受限于同支撑与历史回顾。 [角度对照](west_incidence_k_guard_transport/RESULT_ZH.md)
+
+原生 RD 论文结果工作稿已补充整谱形状和同期双档 AIS 证据。 [工作稿](paper_native_rd_comparison_20261203/RESULTS_UPDATE_ZH.md)
+
 西非真实五列的跨半窗谱形在七月保住 71 艘并减少一次计费。后来固定回放由 136／447 小幅至 136／446，减量只有未关联，197 次明确非船不变。 [跨半窗谱形](west_split_spectrum_affinity/RESULT_ZH.md)
 
 波罗的海 44A7 原盲扫重现 37→29，固定门在 200／240 m 均保留双公开 AIS 接收档共同的一条同期船位，实距 161.32 m，120 m 不匹配。整域工程仍未评分。 [双档关联](baltic_44a7_dual_ais_fixed_score/RESULT_ZH.md)

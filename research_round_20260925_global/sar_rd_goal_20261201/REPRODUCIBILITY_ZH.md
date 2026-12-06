@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+固定窄 K 值与真实、错位角度三臂，经两次公开历史回放及同删报警数检查；最终实测锁和回执逐字节核验。 [复算](west_incidence_k_guard_transport/RESULT_ZH.md)
+
 跨半窗谱形的真实对齐与两错频对照从头重读两次，七月锁与晚日聚合逐字节一致。 [结果与核验](west_split_spectrum_affinity/RESULT_ZH.md)
 
 44A7 同窗复算锁定原回波清单并在关联前验证盲告警。DeepOWT 早期原生组以精确传感时间、子波束和官方足迹核对，按首段包头与对象清单保留可复算回执。 [44A7](baltic_44a7_dual_ais_fixed_score/RESULT_ZH.md) · [DeepOWT](deepowt_older_iw_burst_admission/RESULT_ZH.md)
