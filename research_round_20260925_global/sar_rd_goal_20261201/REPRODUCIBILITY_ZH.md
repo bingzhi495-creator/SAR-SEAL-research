@@ -1,5 +1,9 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非三景与两景采购消融已完成，通过三项数值测试和 36 组匿名账本独立核对。 [运行入口](west_mixed_three_look_replay/RESULT_ZH.md)
+
+拉布拉多联邦航空档实际目录与历史缩略图核查。 [复算脚本与读取账本](labrador_eodms_aerial_admission/RESULT_ZH.md)
+
 独立现场泊位运动工作簿与西班牙港口 92 个公开原始目录按 UTC 和马德里时钟复算，保留三种每小时区间约定及实际匿名读取状态。 [程序与回执](langosteira_moored_ship_raw_admission/RESULT_ZH.md)
 
 南非 SARmaps 下载档、交互点数据及 25 个源产品范围同时实际读取和核对，历史图面记录均沉淀匿名聚合。 [入场复算](sarmaps_za_mode_admission/RESULT_ZH.md)
