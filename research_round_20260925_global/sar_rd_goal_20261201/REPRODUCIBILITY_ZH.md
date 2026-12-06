@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+挪威、丹麦短窗真实原始块进入同波形的整数、真实亚频格、反符号分支。已登记全部先验锁、匿名计数及挪威独立复核。[独立复跑入口](./norway_denmark_fractional_phase_gate/verify.py) · [报告](./norway_denmark_fractional_phase_gate/RESULT_ZH.md)
+
 E1 原位及固定对照实读公开 3 个 VH 回波块及聚焦 VH 同次块。两次匿名输出和先验锁逐字节一致，临时件清理。[验证](./adriatic_e1_buoy_native/verification.json)
 
 亚频格比较使用原 64 脉冲 Hann，中心间隔 18.7388215 个脉冲。实际同频、零和反号共用波形支撑，边界及正反频率合成测试已通过。[方案](./norway_denmark_fractional_phase_gate/PROTOCOL_ZH.md) · [测试](./norway_denmark_fractional_phase_gate/test_phase.py)
