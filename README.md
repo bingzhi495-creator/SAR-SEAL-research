@@ -46,6 +46,8 @@
 
 挪威与丹麦固定同频门补做峰值亚频格相位修正，保留零修正和反号对照。[复核方案](./research_round_20260925_global/sar_rd_goal_20261201/norway_denmark_fractional_phase_gate/PROTOCOL_ZH.md)
 
+亚得里亚海已确认的 E1 科研浮标完成同次短窗与四个 600 米偏移的实测，新增可归因雷达非船为 0。[同次原生复核](./research_round_20260925_global/sar_rd_goal_20261201/adriatic_e1_buoy_native/RESULT_ZH.md)
+
 丹麦 44A7 第 1 组双向留出实际从 29 个告警减至 18，但丢一艘在航船。高度相位一致的固定门丢掉原 4 个配对。 [同期实船留出对照](research_round_20260925_global/sar_rd_goal_20261201/baltic_44a7_held_ship_gate/RESULT_ZH.md)
 
 挪威同频背景和同频两半相位联用保留 479／2,686 个告警，保留原 68.80 m 民船配对，但 200 m 时少一条其他已知配对。丹麦 44A7 第 4 组独立档案补核没有增加参考。 [挪威实测](research_round_20260925_global/sar_rd_goal_20261201/norway_06685c_civil_fixed_filters/RESULT_ZH.md) · [丹麦档案](research_round_20260925_global/sar_rd_goal_20261201/baltic_44a7_group4_civil_registry/RESULT_ZH.md)

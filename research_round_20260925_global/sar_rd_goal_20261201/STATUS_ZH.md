@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+亚得里亚海 E1 锚泊参照在原生静态频点中心比反号低 0.023 dB，中央 3×3 峰值低于四个固定偏移。同次原生和聚焦覆盖均具备，新增可归因雷达非船为 0，正式整景未评分。[实测](./adriatic_e1_buoy_native/RESULT_ZH.md)
+
 挪威与丹麦原频点的亚频格相位修正开始实测。保持原同频背景和覆盖，冻结候选后复配 120／200／240 米参照。正式验收未评分。[方案](./norway_denmark_fractional_phase_gate/PROTOCOL_ZH.md)
 
 固定相干筛预验对西非 34 个明确非船单列油气设施内 14／外 20，亚得里亚海 E1 锚泊监测浮标预验已固定真位置、方向对照及原生支持。正式独立验收未经评分。[相干预案](./west_residual_coherence/PROTOCOL_ZH.md) · [浮标预案](./adriatic_e1_buoy_native/PROTOCOL_ZH.md)
