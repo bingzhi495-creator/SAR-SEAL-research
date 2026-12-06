@@ -1,6 +1,10 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
 
+相同对象固定物理多普勒池化之后，八脉冲相较128脉冲在事后同96艘多误判16–18个明确非船。原生两类对照的十个锁和结果精确回放。未改原海面评分。 [固定带宽对照](native_rd_equal_object_bandwidth/RESULT_ZH.md)
+
+
+
 EVHOE 的公开航迹点进入 82C1 母景但无逐点时钟，实读 156 条 ICES 作业未取得目标日同期记录。SeePerSea 民用视觉／GNSS 小样本实读并核对官方 Sentinel-1 IW 目录，无同期同地母景。两路均未新增可评分独立海域。 [EVHOE](evhoe_civil_navigation_admission/RESULT_ZH.md) · [SeePerSea](seepersea_native_clock_admission/RESULT_ZH.md)
 
 

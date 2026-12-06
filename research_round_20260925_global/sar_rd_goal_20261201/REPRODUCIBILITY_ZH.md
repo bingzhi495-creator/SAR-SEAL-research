@@ -1,6 +1,10 @@
 # 两条 SAR–RD 路线的复现入口
 
 
+[固定多普勒带宽对照](native_rd_equal_object_bandwidth/RESULT_ZH.md)保存 30 条阈和匿名度量、共同宽度和原生峰重放、单测与独立字节核验。
+
+
+
 两个独立观测入口保留精确时空交会、原目录发放限制及异时阳性对照。 [EVHOE 航迹与作业](evhoe_civil_navigation_admission/RESULT_ZH.md) · [SeePerSea 同步资料](seepersea_native_clock_admission/RESULT_ZH.md)
 
 

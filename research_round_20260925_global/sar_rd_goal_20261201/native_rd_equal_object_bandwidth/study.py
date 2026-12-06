@@ -94,7 +94,10 @@ def compare(data, project, out):
     for j,n in enumerate(LENGTHS):
         for i,method in enumerate(METHODS):
             key=f"{method}/{n}"
-            threshold, point=api["best_at_recall"](y[fit],x[fit,j,i],api["minimum_ship_hits"](93))
+            fit_values=x[fit,j,i]
+            if method.startswith("physics"):
+                fit_values=np.tile(fit_values,(3,1)).mean(axis=0)
+            threshold, point=api["best_at_recall"](y[fit],fit_values,api["minimum_ship_hits"](93))
             operating[key]=dict(threshold=threshold,fold_out=point)
             if method.startswith("physics"):
                 assert operating[key]==old["choices"][key]
