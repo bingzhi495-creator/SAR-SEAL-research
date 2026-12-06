@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+长滩分离短窗按预定水域支撑入场，先锁告警再读独立公开货船／油轮位置，按新增、原域与跨窗重叠分别核对。[方案](./long_beach_feb02_disjoint_support/PROTOCOL_ZH.md)
+
 设施近邻分支以两个互斥半窗验证跨窗复系数和实测绝对护带，比较实际设施与同距镜像。规则在读取历史晚日之前固定。[方案](./west_facility_held_real_mirror/PROTOCOL_ZH.md)
 
 E1 使用同次 IW2 真实公开短窗向两侧扩展，在原锚点和四个固定水面对照比较有符号及反号。执行前锁定响应相对条件，未开始正式工程计分。[预案](./adriatic_e1_long_aperture/PROTOCOL_ZH.md)
