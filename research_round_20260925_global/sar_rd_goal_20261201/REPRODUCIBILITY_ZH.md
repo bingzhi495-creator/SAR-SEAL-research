@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+在相同普通早期资料回构 137 个实际对象的中央及实测偏移，从五折与完整拟合比较各三个种子的原 300 轮曝光计数。500 轮首跑保留五折锁、实测候选聚合和首次本机计时。 [偏移复算](native_rd_offset_robust_500/verify_schedule.py) · [首跑](native_rd_offset_robust_500/RESULT_ZH.md)
+
 西非油气名单按四次采集日期筛选，并在既有实测水域复算 20／50 m 和东移对照。输入、七月锁、晚日分角色匿名回执分别保留。 [设施复算](west_residual_reference_subtypes/FACILITY_RESULT_ZH.md)
 
 西非早期目录、原强点、两处历史航海通告及东移对照，按原 200 m 计分程序同候选复算。保留七月锁、逐晚日匿名旁证计数和未确认的非船子类。 [复算及结果](west_residual_reference_subtypes/RESULT_ZH.md)
