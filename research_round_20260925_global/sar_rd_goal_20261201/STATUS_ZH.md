@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+波兰 5996 第 31 组在原 1,576.75 km² 条件水面复现 6 条固定告警。两条有日期固定基础近邻在两个时钟下的峰均隔预测零频一格，严格静态门为 0／2，放宽又触及身份待核 3／4。正式整域误报仍未评分。 [真实拆窗与双复核](baltic_5996_fixed_alarm_phase_split/RESULT_ZH.md)
+
 SARFish 三分区 753 个 GRD／SLC 对与 145 个匿名 RFInject RAW 零同次匹配，补齐先前未核的 603 个训练及验证产品。OSSDD ZIP64 目录及元数据限量实读，未发现公共原产品号或精确时钟字段。暂无新增可评分面积。 [全分区与匿名元数据](sarfish_ossdd_full_scope/RESULT_ZH.md)
 
 DSSDD BA1E 用公开轨道与五个裁片固定共用几何，修正大裁块首个行边界。另六个裁片有五个双极化留验通过，其残差中位 712.2→22.6 m；另一个未匹配。Level-0 未实读，暂无新增 RD 评分面积。 [轨道配准和留验](dssdd_third_geo_control/RESULT_ZH.md)

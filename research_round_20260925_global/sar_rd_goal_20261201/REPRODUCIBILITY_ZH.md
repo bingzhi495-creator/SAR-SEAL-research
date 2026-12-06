@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`baltic_5996_fixed_alarm_phase_split/study.py` 对原 40.70 MB 公开回波做两时钟和同一固定高分峰的拆窗复读。匿名锁、特征和分项均逐字节复现。 [拆窗实验](baltic_5996_fixed_alarm_phase_split/RESULT_ZH.md)
+
 `sarfish_ossdd_full_scope/probe.py` 复读作者对应表与 ZIP64 压缩目录，按平台、绝对轨道、datatake、相交时段校验三分区。 [完整准入核对](sarfish_ossdd_full_scope/RESULT_ZH.md)
 
 `dssdd_third_geo_control/orbit_control_check.py` 用公开精轨和同次小窗重建局部对应，`common_holdout.py` 按固定边界阶跃和独立裁片检验。所有作者船框排除。 [取数与复算范围](dssdd_third_geo_control/RESULT_ZH.md)
