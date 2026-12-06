@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+独立重读黄海全部原盲数据并检验固定记录，外部网络传输回执允许随服务变化，科学计数逐项重现。 [定点与对照复算](deepowt_3244_geographic_reference_diagnostic/RESULT_ZH.md)
+
 芬兰固定盲收据完整复跑。用独立椭球距离、PROJ 与 UTM 互验投影，再对同一原生峰回放候选及去重。 [三阶段复核](finland_eb0c_partial_reference_diagnosis/RESULT_ZH.md)
 
 黄海、法国固定目标位置与同窗三处预测的对照依原实测波形与原盲名单摘要复核；统一半径 JSON 键后复算通过。 [复算源码与匿名结果](native_rd_row_context/RESULT_ZH.md)

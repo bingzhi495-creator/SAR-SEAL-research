@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+黄海后验 200 m 风机名录排除只删 6 条告警，同频门仍保留 548 条。四组同窗同保护海格的目标／两侧分别关联 3／4／2，地理共现未能单独指认散射体。 [海面镜像对照](deepowt_3244_geographic_reference_diagnostic/RESULT_ZH.md)
+
 已登记芬兰原报警峰的两种无 AIS 地面重定位，阈值、频距峰及报警数量固定，分别核验两传播时钟与速度假设。 [预登记](finland_native_peak_ground_inversion/PROTOCOL_ZH.md)
 
 芬兰唯一同期民船所在等积格的原频距盒上方越阈12.51 dB，地面实际格约123×508 m，最近格心253.10 m。同一原生峰六格共享，去重留存格在776.04 m。盲匹配的漏失由地面表示和去重环节约束，峰身份未核实。 [独立几何与去重](finland_eb0c_partial_reference_diagnosis/RESULT_ZH.md)
