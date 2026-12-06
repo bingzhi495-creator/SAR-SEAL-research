@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+共同支撑可达性由相干匿名总览与共同覆盖逐日差分独立复算，固定角色和原一对一匹配边界写入工程表。[工程证据](./ordinary_progress_west_20261206_ZH.md)
+
 以同一西非开发分母与 3,207.8956 km² 累计口径核对各分支。独立相位、E1 与月区缺测继续保留范围和结果。[当前工程证据](./ordinary_progress_west_20261206_ZH.md)
 
 相干地图读取从完整响应超时改为受限 HTTP 206 分段，60 个公开对象总 31,656,628 B，首次成功四日期 527.417 s。现有强 RD 的原锁与匿名评分逐字节复现。[执行](./west_residual_coherence/study.py) · [运行收据](./west_residual_coherence/runtime.json)
