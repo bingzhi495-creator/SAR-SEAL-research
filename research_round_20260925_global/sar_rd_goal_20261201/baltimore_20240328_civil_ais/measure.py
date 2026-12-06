@@ -194,7 +194,8 @@ def main(replay=False):
         "formal_detector_metrics": None,
     }
     body = json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n"
-    (HERE / "result.json").write_text(body, encoding="utf-8", newline="\n")
+    output = "rank_replay.json" if replay else "result.json"
+    (HERE / output).write_text(body, encoding="utf-8", newline="\n")
     print(body)
 
 

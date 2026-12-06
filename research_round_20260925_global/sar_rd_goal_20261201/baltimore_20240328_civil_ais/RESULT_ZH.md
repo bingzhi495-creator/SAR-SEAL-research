@@ -10,8 +10,12 @@
 | 双侧各 ≤120 秒测地插值 | 5 | 4 | 1 | 3 |
 | 前三项并集去重 | 4 | 3 | 1 | 2 |
 
-两星实际重合时间为 **2024-03-28 03:28:58.005015–03:29:01.542780 UTC**。中央 64 脉冲窗中点分别为 03:28:59.285756 和 03:29:02.744104，由这两个中点的均值定义近时查询中心。完整重合窗与两个短窗的时限不同。只有本表中的其他民船可以单凭船型排除是原来的事故货船。地理相交保留水格内的候选，既不证明船体像素与某个报警重合，也无法覆盖全部没有报位的船艇。事故区域交通受限，无法将同场结果直接外推至正常运行港湾。 [固定协议](PROTOCOL_ZH.md) · [NTSB 事故参照](https://www.ntsb.gov/investigations/pages/dca24mm031.aspx) · [美国海岸警卫队安全区规则](https://www.govinfo.gov/content/pkg/FR-2024-06-10/pdf/FR-2024-06-10.pdf#page=33)
+两星实际重合时间为 **2024-03-28 03:28:58.005015–03:29:01.542780 UTC**。中央 64 脉冲窗中点分别为 03:28:59.285756 和 03:29:02.744104，由这两个中点的均值定义近时查询中心。完整重合窗与两个短窗的时限不同。按 NTSB 公布的事故船历史标识复核，局部加宽范围内有 5 条该船报位。排除这一身份后，固定水格内保留 **1 艘 ±30 秒报位、2 艘双侧 ≤60 秒、3 艘双侧 ≤120 秒、较紧并集 2 艘**。所有非事故船参考在完整两星重合窗内均无直接报位。地理相交只确认独立 AIS 参照的支持条件。事故区域受限通行，无 AIS、未发布或没有报位的船艇仍可能存在。 [固定协议](PROTOCOL_ZH.md) · [NTSB 事故参照](https://www.ntsb.gov/investigations/pages/dca24mm031.aspx) · [NTSB 船舶身份表](https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=DALI+-+DCA24MM031+-+Engineering+-+Factual+Report+-+FINAL-Rel.pdf&ID=19228257#page=6) · [美国海岸警卫队安全区规则](https://www.govinfo.gov/content/pkg/FR-2024-06-10/pdf/FR-2024-06-10.pdf#page=33)
 
 重取 **28,542 B** 原 CPHD 文件头/XML、两星 STAC 与三县 Census AREAWATER。原几何水格 31,935 和原双路实测有限正功率 31,935 相等。依原背景、腐蚀与错位支持计算的几何水格上限也与原实测可比较的 **29,061** 格相等，由集合包含关系恢复该固定比较域。恢复阶段未读取波形。 [原水格锁](../baltimore_two_look_static/radar_lock.json) · [Census 2024 水体](https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/)
 
 完整 NOAA 官方日档由 **52** 个精确区间组成，实收 **215,015,096 B**，核查文件 ETag、Zstandard 校验及官方整对象 MD5。成功解码全国 **7,691,096** 条同日记录，目标时间段 **31,458** 条，加宽的局部空间范围 **107** 条、**34** 个广播身份，其中 **5** 个因船型资格排除。全国计数还与 NOAA 同日官方 GeoParquet 页脚一致。只保存公开来源和聚合数据，未保存逐船坐标、身份、原始档案或雷达回波。 [NOAA 原始点档](https://noaaocm.blob.core.windows.net/ais/csv2/csv2024/ais-2024-03-28.csv.zst) · [NOAA 2024 元数据](https://www.fisheries.noaa.gov/inport/item/73064)
+
+## 固定告警排名回放状态
+
+按原中心窗和相同官方 CPHD 版本，在内存重新取样和计算。两部雷达各包含头和元数据在内的范围用量分别为 9,762,414 B 与 69,341,820 B，原共用水格数与五个分支的排序总数及 z≥4 告警数均重现。原归档的逐候选 SHA‑256 未重现，程序停止在候选完整性检查。用当前软件环境的 ZIP 压缩级别 0–9 依次重新打包同一批内存数组，均未得到原锁定摘要。该复核排除了当前环境下单独调整压缩级别的解释，仍缺少原归档成员的独立摘要，无法判定是数值或其他序列化差异。50 m 和 120 m 的一对一关联保留为未评分。此次沿用既定阈值，输入和候选位置均只存在于内存。 [阶段结果](rank_replay.json) · [原排名锁](../baltimore_two_look_static/radar_lock.json) · [Umbra 公开许可](https://registry.opendata.aws/umbra-open-data/)

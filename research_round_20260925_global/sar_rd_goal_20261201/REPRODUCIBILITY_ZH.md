@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+巴尔的摩重复核实同一 NOAA 日源及 NTSB 事故身份，在内存重建同版 CPHD 排名。保留每个分支匿名计数、版本、归档核验状态和没有执行关联的标记。 [复算与阶段回执](baltimore_20240328_civil_ais/RESULT_ZH.md)
+
 按原冻结锁的角色拆分重算查准率和计费密度。两期设施规则的后验读数、300／500 实际候选学习对照和独立场的不同分母并列。 [关联记录](ordinary_progress_west_20261206_ZH.md)
 
 仅重读七月两个和九月四个设施邻域；标准 206 范围约束，同一官方桶的区域路径式入口恢复缺失注记。补读锁与原八月回放保留各自范围。500 轮修正折次序列化，核验原及复跑锁的完整内容、各自结果引用的锁摘要和所有匿名指标。 [原始范围补读](west_residual_facility_two_keys_recovery/RESULT_ZH.md) · [复训校验](native_rd_offset_robust_500/test_replay.py)
