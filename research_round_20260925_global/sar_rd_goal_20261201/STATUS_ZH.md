@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+DSSDD BA1E 的 138 个有来源裁片可还原作者处理栅格内的相对位置，9 组真实 RGB 重叠逐像素相同；另实读 27 个原 SLC burst 目录及同次匿名 RTC 小窗。作者栅格到地理的控制点仍缺。 [裁片和配对几何](dssdd_crop_geometry/RESULT_ZH.md)
+
 丹麦 101／101 条固定 RD 报警均取得准确双极聚焦中心和同域背景环。6 个匹配 AIS 的中心共同反差中位 −1.63 dB，95 个未关联为 −0.79 dB。两档 6／10 dB 无阳性，未改变报警类别或正式盲验。 [双极化反差](baltic_44a7_focused_alarm_audit/RESULT_ZH.md)
 
 DSSDD 全部 2,472 个公开标注 XML 中追溯 50 个 SLC，三件裁片最多的母景在 ASF 和 Copernicus 有同次 RAW，匿名波形仍要求认证。已公开 RFInject 无同次匹配。 [四来源实查](sar_ship_public_source_lineage/RESULT_ZH.md)
