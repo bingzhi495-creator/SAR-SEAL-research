@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+安纳巴 473C 公共母景新增两处历史民用防波堤邻域，经雷达日前后实际光学小窗证实。精确同次 E297 聚焦图 VV 和注释匿名区间响应已核验。单塔真值、同次散射和正式水域未评分。 [固定非船入口](annaba_473c_historical_fixed_reference/RESULT_ZH.md)
+
 波兰 5996 第 31 组在原 1,576.75 km² 条件水面复现 6 条固定告警。两条有日期固定基础近邻在两个时钟下的峰均隔预测零频一格，严格静态门为 0／2，放宽又触及身份待核 3／4。正式整域误报仍未评分。 [真实拆窗与双复核](baltic_5996_fixed_alarm_phase_split/RESULT_ZH.md)
 
 SARFish 三分区 753 个 GRD／SLC 对与 145 个匿名 RFInject RAW 零同次匹配，补齐先前未核的 603 个训练及验证产品。OSSDD ZIP64 目录及元数据限量实读，未发现公共原产品号或精确时钟字段。暂无新增可评分面积。 [全分区与匿名元数据](sarfish_ossdd_full_scope/RESULT_ZH.md)
