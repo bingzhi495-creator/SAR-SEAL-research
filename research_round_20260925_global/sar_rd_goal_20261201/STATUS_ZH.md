@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+挪威与丹麦原频点的亚频格相位修正开始实测。保持原同频背景和覆盖，冻结候选后复配 120／200／240 米参照。正式验收未评分。[方案](./norway_denmark_fractional_phase_gate/PROTOCOL_ZH.md)
+
 固定相干筛预验对西非 34 个明确非船单列油气设施内 14／外 20，亚得里亚海 E1 锚泊监测浮标预验已固定真位置、方向对照及原生支持。正式独立验收未经评分。[相干预案](./west_residual_coherence/PROTOCOL_ZH.md) · [浮标预案](./adriatic_e1_buoy_native/PROTOCOL_ZH.md)
 
 西非同一混合工作点增加 Landsat 月度水体的固定复核。七月需同时保留原船并减少计费才启用，随后保留八、九月诊断，登记时尚未评分。[预案](./west_monthly_water_control/PROTOCOL_ZH.md)

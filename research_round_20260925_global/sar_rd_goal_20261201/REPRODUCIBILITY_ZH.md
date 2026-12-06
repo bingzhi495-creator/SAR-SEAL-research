@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+亚频格比较使用原 64 脉冲 Hann，中心间隔 18.7388215 个脉冲。实际同频、零和反号共用波形支撑，边界及正反频率合成测试已通过。[方案](./norway_denmark_fractional_phase_gate/PROTOCOL_ZH.md) · [测试](./norway_denmark_fractional_phase_gate/test_phase.py)
+
 西非月度回放按原入口延迟装载候选几何以保持模块解析顺序。固定相干与亚得里亚海浮标保留预登记代码，执行回执另记。[月度入口](./west_monthly_water_control/study.py) · [相干复算](./west_residual_coherence/study.py) · [浮标复算](./adriatic_e1_buoy_native/study.py)
 
 月度水体采用官方历史产品的匿名范围读取，精确核验瓦片索引、坐标及每个分段，只保存匿名汇总。[入口](./west_monthly_water_control/study.py) · [地图读取](./west_monthly_water_control/monthly.py)
