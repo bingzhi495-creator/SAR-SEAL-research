@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`annaba_473c_external_maritime_clock/probe.py` 实读民用海岸照片元数据、港口日表、独立漂流和验潮目录，`verify.py` 核对不同覆盖细则。 [来源与复算](annaba_473c_external_maritime_clock/RESULT_ZH.md)
+
 `ivision_archive_source_provenance/probe.py` 限量重读 RAR5 快速目录、物理间隔及可核源图头，按 CRC 和公开来源承诺，不持久化临时交付链接。 [匿名复现](ivision_archive_source_provenance/RESULT_ZH.md)
 
 `reverse_0315161_false_alarm_audit/verify_2025_and_area.py` 从 NOAA 限量读七段、确认原始过境的真实时空边界，并复算既有误报面积。 [复现记录](reverse_0315161_false_alarm_audit/RESULT_ZH.md)
