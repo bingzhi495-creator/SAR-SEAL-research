@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+丹麦 44A7 单侧源原生距压旁瓣对照第二次从公开源复读 117 个对象，几何锁、匿名报警和稀疏 AIS 配对三个回执逐字节相同。 [独立复算](baltic_44a7_chirp_sidelobe_control/verification.json)
+
 `baltic_44a7_chirp_sidelobe_control/study.py OCEAN_GEOJSON OFFICIAL_DMA_ZIP` 复读两组固定波形和同一公开 AIS 日档。初次分组摘要失败的读前锁、修正后首跑及 3／6 dB 原门均保留。 [旁瓣实测](baltic_44a7_chirp_sidelobe_control/RESULT_ZH.md)
 
 `rfinject_adriatic_crossband_and_human_labels/verify.py` 核验三景九个实采时窗、实际产品与计划区分、公开船舶资料及两份回执 SHA。 [结果及复现](rfinject_adriatic_crossband_and_human_labels/RESULT_ZH.md)
