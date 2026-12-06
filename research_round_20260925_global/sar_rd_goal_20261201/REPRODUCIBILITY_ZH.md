@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+近设施复跑核对新七月锁与历史结果及两套上游回执的完整字节，普通临时目录已清理。[复验记录](./west_facility_held_real_mirror/verification.json)
+
 独立运行重读完整地图和原普通候选，已有及新增两个阶段的科学回执逐字节通过，目录暂态网络故障和移除临时件的结果均保留。[复算回执](./west_coherence_support_release/verification.json)
 
 长滩原盲锁及中央代表评分规则保留，严格逐窗另行输出时须核对同一候选对每个实际孔径的参考距离。[程序](./long_beach_feb02_disjoint_support/joint_matching.py) · [测试](./long_beach_feb02_disjoint_support/test_joint_matching.py)

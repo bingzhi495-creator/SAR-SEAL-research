@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+近设施两种实测波形与护带重复读取后重现原冻结 133／224 的局部负结果，正式独立验收仍未评分。[报告](./west_facility_held_real_mirror/RESULT_ZH.md)
+
 原位相干覆盖增量复跑重现 133／207，原冻结 133／224 同样逐字节通过。正式整景仍未评分。[实测与复验](./west_coherence_support_release/RESULT_ZH.md)
 
 长滩早晚双窗的共同船位不依赖中央分组。逐窗最大距离及最大一对一的三项合成检查通过；新窗真实 AIS 仍未评分。[附加匹配](./long_beach_feb02_disjoint_support/JOINT_APERTURE_ZH.md)
