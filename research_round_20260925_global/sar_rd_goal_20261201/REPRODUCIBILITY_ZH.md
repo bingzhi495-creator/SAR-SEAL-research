@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`baltic_44a7_measured_focused_lineage/study.py` 复读官方民用注记、manifest、burst 目录和已核实离线像元，重建原 250 m 水格与固定的 64 脉冲选窗。 [分层交集](baltic_44a7_measured_focused_lineage/RESULT_ZH.md)
+
 `west_september_unknown_external_intake/september_reference.py` 复算普通已测面积并限量核查九月同次外部来源，保留真实日期和角色。 [范围与文件](west_september_unknown_external_intake/RESULT_ZH.md)
 
 `annaba_473c_optical_water_context/scene_context.py` 重读旧两个公开光学窗并在内存核对相对固定岸界，输出分景叠加摘要和距离量化。 [核验方法](annaba_473c_optical_water_context/RESULT_ZH.md)
