@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+丹麦 44A7 实读 117 个回波块，在旧 101 条联合报警中，单侧源复距压旁瓣的 3／6 dB 两档均未剔除报警，240 m 保留同 4 条严格 AIS 配对，97 条报警身份未定。 [单侧旁瓣实测](baltic_44a7_chirp_sidelobe_control/RESULT_ZH.md)
+
 CONAE 实采目录对 E642、44A7、5996 共 9 次核查全成功，近时无候选。同日的两次 SAOCOM 成像相隔至少 26 分钟，海面交集为零。公开人工和自动标注入口也未新增正式参照。 [跨频与船标核查](rfinject_adriatic_crossband_and_human_labels/RESULT_ZH.md)
 
 Ancona E642 已完整独立复读原 AIS 档案和六块回波，几何锁与配对输出均逐字节复现。报位窗同频反差约 −5.3 dB，水面对照约 +0.9 dB。过境实位和正式评分依然缺证据。 [配对复读](ancona_e642_paired_transport_replay/RESULT_ZH.md)
