@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+Kattegat／Hesselø 与 Kriegers Flak II 的 9 个剩余公开航摄日全部实读，17 件同日同区 IW RAW 无一进入 ±180 秒同期参照。13 份即使放宽两小时仍超限，另外四份由官方调查表的明确 UTC 排除，最近 226 秒。新增正式评分为零。 [实测时钟](rfinject_danish_additional_clock/RESULT_ZH.md)
+
 丹麦固定报警的聚焦等面积错位检验共同可测 63／101 条。150 m 半径双极化原位在 5 条可比 AIS 关联上均胜两侧，但 6 dB 门只保住 1 条。58 条未关联有 21 条原位也胜两侧，身份及正式整域仍未评分。 [等面积与独立复算](baltic_44a7_focus_shift_control/RESULT_ZH.md)
 
 墨西哥湾 SPLASH 两个近时独立船载 X 波段文件已匿名实读。一个原点在 B6A3 母片内，内部时标在雷达结束后 182.228 秒，曝光区间未确认；两件卫星 RAW 匿名请求返回 401。无新增评分。 [原始档案与实测](splash_nonais_reference/RESULT_ZH.md)
