@@ -1,6 +1,10 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
 
+登记早期独立母采集上的 300／500 等效轮短脉冲训练。用原生距离五列、非重叠八脉冲块构造同步关系，以原信号、错时、仅幅度和功率对照在七月锁阈。八九月仍为开发回放。 [预登记](west_adaptive_short_phase_training/PROTOCOL_ZH.md)
+
+
+
 波士顿 MIT Sea Grant 20 段有码头或河港区域的民用船载影像时钟，联结官方九个独立 UTC 日的全部匹配位置产品。9 个官方 Sentinel‑1 IW 原始条目中无 ±180 秒同窗，最近差 17,397.351 秒。第二进程独立复查科学字段一致。 [公开岸近参照](mit_civil_video_level0_join/RESULT_ZH.md)
 
 
