@@ -21,4 +21,4 @@
 
 全窗 Hann 的前后片段有效时间中心相距 18.739 脉冲，三点对数功率峰的亚频格偏移绝对值中位数依次为 .225、.278、.159 个频格。正、反号均保留原复内积归一化和 `√0.5` 截止值，只旋转相反方向。与整数相位的比较只改这一旋转，候选不会移动。丹麦先前独立半窗 Hann、3×3 发现与留出比较采用另一测量定义，这里全窗 Hann 两半为同一整窗的拆分。相位及频率估计都基于发现原峰使用的整窗，数据不能分离选择效应。未关联候选的身份仍未知，丹麦两组是同次卫星通行，正式独立验收未评分。 [丹麦原半窗对照](../baltic_44a7_held_ship_gate/RESULT_ZH.md)
 
-挪威复现既有原扫描与八个候选摘要，读取 512 块、97,336,332 B。丹麦组 1／4 的原盲扫、已发布候选与逐对象摘要相符，共 117 块、38,511,827 B。新的盲算回执先于 AIS 获取，按预定的三个半径及丹麦在航子集给出一对一匹配。挪威由第二次独立重读复验，方案锁、候选锁与配对回执逐字节一致。用 `python -B study.py norway DATA` 或 `python -B study.py denmark DATA` 复算，`--output` 指向新独立结果目录。运行 `python -B verify.py norway` 和 `python -B verify.py denmark` 对照既有摘要与公开范围。没有保存波形、候选位置、AIS 位置或标识。 [挪威复验](norway/verification.json) · [合成波形检查](test_phase.py)
+挪威复现既有原扫描与八个候选摘要，读取 512 块、97,336,332 B。丹麦组 1／4 的原盲扫、已发布候选与逐对象摘要相符，共 117 块、38,511,827 B。新的盲算回执先于 AIS 获取，按预定的三个半径及丹麦在航子集给出一对一匹配。挪威和丹麦各经第二次独立重读复验，两处方案锁、候选锁与配对回执均逐字节一致。用 `python -B study.py norway DATA` 或 `python -B study.py denmark DATA` 复算，`--output` 指向新独立结果目录。运行 `python -B verify.py norway` 和 `python -B verify.py denmark` 对照既有摘要与公开范围。没有保存波形、候选位置、AIS 位置或标识。 [挪威复验](norway/verification.json) · [丹麦复验](denmark/verification.json) · [合成波形检查](test_phase.py)

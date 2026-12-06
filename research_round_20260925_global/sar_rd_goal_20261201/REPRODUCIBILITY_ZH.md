@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+挪威与丹麦复跑在新普通临时目录重新读取原回波、重建三份收据并逐字节核对，临时目录均已清理。[复验入口](./norway_denmark_fractional_phase_gate/verify.py)
+
 月度水体回放复现年度原位／东移及原强 RD 匿名工作点。106 个实际 HTTP 206 分段共 1,493,124 B，网传分段与分类缺测区分记账。[月份覆盖与回放](./west_monthly_water_control/results.json)
 
 挪威、丹麦短窗真实原始块进入同波形的整数、真实亚频格、反符号分支。已登记全部先验锁、匿名计数及挪威独立复核。[独立复跑入口](./norway_denmark_fractional_phase_gate/verify.py) · [报告](./norway_denmark_fractional_phase_gate/RESULT_ZH.md)

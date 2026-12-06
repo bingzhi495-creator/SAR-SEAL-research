@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+跨景相位实验两地各第二次实读，先验协议、盲算候选和关联回执逐字节一致。真实校正无新增匹配，未改变预定工程工作点。[挪威复核](./norway_denmark_fractional_phase_gate/norway/verification.json) · [丹麦复核](./norway_denmark_fractional_phase_gate/denmark/verification.json)
+
 西非月度联合判断七月仍少一艘未启用，冻结 133／165 艘、264 次计费。两次历史晚日当月原位／东移均为 133／261，前月为 133／201。九月 78 条当月中心缺观测，正式独立验收未评分。[实测](./west_monthly_water_control/RESULT_ZH.md)
 
 挪威整数相位联合 479 告警，真实亚频格修正 539、反号 254，200 米匹配为 2／2／1。丹麦第 1 组同频 29，整数／真实／反号为 26／28／12，240 米匹配为 4／4／3。第 4 组参照仍 0／1。正式独立验收未评分。[跨景结果](./norway_denmark_fractional_phase_gate/RESULT_ZH.md)
