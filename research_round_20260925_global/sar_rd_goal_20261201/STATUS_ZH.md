@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+DSSDD BA1E 用公开轨道与五个裁片固定共用几何，修正大裁块首个行边界。另六个裁片有五个双极化留验通过，其残差中位 712.2→22.6 m；另一个未匹配。Level-0 未实读，暂无新增 RD 评分面积。 [轨道配准和留验](dssdd_third_geo_control/RESULT_ZH.md)
+
 Kattegat／Hesselø 与 Kriegers Flak II 的 9 个剩余公开航摄日全部实读，17 件同日同区 IW RAW 无一进入 ±180 秒同期参照。13 份即使放宽两小时仍超限，另外四份由官方调查表的明确 UTC 排除，最近 226 秒。新增正式评分为零。 [实测时钟](rfinject_danish_additional_clock/RESULT_ZH.md)
 
 丹麦固定报警的聚焦等面积错位检验共同可测 63／101 条。150 m 半径双极化原位在 5 条可比 AIS 关联上均胜两侧，但 6 dB 门只保住 1 条。58 条未关联有 21 条原位也胜两侧，身份及正式整域仍未评分。 [等面积与独立复算](baltic_44a7_focus_shift_control/RESULT_ZH.md)

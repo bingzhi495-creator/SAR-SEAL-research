@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`dssdd_third_geo_control/orbit_control_check.py` 用公开精轨和同次小窗重建局部对应，`common_holdout.py` 按固定边界阶跃和独立裁片检验。所有作者船框排除。 [取数与复算范围](dssdd_third_geo_control/RESULT_ZH.md)
+
 `rfinject_danish_additional_clock/probe.py`、`check_published_survey_utc.py` 与 `verify.py` 从公开航空记录复核 17 件目录候选和两份明确 UTC 工作簿，保存匿名时间上下界及字节摘要。 [复读口径](rfinject_danish_additional_clock/RESULT_ZH.md)
 
 `baltic_44a7_focus_shift_control/study.py` 从已许可公开输入重建 101 条固定报警，读 AIS 前锁 75／150 m 的纯聚焦成对共同支持特征，与两个 600 m 等机会对照比较。单元测试与独立公开复读均通过。 [复现结果](baltic_44a7_focus_shift_control/RESULT_ZH.md)
