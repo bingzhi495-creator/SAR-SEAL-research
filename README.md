@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+油气设施目录在西非强 RD 加早期目录的 34 次剩余明确非船中覆盖 14 次，但 50 m 内同时有 3 艘已匹配船。七月锁定的 20 m 门晚日删去 2 次明确非船并少检 2 艘。 [设施邻域实测](research_round_20260925_global/sar_rd_goal_20261201/west_residual_reference_subtypes/FACILITY_RESULT_ZH.md)
+
 西非强 RD 加早期目录的历史冻结点为 133／165 艘、264 次计费。旧航海参考及跨日旁证覆盖强 RD 的 52 条明确非船，均已随早期目录剔除，剩余 34 条没有新增归因。 [剩余非船核验](research_round_20260925_global/sar_rd_goal_20261201/west_residual_reference_subtypes/RESULT_ZH.md)
 
 威尔士 82C1 重读 15 个公开原始回波块，复现固定盲扫后与爱尔兰官方航标、测绘沉船及欧洲设施目录交叉核查。严格水域的 6 个候选没有同期可归因固定物，联合指标未评分。 [候选归因核查](research_round_20260925_global/sar_rd_goal_20261201/wales_82c1_catalog_attribution/RESULT_ZH.md)
