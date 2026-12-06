@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西非双极化地面背景外推覆盖晚日 30,415／30,606 个原候选，三臂 300 等效轮的七月高召锁仍保留原分。真实坡度晚日严格锁为 6 艘／6 次，原分 5／4。历史地理同额剔警保留 136 艘且 631→567 次，合格复现都来自同一对历史日期，不能分辨时间跨度。挪威 EGM96、水文高度与潮位的固定 3×3 均 3／5 通过，真正椭球零高 0／5。Santos 65 个公开回波行的 6,110 个量化块匹配作者第七组，但与官方突发的绝对时刻未绑定。正式确认未评分。 [西非训练](west_ground_background_surface/RESULT_ZH.md) · [历史条件](west_history_temporal_balance/RESULT_ZH.md) · [挪威独立过境](norway_06685c_hydrographic_echo_transfer/RESULT_ZH.md) · [桑托斯回波](santos_1684_brc_echo_alignment/RESULT_ZH.md)
+
 巴西 Santos 公开作者复数样本的 2 MiB 真范围可解析 48 个完整慢时采样行，并独立生成 48×512 RD。ANTAQ 来源年表的两时区交集有 29 条完整系泊记录，四个设施坐标与 RAW 1684 的名义地面足迹相交。样本 (x7) 无独立逐脉冲时钟或可核产品内绑定，设施位置也不能定位某艘船。新增可评分原生 RD 域仍为零。 [实读复算](santos_1684_waveform_berth_context/RESULT_ZH.md)
 
 Houston 高密度的 056F 在 Copernicus 目录只有两条同一 SAFE 的 Extracted 位置，两站 ZIP 地址要求登录，RFInject 精确 VV/VH 都返回 404；公开同次聚焦与 AIS 不足以恢复原生回波。保持独立整景未评分。 [实际交付核验](houston_056f_packed_delivery_recheck/RESULT_ZH.md)

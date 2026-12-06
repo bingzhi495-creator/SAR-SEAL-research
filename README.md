@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+西非全域背景外推及历史时间对照、挪威水文基准的独立原生回波迁移、桑托斯样例回波组匹配均已核验。 [西非背景](research_round_20260925_global/sar_rd_goal_20261201/west_ground_background_surface/RESULT_ZH.md) · [独立观测](research_round_20260925_global/sar_rd_goal_20261201/norway_06685c_hydrographic_echo_transfer/RESULT_ZH.md) · [当前状态](research_round_20260925_global/sar_rd_goal_20261201/STATUS_ZH.md)
+
 Santos 公开作者复数样本完成 48×512 RD 实算，另复核同期港务系泊区间。样本与船位尚缺独立同链地理时刻绑定。 [波形与参照](research_round_20260925_global/sar_rd_goal_20261201/santos_1684_waveform_berth_context/RESULT_ZH.md) · [当前状态](research_round_20260925_global/sar_rd_goal_20261201/STATUS_ZH.md)
 
 Houston 056F 官方交付与两个 RFInject 极化路径已实检，原生回波仍待授权普通副本。 [独立数据准入](research_round_20260925_global/sar_rd_goal_20261201/houston_056f_packed_delivery_recheck/RESULT_ZH.md) · [当前状态](research_round_20260925_global/sar_rd_goal_20261201/STATUS_ZH.md)

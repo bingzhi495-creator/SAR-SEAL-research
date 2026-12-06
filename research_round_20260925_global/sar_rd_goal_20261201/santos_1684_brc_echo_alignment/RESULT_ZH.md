@@ -1,0 +1,9 @@
+# 桑托斯公开复数样例的回波组核验
+
+对作者固定提交 `f0244e9440b68598e7828163bc2744f8f0e27273` 中公开的 `result7.dat.gz`，实际读取前 2 MiB。由复数实部和虚部的幅值独立重建 65 行、每行 94 个量化块的 BRC 模式。6,110 个块均得到唯一模式，全部匹配作者同次发布的第 7 组，从该组第 2 条回波开始。比较 9 组各前两个起点，共 18 个候选，次近候选仍有 206 个块不匹配。`brc7.dat.gz` 的全部 1,547 行也与总 BRC 表中该段完全一致。由此可把实际读到的波形前缀定位到作者索引的第 27,162 条回波，采用一基计数。其余 1,482 行的复数值尚未读取。结果依赖文件中的量化幅度、压缩模式矩阵及索引一致性。 [作者固定发布](https://github.com/jmfriedt/sentinel1_level0/commit/f0244e9440b68598e7828163bc2744f8f0e27273) [量化幅度恢复表](https://github.com/jmfriedt/sentinel1_level0/blob/f0244e9440b68598e7828163bc2744f8f0e27273/reconstruct.c)
+
+同次发布的采样数索引含 9 段，每段连续 1,548 条回波，每条 23,990 个复数样本。历史生成代码将每包的奇偶复数样本交织写入，量化模式另写入 BRC 文件。脚本用每个模式和可行阈值构造幅值集合，并要求块内所有幅值均能由同一阈值解释。比较容差为 0.000012 幅度单位。作者示例文档把桑托斯场景归于 Sentinel‑1B RAW `1684` 和 SLC `68C4`。同版绘图脚本仅给 `x5` 的子图标注了另一个 2021 年 1 月场景，`x7` 子图没有明确的产品行级标记。公开复数及 BRC 文件未提供可用的包 UTC、唯一 SLC 突发编号或复数像元地理配准。 [作者场景说明](https://github.com/jmfriedt/sentinel1_level0/blob/6a539ba59b2a4820e30e12b792893b63098cd190/README.md#point-like-target-the-sao-paulo-dataset) [历史解码器](https://github.com/jmfriedt/sentinel1_level0/blob/f0244e9440b68598e7828163bc2744f8f0e27273/read_file.c#L142) [历史绘图脚本](https://github.com/jmfriedt/sentinel1_level0/blob/f0244e9440b68598e7828163bc2744f8f0e27273/saopaolo/go.m)
+
+ASF 官方目录在限定时间和范围内返回 88 条记录，含 `68C4` 的 10 个 IW2 VV 突发及两个相邻产品中的 5 个 IW2 VV 突发。`68C4` 的聚焦阵列为 1,503×25,632，目录给出其各自的零多普勒起始时间和名义轮廓。用两种档案时钟解释都跨越整个 RAW 窗口的 29 条靠泊记录复核了 4 个不同设施点。其中 `68C4` 的突发 `112914`（零多普勒首行 08:30:39.024795 UTC）名义轮廓覆盖 4 点，`112915`（08:30:41.783351 UTC）覆盖 1 点，其余查询到的 IW2 VV 突发均覆盖 0 点。这些是设施位置与名义轮廓的相交结果。现有证据定位了 `x7` 在发布档案内的组序，仍无法断言它对应这两个设施相交突发、获得逐船位置或执行全景评分。 [ASF 突发目录](https://cmr.earthdata.nasa.gov/search/granules.umm_json?collection_concept_id=C2709161906-ASF&temporal=2021-02-16T08%3A30%3A25Z%2C2021-02-16T08%3A31%3A05Z&page_size=120&bounding_box=-47.7%2C-25.7%2C-44.5%2C-23.2) [ANTAQ 衍生公开表](https://huggingface.co/datasets/vinicius-souza/antaq)
+
+联网复核只读取 5,939,128 字节的源响应。仓库材料包括取证脚本及聚合凭据，源复数、逐船记录和设施位置均在内存计算。

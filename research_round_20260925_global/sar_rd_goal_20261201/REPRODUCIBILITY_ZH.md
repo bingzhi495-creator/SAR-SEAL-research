@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+地面背景面的真实、反向和零槽 300 等效轮逐档重播；历史非船时序比较覆盖五期历史日期的完整 120 种置换。挪威使用官方水位和高度重读同一批公开原始块，Santos 用量化幅度恢复精确逐块 BRC。 [训练复核](west_ground_background_surface/verification.json) · [历史复跑](west_history_temporal_balance/verification.json) · [挪威原生波形](norway_06685c_hydrographic_echo_transfer/audit.json) · [Santos 归档](santos_1684_brc_echo_alignment/receipt.json)
+
 Santos 按实际响应校验范围验证公开复数数组完整行并独立构成 RD，另以公开港务派生表两钟与科学母景做设施级复核。 [实读与来源范围](santos_1684_waveform_berth_context/receipt.json)
 
 Houston 056F 逐标准入口有界实读并用另一个 RFInject 正常母景作阳性对照，留存状态、访问规格、原生数据未取状态。 [官方访问回执](houston_056f_packed_delivery_recheck/receipt.json)

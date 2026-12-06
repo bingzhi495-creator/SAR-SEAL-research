@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 的工程可用性评估
 
+西非全域双极化背景外推读取晚日 30,415／30,606 个候选，300 等效轮的高召冻结仍为 136 艘、631 次计费。真实坡度在严格冻结点为 6 艘、6 次，原分为 5／4，未达目标。历史地理配额删除 64 条报警，同时保留 136 艘。所有历史双标签重复证据只来自一对跨 84 天日期，无法识别时间效应。 [背景实测](west_ground_background_surface/RESULT_ZH.md) · [复现期核查](west_history_temporal_balance/RESULT_ZH.md)
+
 西非原候选上只在实测 64×17 VH 处允许双向 ±1 logit 时，晚日选择最有利统一阈值、按参考做最优逐候选修正后也最多匹配 116／165 艘，目标 132。前次明确非船地理门能把原阈的 631 次计费降至 584 次、保留 136 艘，但隔离域无同址资料可测试。丹麦独立水文在同两个已知 AIS 条件窗将固定九格通过由 0／2 提到 2／2，不能代替盲检。Houston 056F 两个正式 ZIP 路径要求登录，当前无普通原始副本。 [改分硬界](west_residual_edit_budget/RESULT_ZH.md) · [明确非船历史](west_nonship_geographic_veto/RESULT_ZH.md) · [水文实测](denmark_0674b9_hydrographic_echo_replay/RESULT_ZH.md) · [Houston](houston_056f_packed_delivery_recheck/RESULT_ZH.md)
 
 西非 300 等效轮的跨尺度方向对照覆盖晚日 30,513／30,606 个候选，在两次七月校准中只选零修正。对原排序，历史事后同检 132 艘需要 370 次计费，即使将 165 次未关联全部免计，仍有 204 个明确非船和 1 次重复，超过 3 次预算。固定高召的 420 条未关联报警分散在 417 个地理复核单元，审核无法替代可预锁的明确非船判别。丹麦同期潮位和 BSCD2000 首次将斜距几何的垂直基准项定量到约 −10.08 格；既往两条回波同向偏 −7 格，不能沿用统一校准偏移。 [方向背景](west_multiscale_background_excess/RESULT_ZH.md) · [身份账本](west_annotation_priority/RESULT_ZH.md) · [丹麦几何](denmark_0674b9_oeresund_tide_clock/RESULT_ZH.md)
