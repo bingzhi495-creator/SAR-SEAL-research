@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinel‑1 聚焦影像盲审</title>
+<style>
+:root {color-scheme:light; font:16px system-ui,sans-serif; color:#202725; background:#f6f4ef}
+body {max-width:1080px;margin:auto;padding:24px}
+h1 {font-size:1.7rem;margin:0 0 .8rem}
+h2 {font-size:1.15rem}
+main {display:grid;grid-template-columns:minmax(310px,650px) minmax(260px,1fr);gap:1.3rem}
+section {padding:16px;border:1px solid #d2d4ca;border-radius:8px;background:#fff}
+form,label,.toolbar {display:flex; flex-wrap:wrap; gap:9px; align-items:center}
+label {margin:.25rem 0}
+input,button,select {font:inherit;padding:.32rem;color:inherit;background:#fff;border:1px solid #83978c;border-radius:4px}
+button {cursor:pointer}
+button:hover,button:focus-visible {outline:2px solid #00685a;outline-offset:2px}
+button:disabled {cursor:default;opacity:.45}
+.primary {background:#136455;color:white;border-color:#136455}
+#image {display:block; max-width:100%;height:auto;cursor:crosshair}
+main[hidden] {display:none}
+#viewer {position:relative}
+#pin {position:absolute;width:12px;height:12px;border:2px solid #f58a37; transform:translate(-50%,-50%); border-radius:50%;pointer-events:none}
+#message {min-height:1.3rem;color:#843419}
+#marks li {margin:.5rem 0}
+#marks button {margin-left:.5rem}
+@media (max-width:790px) {main {display:block} section {margin-bottom:1rem}}
+</style>
+<header>
+<h1>Sentinel‑1 聚焦影像盲审</h1>
+<p>分别浏览 103D 和 E717，确认每个有数据格块。在四联图上点击结构中心，或填写内图坐标。</p>
+<div class="toolbar">
+<label>读者 <select id="role"><option value="">请选择</option><option>A</option><option>B</option></select></label>
+<button id="draft" disabled>保存草稿</button>
+<button class="primary" id="finish" disabled>导出完整审阅</button>
+<label>读取本人的草稿或审阅 <input id="upload" type="file" accept=".json,application/json" disabled></label>
+</div>
+<p id="progress" aria-live="polite"></p>
+<p id="message" role="status"></p>
+</header>
+<main id="workspace" hidden>
+<section aria-label="盲审图">
+<div class="toolbar">
+<label>源片 <select id="source"><option>103D</option><option>E717</option></select></label>
+<label>格块 <select id="tile"></select></label>
+<button id="next">下一个未审格块</button>
+</div>
+<p id="coverage"></p>
+<div id="viewer"><img id="image" width="656" height="686" alt="聚焦影像四联图"><span id="pin" hidden></span></div>
+</section>
+<section aria-label="记录">
+<h2>格块审阅</h2>
+<label>可见性 <select id="visibility"><option value="">请选择</option><option value="clear">清晰</option><option value="partial">部分可见</option><option value="poor">很差</option></select></label>
+<label>格块备注 <input id="tile-note" maxlength="300"></label>
+<button id="done">确认已完整浏览</button>
+<h2>记录结构</h2>
+<div><label>列 x <input id="x" type="number" min="0" max="319" step="1" size="4"></label>
+<label>行 y <input id="y" type="number" min="0" max="319" step="1" size="4"></label></div>
+<label>可见极化 <select id="pol"><option value="">请选择</option><option>VV</option><option>VH</option><option>both</option></select></label>
+<label>类别 <select id="kind"><option value="">请选择</option><option value="vessel_like">疑似船舶</option><option value="unclassified">未分类</option><option value="likely_infrastructure_or_artifact">疑似设施或伪影</option></select></label>
+<label>置信度 <select id="confidence"><option value="">请选择</option><option value="high">高</option><option value="medium">中</option><option value="low">低</option></select></label>
+<label>目视依据 <input id="evidence" maxlength="300"></label>
+<label>可能重复的 源片/格号 <input id="duplicate" maxlength="20" placeholder="E717/tile-007"></label>
+<button id="add">添加标记</button>
+<ul id="marks"></ul>
+</section>
+</main>
+<script src="corpus.js"></script>
+<script src="review.js"></script>
+</html>

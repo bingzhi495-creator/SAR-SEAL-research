@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`baltic_44a7_offline_blind_review/prepare.py` 以原波段测量字节和发布者 LUT 重建掩膜及汇总。两套盲审数据的签发与完整性核验在本地，未同步影像。 [准备和操作](baltic_44a7_offline_blind_review/RESULT_ZH.md)
+
 `dssdd_crop_geometry/check_crop_geometry.py` 从作者固定版本逐像素核实两阶段裁剪步幅和错轴控制，独立查询同次 RTC 读取及原 burst 注记访问结果。 [相对坐标与官方源](dssdd_crop_geometry/RESULT_ZH.md)
 
 `baltic_44a7_focused_alarm_audit/study.py` 实读同一官方 103D／E717 的 25,740,958 B，核对原 TIFF 摘要及原 原生定位文件后，在读 AIS 前固定反差收据。 [聚焦支撑复现](baltic_44a7_focused_alarm_audit/RESULT_ZH.md)
