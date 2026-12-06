@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+安纳巴同极化真实嵌套 64／128／256 脉冲及等脉冲分段功率已独立复读，256 脉冲粗格南堤多 1 次超过九对照，细格未重复，南堤等宽错频峰在各孔径持续。未改变正式检测评分。 [等支撑孔径对照](annaba_473c_native_aperture_control/RESULT_ZH.md)
+
 LS‑SSDD 直布罗陀第 15 景同次 RAW 8D3A 在 NASA、CODE-DE 和 CDSE 官方目录均可核，实际匿名测量请求分别返回 403／401／401。xView3 可识别的 200 个验证及公开榜单场景均已查同次源。无新增评分。 [机构实测](ls_ssdd_gibraltar_institutional_routes/RESULT_ZH.md)
 
 安纳巴 473C 第 25 组用 18 个公开清洁 VH 对象复查九海侧对照和两处防波堤。两个时钟在主读数下精确预测 0／3 与 0／3、局部峰 1／3 与 0／3，南堤错频一次反差达 18.10 dB。两次独立复算逐字节，未新增正式评分。 [真实原生与错频实测](annaba_473c_native_jetty_controls/RESULT_ZH.md)

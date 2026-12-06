@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`annaba_473c_native_aperture_control/study.py` 用两个发射时钟、固定原三个中心和等物理频率网格，独立读 36 个公开对象，复现 64 脉冲并增加 128／256 与等脉冲非相干控制。 [方案和执行](annaba_473c_native_aperture_control/RESULT_ZH.md)
+
 `ls_ssdd_gibraltar_institutional_routes/probe.py` 按同次 RAW 精确身份限量核查官方目录、实际原始对象响应和原 xView3 路径。 [公开请求回执](ls_ssdd_gibraltar_institutional_routes/RESULT_ZH.md)
 
 `annaba_473c_native_jetty_controls/study.py` 读取 473C 原始回波并复查发射时钟、同次轨道、真实距离支持及两处历史固定物邻域。用直接内积与独立公开复读核验。 [方案与实现](annaba_473c_native_jetty_controls/RESULT_ZH.md)
