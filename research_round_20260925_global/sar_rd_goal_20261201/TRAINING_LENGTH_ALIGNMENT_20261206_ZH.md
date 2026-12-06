@@ -69,3 +69,13 @@ ESA 训练入口传入 300 轮、余弦学习率、有效批量 16 和早停耐�
 
 统一训练口径记录拟合母采集、不同训练对象、每臂每种子的批量与实际更新、采样槽位、优化器、调度、选中检查点和运行设备。外部代码复现继续采用作者日程。内部架构和蒸馏对照共享原生 RD 输入、分组、随机种子和工作点规则。等效轮统计包括重复抽样。报告历史开发结论时保留实际面积和计费规则。正式独立整域工程指标保持未评分。
 
+### 近期基线的训练阶段与选点
+
+| 来源 | 已核实的预算及使用范围 |
+| --- | --- |
+| SARVim，2026-11-30 | 600 轮用于 MillionSAR 的 1,066,055 幅图和 32 块 GH200 上的 Mamba-3 基础预训练。原文未单列 SSDD 检测微调轮数。预算记录应区分教师预训练和 RD 学生学习。 [原文附录 C](https://arxiv.org/html/2611.40319v1#A3) |
+| NSFA–AQE CenterOBB，2026-11-09 | 聚焦图 SSDD+ 共 400 轮，批量 4，主表使用末轮 EMA。HRSID 从 SSDD+ 权重累积微调 100 轮，并在看过 HRSID 测试表现后选置信阈值。作者公开配置的固定调度与原训练中未记录的人工学习率修改有差异。公开配方可以按 400 轮复现，论文原分数和实际学习率轨迹分别标注。 [出版方在线稿](https://www.nature.com/articles/s41598-026-79138-1_reference.pdf) |
+| Liu 等的改进 YOLOv8，2026 | 正文报告统一 200 轮，批量 16，320×320。主训练基准为聚焦 SAR-Ship 2021，按裁片随机切分。迁移直接测试独立列出。 [正文训练设置](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2026.1943050/full) |
+| Yang 等 ResNet-ID42，2026 | WORCship-1.0 的星载距压慢时间块分类为 20 轮、批量 16、Adam；聚焦图上的后续 YOLOv8 确认为 100 轮。分别统计快速筛查和后续成像的预算。 [论文 §§IV-B、IV-C](https://doi.org/10.1109/JSTARS.2026.3655013) |
+
+聚焦图训练时长覆盖 100 至 500 轮，以及个别模型的更长预训练阶段。300／500 用于本项目配对比较，具体外部方法有对应的原始日程。当前 12 月 CAPR-Net 入口和 PASE-Det 正文跳转仅提供摘要，训练长度保留待核。 [CAPR-Net](https://signalprocessingsociety.org/index.php/publications-resources/ieee-signal-processing-letters/2026/12/capr-net-clutter-aware-polyphase-and-receptive-field-routing-sar-ship-detection) · [PASE-Det](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2026.1942026/abstract)
