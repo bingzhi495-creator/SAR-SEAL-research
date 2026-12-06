@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+[格丁尼亚 115F 泊位](gdynia_115f_cruise_call_native/RESULT_ZH.md)保存精确原始组、现场旁证范围、距偏移与水面对照、独立原始块复读和动态公共接口摘要。
+
 [剩余报警覆盖](west_retained_alarm_audit/RESULT_ZH.md)逐字节核验七月与晚日的真实宽窗、五档匹配和固定船身份的理想移除。无逐对象清单、波形或模型文件。
 
 [NOAA 民船船载热盐位置](sumd_civil_trajectory_admission/RESULT_ZH.md)保存公开目录、船位角色聚合、GOSUD 原来源替代、插值误差和精确名义几何，与宽时及实际搜索格的不确定性分开。
