@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西非两次历史同测仅 328.92 km²，共同范围的 90 次明确非船及 33 次未关联即使全部完美扣除，仍保留 316 次计费。新实读民用导航档案未新增明确非船归属。 [双日实测与公开参照](west_retained_public_nonship_admission/RESULT_ZH.md)
+
 希腊 R-BAD 港口记录的 7 个实际原生会话与名义重合的可公开 RFInject 过境错开两年以上。EOPF 实读目录的 5 个 Sentinel-1 集合没有 Level-0；公开渡轮位置清单也没有时间交集。 [独立档案入场](rbad_eopf_independent_admission/RESULT_ZH.md)
 
 同对象有序蒸馏完成 103 等效轮及独立复算。已定位历史窗同检 96 艘时，有序、乱序、均值分别误判 24、28、27 个明确非船，固定护带误判 12 个。冻结点未达联合门槛。 [同长度蒸馏](native_rd_range_order_control_103/RESULT_ZH.md)

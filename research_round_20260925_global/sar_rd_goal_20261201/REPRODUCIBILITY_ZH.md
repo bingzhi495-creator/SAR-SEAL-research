@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+[双期保留报警和公开水路档案](west_retained_public_nonship_admission/RESULT_ZH.md)复算了历史父名单、20 m 实际掩膜交集、位置平移对照及现有民用水路资料。 [希腊及 Sentinel 目录二次网络读取](rbad_eopf_independent_admission/verification.json)保存出入场复核结果。
+
 [港口多传感器档案核查](rbad_eopf_independent_admission/RESULT_ZH.md)保存 ZIP64 实测中心目录、七项 CRC 合格的日期摘要、EOPF 目录和 GTFS 清单，回执只含公开源摘要。
 
 [103 等效轮有序蒸馏](native_rd_range_order_control_103/RESULT_ZH.md)复用五个拟合母采集、四个历史留出和三个配对种子。两项预算测试通过，独立重训核对锁和匿名结果字节。
