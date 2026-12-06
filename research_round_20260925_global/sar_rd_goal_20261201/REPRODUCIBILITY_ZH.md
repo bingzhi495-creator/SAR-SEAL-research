@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+[港口多传感器档案核查](rbad_eopf_independent_admission/RESULT_ZH.md)保存 ZIP64 实测中心目录、七项 CRC 合格的日期摘要、EOPF 目录和 GTFS 清单，回执只含公开源摘要。
+
 [103 等效轮有序蒸馏](native_rd_range_order_control_103/RESULT_ZH.md)复用五个拟合母采集、四个历史留出和三个配对种子。两项预算测试通过，独立重训核对锁和匿名结果字节。
 
 [稳健复中心回放](west_adaptive_complex_robust_location/RESULT_ZH.md)复用候选及实测孔径校验，比较复平均、径向截尾与 Huber。独立重读后锁与晚日聚合逐字节一致。

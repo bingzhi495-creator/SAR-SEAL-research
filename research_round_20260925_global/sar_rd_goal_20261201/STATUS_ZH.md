@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+希腊 R-BAD 港口记录的 7 个实际原生会话与名义重合的可公开 RFInject 过境错开两年以上。EOPF 实读目录的 5 个 Sentinel-1 集合没有 Level-0；公开渡轮位置清单也没有时间交集。 [独立档案入场](rbad_eopf_independent_admission/RESULT_ZH.md)
+
 同对象有序蒸馏完成 103 等效轮及独立复算。已定位历史窗同检 96 艘时，有序、乱序、均值分别误判 24、28、27 个明确非船，固定护带误判 12 个。冻结点未达联合门槛。 [同长度蒸馏](native_rd_range_order_control_103/RESULT_ZH.md)
 
 三种自适应实测短窗复中心覆盖 592／594 条晚日报警。七月未获兼顾原船及明确非船的有效阈，晚日冻结仍为 136／165 艘及 439 次计费额外。 [稳健滤波试验](west_adaptive_complex_robust_location/RESULT_ZH.md)
