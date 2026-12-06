@@ -666,6 +666,8 @@ iVision-MRSSD 的 Harvard 完整归档目录和有界 Sentinel 图头已查原�
 
 [西非长短窗一致性筛查](research_round_20260925_global/sar_rd_goal_20261201/west_mixed_aperture_selective_confirmation/RESULT_ZH.md) 早期锁保船回放后，63 项对照未显示高召回下的明确非船减量。
 
+[西非七族检测和误报边界](research_round_20260925_global/sar_rd_goal_20261201/west_mixed_empirical_operating_frontier/RESULT_ZH.md) 统一历史面积与分母复核 357 个实测分支，早期冻结规则仍离联合目标很远。
+
 [Escravos 通告点实读回波](research_round_20260925_global/sar_rd_goal_20261201/west_ukho_wreck_1406_measured_echo/RESULT_ZH.md) 已实测原位、平移、同轨重复及独立角度，限制将最近原生 RD 提议归到公开沉船位置的判断。
 
 [西非残余非船的水深分层](research_round_20260925_global/sar_rd_goal_20261201/west_mixed_bathymetry_recheck/RESULT_ZH.md) 已核实固定点 29 条非船的设施邻域和浅水分布，等支持移位对照约束浅水剔警。
