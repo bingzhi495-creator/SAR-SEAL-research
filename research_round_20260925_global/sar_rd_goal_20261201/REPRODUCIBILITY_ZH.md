@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非早期目录、原强点、两处历史航海通告及东移对照，按原 200 m 计分程序同候选复算。保留七月锁、逐晚日匿名旁证计数和未确认的非船子类。 [复算及结果](west_residual_reference_subtypes/RESULT_ZH.md)
+
 威尔士固定盲扫从原 15 个公开回波块重读，冻结搜索格和三档关联半径后，与官方航标、沉船和海上设施目录求交。离线复核验证原盲扫摘要及目录聚合。 [复算入口](wales_82c1_catalog_attribution/RESULT_ZH.md)
 
 偏心增强长档先验证 300／500 大小、逐曝光采样前缀和实测偏移掩膜。原配方日程继续独立保留，500 轮训练使用普通历史开发输入，当前训练中。 [复算入口](native_rd_offset_robust_500/duration.py) · [单元检查](native_rd_offset_robust_500/test_schedule.py)
