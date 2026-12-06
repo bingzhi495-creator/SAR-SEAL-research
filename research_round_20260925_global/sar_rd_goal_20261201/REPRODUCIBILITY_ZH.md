@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+[全谱早期固定门复算](west_early_full_spectrum_guard/RESULT_ZH.md)验证了相同早期名册、实测孔径、原峰门与全谱门分项。两次逐字节相同。
+
 [全谱和已有峰读数的同名单回放](west_adaptive_full_spectrum_guard/RESULT_ZH.md)独立实测重建并逐字节复核七月锁、晚日聚合、删量对照及并交集计费。
 
 [Ancona 五秒和十秒窗口](ancona_e642_terrestrial_ais/TIGHT_WINDOWS_ZH.md)独立第四次网络读取和流式解码复现 0／1／1／2 个突发报位的紧时钟敏感性。
