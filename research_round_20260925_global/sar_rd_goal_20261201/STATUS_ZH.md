@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+挪威 2BCB 加密独立地形网格，在不变雷达几何中完成 8 个岸水配对，联合门槛陆 1／8、水 0／8。地形水面未核验无船。Long Beach 公开 X 波段聚焦前 CPHD 完成 64×699 实读变换，独立 AIS 当日成员通过 CRC，实际孔径内没有直接报位，附近记录与逐船回波无法对应。均未增加 Sentinel‑1 IW 正式验证分母。 [近岸配对](norway_2bcb_offaxis_geometry_pairs/RESULT_ZH.md) · [Long Beach 公共相位历史](long_beach_feb02_native_reference/RESULT_ZH.md)
+
 加入两个真实五月近阈非船、对齐原 2,375 次更新和负槽。七月严格锁在晚日由复制对照 31／9 变为 38／12，三次增加均明确非船。共同幅度 1 事后同检 132 艘，五月 493 次、复制 489 次；预锁高召仍 136／631。挪威 2BCB 原波形仅一个等几何独立岸／水配对入场，两端均未通过锁定门槛。正式联合确认未评分。 [五月补训](west_may11_near_identity_training/RESULT_ZH.md) · [等几何岸与水](norway_2bcb_terrain_matched_RD/RESULT_ZH.md)
 
 五月 11 日 79 个未代表非船中，只有 1 个通过 260 m 全参考隔离和实际覆盖。该点 33×33 背景特征可测，原分低于高召阈超过 1 logit，未出现合格局部峰。两个已存控制的同模型 logit 最大误差 2.38×10⁻⁷。此处没有增加训练集近阈阈下身份，未覆盖其余密集参考。 [五月阈下测格](west_may11_below_high_admission/RESULT_ZH.md)

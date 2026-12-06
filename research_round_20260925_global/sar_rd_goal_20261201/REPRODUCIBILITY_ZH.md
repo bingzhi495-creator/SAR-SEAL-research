@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+挪威地形细网补测严格保持同一五个公开原波形块及门限。Long Beach 按预登记字节计划重建 CPHD 差分 RD，并独立范围读取当天 AIS 分区。 [配对回执](norway_2bcb_offaxis_geometry_pairs/audit.json) · [跨平台复算](long_beach_feb02_native_reference/receipt.json)
+
 两个五月场景非船重新读取双极化并加入相同原分、相同采样索引的独立身份与复制对照，训练锁和晚日回放独立复现逐字节一致。挪威配对只沿预锁几何在两个原窗内小范围实读。 [五月复算](west_may11_near_identity_training/verification.json) · [岸水实测](norway_2bcb_terrain_matched_RD/audit.json)
 
 按几何及全部当地参考锁定一个五月新中心和两个原分控制后，实际读取局部所需的八个双极化成员。独立复跑匿名入场回执逐字节一致。 [测格复验](west_may11_below_high_admission/verification.json)
