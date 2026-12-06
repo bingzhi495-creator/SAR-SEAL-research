@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`rfinject_goes16_optical_clock/probe.py` 区间复读两次采集的独立天气和红光背景。`long_beach_feb02_fixed_alarm_chart_join/study.py` 复现原锁定 X 波段 CPHD 三臂、对照历史海图，`gec.py` 限量复读同次聚焦测量。 [GOES 范围读](rfinject_goes16_optical_clock/RESULT_ZH.md) · [长滩同阈点](long_beach_feb02_fixed_alarm_chart_join/RESULT_ZH.md)
+
 `baltic_5996_false_alarm_certification_frontier/study.py` 复查官方 ASF 与 EEZ 几何、遍历同模式附加段并重算六条未决告警条件下的工程面积上界。 [回执与离线核查](baltic_5996_false_alarm_certification_frontier/RESULT_ZH.md)
 
 `fixed_echo_spatial_phase_transfer/study.py` 重读 3244 和 3AED 的 50 个固定公开回波对象，固定校准并检验另一采集的相位与等容量对照。 [锁、复验及适用范围](fixed_echo_spatial_phase_transfer/RESULT_ZH.md)

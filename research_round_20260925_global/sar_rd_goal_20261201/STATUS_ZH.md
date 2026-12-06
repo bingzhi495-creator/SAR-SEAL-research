@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+同期 GOES‑16 实读证实 ADC5 与 C426 两次公开原始民用母景在近夜间或夜间，云况可复查，红光没有形成船舶真值。长滩旧固定 z≥4 的 3 条真实 RD 报警复读真实回波后均未与所查历史固定设施关联，真实及错频分支都出现聚焦近邻亮点。新增正式评分为零。 [GOES 实读](rfinject_goes16_optical_clock/RESULT_ZH.md) · [长滩固定阈](long_beach_feb02_fixed_alarm_chart_join/RESULT_ZH.md)
+
 5996 的独立核验筹备中，公开 ASF 名义几何给出原地理窗同形 IW3 组的最宽面积 5,978.75 km²。若两条近邻报警最终证为误报，两次单侧 95% 上界所需 6,295.79 km²，即使纳入同母剩余三组也至少缺 317.04 km²，现有正式验收仍无分母。 [面积界](baltic_5996_false_alarm_certification_frontier/RESULT_ZH.md)
 
 真实回波斜距空间相位实验在 3244 的 15 个风机处做固定训练及留一校准。换到 3AED 的 4 处海图设施及两个无共享脉冲的窗系列，真实相位、错相位和仅幅度臂在原阈均无设施通过，排序汇总也相同。实读 10,195,396 字节并逐字节独立复算，正式计分不变。 [跨景实测](fixed_echo_spatial_phase_transfer/RESULT_ZH.md)
