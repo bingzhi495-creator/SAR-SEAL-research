@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`west_september_unknown_external_intake/september_reference.py` 复算普通已测面积并限量核查九月同次外部来源，保留真实日期和角色。 [范围与文件](west_september_unknown_external_intake/RESULT_ZH.md)
+
 `annaba_473c_optical_water_context/scene_context.py` 重读旧两个公开光学窗并在内存核对相对固定岸界，输出分景叠加摘要和距离量化。 [核验方法](annaba_473c_optical_water_context/RESULT_ZH.md)
 
 `annaba_473c_peak_focused_transfer/study.py` 在内存重建两个已验证错频事件的静止解，并以同次 VV／VH 原生图块和九个旧水面位置测量，公开复读字节相同。 [聚焦转移对照](annaba_473c_peak_focused_transfer/RESULT_ZH.md)
