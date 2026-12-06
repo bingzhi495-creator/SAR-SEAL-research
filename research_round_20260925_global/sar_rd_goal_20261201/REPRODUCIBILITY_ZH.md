@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+同频与异频背景、相位错频及其组合在原 512 块真实回波上运行。匿名候选摘要先于 AIS 和船籍查询锁定。 [复算实现](norway_06685c_civil_fixed_filters/compare.py)
+
 挪威民船复配同时核对原两组波形的有序摘要、搜索收据、全体告警摘要、旧全局匹配和三种半径。只保存匿名计数与匹配距离。 [实际复算](norway_06685c_verified_civil_match/result.json)
 
 挪威复配只用已登记的两个普通原始组，不固化逐船或雷达候选坐标。关联前先用原 SHA-256 核准波形缓存、物理搜索和全表顺序。 [运行实现](norway_06685c_verified_civil_match/match_civil.py)
