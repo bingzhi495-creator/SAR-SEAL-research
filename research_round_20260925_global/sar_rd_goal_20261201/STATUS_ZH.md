@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+挪威固定组合从 2,686 个告警减至 479 个并保留 68.80 m 民船匹配。复跑候选锁完全一致，八个分支的匹配记录与摘要一致，AIS 原始响应长度由 8,253 B 变为 8,252 B。[实测](./norway_06685c_civil_fixed_filters/RESULT_ZH.md) · [独立复核](./norway_06685c_civil_fixed_filters/verification.json)
+
 丹麦 44A7 原 206.875 km² 和 29 个固定告警复现。双向留出斜距门 18 个、保留旧 3／4 艘，一个在航船丢失。纯错频对照 27 个并保留四个，严格同相门 2 个并丢掉四个。正式独立验收未评分。 [两次实测复验](baltic_44a7_held_ship_gate/RESULT_ZH.md)
 
 挪威联用 479 个告警，原 68.80 m 已确认民用参照保持；四条 AIS 在 120／200／240 m 匹配 2／2／3。单规则候选摘要逐项复现，第二次关联回放总数相同但整份匿名回执有差异，正在定位。丹麦第 4 组 412.625 km² 几何精确重现，第二套独立档案无新增。正式工程验收未评分。 [挪威](norway_06685c_civil_fixed_filters/RESULT_ZH.md) · [丹麦](baltic_44a7_group4_civil_registry/RESULT_ZH.md)

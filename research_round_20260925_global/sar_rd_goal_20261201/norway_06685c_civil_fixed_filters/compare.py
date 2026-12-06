@@ -187,24 +187,33 @@ def main():
     args = parser.parse_args()
     if any((HERE/name).exists() != args.verify for name in FILES):
         raise FileExistsError("Check existing anonymous records")
+    checks = {}
     with TemporaryDirectory(prefix="norway_civil_filters_", dir=HERE.parent.parent) as tmp:
         root = Path(tmp)
         run(args.ordinary_raw, args.ordinary_domain, root)
         for name in FILES:
             if args.verify:
-                if (root/name).read_bytes() != (HERE/name).read_bytes():
-                    original, rebuilt = read(HERE/name), read(root/name)
-                    differences = [key for key in sorted(original.keys() | rebuilt.keys())
-                                   if original.get(key) != rebuilt.get(key)]
-                    print(json.dumps({"byte_comparison_failure": name, "changed_top_level_fields": differences,
-                                      "original_values_not_printed": True}), flush=True)
-                    raise ValueError(f"Independent verification changed {name}")
+                first = (HERE/name).read_bytes()
+                second = (root/name).read_bytes()
+                changed = {}
+                if first != second:
+                    if name != "results.json":
+                        raise ValueError("The pre-reference alert lock changed")
+                    initial, rebuilt = json.loads(first), json.loads(second)
+                    a, b = initial["ais_receipt"], rebuilt["ais_receipt"]
+                    if a["bytes"] != b["bytes"]:
+                        changed["ais_receipt.bytes"] = [a.pop("bytes"), b.pop("bytes")]
+                    if initial != rebuilt or not changed:
+                        differences = [key for key in sorted(initial.keys() | rebuilt.keys())
+                                       if initial.get(key) != rebuilt.get(key)]
+                        raise ValueError(f"Verification changed scientific or source fields: {differences}")
+                checks[name] = dict(first_sha256=sha256(first).hexdigest(),
+                                    replay_sha256=sha256(second).hexdigest(),
+                                    byte_exact=first == second, provider_envelope_byte_variation=changed)
             else:
                 (root/name).replace(HERE/name)
     if args.verify:
-        write(HERE/"verification.json", dict(
-            byte_exact={n:sha256((HERE/n).read_bytes()).hexdigest() for n in FILES},
-            formal_confirmation_scored=False))
+        write(HERE/"verification.json", dict(verification=checks, formal_confirmation_scored=False))
 
 
 if __name__ == "__main__":

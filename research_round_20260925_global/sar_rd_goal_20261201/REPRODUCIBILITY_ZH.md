@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+挪威固定组合的独立复跑对候选锁实行逐字节核验，对评分文件实行逐字段核验。原始响应长度为唯一差异，两个结果摘要和实际长度随[复核记录](./norway_06685c_civil_fixed_filters/verification.json)保存。
+
 丹麦第 1 组原 39 个公开回波对象及原有效域两次重现。固定原告警后，每个片段分别从其余半窗选频距并回查 32 脉冲的实际留出值。 [留出复算](baltic_44a7_held_ship_gate/verification.json)
 
 挪威各后筛先用旧摘要验证五个基准分支，再存三个联用锁，AIS 与年度船籍随后获取。丹麦第 4 组以官方几何摘要和两套公开档案选择相同真实搜索海格。 [挪威代码](norway_06685c_civil_fixed_filters/compare.py) · [丹麦代码](baltic_44a7_group4_civil_registry/study.py)
