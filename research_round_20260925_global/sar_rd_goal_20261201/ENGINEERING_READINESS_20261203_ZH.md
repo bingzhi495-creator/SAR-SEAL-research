@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 的工程可用性评估
 
+新同频侧轨门在历史原生 RD 的保船回放达到 136／165 艘、432 次计费，较前点少 7 次。只有三次面积预算，且反斜率对照相同。须分开检查早期迁移及独立整域。 [历史测试](west_adaptive_guard_ridge_prediction/RESULT_ZH.md)
+
 两次西非历史同测只有 328.92 km²，复现的明确非船只覆盖当前 439 次计费的一部分。即使在交集内理想删除 123 次额外，仍保留 316 次。NIMASA 新实读表、同期或历史水路设施没有新增明确的实体归属。希腊实读七个港口会话与唯一相关公开原始过境不同时；EOPF 公共集合未提供 Level-0。 [共同搜索](west_retained_public_nonship_admission/RESULT_ZH.md) · [公开归档](rbad_eopf_independent_admission/RESULT_ZH.md)
 
 在 592／594 个实测位置比较三种复中心统计，七月均未通过明确非船及保船门。后期冻结仍为 136／165 与 439，不能按稳健中心改善工程可用性。 [实测滤波](west_adaptive_complex_robust_location/RESULT_ZH.md)

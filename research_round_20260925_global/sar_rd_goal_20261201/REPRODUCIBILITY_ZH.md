@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+[实测侧轨预测门](west_adaptive_guard_ridge_prediction/RESULT_ZH.md)复现 33 列自适应支持与七月锁，独立重读后锁与匿名结果逐字节相同。已登记三个早期母采集原样迁移与十月残余频率试验。
+
 [双期保留报警和公开水路档案](west_retained_public_nonship_admission/RESULT_ZH.md)复算了历史父名单、20 m 实际掩膜交集、位置平移对照及现有民用水路资料。 [希腊及 Sentinel 目录二次网络读取](rbad_eopf_independent_admission/verification.json)保存出入场复核结果。
 
 [港口多传感器档案核查](rbad_eopf_independent_admission/RESULT_ZH.md)保存 ZIP64 实测中心目录、七项 CRC 合格的日期摘要、EOPF 目录和 GTFS 清单，回执只含公开源摘要。
