@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+[300 等效轮蒸馏预热](native_rd_distillation_warmup/RESULT_ZH.md)保留前 30 轮的损失权重调度、固定权重对照摘要、两项单元测试和五母采集折外校准。两预热臂独立复训后的锁与匿名汇总逐字节一致，临时队列已清理。
+
 
 [Cardiff 近泊位公开回波](cardiff_82c1_berth_witness/RESULT_ZH.md)保存源时钟、距压实测、保护对照和重新读取的回执摘要。
 
