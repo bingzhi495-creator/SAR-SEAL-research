@@ -670,6 +670,8 @@ iVision-MRSSD 的 Harvard 完整归档目录和有界 Sentinel 图头已查原�
 
 [弗吉尼亚 Lynnhaven 航道的近时光学档案](research_round_20260925_global/sar_rd_goal_20261201/lynnhaven_corpscam_iw_admission/RESULT_ZH.md) 61 个快照目录候选及三景实际光学读数，原始回波与逐船参照尚缺。
 
+[可匿名读取雷达与民用船舶参照的反向关联](research_round_20260925_global/sar_rd_goal_20261201/rfinject_corpscam_inverse_admission/RESULT_ZH.md) 检查了 36 个实际相机站与 145 个原始母景的公开覆盖，未得同期场。
+
 [Escravos 通告点实读回波](research_round_20260925_global/sar_rd_goal_20261201/west_ukho_wreck_1406_measured_echo/RESULT_ZH.md) 已实测原位、平移、同轨重复及独立角度，限制将最近原生 RD 提议归到公开沉船位置的判断。
 
 [西非残余非船的水深分层](research_round_20260925_global/sar_rd_goal_20261201/west_mixed_bathymetry_recheck/RESULT_ZH.md) 已核实固定点 29 条非船的设施邻域和浅水分布，等支持移位对照约束浅水剔警。
