@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+五月 14 日两个峰按相同原数据重建，完整训练独立复跑逐字节重现七月锁与晚日匿名聚合。同分的真实七月负例对照保留同一 2,375 步、替换槽和三种子。 [复验](west_may14_threshold_negative_training/verification.json)
+
 同一丹麦 84 个波形对象的盲算输出逐字节复现后再读官方 AIS。CMR 原始序列化变动日志与匹配摘要分开，原记录保留。 [原始响应](denmark_0674b9_group27_ais_sensitivity/READ_CMR.md) · [锁与回执校验](denmark_0674b9_group27_ais_sensitivity/verify.py)
 
 614D 的同次采集、已锁原生极化、首包及精确日期 NOAA 部分流都有公开源记录及匿名字节收据。 [公开原生复算](missouri_614d_ais_readout/probe.py) · [源与范围](missouri_614d_ais_readout/receipt.json)
