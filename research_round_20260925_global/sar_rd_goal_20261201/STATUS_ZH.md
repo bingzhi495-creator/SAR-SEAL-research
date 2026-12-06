@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+登记固定规则，用原生 RD 告警自身的对称邻居图核查成行固定设施，两个等支撑旋转对照，先封存报警筛查再读身份。 [预登记](native_rd_row_context/PROTOCOL_ZH.md)
+
 三个早期开发母采集 183 个实测窗口的等预算训练已复算，300／500 轮每臂每种子 2,288／3,813 次更新。六臂均未选中七月阈值，原纯 RD 136／446 保持。 [训练结果](west_early_spectrum_transfer/RESULT_ZH.md)
 
 论文结果稿新增固定非船盲扫、静止补偿失败、芬兰实测漏检与两档训练。 [工作稿](paper_native_rd_comparison_20261203/RESULTS_UPDATE_ZH.md)
