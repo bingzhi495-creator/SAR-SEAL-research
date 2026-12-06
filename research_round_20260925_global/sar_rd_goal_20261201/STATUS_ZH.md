@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+丹麦 44A7／103D 在实测 178.2361 km² 的空间交集上遍历原 −6 dB 波束条件下的 126,949 个合格格窗，未取得字面零多普勒重合。邻景 E717 的真实 RAW 是 A86F，匿名请求未得到回波。西非另一个公开民用船舶记录早于目标过境约 48 小时。三项新增可评分面积均为零。 [格窗复算](baltic_44a7_focus_retimed_geometry/RESULT_ZH.md) · [A86F 官方档案](baltic_a86f_e717_archive_admission/RESULT_ZH.md) · [西非同期参照核验](west_september_car_cmems_archive/RESULT_ZH.md)
+
 丹麦 44A7 组4与同母 103D 的实测聚焦共同 IW3 支撑 178.2361 km²，整体组包时钟对照 50.2302 km²，所选64脉冲窗的字面零多普勒时钟重合为零。邻母 E717 有窄时钟交集，仍缺逐像元真实照射谱系。人工及正式计分未开始。 [几何与光时分项](baltic_44a7_measured_focused_lineage/RESULT_ZH.md)
 
 西非九月身份未核 156 条全在现有设施 50 m 邻域外，按实际日海面归一，27.33→63.95 条／千 km²，约 2.34 倍。九月母景实际光学足迹、近时验潮和港口日表均无足以归因的同期逐船证据。 [分日归一与公开核查](west_september_unknown_external_intake/RESULT_ZH.md)
