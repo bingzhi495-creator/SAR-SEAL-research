@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+[103 等效轮重训](west_rd_equal_103_epochs/RESULT_ZH.md)在原数据、采样及开发锁点上独立复跑，锁与历史聚合逐字节相同；两项步数测试通过。
+
 [公开 ESA 学生的训练记录复算](esa_opensar_student_training_trace/RESULT_ZH.md)读取固定版公开权重的标量统计，核验 300 上限、103 末轮、73 选点及名义步数的条件。四项项目训练预算单元测试通过。
 
 [格丁尼亚 115F 泊位](gdynia_115f_cruise_call_native/RESULT_ZH.md)保存精确原始组、现场旁证范围、距偏移与水面对照、独立原始块复读和动态公共接口摘要。
