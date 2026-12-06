@@ -50,6 +50,8 @@
 
 亚频格相位修正完成挪威、丹麦三片实测，真实修正无已知同期参照增益，反号减报伴随已知漏检。[跨景实测](./research_round_20260925_global/sar_rd_goal_20261201/norway_denmark_fractional_phase_gate/RESULT_ZH.md)
 
+西非 Landsat 当月分支历史仅少 3 条未关联，东移也少 3 条。九月年度陆地的 78 个未关联中心当月均缺观测。[月度实测](./research_round_20260925_global/sar_rd_goal_20261201/west_monthly_water_control/RESULT_ZH.md)
+
 丹麦 44A7 第 1 组双向留出实际从 29 个告警减至 18，但丢一艘在航船。高度相位一致的固定门丢掉原 4 个配对。 [同期实船留出对照](research_round_20260925_global/sar_rd_goal_20261201/baltic_44a7_held_ship_gate/RESULT_ZH.md)
 
 挪威同频背景和同频两半相位联用保留 479／2,686 个告警，保留原 68.80 m 民船配对，但 200 m 时少一条其他已知配对。丹麦 44A7 第 4 组独立档案补核没有增加参考。 [挪威实测](research_round_20260925_global/sar_rd_goal_20261201/norway_06685c_civil_fixed_filters/RESULT_ZH.md) · [丹麦档案](research_round_20260925_global/sar_rd_goal_20261201/baltic_44a7_group4_civil_registry/RESULT_ZH.md)
