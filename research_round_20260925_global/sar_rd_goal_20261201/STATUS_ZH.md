@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+丹麦 101／101 条固定 RD 报警均取得准确双极聚焦中心和同域背景环。6 个匹配 AIS 的中心共同反差中位 −1.63 dB，95 个未关联为 −0.79 dB。两档 6／10 dB 无阳性，未改变报警类别或正式盲验。 [双极化反差](baltic_44a7_focused_alarm_audit/RESULT_ZH.md)
+
 DSSDD 全部 2,472 个公开标注 XML 中追溯 50 个 SLC，三件裁片最多的母景在 ASF 和 Copernicus 有同次 RAW，匿名波形仍要求认证。已公开 RFInject 无同次匹配。 [四来源实查](sar_ship_public_source_lineage/RESULT_ZH.md)
 
 丹麦试阅 200 m 三方复核得到 3 条对应同一同组同窗 AIS 与 RD 的聚焦标记，其中 2 条为两位共同判船状。当前结论为点级空间对应，独立整域仍未评分。 [同一三方复核](baltic_44a7_paired_reader_pilot/RESULT_ZH.md)

@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`baltic_44a7_focused_alarm_audit/study.py` 实读同一官方 103D／E717 的 25,740,958 B，核对原 TIFF 摘要及原 原生定位文件后，在读 AIS 前固定反差收据。 [聚焦支撑复现](baltic_44a7_focused_alarm_audit/RESULT_ZH.md)
+
 丹麦固定报警的双极化聚焦反差诊断先锁定 101 条原报警、统一环背景和 ±150 m 同形对照，再读取官方 AIS 做分项。 [预登记](baltic_44a7_focused_alarm_audit/PROTOCOL_ZH.md)
 
 `sar_ship_public_source_lineage/dssdd_acquisition_join.py` 按作者固定版 XML 恢复完整 SLC 键，并核实三件同次原始产品、轮廓交集和实际匿名状态。 [可复查回执](sar_ship_public_source_lineage/dssdd_acquisition_join.json)
