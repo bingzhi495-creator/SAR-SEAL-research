@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+两个五月对象从已有公开压缩归档按局部裁片重建，中心 5×5 与旧上下文逐值一致，新窗的独立重跑匿名聚合逐字节一致。挪威 2BCB 从公开包头、原始回波、精轨、高程与同源聚焦影像核实同场址窗口。 [五月复验](west_may11_surface_admission/verification.json) · [挪威波形和图幅回执](norway_2bcb_survey_geometry/receipt.json)
+
 同侧析因的 52 个参考半侧和真实背景／原分切换经过内存单测，三个种子的拟合、冻结锁和匿名晚日回放独立重训逐字节一致。 [机制测试](west_margin_factorial_control/test_factor.py) · [重训回执](west_margin_factorial_control/verification.json)
 
 三期早期留存候选重新按 200 m 球面和椭球距离核对同一参考，锁及聚合独立复跑逐字节一致。挪威 06685C 采用有过境前来源的固定航标与旧告警摘要，重读 31 个指定真回波窗并比较等用量偏移。 [早期分段复验](west_prejuly_operating_margin/verification.json) · [航标回执](norway_06685c_native_mark_axis_diagnostic/audit.json)
