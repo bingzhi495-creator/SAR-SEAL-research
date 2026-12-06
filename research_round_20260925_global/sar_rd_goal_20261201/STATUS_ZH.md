@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+丹麦 41 个实际数字航测日与 145 个公开 RFInject 母景没有同日同域候选。另核官方新 RAW 目录和 Bornholm 128 份相机关联 GPS，即使扩宽时钟两小时，公开可配相机的最短雷达时差仍为 39 分 18 秒。 [航摄时间实读](rfinject_danish_digital_ecology_aerial/RESULT_ZH.md)
+
 丹麦 603.963125 km² 的专业双人全域离线工具已实测，精确有效掩膜和 226 张原图逐项核验。浏览、草稿、越界阻断与两份结果复核均可离线。当前无人类正式判读回执。 [离线工具与校准](baltic_44a7_offline_blind_review/RESULT_ZH.md)
 
 DSSDD BA1E 的 138 个有来源裁片可还原作者处理栅格内的相对位置，9 组真实 RGB 重叠逐像素相同；另实读 27 个原 SLC burst 目录及同次匿名 RTC 小窗。作者栅格到地理的控制点仍缺。 [裁片和配对几何](dssdd_crop_geometry/RESULT_ZH.md)

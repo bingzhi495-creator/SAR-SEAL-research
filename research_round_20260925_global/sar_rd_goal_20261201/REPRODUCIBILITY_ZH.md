@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`rfinject_danish_digital_ecology_aerial/verify.py` 核 41 个真实飞行日期、两套原始产品目录与公开 128 份 GPS 时钟附件，只有日期范围的候选不计为同期影像。 [公开航测复核](rfinject_danish_digital_ecology_aerial/RESULT_ZH.md)
+
 丹麦固定原生报警的双极化聚焦反差从公开源完全独立复读。两个聚焦产品相同字节范围和原 117 块回波均复现，方案、测量与关联回执逐字节一致。 [独立核验](baltic_44a7_focused_alarm_audit/verification.json)
 
 `baltic_44a7_offline_blind_review/prepare.py` 以原波段测量字节和发布者 LUT 重建掩膜及汇总。两套盲审数据的签发与完整性核验在本地，未同步影像。 [准备和操作](baltic_44a7_offline_blind_review/RESULT_ZH.md)
