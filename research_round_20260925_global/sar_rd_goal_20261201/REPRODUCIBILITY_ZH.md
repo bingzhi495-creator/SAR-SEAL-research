@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`baltic_44a7_professional_adjudication_dry_run/dry_run.py` 核验只读资料库、不携带个人坐标的合成匹配、以及既有模型试阅的资格边界。 [本轮回执](baltic_44a7_professional_adjudication_dry_run/RESULT_ZH.md)
+
 `annaba_473c_residual_peak_geolocation/study.py` 从实际公开脉冲时钟与同次轨道反算两处已验证的偏频事件，独立重读摘要一致，原始样本和反算坐标不落盘。 [约束和结果](annaba_473c_residual_peak_geolocation/RESULT_ZH.md)
 
 `annaba_473c_external_maritime_clock/probe.py` 实读民用海岸照片元数据、港口日表、独立漂流和验潮目录，`verify.py` 核对不同覆盖细则。 [来源与复算](annaba_473c_external_maritime_clock/RESULT_ZH.md)
