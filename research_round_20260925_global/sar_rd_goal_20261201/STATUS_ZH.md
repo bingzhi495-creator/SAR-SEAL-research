@@ -1,6 +1,10 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
 
+NOAA OMAO 两艘民用科研船精确逐秒定位与 Savannah 和 Houston 的三个名义 IW 母片交会。各母片时窗有 32 条实际定位，均距相应母片数百千米以上，不计作独立同期目标。 [逐秒导航核验](noaa_daily_gga_public_iw_admission/RESULT_ZH.md)
+
+
+
 西非冻结告警有 497／602 条实读 128×33 VH，完整回退再补 103 条。12 个只用128或最长至128／64的池化门均未通过七月保船和减非船约束，晚日仍 136／165 艘、446 次计费。 [长窗护带](west_long_aperture_physical_guard/RESULT_ZH.md)
 
 

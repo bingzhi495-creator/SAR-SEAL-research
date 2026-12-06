@@ -1,6 +1,10 @@
 # 两条 SAR–RD 路线的复现入口
 
 
+[NOAA OMAO 逐秒自主导航](noaa_daily_gga_public_iw_admission/RESULT_ZH.md)保留完整时窗、前移对照、限定读取字节与匿名空间排除。
+
+
+
 [128 脉冲固定护带](west_long_aperture_physical_guard/RESULT_ZH.md)含与短窗等量删警的历史对照、四种频域策略及两个进程逐字节复算。
 
 
