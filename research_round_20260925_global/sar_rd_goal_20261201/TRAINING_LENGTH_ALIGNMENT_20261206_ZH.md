@@ -13,8 +13,10 @@
 | SeaMamba，2026-09-16 | 聚焦 SAR。SeaMamba 与 YOLOv8n 在固定的 SSDD／HRSID 五折用同配方训练 100 轮，批量 16、SGD、640×640。 [原文 §4.1](https://www.mdpi.com/2079-9292/15/18/4213#sec4dot1) |
 | FM-DETR，2026 年 10 月 | 逆处理的距压慢时间图。最多 100 轮，有效批量 32、预训练骨干、StepLR 和 15 轮早停耐心。 [原文 §2.6](https://www.mdpi.com/2072-4292/18/21/3669) |
 | Loran 等，Faster R-CNN | 飞机采集的实测斜距 × 方位多普勒，训练 60 轮。坐标与本项目直接对应，传感器和训练规模分别报告。 [作者全文 §III](https://elib.dlr.de/189078/1/Ship_Detection_Based_on_Faster_R-CNN_Using_Range-Compressed_Airborne_Radar_Data.pdf#page=2) |
+| De Sousa 等，IEEE JSTARS，2024 | 同类 Sentinel-1 实测，原始 Stripmap VV I/Q 与聚焦 SLC 幅度对照均为 500 轮，按最低损失取模型。原始回波处于距离压缩之前，可为长档提供星载前成像侧参照。 [作者全文 §III-B.2](https://www.researchgate.net/publication/380483405_Ship_Detection_from_raw_SAR_echoes_using_Convolutional_Neural_Networks) · [DOI](https://doi.org/10.1109/JSTARS.2024.3399021) |
 | Li 等，2026 年 TGRS | 成像前距离压缩数据，经距离徙动校正及双门限自适应 CFAR 检测。分布参数在检测时估计，无优化器训练轮数。 [原文](https://doi.org/10.1109/TGRS.2026.3712415) |
 | CAPR-Net，2026 年 12 月 | 出版方摘要公开聚焦 SAR 的 HRSID 方法与成绩。当前训练长度仍待核实。 [出版方记录](https://signalprocessingsociety.org/publications-resources/ieee-signal-processing-letters/2026/12/capr-net-clutter-aware-polyphase-and-receptive-field-routing-sar-ship-detection) |
+| FSARNet，2026 年 12 月卷期 | 聚焦 SAR。出版方预览确认使用 SSDD、OpenSARShip 与 HRSID 的旋转标签，当前可见原文未核实训练轮数。 [出版方预览](https://www.sciencedirect.com/science/article/pii/S0263224126030666) |
 
 复现公开基线沿用各自的官方划分、可核初始化、训练日程和选点。内部做等预算比较时，纯 RD、真实同址蒸馏、错配／乱序教师和对照组训练使用同一母采集切分、可见对象、有效批量、配对种子、初始化、学习率与实际更新数。检查点和工作阈值根据开发验证确定。教师预训练、学生训练、特征生成和整域推理分别计时。平衡抽样有放回时，等效轮等于实际送入模型的样本槽位除以不同拟合对象数，可能反复看见同一候选。跨研究另记实际更新数、训练对象与母采集数量、硬件和时间。
 

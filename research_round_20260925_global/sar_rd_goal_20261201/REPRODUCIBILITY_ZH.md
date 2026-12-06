@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+作者配方记录已区分 ESA 的 300 轮发布配置、真实未距压回波的 500 轮、机载双轴原生 RD 的 60 轮及近期聚焦方法。以各自公开输入和可核日程复现，项目学习消融继续对齐实际步数与母采集。[作者资料](./TRAINING_LENGTH_ALIGNMENT_20261206_ZH.md)
+
 斜距顺序延长档复用 300 档入口，向折任务传入目标轮数并自动重建原普通 cohort。已通过 Windows spawned worker 的实参和样本前缀单测，原 300 档收据不改。[长档入口](./native_rd_range_order_control_500/extension.py) · [核查](./native_rd_range_order_control_500/test_extension.py)
 
 WorldCover v100 年度地表分类检查用官方 COG 的 168 个经验证 HTTP 206 分段，共 3,600,373 B。固定水面邻域、盘形支撑和东移对照，先锁选择再计历史晚日，原始分类块仅在内存。[聚合与程序](./west_outside_oil_worldcover/RESULT_ZH.md)
