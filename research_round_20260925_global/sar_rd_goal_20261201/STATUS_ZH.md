@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+SARFish 三分区 753 个 GRD／SLC 对与 145 个匿名 RFInject RAW 零同次匹配，补齐先前未核的 603 个训练及验证产品。OSSDD ZIP64 目录及元数据限量实读，未发现公共原产品号或精确时钟字段。暂无新增可评分面积。 [全分区与匿名元数据](sarfish_ossdd_full_scope/RESULT_ZH.md)
+
 DSSDD BA1E 用公开轨道与五个裁片固定共用几何，修正大裁块首个行边界。另六个裁片有五个双极化留验通过，其残差中位 712.2→22.6 m；另一个未匹配。Level-0 未实读，暂无新增 RD 评分面积。 [轨道配准和留验](dssdd_third_geo_control/RESULT_ZH.md)
 
 Kattegat／Hesselø 与 Kriegers Flak II 的 9 个剩余公开航摄日全部实读，17 件同日同区 IW RAW 无一进入 ±180 秒同期参照。13 份即使放宽两小时仍超限，另外四份由官方调查表的明确 UTC 排除，最近 226 秒。新增正式评分为零。 [实测时钟](rfinject_danish_additional_clock/RESULT_ZH.md)
