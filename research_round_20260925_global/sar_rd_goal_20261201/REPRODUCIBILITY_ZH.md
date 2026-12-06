@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+两次公开重读波罗的海 5996 的两个 AUX_INS 重发版、两份清单和三个目录查询，逐字节复现聚合。长滩 NOAA 航图和两版 USCG PDF 的位置审核也独立重算。 [生产版本回执](baltic_5996_aux_ins_archive_check/verification.json) · [航标回执](long_beach_independent_chart_scope/verification.json)
+
 `ancona_e642_public_echo_replay/replay.py` 在原年度 AIS 档案传输两次中断后，使用公开对象大小序列和原包头时标识别唯一回波窗。两次独立网络读取字节摘要一致，配对反差未复读。 [公开波形复算](ancona_e642_public_echo_replay/RESULT_ZH.md)
 
 Ancona 单水面对照实测保留首次回波结果和读前锁。两次独立复读均因公开年度 AIS 档案区间传输连接重置，在回波读取前终止。 [独立复读回执](ancona_e642_native_tight_window/paired_verification_status.json)

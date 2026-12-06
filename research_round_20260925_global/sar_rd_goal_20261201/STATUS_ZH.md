@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+波罗的海 5996 两个 MPC 公开重发档的 IW3 扫速完全相同，生产版三路目录仍未命中，3,153.75 km² 实扫的绝对照射仍待核。长滩 Umbra 用两版 USCG 和 NOAA 验证两处共同搜索水域的固定航标，未增加独立船舶分母。 [方位版本](baltic_5996_aux_ins_archive_check/RESULT_ZH.md) · [长滩民用背景](long_beach_independent_chart_scope/RESULT_ZH.md)
+
 Ancona E642 两次独立从公开源复读同一六块回波，拼接字节摘要一致，重现 64×1,105 原生 RD。地理对应、AIS 和一对一反差没有纳入本次复读，独立整域仍未评分。 [回波复读](ancona_e642_public_echo_replay/RESULT_ZH.md)
 
 Ancona E642 的近时报位在独立海深图纳入一对一条件测量，已取得六块原始回波和 64×1,105 原生 RD。该报位同频对比约 −5.3 dB，唯一匹配水面对照约 +0.9 dB，身份未确认。 [近时原生实测](ancona_e642_native_tight_window/RESULT_ZH.md)
