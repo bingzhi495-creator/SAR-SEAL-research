@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`annaba_473c_grd_fixed_check/measure.py` 限量读取同次 VV TIFF 与完整注记，利用独立历史光学中心和九个等支撑海侧对照复查局部振幅。 [复算和证据](annaba_473c_grd_fixed_check/RESULT_ZH.md)
+
 `dssdd_equal_calibration_20261207/equal_control_compare.py` 用完全相同的轨道、校准数据和既有留验参考中心重建两种几何。第二个脚本查询三个 NASA RAW 对应的六个公开桶前缀。 [复算与证据范围](dssdd_equal_calibration_20261207/RESULT_ZH.md)
 
 `annaba_473c_historical_fixed_reference/probe.py` 限量读取 473C 同次目录、真实光学 COG 小窗和官方聚焦源文件头，`verify.py` 核对人工固定结构标记与范围。 [复算和口径](annaba_473c_historical_fixed_reference/RESULT_ZH.md)
