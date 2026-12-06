@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+丹麦第 27 组的 1,548 包头、16 个实际 64 脉冲窗和原 161 格完全复现。已知参照只在几何锁后读入，并以等用量两核的配对重读确认重合计数为一。 [原生回执](denmark_0674b9_iw2_group27_moving_windows/audit.json) · [同一参照复验](denmark_0674b9_iw2_group27_moving_windows/verify_overlap.json)
+
 在相同六组和同一真实原始裁片上从 65×65 读数同时复现 ±2 局部峰统计并执行 ±6 局部搜索。训练原分数值控制、锁和核心匿名聚合逐字节复现，事后只统计对称分带。 [拓窗复验](west_may11_nonship_group_wide/verification.json) · [分带](west_may11_nonship_group_wide/bands.json)
 
 300 等效轮成对排名与跨阈比较独立重训，配对预测和所有工作点计数一致，损失及阈的浮点尾差最大 5.96×10⁻⁸。日期、三种子和窗口不变。 [完整复验](west_margin_pair_crossing_training/verification.json)
