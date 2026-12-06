@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+芬兰 EB0C 按既有参照分组准入两个完整 IW2/VV 组，独立于新波形和单船坐标锁定 278.625 km² 的支持并集及 187 个压缩对象，共 40,944,346 字节。盲扫处理中。 [预登记](finland_eb0c_fixed_positive_blind/PROTOCOL_ZH.md) · [实际入场锁](finland_eb0c_fixed_positive_blind/prelock.json)
+
 真实入射角加权窄 K 门三臂均未过七月逐船规则，晚日冻结留在 136／447。固定 α=4 的回顾诊断同删 26 条时，真实角 136／421，等量统一门 135／422，错址角 134／424；受限于同支撑与历史回顾。 [角度对照](west_incidence_k_guard_transport/RESULT_ZH.md)
 
 原生 RD 论文结果工作稿已补充整谱形状和同期双档 AIS 证据。 [工作稿](paper_native_rd_comparison_20261203/RESULTS_UPDATE_ZH.md)
