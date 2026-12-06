@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+五月保留的 51 个明确非船中有 2 个出现在原高召阈上 0.25 logit 以内，均为 5 月 11 日实测。留存档案在高召阈处截尾，阈下覆盖待重测。挪威 06685C 29 处已登记固定航标的 31 个原生波形定向检查 0/31 通过既定 8 dB 和偏移控制，24 个告警近邻组合的原生两轴失配并非两种包头发射时钟之间的小差异所致。正式独立联合确认未评分。 [早期候选分段](west_prejuly_operating_margin/RESULT_ZH.md) · [固定航标实测](norway_06685c_native_mark_axis_diagnostic/RESULT_ZH.md)
+
 七月 51 个已有明确非船的实测副格进入 300 等效轮配对实验。近阈组严格锁 34／165 艘、9 次计费（78.07% 查准、20.61% 召回），同身份距离对照 23／2，原图心 18／2。统一幅度 1 诊断为近阈 27／3，同一幅度事后同检 132 艘分别需要 490、515、551 次，原分 370。三臂冻结高召均 136／631。正式独立确认未评分。 [假设与结果](west_margin_observation_training/RESULT_ZH.md)
 
 七月明确非船周边 50 m 内重新实测 1,222 个格，原高召阈 ±0.25 新得 68 个阈下、100 个阈上有效副格，只有一个此前未用的独立参考。现有固定设施目录在原候选补入零明确非船。挪威 06685C 的 29 个过境前航标与 24 个地面邻近组合原生斜距、多普勒共同匹配为零。挪威 2BCB 匿名实际回波在同日养殖调查地名义覆盖内给出两份真实 RD，地面散射归属与正式联合验收仍未评分。 [七月网格](west_closegrid_nonship_supervision/RESULT_ZH.md) · [设施准入](west_july_facility_label_admission/RESULT_ZH.md) · [过境前航标](norway_06685c_historical_marks_native/RESULT_ZH.md) · [同日养殖观测](norway_2bcb_aquaculture_raw_admission/RESULT_ZH.md)

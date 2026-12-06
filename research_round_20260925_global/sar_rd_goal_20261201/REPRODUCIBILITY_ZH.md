@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+三期早期留存候选重新按 200 m 球面和椭球距离核对同一参考，锁及聚合独立复跑逐字节一致。挪威 06685C 采用有过境前来源的固定航标与旧告警摘要，重读 31 个指定真回波窗并比较等用量偏移。 [早期分段复验](west_prejuly_operating_margin/verification.json) · [航标回执](norway_06685c_native_mark_axis_diagnostic/audit.json)
+
 近阈读数补训与同对象距离控制共享 190 个身份、三种子、2,375 次更新及同槽位替换。独立复跑保持批序、操作点选择与全部计数，允许明确记录的末批浮点损失及阈值不超过 2×10⁻⁷ 的尾差。 [等预算训练协议](west_margin_observation_training/PROTOCOL_ZH.md) · [复验](west_margin_observation_training/verification.json)
 
 公开双极化聚焦图只读取候选附近字节区间。七月已知非船完整 50 m 网格复算以及设施目录的当前索引和日期过滤均两次独立重跑逐字节相同。两个挪威独立来源保留原生波形的受限位置检查与轨道包头核对。 [近邻复验](west_closegrid_nonship_supervision/verification.json) · [设施复验](west_july_facility_label_admission/verification.json) · [航标回执](norway_06685c_historical_marks_native/audit.json) · [养殖场回执](norway_2bcb_aquaculture_raw_admission/receipt.json)

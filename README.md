@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+早期留存候选新增可核查的两个近阈明确非船身份。挪威 06685C 固定航标原生波形仍待建立可读正参照，现有归因条件的实测失败已记录。 [早期入场](research_round_20260925_global/sar_rd_goal_20261201/west_prejuly_operating_margin/RESULT_ZH.md) · [固定航标](research_round_20260925_global/sar_rd_goal_20261201/norway_06685c_native_mark_axis_diagnostic/RESULT_ZH.md)
+
 同一已知非船的近阈实测副格做完 300 等效轮配对对照。固定幅度下可改善历史排序，但预锁高召仍为 136／165 艘、631 次计费。 [300 轮训练结果](research_round_20260925_global/sar_rd_goal_20261201/west_margin_observation_training/RESULT_ZH.md)
 
 七月实测近邻补到了接近高召阈的非船读数，其中此前未拟合的独立参考只有 1 个。挪威新增同日场址和原生双波束 RD，设施散射尚无独立验证。 [标签网格复测](research_round_20260925_global/sar_rd_goal_20261201/west_closegrid_nonship_supervision/RESULT_ZH.md) · [挪威同日报告](research_round_20260925_global/sar_rd_goal_20261201/norway_2bcb_aquaculture_raw_admission/RESULT_ZH.md)
