@@ -1,6 +1,10 @@
 # 两条 SAR–RD 路线的复现入口
 
 
+[128 脉冲固定护带](west_long_aperture_physical_guard/RESULT_ZH.md)含与短窗等量删警的历史对照、四种频域策略及两个进程逐字节复算。
+
+
+
 [NOAA 公开导航与原始雷达目录](noaa_ex1605l3_ship_navigation_raw_admission/RESULT_ZH.md)保留有界 ZIP 字节范围、实际 NMEA 时钟和两个官方原始产品目录的阳性时空对照。
 
 

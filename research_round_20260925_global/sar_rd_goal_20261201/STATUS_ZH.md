@@ -1,6 +1,10 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
 
+西非冻结告警有 497／602 条实读 128×33 VH，完整回退再补 103 条。12 个只用128或最长至128／64的池化门均未通过七月保船和减非船约束，晚日仍 136／165 艘、446 次计费。 [长窗护带](west_long_aperture_physical_guard/RESULT_ZH.md)
+
+
+
 NOAA Okeanos EX1605L3 匿名读导航档及 9 个有效 UTC 航迹样本。正式航期的两个官方目录在含关岛及北马里亚纳的限制海域均为零 IW 原始场，次季同域正对照有两个过境。没有新增可评分真值。 [航次核查](noaa_ex1605l3_ship_navigation_raw_admission/RESULT_ZH.md)
 
 
