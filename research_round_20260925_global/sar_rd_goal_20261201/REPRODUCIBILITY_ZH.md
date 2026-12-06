@@ -1,6 +1,10 @@
 # 两条 SAR–RD 路线的复现入口
 
 
+[双极化联合尾率等量替代](west_empirical_polarimetric_admission/RESULT_ZH.md)含 RD 派生输入及掩膜溯源、同支撑控制、七月锁和独立精确复算。
+
+
+
 [波士顿船载公开视频目录](mit_civil_video_level0_join/RESULT_ZH.md)保留固定时钟边界、官方计数、正对照及重新获取的响应散列。
 
 
