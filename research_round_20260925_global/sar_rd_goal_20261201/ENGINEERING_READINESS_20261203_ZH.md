@@ -129,3 +129,6 @@ LS‑SSDD 第 15 景已实测原生图像对应。按固定左右翻转与像素
 西非静止谱线扣除和跨半窗双极化白化，均无法在七月同时保住船舶身份与减少明确非船。晚日纯 RD 固定点仍为 136／165 艘、446 次计费额外，其中明确非船 197 次。即使人工免去全部未关联计费，明确非船加重复仍达 198 次，超过 3 次额度。64×17 固定窗有 481／602 条可测，理想剔除可测且无船边的两类计费后仍有 107 次。更早 8 脉冲采样实验已遍及前一工作点 603 个候选，短窗身份判别仍待实测。 [静止谱线](west_held_stationary_line_residual/RESULT_ZH.md) · [双极化控制](west_crosspol_covariance_holdout/RESULT_ZH.md) · [短窗支持](west_last_short_support/RESULT_ZH.md)
 
 黄海和英吉利海峡两个已测原生 RD 过境的独立船载气象与夜光目录，均未提供可加入原时空匹配的船舶参照。在完整真值覆盖前，两景均不能补充工程误报率分母。 [独立真值覆盖核验](deepowt_cab1_3244_independent_night_marine/RESULT_ZH.md)
+
+
+西非当前 602 条冻结告警的五列实测复数输入已完整取得，64、32、16、8 脉冲四档逐级扩展。最短 21 条有 6 条明确非船、15 条未关联及零个已匹配船。300／500 等效轮的真实相干和三个对照在七月均冻结回退，两晚日仍为 136／165 艘与 446 次计费。现阶段这一子问题由缺数据转为缺少短窗船的共同支持标签和可迁移判别。Harmaja 有实际同地日间目录候选，官方原始波形与视频访问未满足；Jarosławiec 岸机同突发只确认名义地理覆盖。正式独立面积和联合工作点仍未评分。 [短窗训练](west_adaptive_short_phase_training/RESULT_ZH.md) · [Harmaja](harmaja_civil_camera_raw_coverage/RESULT_ZH.md) · [Jarosławiec](civil_shore_camera_new_admission/RESULT_ZH.md)
