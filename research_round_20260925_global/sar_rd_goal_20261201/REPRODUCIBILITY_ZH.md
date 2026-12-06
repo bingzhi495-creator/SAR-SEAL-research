@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+定量复测实际提议中心的跨半窗斜距偏移。五个早期母采集只锁定分数阈值，四个后期历史母采集只评估已有提议的共同支持。复算锁与结果逐字节一致。 [读分程序、锁和复核](native_rd_cross_half_recenter/RESULT_ZH.md)
+
 JRC 船长量测的五个精确起始秒、官方同次 RAW 尾号和匿名范围请求结果已记录。 [逐景跟踪](jrc_ais_size_raw_screen/RESULT_ZH.md)
 
 用普通训练 VH 参考做十母景留出锁定，再在作者两次公开验证采集复算三段 40 脉冲、多普勒环形对齐以及亮度／反号／不对齐／平均比较。独立两轮回执逐字节一致。 [协议、实现、复验](rd_disjoint_spectral_rank/RESULT_ZH.md)
