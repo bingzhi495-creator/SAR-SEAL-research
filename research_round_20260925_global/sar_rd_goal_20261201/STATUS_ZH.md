@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+墨西哥湾新公开资料 194 个 Sentinel-1 聚焦图分布 67 日期。五个分层同次 RAW 匿名请求均转登录，NOAA 五日文件实读头成功。唯一 RFInject 同 datatake 实差至少 321 秒，当前无新增正式评分。 [公开准入](gulf_ship_scene_admission/RESULT_ZH.md)
+
 西非五门联合窄 K 在强局部 RD 工作点保持原 136／165 艘，将计费 538→447，减 10 条明确非船和 81 条未关联。64×17 VH 振幅平稳性门少报 12 条明确非船也少检 10 艘，未过召回线。两项已独立复算，正式独立未评分。 [强点联合](west_existing_gate_stack/RESULT_ZH.md) · [振幅稳定性](west_vh_local_envelope_stationarity/RESULT_ZH.md)
 
 RD 论文主档沿用 ESA 同链距压学生公开配置的 300 等效轮，500 轮作延长档，补核 FIHL-Net 的 SSDD／HRSID 为 300／500。萨凡纳 3.068814 km² 在固定 z≥4 三臂无报警，200 m、双侧 120 秒、前 20 的真实／反号／错频为 2／3／1 艘，分母三艘。 [训练配方](west_distill_training_length/PROTOCOL_ZH.md) · [萨凡纳匹配](savannah_aug03_fixed_noaa_alignment/RESULT_ZH.md)

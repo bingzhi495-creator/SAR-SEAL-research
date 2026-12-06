@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+墨西哥湾公开目录、五个同次 ASF 原始入口、对应 NOAA 文件头和唯一公有 RFInject 时钟冲突已经独立实读逐字节复现。 [原始数据准入](gulf_ship_scene_admission/RESULT_ZH.md)
+
 强局部 RD 同候选处复做原五门、窄双极化 K 和局部叠加高召的已发布工作点，另外复测共同支持上的真实与错时振幅平稳读数。两项数值均独立字节核验。 [工作点组合](west_existing_gate_stack/RESULT_ZH.md) · [短窗平稳性](west_vh_local_envelope_stationarity/RESULT_ZH.md)
 
 萨凡纳先复现候选银行摘要，再打开 NOAA 全天档做固定工作点与前 20 匹配。原货船对照逐项精确复现，匹配由两种方法独立核对。500 轮蒸馏的四个再生裁片核验后释放 38,354,793 B。 [萨凡纳匹配](savannah_aug03_fixed_noaa_alignment/RESULT_ZH.md) · [蒸馏复算](west_distill_training_length/RESULT_ZH.md)
