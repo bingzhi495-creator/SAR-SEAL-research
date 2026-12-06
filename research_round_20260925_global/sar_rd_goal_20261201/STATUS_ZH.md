@@ -1,5 +1,9 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+法国 CAB1 原生 IW3/VH 独立日期盲扫 630.875 km²，基线／同频／错频为 76／75／0 条。五个外部手标水面中的三个实测可用，三种半径均无关联。 [跨场盲扫](cab1_independent_water_blind/RESULT_ZH.md)
+
+西非零附近与离零子带双保护五臂在七月均未选中规则，实际历史点不变。共测 481 条中，固定 0 dB 诊断真实离零臂比只用零频多保 18 条匹配船，也多保 26 条明确非船；等删报警数未提高船舶检出。 [双频带实测](west_dual_lane_range_prominence/RESULT_ZH.md)
+
 同场候选的固定等距邻居及旋转对照另登记在法国 CAB1 的同一真实盲扫范围复算，保留两日期和相同三项规则。 [跨场对照登记](native_rd_row_context/CAB1_PROTOCOL_ZH.md)
 
 法国近海 CAB1 IW3/VH 第 13 组的 630.875 km² 全物理水格、104 个公开对象及固定三臂已经在回波读取前锁定，之后关联外部手标水面。 [跨过径预登记](cab1_independent_water_blind/PROTOCOL_ZH.md) · [入场](cab1_independent_water_blind/prelock.json)

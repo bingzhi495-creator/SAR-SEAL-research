@@ -128,6 +128,10 @@ DeepOWT 的 3244 采集 15 个手标已建风机实际进入两个公开 IW1/VH 
 
 三个早期开发母采集 183 个实测窗口的等预算训练已复算，300／500 轮每臂每种子 2,288／3,813 次更新。六臂均未选中七月阈值，原纯 RD 136／446 保持。 [等预算训练](research_round_20260925_global/sar_rd_goal_20261201/west_early_spectrum_transfer/RESULT_ZH.md)
 
+法国 CAB1 原生 IW3/VH 独立日期盲扫 630.875 km²，基线／同频／错频为 76／75／0 条。五个外部手标水面中的三个实测可用，三种半径均无关联。 [法国水面参照](research_round_20260925_global/sar_rd_goal_20261201/cab1_independent_water_blind/RESULT_ZH.md)
+
+西非零附近与离零子带双保护五臂在七月均未选中规则，实际历史点不变。共测 481 条中，固定 0 dB 诊断真实离零臂比只用零频多保 18 条匹配船，也多保 26 条明确非船；等删报警数未提高船舶检出。 [双频带留出](research_round_20260925_global/sar_rd_goal_20261201/west_dual_lane_range_prominence/RESULT_ZH.md)
+
 丹麦 44A7 第 1 组双向留出实际从 29 个告警减至 18，但丢一艘在航船。高度相位一致的固定门丢掉原 4 个配对。 [同期实船留出对照](research_round_20260925_global/sar_rd_goal_20261201/baltic_44a7_held_ship_gate/RESULT_ZH.md)
 
 挪威同频背景和同频两半相位联用保留 479／2,686 个告警，保留原 68.80 m 民船配对，但 200 m 时少一条其他已知配对。丹麦 44A7 第 4 组独立档案补核没有增加参考。 [挪威实测](research_round_20260925_global/sar_rd_goal_20261201/norway_06685c_civil_fixed_filters/RESULT_ZH.md) · [丹麦档案](research_round_20260925_global/sar_rd_goal_20261201/baltic_44a7_group4_civil_registry/RESULT_ZH.md)

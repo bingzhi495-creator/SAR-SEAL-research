@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+法国按真实包头、回波对象与原三臂锁后关联。西非双保护从真实双半窗重复测量后，七月锁及历史结果逐字节验证。 [法国](cab1_independent_water_blind/RESULT_ZH.md) · [西非](west_dual_lane_range_prominence/RESULT_ZH.md)
+
 早期 300／500 等效轮实验与历史强点复算共用匹配种子、批量与逐母景留一。独立重训和回放逐字节核验，临时依赖及候选矩阵已清理。 [训练复现](west_early_spectrum_transfer/RESULT_ZH.md)
 
 3244 先封存 221 对象与盲报警，后读 DeepOWT，报告同组同窗与三距配对。复算链验证预锁、回波、告警和参照计数。 [盲扫与回执](deepowt_3244_blind_fixed_controls/RESULT_ZH.md)
