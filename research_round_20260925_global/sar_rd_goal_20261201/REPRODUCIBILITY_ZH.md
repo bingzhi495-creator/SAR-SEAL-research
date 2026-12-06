@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+新增纽瓦克独立采集的原 64 矢量、ETag、全日 AIS MD5 和时间范围。西非同边纹理使用现有合规普通同格功率和对侧读数，复查逐字节一致。 [纽瓦克](newark_sep21_native_civil_reference/RESULT_ZH.md) · [边纹理](west_dualpol_edge_texture/RESULT_ZH.md)
+
 用普通 128×97 双极化复距压核验四个 32 脉冲段的留出频谱及时序错位。七月先冻结，后日 630 个可测高分保持共用输入，两次结果逐字节一致。 [复算记录](west_rd_quarter_spectral_trajectory/RESULT_ZH.md)
 
 重验既有 1 MiB 波形、时钟、实际支持与盲锁，锁定后再次流式验证 NOAA 全日原文件 MD5。按三个固定距离和五种同期船位规则完成匿名匹配，雷达锁独立复现，未保留原始对象或单船位置。 [长滩复算](long_beach_feb02_static_rd_blind_replay/RESULT_ZH.md)
