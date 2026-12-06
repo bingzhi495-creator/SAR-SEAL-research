@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+威尔士 82C1 扩查 20 处灯标、59 处测绘沉船及海上工程公开目录。实际覆盖内没有可归因的 2020 年同期海面固定物，任何预定范围内的候选与目录距离均超过 500 m。原严格 22.9375 km² 的 6 个候选身份待确认，回波重读复现。 [实际归因核查](wales_82c1_catalog_attribution/RESULT_ZH.md)
+
 偏心增强延至 500 等效轮，测试通过后启动三臂三种子本机训练。保持原 128×33 实测 VH、早期 137 对象及 300 轮的对象与偏移前缀，每臂每种子完整拟合 2,855 次更新。历史真实候选与正式独立验收的结论待各自核验。 [预案](native_rd_offset_robust_500/PROTOCOL_ZH.md)
 
 复核 ESA 同链距压学生 300 轮和 11 月 MEGFNet／FIHL-Net 已发表预算，RD 主表 300 等效轮、500 延长。现有 167 对象排序头每臂每种子 2,088／3,480 次更新，历史冻结两档均为 136／165 艘及 538 次计费。西非双门短窗在 597／603 条真实五列窗上未通过七月保船选点，当前强点保持 136／165 艘及 447 次计费。威尔士严格覆盖 22.9375 km²，6 个候选，灯塔全在突发覆盖外，爱尔兰档案不覆盖同次突发。格丁尼亚两船在港报告缺过境时刻船位。正式独立验收未评分。 [训练预算](TRAINING_LENGTH_ALIGNMENT_20261206_ZH.md) · [短窗两级筛选](west_short_empirical_tail/RESULT_ZH.md) · [威尔士新实扫](wales_82c1_blind_water/README_ZH.md) · [档案补查](wales_marine_institute_underway/RESULT_ZH.md) · [格丁尼亚船舶参照](gdynia_2ae9_civil_berth_reference/RESULT_ZH.md)

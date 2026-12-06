@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+威尔士 82C1 重读 15 个公开原始回波块，复现固定盲扫后与爱尔兰官方航标、测绘沉船及欧洲设施目录交叉核查。严格水域的 6 个候选没有同期可归因固定物，联合指标未评分。 [候选归因核查](research_round_20260925_global/sar_rd_goal_20261201/wales_82c1_catalog_attribution/RESULT_ZH.md)
+
 实际候选中心上的同斜距蒸馏启动 500 等效轮复验，沿用 300 轮的三个对照、同母景划分与采样前缀。已通过偏移支持及预算测试，整组训练尚在执行。正式独立验收未评分。 [预定规则](research_round_20260925_global/sar_rd_goal_20261201/native_rd_offset_robust_500/PROTOCOL_ZH.md)
 
 原生 RD 的 300 等效轮主档与 500 轮延长档对齐近期公开训练配方。西非原生排序头两档历史冻结均为 136／165 艘及 538 次计费。另有固定强纯 RD 工作点为 136／165 艘及 447 次计费。威尔士新实扫在 22.9375 km² 严格水域有 6 个去重候选，格丁尼亚两艘在港报告缺过境时刻的船位。正式独立验收未评分。 [训练长度与核验](research_round_20260925_global/sar_rd_goal_20261201/TRAINING_LENGTH_ALIGNMENT_20261206_ZH.md) · [威尔士实扫](research_round_20260925_global/sar_rd_goal_20261201/wales_82c1_blind_water/README_ZH.md) · [格丁尼亚参考](research_round_20260925_global/sar_rd_goal_20261201/gdynia_2ae9_civil_berth_reference/RESULT_ZH.md)
