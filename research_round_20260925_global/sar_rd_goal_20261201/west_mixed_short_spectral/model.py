@@ -71,8 +71,10 @@ def strict_signal(path, label, obj, safe_root):
     x = np.asarray(signal[slow[0]:slow[-1]+1, fast[0]:fast[-1]+1])
     if x.shape != (128, 33) or not np.isfinite(x).all():
         return None, True
-    if not ((x != 0).any(axis=0).all() and (x != 0).any(axis=1).all()):
-        return None, True
+    for view in (x, x[32:96]):
+        nonzero = view != 0
+        if not (nonzero.any(axis=0).all() and nonzero.any(axis=1).all()):
+            return None, True
     return x.copy(), True
 
 
