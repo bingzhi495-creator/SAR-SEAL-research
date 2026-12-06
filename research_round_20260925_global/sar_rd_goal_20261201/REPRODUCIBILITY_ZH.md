@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+[Ancona 钟差和实际 ITU 船台记录](ancona_reference_clock_support/RESULT_ZH.md)以独立年度 7z 网络读件和归档解码复现，匹配字段、设备无采集日时钟证明。
+
 [全谱早期固定门复算](west_early_full_spectrum_guard/RESULT_ZH.md)验证了相同早期名册、实测孔径、原峰门与全谱门分项。两次逐字节相同。
 
 [全谱和已有峰读数的同名单回放](west_adaptive_full_spectrum_guard/RESULT_ZH.md)独立实测重建并逐字节复核七月锁、晚日聚合、删量对照及并交集计费。

@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+Ancona 唯一近时报位位于突发前 4.914 秒。假设传输时标加 5 秒可进入官方突发，只有接收端时间、当前船台注册与相隔 360 秒的两端点读数，仍缺采集日时钟及民船类型核验。 [独立时钟复核](ancona_reference_clock_support/RESULT_ZH.md)
+
 全谱门迁移到三个早期历史采集时，142 艘已知船中去掉 4 艘，54 个明确非船无减量。旧峰门逐项复现，保住 142 艘并去掉 1 个明确非船。 [原阈迁移](west_early_full_spectrum_guard/RESULT_ZH.md)
 
 外侧轨全谱门锁后，晚日 132／165 艘、410 次计费。与旧峰门取任一拒警为 132／408，九月损失 4 艘，旧保全点 136／432 仍单列。 [实测全谱](west_adaptive_full_spectrum_guard/RESULT_ZH.md)
