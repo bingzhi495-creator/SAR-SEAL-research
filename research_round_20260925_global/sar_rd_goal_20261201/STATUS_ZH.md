@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+实读西非九月港务局锚地、IMO 当月事件与船期媒体档。现行锚地涵盖 156 条未关联中的 1 条和 2 艘已匹配船，同面积移位未关联不减。13 条当月媒体文件没有船期，IMO 唯一当月尼日利亚事件早两天且位于有效搜索外。新增身份、正式面积均为零。 [航海参考验证](west_september_nautical_reference/RESULT_ZH.md)
+
 Fishers Island 航空调查公开 30.469625 km² 范围和 1,551 条可见船记录，7 月 30 日两次 IW Level-0 目录过境覆盖全域。公开船表仅有日期，三个切片在 CDSE、ASF 的匿名范围请求均无原始波形。 [真实档案与时间核对](fishers_aerial_2017_native_admission/RESULT_ZH.md)
 
 已冻结的九列相位头在独立 4681 的 11 船／16 非船实测对象上检验。64 脉冲两中心均比功率少误判 2 个明确非船，保持命中总数，船身份各换 1 个；查准 39.13%／41.67%，AUROC 未升。72 条账本对照通过，正式海面未评分。 [外部对象窗复验](opensar_test_aperture_phase_transport/RESULT_ZH.md)
