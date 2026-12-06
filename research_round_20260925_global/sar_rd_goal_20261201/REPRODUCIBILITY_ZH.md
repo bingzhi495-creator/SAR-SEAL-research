@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`baltic_44a7_paired_reader_pilot/triad.py` 第二次复现 117 块回波和原 AIS 结果，并排除只在两两分配中成立的不同报位—报警组合。 [三方回执](baltic_44a7_paired_reader_pilot/triad.json)
+
 丹麦双读者试点保存两份本地标记表的哈希，以及匿名位置对照。实读 117 个原始回波对象后复现原定位锁及评分，未发布逐对象坐标。 [试阅与原生复算](baltic_44a7_paired_reader_pilot/RESULT_ZH.md)
 
 丹麦聚焦图双读者技术试点已锁定 20 个格号、同源 50／100 m 视觉一致性及 120／200／240 m 的固定原生和 AIS 空间诊断。独立模型阅读与正式人类真值分开登记。 [试点协议](baltic_44a7_paired_reader_pilot/PROTOCOL_ZH.md)
