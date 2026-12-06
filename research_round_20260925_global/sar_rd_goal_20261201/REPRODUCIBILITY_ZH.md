@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+丹麦固定报警的双极化聚焦反差诊断先锁定 101 条原报警、统一环背景和 ±150 m 同形对照，再读取官方 AIS 做分项。 [预登记](baltic_44a7_focused_alarm_audit/PROTOCOL_ZH.md)
+
 `sar_ship_public_source_lineage/dssdd_acquisition_join.py` 按作者固定版 XML 恢复完整 SLC 键，并核实三件同次原始产品、轮廓交集和实际匿名状态。 [可复查回执](sar_ship_public_source_lineage/dssdd_acquisition_join.json)
 
 `baltic_44a7_paired_reader_pilot/triad.py` 第二次复现 117 块回波和原 AIS 结果，并排除只在两两分配中成立的不同报位—报警组合。 [三方回执](baltic_44a7_paired_reader_pilot/triad.json)
