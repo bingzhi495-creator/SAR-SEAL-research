@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+已登记对纯 RD 136／447 点读取真实五列，比较跨半窗整体多普勒谱形、正负移频与等支持缺测。模型未训练，晚日尚未评分。 [预案](west_split_spectrum_affinity/PROTOCOL_ZH.md)
+
 DeepOWT 专家事件与 145 个公开原始 IW 足迹及同次聚焦目录核对，三景共 18 个已建风机和 5 个水面参照。丹麦同景 3 个风机在第 15、18、30、33 组实测支持网格均无命中，报警身份未更新。 [固定设施目录联结](deepowt_native_iw_admission/RESULT_ZH.md)
 
 原生 RD 论文结果措辞已补充同训练预算、历史蒸馏窗负结果、新纯 RD 重访和丹麦同场覆盖，全部保留适用范围。 [工作稿](paper_native_rd_comparison_20261203/RESULTS_UPDATE_ZH.md)
