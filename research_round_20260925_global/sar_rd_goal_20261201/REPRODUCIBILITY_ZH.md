@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+沿用九月原同一设施四条，在本地普通同次 10 m 振幅和 20 m 原水面掩膜比对实际峰位，不另读影像或保存坐标。 [复算](west_facility_current_peak_alignment/RESULT_ZH.md)
+
 巴尔的摩重复核实同一 NOAA 日源及 NTSB 事故身份，在内存重建同版 CPHD 排名。保留每个分支匿名计数、版本、归档核验状态和没有执行关联的标记。 [复算与阶段回执](baltimore_20240328_civil_ais/RESULT_ZH.md)
 
 按原冻结锁的角色拆分重算查准率和计费密度。两期设施规则的后验读数、300／500 实际候选学习对照和独立场的不同分母并列。 [关联记录](ordinary_progress_west_20261206_ZH.md)
