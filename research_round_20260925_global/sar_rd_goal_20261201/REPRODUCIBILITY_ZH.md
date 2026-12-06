@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+[独立港区档案与原始回波准入](nonais_harbor_archive_admission/RESULT_ZH.md)保存受限前缀、官方 STAC/CMR 查询、匿名响应和独立网络重复的可比回执。
+
 [实测包头时钟的子窗频率](october_quarter_residual_resolution/RESULT_ZH.md)保存 14 艘／16 接触的非均匀 DFT 聚合、静止与速度对照、三个合成检查及独立逐字节复现。
 
 [三个早期母采集迁移](west_early_native_guard_ridge/RESULT_ZH.md)按发布的 .70／.80 阈重新实读 196 个已定位窗，锁及聚合由独立过程逐字节复验。临时依赖已清理。

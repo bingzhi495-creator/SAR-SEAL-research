@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+巴塞罗那民用水声观测站存在同日官方 IW 649D 名义覆盖。公开样例未证实同时，匿名 Level‑0 响应停在 401。NTNU UTC 时标五个样本实际可读，两个采集日无同地 IW RAW。 [独立非 AIS 入场](nonais_harbor_archive_admission/RESULT_ZH.md)
+
 丹麦十月 14 艘历史民船的同距率对照中，移动与静止的理论四窗差一半低于 0.658 Hz，实际同孔径半窗峰差中位 50.78 Hz；14 艘均有超出各自信号跨度的差值。 [原生定位可测性](october_quarter_residual_resolution/RESULT_ZH.md)
 
 同频侧轨原封阈迁移到三个早期母采集的 196 条实测名册读数。真斜与反斜都保住 142／142 艘，各只去掉 1／54 个明确非船。 [早期迁移](west_early_native_guard_ridge/RESULT_ZH.md)
