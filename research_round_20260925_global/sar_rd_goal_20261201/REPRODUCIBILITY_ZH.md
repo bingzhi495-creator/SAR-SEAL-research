@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+[三个早期母采集迁移](west_early_native_guard_ridge/RESULT_ZH.md)按发布的 .70／.80 阈重新实读 196 个已定位窗，锁及聚合由独立过程逐字节复验。临时依赖已清理。
+
 [实测侧轨预测门](west_adaptive_guard_ridge_prediction/RESULT_ZH.md)复现 33 列自适应支持与七月锁，独立重读后锁与匿名结果逐字节相同。已登记三个早期母采集原样迁移与十月残余频率试验。
 
 [双期保留报警和公开水路档案](west_retained_public_nonship_admission/RESULT_ZH.md)复算了历史父名单、20 m 实际掩膜交集、位置平移对照及现有民用水路资料。 [希腊及 Sentinel 目录二次网络读取](rbad_eopf_independent_admission/verification.json)保存出入场复核结果。

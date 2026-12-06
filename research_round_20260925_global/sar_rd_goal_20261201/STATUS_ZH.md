@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+同频侧轨原封阈迁移到三个早期母采集的 196 条实测名册读数。真斜与反斜都保住 142／142 艘，各只去掉 1／54 个明确非船。 [早期迁移](west_early_native_guard_ridge/RESULT_ZH.md)
+
 两次历史开发的同频侧轨门保住原 136／165 艘，计费 439→432，其中少 4 次明确非船、3 次未关联。反斜率臂有相同计数，等删控制不支持斜率独立收益。 [锁定回放](west_adaptive_guard_ridge_prediction/RESULT_ZH.md)
 
 西非两次历史同测仅 328.92 km²，共同范围的 90 次明确非船及 33 次未关联即使全部完美扣除，仍保留 316 次计费。新实读民用导航档案未新增明确非船归属。 [双日实测与公开参照](west_retained_public_nonship_admission/RESULT_ZH.md)
