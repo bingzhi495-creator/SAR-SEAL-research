@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+1406／2020 原版 PDF 图例已重新渲染核对，形状与最浅深度未知的 K28 一致，另标 PA。通告未提供过境时水面暴露状态。 [原图例](west_ukho_wreck_1406_admission/CHART_SYMBOL_ZH.md)
+
 南非 SARmaps 交互地图原始源产品元数据实读并连接 1,598 条记录，25 个母产品中 22 个 Sentinel-1 全为 EW，其余 3 个 RADARSAT-2。作者公开下载档只有 README，无新 IW 评分。 [模式实读](sarmaps_za_mode_admission/RESULT_ZH.md)
 
 Escravos 1406 沉船位九月 120 m 上的原位 RD 仅胜过 7 个同覆盖位移对照中的 3 个。独立公开 VH 精确实读 17,658,211 B，三组同轨重复均无 8 dB 加 20 m 共址，旧最近提议两日相隔 216.33 m。未将报警归到通告沉船，新增可评分海域零。 [实测明细](west_ukho_wreck_1406_measured_echo/RESULT_ZH.md)
