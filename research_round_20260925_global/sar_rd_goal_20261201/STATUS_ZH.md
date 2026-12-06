@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+CONAE 实采目录对 E642、44A7、5996 共 9 次核查全成功，近时无候选。同日的两次 SAOCOM 成像相隔至少 26 分钟，海面交集为零。公开人工和自动标注入口也未新增正式参照。 [跨频与船标核查](rfinject_adriatic_crossband_and_human_labels/RESULT_ZH.md)
+
 Ancona E642 已完整独立复读原 AIS 档案和六块回波，几何锁与配对输出均逐字节复现。报位窗同频反差约 −5.3 dB，水面对照约 +0.9 dB。过境实位和正式评分依然缺证据。 [配对复读](ancona_e642_paired_transport_replay/RESULT_ZH.md)
 
 145 个 RFInject 母景与 DLR TerraSAR-X SUPERSITES 时空联查全部成功，无近时同地候选。NOAA 航摄 12 对同日候选与对应官方事件地理范围均分离，另有 15 个预航摄目录缺具体日。 [新公开目录核查](rfinject_terrasar_noaa_flight_admission/RESULT_ZH.md)

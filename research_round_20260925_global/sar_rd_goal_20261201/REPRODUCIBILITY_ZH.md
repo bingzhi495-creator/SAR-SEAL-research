@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`rfinject_adriatic_crossband_and_human_labels/verify.py` 核验三景九个实采时窗、实际产品与计划区分、公开船舶资料及两份回执 SHA。 [结果及复现](rfinject_adriatic_crossband_and_human_labels/RESULT_ZH.md)
+
 Ancona 两次年度档案连接中断之后，`ancona_e642_paired_transport_replay/replay.py` 成功从原正式站点重取七段，校验各段与原 7z 成员 SHA，再按原几何锁完成六次围定回波对象读取。 [完整成功回执](ancona_e642_paired_transport_replay/verification.json)
 
 `rfinject_terrasar_noaa_flight_admission/verify.py` 核验 DLR 145 个时空查询、NGS 航摄日期与五个 NOAA InPort 地理外框的对接。独立实测水面保持未评分。 [目录回执](rfinject_terrasar_noaa_flight_admission/receipt_final.json)
