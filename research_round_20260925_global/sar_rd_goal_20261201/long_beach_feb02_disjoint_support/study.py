@@ -13,6 +13,8 @@ from scipy.ndimage import binary_erosion
 from scipy.spatial.distance import cdist
 from shapely.ops import transform
 
+from joint_matching import compare_strict_apertures
+
 
 HERE = Path(__file__).resolve().parent
 PUBLIC = HERE.parent
@@ -219,13 +221,17 @@ def radar():
     return radar_hash, ranks, surveyed, stac, wgs, [candidates[k]["clock"] for k in selected]
 
 
-def score(radar_hash, ranks, domain, stac, wgs, clocks):
+def score(radar_hash, ranks, domain, stac, wgs, clocks, *, include_strict_joint=False):
     rows, transport = baseline.first["ais_member"]()
     if rows is None:
-        return dict(status="day_member_not_complete", transfer=transport, lock_sha256=radar_hash,
-                    formal_confirmation_scored=False)
+        result = dict(status="day_member_not_complete", transfer=transport, lock_sha256=radar_hash,
+                      formal_confirmation_scored=False)
+        if include_strict_joint:
+            result["strict_joint_aperture"] = {"status": "unscored_reference_unavailable"}
+        return result
     info = read_positions(rows, domain, stac, wgs, clocks)
     report = {}
+    strict_roles = {}
     roles = sorted(info[0])
     for role in roles:
         sets = [x[role] for x in info]
@@ -242,10 +248,16 @@ def score(radar_hash, ranks, domain, stac, wgs, clocks):
                                            z4=baseline.match(distances[:, v[:, 0] >= 4], r))
                                 for r in baseline.RADII}
         report[role] = dict(shared_all_clocks=len(identities), by_aperture_counts=[len(m) for m in sets], matches=scores)
-    return dict(status="score_on_sparse_reference_completed", roles=report, reference_member_crc32=transport["member_crc32"],
-                reference_compressed_sha256=transport["sha256_compressed"], reference_body_bytes=transport["bytes"],
-                reference_day_rows=transport["member_rows"], reference_only_cargo_tanker=True,
-                lock_sha256=radar_hash, formal_confirmation_scored=False)
+        if include_strict_joint:
+            strict_roles[role] = compare_strict_apertures(sets, ranks, baseline.RADII)
+    result = dict(status="score_on_sparse_reference_completed", roles=report,
+                  reference_member_crc32=transport["member_crc32"],
+                  reference_compressed_sha256=transport["sha256_compressed"], reference_body_bytes=transport["bytes"],
+                  reference_day_rows=transport["member_rows"], reference_only_cargo_tanker=True,
+                  lock_sha256=radar_hash, formal_confirmation_scored=False)
+    if include_strict_joint:
+        result["strict_joint_aperture"] = {"status": "scored_on_sparse_reference", "roles": strict_roles}
+    return result
 
 
 def read_positions(rows, domain, stac, wgs, clocks):
@@ -276,13 +288,21 @@ def read_positions(rows, domain, stac, wgs, clocks):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--blind-only", action="store_true")
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument("--blind-only", action="store_true")
+    options.add_argument("--strict-joint", action="store_true",
+                         help="save the registered central proxy and a strict per-look comparison separately")
     args = parser.parse_args()
     measurements = radar()
     print("New separated apertures read and candidate blind lock written.", flush=True)
     if not args.blind_only:
-        result = score(*measurements)
-        open_json(HERE / "results.json", result)
+        result = score(*measurements, include_strict_joint=args.strict_joint)
+        if args.strict_joint:
+            scores_ready = result["status"] == "score_on_sparse_reference_completed"
+            filename = "strict_joint_results.json" if scores_ready else "strict_joint_unscored.json"
+        else:
+            filename = "results.json"
+        open_json(HERE / filename, result)
         print(result["status"], flush=True)
 
 
