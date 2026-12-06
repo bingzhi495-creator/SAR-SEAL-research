@@ -1,6 +1,10 @@
 # 两条 SAR–RD 路线的复现入口
 
 
+[Cardiff 近泊位公开回波](cardiff_82c1_berth_witness/RESULT_ZH.md)保存源时钟、距压实测、保护对照和重新读取的回执摘要。
+
+
+
 [四时块与长短窗条件保护](west_guard_block_long_protection/RESULT_ZH.md)逐字节核对底层四时块、早期锁与晚日匿名回放及等补数对照。
 
 
