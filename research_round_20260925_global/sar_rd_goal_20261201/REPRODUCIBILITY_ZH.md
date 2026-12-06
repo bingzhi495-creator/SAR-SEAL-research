@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+近阈读数补训与同对象距离控制共享 190 个身份、三种子、2,375 次更新及同槽位替换。独立复跑保持批序、操作点选择与全部计数，允许明确记录的末批浮点损失及阈值不超过 2×10⁻⁷ 的尾差。 [等预算训练协议](west_margin_observation_training/PROTOCOL_ZH.md) · [复验](west_margin_observation_training/verification.json)
+
 公开双极化聚焦图只读取候选附近字节区间。七月已知非船完整 50 m 网格复算以及设施目录的当前索引和日期过滤均两次独立重跑逐字节相同。两个挪威独立来源保留原生波形的受限位置检查与轨道包头核对。 [近邻复验](west_closegrid_nonship_supervision/verification.json) · [设施复验](west_july_facility_label_admission/verification.json) · [航标回执](norway_06685c_historical_marks_native/audit.json) · [养殖场回执](norway_2bcb_aquaculture_raw_admission/receipt.json)
 
 双极化两类单向误报约束按同一批序和初始化完整复跑，锁定及晚日汇总逐字节复现。阈值附近已知标签计数重新生成三个训练批次序列并独立核对。挪威仅检查既有盲扫告警在更新几何下是否存留，墨西哥湾保留匿名来源与母景配对回执。 [训练复验](west_ground_one_sided_guard/verification.json) · [曝光复验](west_train_margin_exposure/verification.json) · [挪威回执](norway_06685c_blind_hydrographic_retention/audit.json) · [墨西哥湾](gulf_shaya_194_raw_admission/receipt.json)

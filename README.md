@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+同一已知非船的近阈实测副格做完 300 等效轮配对对照。固定幅度下可改善历史排序，但预锁高召仍为 136／165 艘、631 次计费。 [300 轮训练结果](research_round_20260925_global/sar_rd_goal_20261201/west_margin_observation_training/RESULT_ZH.md)
+
 七月实测近邻补到了接近高召阈的非船读数，其中此前未拟合的独立参考只有 1 个。挪威新增同日场址和原生双波束 RD，设施散射尚无独立验证。 [标签网格复测](research_round_20260925_global/sar_rd_goal_20261201/west_closegrid_nonship_supervision/RESULT_ZH.md) · [挪威同日报告](research_round_20260925_global/sar_rd_goal_20261201/norway_2bcb_aquaculture_raw_admission/RESULT_ZH.md)
 
 西非实测双极化 300 等效轮的一侧升分约束在历史严格点达到 90% 查准率与面积计费预算，召回仍为 18／165。补核 Mamba-UDA 的源域 300 轮和适配 150 轮，记录原生 RD 与外部方法的训练口径。 [300 轮对照](research_round_20260925_global/sar_rd_goal_20261201/west_ground_one_sided_guard/RESULT_ZH.md) · [训练预算](research_round_20260925_global/sar_rd_goal_20261201/PEER_TRAINING_BUDGET_ZH.md) · [训练标签覆盖](research_round_20260925_global/sar_rd_goal_20261201/west_train_margin_exposure/RESULT_ZH.md)
