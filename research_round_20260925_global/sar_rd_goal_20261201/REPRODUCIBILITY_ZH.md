@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+论文增量链接冻结点、输入及回放版，列出纯 RD 计费 447 和跨期混合 207 的适用差异。[结果稿](./paper_native_rd_comparison_20261203/RESULTS_UPDATE_ZH.md)
+
 真实 VH 谱线两次实读取得相同锁与完整历史结果，普通临时件清理；丹麦分组计划限定 32 MiB／组、继承原实际水格和海区对照。[复核](./west_held_multitaper_line/verification.json) · [预案](./denmark_0674b9_groups15_18_blind_rd/PROTOCOL_ZH.md)
 
 纯 RD 谱线留出实测重建两个母期与父级聚合，七月锁及匿名回放已记录，复读继续。[谱线锁](./west_held_multitaper_line/lock.json) · [结果](./west_held_multitaper_line/results.json)

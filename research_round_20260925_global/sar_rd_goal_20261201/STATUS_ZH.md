@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+原生 RD 论文工作稿配套更新如实记录纯 RD 的多窗谱线限制、混合背景 133／207 及两种身份不完整的设施对照。正式独立 Sentinel‑1 仍未评分。[结果措辞](./paper_native_rd_comparison_20261203/RESULTS_UPDATE_ZH.md)
+
 西非谱线四日期独立重读逐字节一致。丹麦 0674B9 第 15、18 组在已登记的面积与数据限额内，固定先并集后核对同期参照。[西非](./west_held_multitaper_line/RESULT_ZH.md) · [丹麦](./denmark_0674b9_groups15_18_blind_rd/PROTOCOL_ZH.md)
 
 多窗五列真实原生 VH 覆盖晚日 568／603 报警、184 条明确非船，真实谱线的两个 64 脉冲晚日组 AUROC 低于等支持正交对照。三组冻结原点 136／447。[结果](./west_held_multitaper_line/RESULT_ZH.md)

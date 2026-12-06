@@ -1,0 +1,17 @@
+# 原生 RD 论文结果措辞更新
+
+可直接加入原生 RD 论文工作稿的结果区。当前强纯 RD 的基线和地理辅助混合基线有各自输入，后续与外部报告比较时保持分开。 [原工作稿](MANUSCRIPT_RESULTS_EN.md) · [验收定义](../GOAL_ZH.md)
+
+## Held-out spectral-line confirmation on the native RD detector
+
+We tested whether an isolated Doppler line distinguished vessel alerts from known nonships at the strongest July-locked native RD operating point. For each candidate we took the longest available measured 64- or 32-pulse VH window across five slant-range bins. Each half-window supplied a Doppler frequency to the other half-window. The confirmatory statistic compared the three-taper complex line projection at the central bin with the same-frequency projections at two flanking range bins. An orthogonal projection and a power-only ratio used the same measured windows and held-out frequency. The coherent, orthogonal and power-only gates all failed the July requirement to preserve every previously matched vessel while reducing charged alerts. On the later historical acquisitions the frozen operating point remained 136 of 165 vessel references with 447 charged alerts. Among the 603 baseline alerts, 568 had the required waveform support. In the 64-pulse subset, coherent-line AUROC was 0.493 and 0.458 across the two acquisitions, with 0.568 and 0.593 for the orthogonal control. This comparison provides evidence about this short-window statistic on an inherited candidate pool. [Protocol, measurements and independent replay](../west_held_multitaper_line/RESULT_ZH.md)
+
+## Historical stability in a separate mixed-input branch
+
+A separate ground-mapped branch combined native RD scores with earlier nonship records and a spring repeat-pass coherence product. Extending an already evaluated coherence rule to candidates with complete original-location coverage preserved the 71 July vessel identities and reduced the charged count from 211 to 186. The frozen extension preserved the same 133 of 165 vessel matches across two historical development acquisitions, reducing the earlier coherence count from 224 to 207. These 207 comprised 29 explicit nonship alerts, 177 unmatched alerts, and one duplicate. The projected development exposure was 3,207.8956 km², yielding 39.12% charged precision, 80.61% recall and 64.53 charged alerts per 1,000 km². The east-displaced map control retained 133 matches and 212 charged alerts. Its displaced positions had complete map support and lay outside the radar search grid, which limits direct attribution of the five-alert difference. All scores are retrospective development evidence. Independent Sentinel-1 IW scene-level acceptance remains unscored. [Mixed-input development replay](../west_coherence_support_release/RESULT_ZH.md)
+
+## Claims and scope
+
+- The same-frequency line statistic did not qualify at the locked calibration point. Constrained waveforms and common supported samples determine the scope of this result.
+- Genuine map evidence reduced some charged alerts in a historical mixed branch. The remaining 29 known nonships and one duplicate alone exceed the three-alert allowance in this development extent.
+- The independent E1 longer aperture and current facility–mirror tests had actual waveform support but supplied no newly attributable nonship response under their fixed rules. They support a cautious interpretation of coherent peaks near fixed infrastructure. [External E1 test](../adriatic_e1_long_aperture/RESULT_ZH.md) · [Facility–mirror test](../west_facility_held_real_mirror/RESULT_ZH.md)
