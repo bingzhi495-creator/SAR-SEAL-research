@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西非 24 个设施近邻全部成对实读原生 VH 波形。两日历史同次真实门 132／259，错频 133／264，七月无计费改善，冻结仍为 133／264。细频和另半孔径设施消除开始回放。西非 ICOADS 341,243 条两日有效记录的对应时空窗没有可用船报。正式独立验收未评分。 [粗频实测](west_facility_current_native_rd/RESULT_ZH.md) · [细频预案](west_facility_native_fine_residual/PROTOCOL_ZH.md) · [完整公开记录](west_icoads_exact_days/RESULT_ZH.md)
+
 婆罗洲 3AED 四个有独立海图的设施与八处海面对照实读 12 原块。两档 32 脉冲留出的相干差 +16.06、+7.47 dB，四个方向全部为正仅 2／4。尚无同次船类对照。西非设施近邻同次复相位实验已按七月和晚日分阶段启动。 [独立设施实测](borneo_fixed_held_phase/RESULT_ZH.md) · [西非预案](west_facility_current_native_rd/PROTOCOL_ZH.md)
 
 500 等效轮独立复训完成，检查全部五折校准、完整拟合、三个对照输入范围与聚合指标。原锁只改折键顺序便精确复现复跑锁字节，原结果只改锁引用便精确复现复跑结果。原冻结科学记录保持完整，正式独立验收仍未评分。 [复训回执](native_rd_offset_robust_500/verification.json)

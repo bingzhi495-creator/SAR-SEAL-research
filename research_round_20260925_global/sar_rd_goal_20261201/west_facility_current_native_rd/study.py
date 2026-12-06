@@ -86,7 +86,7 @@ def compact_sites(catalogue, r, project, data, day, calls):
     return nearby, pairs, zone, transform, len(locations), product
 
 
-def pair_waveform(radar, raw, prm, row, column, midpoint, pulses, parent_mask):
+def pair_waveform(radar, raw, prm, row, column, midpoint, pulses, parent_mask, *, analyze=None):
     """Use the same recorded slow-time samples in both fractional-range walks."""
     time = midpoint + np.arange(-pulses // 2, pulses // 2)
     if time[0] < 0 or time[-1] >= len(raw):
@@ -108,12 +108,13 @@ def pair_waveform(radar, raw, prm, row, column, midpoint, pulses, parent_mask):
     phase = freq[:, None] * elapsed + .5 * rate[:, None] * elapsed ** 2
     aligned = measured * np.exp(-2j * np.pi * phase)
     separation = float((np.abs(ranges[0] - ranges[1]) > 1.).mean())
-    return evidence(aligned[None])[0], separation
+    flags = evidence(aligned[None])[0] if analyze is None else analyze(aligned, measured[1] * np.exp(-2j * np.pi * phase[0]))
+    return flags, separation
 
 
-def measure(r, reader, parent_mask, project, day, pairs, zone, transform, product):
+def measure(r, reader, parent_mask, project, day, pairs, zone, transform, product, *, analyze=None, columns=3):
     width = np.zeros(len(pairs), dtype=int)
-    flags = np.zeros((len(pairs), 3), dtype=bool)
+    flags = np.zeros((len(pairs), columns), dtype=bool)
     separation = np.zeros(len(pairs))
     best = np.full(len(pairs), -np.inf)
     if not len(pairs):
@@ -148,7 +149,7 @@ def measure(r, reader, parent_mask, project, day, pairs, zone, transform, produc
             for pulses in WIDTHS:
                 if pulses < width[index] or (pulses == width[index] and margin[where] <= best[index]):
                     break
-                item = pair_waveform(radar, raw, prm, row[where], column[where], center, pulses, parent_mask)
+                item = pair_waveform(radar, raw, prm, row[where], column[where], center, pulses, parent_mask, analyze=analyze)
                 if item is None:
                     continue
                 flags[index], separation[index] = item
