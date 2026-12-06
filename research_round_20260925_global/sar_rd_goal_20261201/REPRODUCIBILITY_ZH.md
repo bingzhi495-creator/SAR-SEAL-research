@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+[双侧护带与错时](west_quarter_splitguard_consensus/RESULT_ZH.md)重放同样的 64×17 原窗口，两个聚合逐字节复核，同时复现此前四时块的两份锁与结果。
+
 [300 等效轮蒸馏预热](native_rd_distillation_warmup/RESULT_ZH.md)保留前 30 轮的损失权重调度、固定权重对照摘要、两项单元测试和五母采集折外校准。两预热臂独立复训后的锁与匿名汇总逐字节一致，临时队列已清理。
 
 
