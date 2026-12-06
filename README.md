@@ -104,6 +104,8 @@ SAR→原生 RD 学习对照继续以 ESA 距压蒸馏学生的 300 轮为主档
 
 丹麦 0674B9 IW2 第 15、18 组已复验，原始 RD 同景净增 159.25 km²，七组共 415.75 km²。固定同频门在新两组将 27 条报警降到 13 条，同期 AIS 严格参照为 0，报警保持未决，独立工程验收未评分。 [原生扫描](research_round_20260925_global/sar_rd_goal_20261201/denmark_0674b9_groups15_18_blind_rd/RESULT_ZH.md)
 
+西非纯 RD 按日期只使用既有重访回波报警时，原位同支持回放将晚日 447 次额外减至 426，保持 136 艘同一身份。七月两个校准水域不重叠，冻结点仍为 136／447；当前原位共域即使完美筛除也至少保留 371 次。 [重访回放](research_round_20260925_global/sar_rd_goal_20261201/west_locked_gate_revisit/RESULT_ZH.md)
+
 丹麦 44A7 第 1 组双向留出实际从 29 个告警减至 18，但丢一艘在航船。高度相位一致的固定门丢掉原 4 个配对。 [同期实船留出对照](research_round_20260925_global/sar_rd_goal_20261201/baltic_44a7_held_ship_gate/RESULT_ZH.md)
 
 挪威同频背景和同频两半相位联用保留 479／2,686 个告警，保留原 68.80 m 民船配对，但 200 m 时少一条其他已知配对。丹麦 44A7 第 4 组独立档案补核没有增加参考。 [挪威实测](research_round_20260925_global/sar_rd_goal_20261201/norway_06685c_civil_fixed_filters/RESULT_ZH.md) · [丹麦档案](research_round_20260925_global/sar_rd_goal_20261201/baltic_44a7_group4_civil_registry/RESULT_ZH.md)
