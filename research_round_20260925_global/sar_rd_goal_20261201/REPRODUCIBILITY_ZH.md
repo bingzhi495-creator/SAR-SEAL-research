@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+挪威在原告警不变的情况下重算两组 250 m 几何、固定窗口和既有 AIS 位置信息，再用 Kystverket 同年度报告交叉查证，输出无标识聚合。 [船籍回执](norway_06685c_civil_ferrybox_join/static_result.json) · [入口](norway_06685c_civil_ferrybox_join/known_ais.py)
+
 细频和真实／错频跨半窗消除共同使用原设施与候选波形，核对原粗频角色、范围和冻结结果后再匹配复跑摘要。挪威公开月档与整日点位说明读取范围。 [细频复验](west_facility_native_fine_residual/verification.json) · [挪威重建](norway_06685c_civil_ferrybox_join/RESULT_ZH.md)
 
 西非同一设施和报警双航迹按共同父级实测窗运行，粗频固定点两次独立回放逐字节一致。两日 ICOADS 完整日档和港务页按独立规则保存匿名审计。 [原生复验](west_facility_current_native_rd/verification.json) · [日档复算](west_icoads_exact_days/RESULT_ZH.md)
