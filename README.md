@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+旧金山湾扩展真正实测水域至 1.803456 km²。九个固定原生窗口下未增加原 −3 dB 同期船位。 [实读与同期核对](research_round_20260925_global/sar_rd_goal_20261201/sf_dec05_nonconcentric_physical_looks/RESULT_ZH.md)
+
 纽瓦克 9 月 21 日新增 8.684 km² 实测子区的固定检测对照，真实／反号／错频的前 20、200 m 是 1／1／2 艘（参照 4 艘）。 [局部跨平台实测](research_round_20260925_global/sar_rd_goal_20261201/newark_sep21_static_rd_blind_replay/RESULT_ZH.md)
 
 纽瓦克 9 月 21 日新增真实波形和同期独立民船，双侧 120 秒 4 艘；西非高分双极化同边纹理未稳定区别明确非船。 [纽瓦克](research_round_20260925_global/sar_rd_goal_20261201/newark_sep21_native_civil_reference/RESULT_ZH.md) · [纹理](research_round_20260925_global/sar_rd_goal_20261201/west_dualpol_edge_texture/RESULT_ZH.md)
