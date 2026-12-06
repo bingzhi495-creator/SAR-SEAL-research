@@ -1,6 +1,10 @@
 # 两条 SAR–RD 路线的复现入口
 
 
+[同对象原生孔径](native_rd_equal_object_aperture/RESULT_ZH.md)包含 40 个折外阈、300／500 轮预算和完整匿名复算。[径向背景](west_radial_pedestal_calibration/RESULT_ZH.md)保存输入溯源、保船及角色对照和逐字节结果。
+
+
+
 [Harmaja](harmaja_civil_camera_raw_coverage/RESULT_ZH.md)和[Jarosławiec](civil_shore_camera_new_admission/RESULT_ZH.md)保存公开独立观测与同次原始目录交会，保留匿名查询状态与实际读取字节。
 
 
