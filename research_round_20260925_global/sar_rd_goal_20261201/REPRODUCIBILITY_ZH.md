@@ -1,5 +1,9 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非同侧近轨与反向控制三项数值测试、冻结点二次复跑。 [脚本与复算](west_directional_flank_holdout/RESULT_ZH.md)
+
+岸基 HAXR 档实读与 15 件候选母景精确足迹。 [查询复现](haxr_utc_native_iw_admission/RESULT_ZH.md)
+
 澳大利亚 AMSA 完整月份类型及时间列的稀疏读取，按实际查询锚点和名义母景全幅聚合。 [列预算与复算](aodn_amsa_australasia_iw_admission/RESULT_ZH.md)
 
 补录精确大学覆盖和 CEDA 目录试读，以及瑞典官方完整月表聚合。 [Piraeus](harbor_piraeus_public_raw_catalogue/RESULT_ZH.md) · [SHARK](smhi_ship_sample_native_join/RESULT_ZH.md)
