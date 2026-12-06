@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+按几何及全部当地参考锁定一个五月新中心和两个原分控制后，实际读取局部所需的八个双极化成员。独立复跑匿名入场回执逐字节一致。 [测格复验](west_may11_below_high_admission/verification.json)
+
 两个五月对象从已有公开压缩归档按局部裁片重建，中心 5×5 与旧上下文逐值一致，新窗的独立重跑匿名聚合逐字节一致。挪威 2BCB 从公开包头、原始回波、精轨、高程与同源聚焦影像核实同场址窗口。 [五月复验](west_may11_surface_admission/verification.json) · [挪威波形和图幅回执](norway_2bcb_survey_geometry/receipt.json)
 
 同侧析因的 52 个参考半侧和真实背景／原分切换经过内存单测，三个种子的拟合、冻结锁和匿名晚日回放独立重训逐字节一致。 [机制测试](west_margin_factorial_control/test_factor.py) · [重训回执](west_margin_factorial_control/verification.json)

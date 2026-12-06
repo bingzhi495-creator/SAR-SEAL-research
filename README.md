@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+五月严格隔离搜索只找到一个可测新非船中心，其原分离高召阈超过 1 logit，未新增可用近阈低分候选。 [原生测格](research_round_20260925_global/sar_rd_goal_20261201/west_may11_below_high_admission/RESULT_ZH.md)
+
 两个五月近阈非船已经接入当前地面双极化背景读数。挪威 2BCB 完成官方场址的双窗原生与同源聚焦实测定位，设施回波身份未确认。 [五月语料实读](research_round_20260925_global/sar_rd_goal_20261201/west_may11_surface_admission/RESULT_ZH.md) · [挪威 2BCB 实测](research_round_20260925_global/sar_rd_goal_20261201/norway_2bcb_survey_geometry/RESULT_ZH.md)
 
 固定阈值两侧配比的 300 等效轮对照已完成。近阈实测物理背景影响历史排序，预锁高召仍未改善。 [同侧训练对照](research_round_20260925_global/sar_rd_goal_20261201/west_margin_factorial_control/RESULT_ZH.md)
