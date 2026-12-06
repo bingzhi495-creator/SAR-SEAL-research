@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 的工程可用性评估
 
+西非实际双极化地图背景与短 VH 分别覆盖晚日 30,415 与 25,437 条原候选，合并为 30,535／30,606。用晚日答案最佳调分和重新定阈，幅度 ±1 的三次计费内可匹配 140 艘，短窗单独为 116。固定旧高召阈时，即使所有位置具备可调分覆盖仍有 243 次必发额外。前次 300 等效轮地图模型没有改善独立七月校准后的高召工作点。这一计算只证明可进入后续实验的覆盖条件。 [实测覆盖和上界](west_rd_observed_support_frontier/RESULT_ZH.md) · [已训练地图模型](west_ground_background_surface/RESULT_ZH.md)
+
 西非全域双极化背景外推读取晚日 30,415／30,606 个候选，300 等效轮的高召冻结仍为 136 艘、631 次计费。真实坡度在严格冻结点为 6 艘、6 次，原分为 5／4，未达目标。历史地理配额删除 64 条报警，同时保留 136 艘。所有历史双标签重复证据只来自一对跨 84 天日期，无法识别时间效应。 [背景实测](west_ground_background_surface/RESULT_ZH.md) · [复现期核查](west_history_temporal_balance/RESULT_ZH.md)
 
 西非原候选上只在实测 64×17 VH 处允许双向 ±1 logit 时，晚日选择最有利统一阈值、按参考做最优逐候选修正后也最多匹配 116／165 艘，目标 132。前次明确非船地理门能把原阈的 631 次计费降至 584 次、保留 136 艘，但隔离域无同址资料可测试。丹麦独立水文在同两个已知 AIS 条件窗将固定九格通过由 0／2 提到 2／2，不能代替盲检。Houston 056F 两个正式 ZIP 路径要求登录，当前无普通原始副本。 [改分硬界](west_residual_edit_budget/RESULT_ZH.md) · [明确非船历史](west_nonship_geographic_veto/RESULT_ZH.md) · [水文实测](denmark_0674b9_hydrographic_echo_replay/RESULT_ZH.md) · [Houston](houston_056f_packed_delivery_recheck/RESULT_ZH.md)
