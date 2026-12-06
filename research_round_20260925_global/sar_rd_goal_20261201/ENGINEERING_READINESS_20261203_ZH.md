@@ -132,3 +132,6 @@ LS‑SSDD 第 15 景已实测原生图像对应。按固定左右翻转与像素
 
 
 西非当前 602 条冻结告警的五列实测复数输入已完整取得，64、32、16、8 脉冲四档逐级扩展。最短 21 条有 6 条明确非船、15 条未关联及零个已匹配船。300／500 等效轮的真实相干和三个对照在七月均冻结回退，两晚日仍为 136／165 艘与 446 次计费。现阶段这一子问题由缺数据转为缺少短窗船的共同支持标签和可迁移判别。Harmaja 有实际同地日间目录候选，官方原始波形与视频访问未满足；Jarosławiec 岸机同突发只确认名义地理覆盖。正式独立面积和联合工作点仍未评分。 [短窗训练](west_adaptive_short_phase_training/RESULT_ZH.md) · [Harmaja](harmaja_civil_camera_raw_coverage/RESULT_ZH.md) · [Jarosławiec](civil_shore_camera_new_admission/RESULT_ZH.md)
+
+
+同一历史对象的成对时宽实验测了 119 艘船与 37 个明确非船。原生三格池化同检 96 船时，8／16／32／64／128 实测脉冲分别误判 30／19／14／15／12 次。固定相同的物理多普勒带宽后，八与 128 脉冲仍差 16–18 个明确非船。两档训练的固定和混合时宽学生均没有超过相应物理护带。本结论限可取得 128 脉冲共同支持的已定位窗。实际只能读短窗的告警仍缺成组船舶参考。严格原生历史全海面点及正式独立验收状态保持原记载。 [等对象时宽](native_rd_equal_object_aperture/RESULT_ZH.md) · [固定物理带宽](native_rd_equal_object_bandwidth/RESULT_ZH.md)
