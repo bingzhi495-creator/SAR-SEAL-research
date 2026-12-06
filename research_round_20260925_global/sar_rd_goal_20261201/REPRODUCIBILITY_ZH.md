@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+四月两组原生 88 对象先锁实际网格与告警，再读官方 AIS。十月两组的精确空间并集由同一公开海图和原锁窗重建，逐格摘要与对象计划均一致。波兰两段各 32 脉冲通过两次真实输入重算，三回执逐字节一致。西非 256 脉冲四段留出的真实二次相位、三次相位对照和线性相位均独立重跑。 [四月实扫](denmark_0674b9_groups21_24_blind_rd/RESULT_ZH.md) · [面积核算](baltic_engineering_exposure_update/RESULT_ZH.md) · [波兰双段](baltic_5996_disjoint_aperture/RESULT_ZH.md) · [西非相位](west_crossfit_quadratic_motion/RESULT_ZH.md)
+
 复核固定 300／500 轮日程及作者入口。西非同频斜距门和方位三点证据均独立重读普通数据，前后锁与回放摘要逐字节一致。丹麦第 4 组复现几何和对象清单，78 个对象实读后先记告警再匹配官方 AIS。波兰 5996 两组共 256 对象实测，直接匹配滤波核对与旧先导候选摘要均通过。发布范围仅含源码、协议及匿名汇总。 [作者配方](PEER_TRAINING_BUDGET_ZH.md) · [西非斜距迁移](west_baltic_range_gate_transfer/RESULT_ZH.md) · [同支持方位复制](west_azimuth_triplet/RESULT_ZH.md) · [丹麦第 4 组](baltic_44a7_group4_blind_transfer/RESULT_ZH.md) · [波兰两组盲扫](baltic_5996_two_group_blind/RESULT_ZH.md)
 
 44A7 第二 AIS 档实际读取限定投影，与盲搜域摘要、已发布官方日档及五条参照条件核验。在精确涉及时空范围内只确认一条重合广播。 [第二接收档](baltic_44a7_group1_second_ais/RESULT_ZH.md)
