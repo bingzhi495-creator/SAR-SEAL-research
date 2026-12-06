@@ -1,5 +1,9 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+比雷埃夫斯改用与主要港区突发完整同时间窗的 12 月 3 日相邻 RAW。两次主突发的局部空间和时间内实读 10／4 个直接报告的 AIS 键，中心两侧各 30 秒实报 29／24 个，完整月表 CRC 验证通过。匿名 RAW 仍无回波，独立评分面积仍为零。 [突发级时间与实际报位](harbor_piraeus_burst_pairing/RESULT_ZH.md)
+
+丹麦 44A7 扩查四个光学卫星仪器及公开宇航员摄影，无同期候选。共同试阅中两处船状标记均为邻片且关联 AIS，同母 103D 未新增无 AIS 船舶参照。 [公开目录及盲阅复算](baltic_44a7_independent_optical_support/RESULT_ZH.md)
+
 三景同轨 VH 在西非 39 条缺测报警中复现五景同轨门。保住原 133 艘，计费 207→189，明确非船 29→26，实际公开读取从 167.77 MB 降到 110.61 MB。两景的进一步减报均为未关联，独立评分仍为零。 [三景与两景实读](west_mixed_three_look_replay/RESULT_ZH.md)
 
 拉布拉多两个真实 RAW 母景的 NAPL 与 SGBAirPhotos 近时及整日查询共八次均返回零。当地公开历史航片曝光时钟及缩略图已实际读取。 [加拿大航空档核验](labrador_eodms_aerial_admission/RESULT_ZH.md)

@@ -1,5 +1,9 @@
 # 两条 SAR–RD 路线的复现入口
 
+比雷埃夫斯两景的 ASF SLC 突发目录、相邻 RAW 访问和全月 AIS 完整重算。 [程序与 CRC 回执](harbor_piraeus_burst_pairing/RESULT_ZH.md)
+
+丹麦 44A7 跨来源公开光学查核和同次试阅一致性。 [查询及验算](baltic_44a7_independent_optical_support/RESULT_ZH.md)
+
 西非三景与两景采购消融已完成，通过三项数值测试和 36 组匿名账本独立核对。 [运行入口](west_mixed_three_look_replay/RESULT_ZH.md)
 
 拉布拉多联邦航空档实际目录与历史缩略图核查。 [复算脚本与读取账本](labrador_eodms_aerial_admission/RESULT_ZH.md)
