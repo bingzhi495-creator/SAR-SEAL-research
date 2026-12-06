@@ -22,8 +22,11 @@ REGISTRY = HERE.parent / "sarfish_holdout_honduras_reference" / "probe.py"
 CMR = "https://cmr.earthdata.nasa.gov/search/granules.json"
 DLR = "https://geoservice.dlr.de/eoc/ogc/stac/v1/collections/ENMAP_HSI_L2A/items"
 CARBON = "https://api.carbonmapper.org/api/v1/stac"
+INPE = "https://data.inpe.br/bdc/stac/v1/search"
+CBERS = ("CB4-PAN5M-L4-DN-1", "CB4A-WPM-L2-DN-1", "CB4A-WPM-L4-DN-1", "CB4-PAN5M-L2-DN-1")
 ASTER = "C3306888411-LPCLOUD"
 ECOSTRESS = "C4187075396-LPCLOUD"
+ECOSTRESS_002 = "C2076087338-LPCLOUD"
 SPAN = timedelta(seconds=180)
 PAGE = 50
 CAP = 600_000
@@ -108,9 +111,9 @@ def lookup(source, collections, rectangle=None, first=None, last=None, limit=PAG
         params = {"limit": limit}
         if rectangle is not None:
             params |= {"bbox": rectangle, "datetime": f"{iso(first)}/{iso(last)}"}
-        if source == "Carbon Mapper":
+        if source in {"Carbon Mapper", "INPE"}:
             params["collections"] = ",".join(collections)
-            url = CARBON + "/search"
+            url = CARBON + "/search" if source == "Carbon Mapper" else INPE
         else:
             params["f"] = "json"
             url = DLR
@@ -118,6 +121,8 @@ def lookup(source, collections, rectangle=None, first=None, last=None, limit=PAG
         if doc["type"] != "FeatureCollection":
             raise ValueError("Expected a STAC feature collection")
         entries = doc["features"]
+        if rectangle is not None and source == "INPE" and doc["context"]["matched"] != len(entries):
+            raise ValueError("INPE response was truncated")
         if rectangle is not None and any(x.get("rel") == "next" for x in doc.get("links", [])):
             raise ValueError("STAC response was truncated")
         selected = [stac_record(x) for x in entries]
@@ -170,8 +175,9 @@ def control(source, collections):
         raise ValueError("Positive source control did not return valid geometry")
     item, _, key, start, stop, geo, kind, metadata = rows[0]
     envelope = ",".join(map(str, geo.bounds))
-    known, support = lookup(source, (key,), envelope, start - timedelta(seconds=1),
-                            stop + timedelta(seconds=1))
+    # Whole seconds avoid a DLR spatial/temporal filter failure on subsecond bounds.
+    known, support = lookup(source, (key,), envelope, start.replace(microsecond=0) - timedelta(seconds=1),
+                            stop.replace(microsecond=0) + timedelta(seconds=1))
     if item not in {row[0] for row in known}:
         raise ValueError("Known item failed joint time and geometry control")
     unknown, disjoint = lookup(source, (key,), envelope, utc("1990-01-01T00:00:00Z"),
@@ -204,13 +210,15 @@ def run(cache):
     meta, aviris_check = get(CMR, {"short_name": "AV5_L1B_RDN_2483", "page_size": 1})
     aviris, = meta["feed"]["entry"]
     aviris_collection = aviris["collection_concept_id"]
-    nasa_groups = ASTER, ECOSTRESS, aviris_collection
+    nasa_groups = ASTER, ECOSTRESS, ECOSTRESS_002, aviris_collection
     enmap = ("ENMAP_HSI_L2A",)
     earliest = utc("2022-04-27T00:00:00Z")
     jobs = []
     for case in plan:
         _, _, start, stop, _ = case
         jobs.append(group_key("NASA", nasa_groups, case))
+        cbers = CBERS if stop + SPAN >= utc("2019-12-29T14:34:00Z") else (CBERS[0], CBERS[3])
+        jobs.append(group_key("INPE", cbers, case))
         if stop + SPAN >= earliest:
             jobs.append(group_key("EnMAP", enmap, case))
         intersects = tuple(sorted(name for name, (span,) in rgb.items()
@@ -222,11 +230,13 @@ def run(cache):
         checks = {key: pool.submit(control, "NASA", (key,)) for key in nasa_groups}
         checks["EnMAP"] = pool.submit(control, "EnMAP", enmap)
         checks["Carbon Mapper"] = pool.submit(control, "Carbon Mapper", tuple(sorted(rgb)))
+        for key in CBERS:
+            checks[key] = pool.submit(control, "INPE", (key,))
         rows = list(pool.map(inspect, jobs))
         controls = {key: future.result() for key, future in checks.items()}
 
     summary, flagged = {}, []
-    for source in ("NASA", "EnMAP", "Carbon Mapper"):
+    for source in ("NASA", "EnMAP", "Carbon Mapper", "INPE"):
         source_results = [(name, info) for name, key, info in rows if key == source]
         good = [(name, info) for name, info in source_results if "receipt" in info]
         all_hits = [(name, hit) for name, info in good for hit in info["intersections"]]
