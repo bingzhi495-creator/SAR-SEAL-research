@@ -1,6 +1,10 @@
 # 两条 SAR–RD 路线的复现入口
 
 
+[跨半窗双极化协方差实验](west_crosspol_covariance_holdout/RESULT_ZH.md)含预登记、相同照射的两个极化、错时和对角对照、单测及独立字节一致回执。
+
+
+
 [跨半窗静止线残能实测](west_held_stationary_line_residual/RESULT_ZH.md)包括保船校准锁、同支持错频和功率对照、原窗复读与逐字节核验。
 
 
