@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+[威尔士两处名义浮标站](wales_82c1_wavenet_native_control/RESULT_ZH.md)保存回波前几何计划，两次独立匿名读的实际波形摘要一致，并区分 NASA CMR 动态 HTTP 字节附随变化与稳定的官方几何、身份和时钟字段。
+
 [对称侧带](west_rd_mirror_product/RESULT_ZH.md)保留真实、换偏移、幅度、反差四臂的独立复跑，以及固定支持与同删比较。[漂流参照](svp_argo_native_reference_admission/RESULT_ZH.md)保留两个官方数据源的有界查询与访问阳性核验。
 
 [双侧护带与错时](west_quarter_splitguard_consensus/RESULT_ZH.md)重放同样的 64×17 原窗口，两个聚合逐字节复核，同时复现此前四时块的两份锁与结果。

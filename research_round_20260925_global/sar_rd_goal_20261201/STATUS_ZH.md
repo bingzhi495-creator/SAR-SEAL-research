@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+威尔士 82C1 新实测两组连续各 64 脉冲。11 块公开回波 2,194,360 B，两个名义波浪浮标站比同频背景约 +2.14 至 +2.27 dB。固定响应受距离原点影响，Scarweather 部分近水对照更强。无独立回波归属和整域评分。 [双站原生实测](wales_82c1_wavenet_native_control/RESULT_ZH.md)
+
 英国 BODC 的公开 OG1 镜像三个早期部署均在威尔士 82C1 和英吉利海峡 CAB1 之前结束。两景前后各 24 小时无档内定位候选，保留为时间覆盖限制。 [档案回查](bodc_og1_celtic_channel_admission/RESULT_ZH.md)
 
 西非对称侧带复积的四臂七月无合格门，历史晚日均维持 136／446。Scripps 与 Argo 九个已实测 IW 母景均无 180 秒内满足规则的近表面非船定位，未产生评分。 [侧带对照](west_rd_mirror_product/RESULT_ZH.md) · [漂流参照](svp_argo_native_reference_admission/RESULT_ZH.md)

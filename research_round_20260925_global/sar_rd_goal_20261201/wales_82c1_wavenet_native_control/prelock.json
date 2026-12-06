@@ -1,0 +1,53 @@
+{
+  "source_raw_concept": "G1974046750-ASF",
+  "source_absolute_orbit": 35525,
+  "source_datatake_decimal": 272206,
+  "source_pol": "VV",
+  "sites": {
+    "south_pembrokeshire": {
+      "site_wgs84": [-5.230277777777777, 51.45611111111111],
+      "source": "https://wavenet.cefas.co.uk/details/SPEMBROKWN/INT",
+      "evidence": "Cefas serial 30622 redeployed 2020-11-06; next displayed drifting note 2022-10-25; no authenticated historic observation read.",
+      "native_group": 7,
+      "asf_focused_concept": "G3012742048-ASF",
+      "swath": "IW1",
+      "range_decimation": 8,
+      "range_sample_ratio": [3, 7]
+    },
+    "scarweather": {
+      "site_wgs84": [-3.933, 51.433166666666665],
+      "source": "https://naturalresources.wales/media/686001/eng-report-162-advice-assessment-monitoring-coastal-and-estuarine-habitat-creation.pdf#page=52",
+      "evidence": "Natural Resources Wales table 13 public nominal coordinate, not a 2020 actual location.",
+      "source_crosscheck": "https://wavenet.cefas.co.uk/details/SCARWTHRWN/INT",
+      "native_group": 5,
+      "asf_focused_concept": "G3012741261-ASF",
+      "swath": "IW2",
+      "range_decimation": 11,
+      "range_sample_ratio": [4, 11]
+    }
+  },
+  "controls": {
+    "cardinal_geodesic_offset_metres": 800,
+    "bearings_degrees": [0, 90, 180, 270],
+    "range_origin_sensitivity_metres": [-50, 0, 50],
+    "range_background_offsets_samples": [[-96,-48],[48,96]],
+    "doppler_control_offsets_bins": [-8,8],
+    "pointing_sensitivity_degrees": [-0.05,0,0.05],
+    "shore_buffer_epsg6933_metres": 350
+  },
+  "selection": {
+    "pulses": 64,
+    "pulse_windows_per_site": 1,
+    "rule": "Among all continuous stored 64 pulse windows, choose the midpoint closest to zero relative angle at the reference site under the rank clock and centred linear sweep. No waveform used.",
+    "nominal_sweep_warning": "Centred linear steering uses midpoint of stored group, not an independently calibrated absolute axis. Retain absolute pointing uncertainty.",
+    "tx_clock_definitions": ["packet_clock_minus_rank_pri", "packet_clock_minus_rank_pri_and_swst"]
+  },
+  "limits": {
+    "max_echo_objects_per_site": 10,
+    "max_total_wire_echo_bytes": 6500000,
+    "header_prefix_each_bytes": 4300000,
+    "max_total_metadata_bytes": 24500000,
+    "waveforms_written_to_disk": false,
+    "independent_ship_sample_scoring": false
+  }
+}
