@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+芬兰固定盲收据完整复跑。用独立椭球距离、PROJ 与 UTM 互验投影，再对同一原生峰回放候选及去重。 [三阶段复核](finland_eb0c_partial_reference_diagnosis/RESULT_ZH.md)
+
 黄海、法国固定目标位置与同窗三处预测的对照依原实测波形与原盲名单摘要复核；统一半径 JSON 键后复算通过。 [复算源码与匿名结果](native_rd_row_context/RESULT_ZH.md)
 
 法国按真实包头、回波对象与原三臂锁后关联。西非双保护从真实双半窗重复测量后，七月锁及历史结果逐字节验证。 [法国](cab1_independent_water_blind/RESULT_ZH.md) · [西非](west_dual_lane_range_prominence/RESULT_ZH.md)

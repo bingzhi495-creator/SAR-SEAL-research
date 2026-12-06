@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+芬兰唯一同期民船所在等积格的原频距盒上方越阈12.51 dB，地面实际格约123×508 m，最近格心253.10 m。同一原生峰六格共享，去重留存格在776.04 m。盲匹配的漏失由地面表示和去重环节约束，峰身份未核实。 [独立几何与去重](finland_eb0c_partial_reference_diagnosis/RESULT_ZH.md)
+
 黄海与法国真实等距对照按已测三处共同支持锁，只有回退，原风机和水面配对均不变。 [实测构型](native_rd_row_context/RESULT_ZH.md)
 
 芬兰唯一漏船的实际覆盖与频距阈差诊断已冻结方案，并重现此前全部盲报警数，再开启独立 AIS 时钟与运动检查。 [事后诊断方案](finland_eb0c_partial_reference_diagnosis/PROTOCOL_ZH.md)
