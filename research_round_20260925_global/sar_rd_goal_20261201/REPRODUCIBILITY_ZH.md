@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+沉船约略点按原海面格取同支持比较，复读六幅公开 VH 的真实 GeoTIFF 瓦片，三组同轨对照及600 m 位移，双进程回执逐字节一致。 [实读和复算](west_ukho_wreck_1406_measured_echo/RESULT_ZH.md)
+
 复现最强历史混合点后，公开 ETOPO2022 四片高程实读 2,921,852 B，对全部残余报警按高程和油气设施分层，保留同覆盖东西偏移和正式面积状态。英国航海通告单独保存公开源和实际水格窗口。 [双重复算](west_mixed_bathymetry_recheck/RESULT_ZH.md) · [航海通告范围](west_ukho_wreck_1406_admission/RESULT_ZH.md)
 
 公开世界银行 Light Every Night 同时段名义覆盖的原生 GeoTIFF 瓦片按字节解码，联合质量位读出昼夜状态，保存聚合及文件范围回执。 [方法与记录](viirs_public_nightlight_pixel_followup/RESULT_ZH.md)
