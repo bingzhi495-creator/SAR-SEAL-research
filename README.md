@@ -118,6 +118,8 @@ DeepOWT 的 3244 采集 15 个手标已建风机实际进入两个公开 IW1/VH 
 
 芬兰 EB0C 两完整固定突发实际扫 278.625 km²，读取 40,944,346 B 原始公开对象。两臂共域固定门将 222 次报警降到 169 次，收发两个时钟在 15／30 秒均无正式可匹配船位，报警仍待归因。 [实测与同期关联](research_round_20260925_global/sar_rd_goal_20261201/finland_eb0c_fixed_positive_blind/RESULT_ZH.md)
 
+西部黄海同次 3244 原生 IW1/VH 实测建立 15 个手标风机的相干响应，全部在全窗和两半窗高于同支持邻距对照。两个突发 38 个公开对象、7,597,460 B；固定目标先按登记位置定位，未给出盲检测成绩。 [手标设施实测](research_round_20260925_global/sar_rd_goal_20261201/deepowt_3244_fixed_native_response/RESULT_ZH.md)
+
 丹麦 44A7 第 1 组双向留出实际从 29 个告警减至 18，但丢一艘在航船。高度相位一致的固定门丢掉原 4 个配对。 [同期实船留出对照](research_round_20260925_global/sar_rd_goal_20261201/baltic_44a7_held_ship_gate/RESULT_ZH.md)
 
 挪威同频背景和同频两半相位联用保留 479／2,686 个告警，保留原 68.80 m 民船配对，但 200 m 时少一条其他已知配对。丹麦 44A7 第 4 组独立档案补核没有增加参考。 [挪威实测](research_round_20260925_global/sar_rd_goal_20261201/norway_06685c_civil_fixed_filters/RESULT_ZH.md) · [丹麦档案](research_round_20260925_global/sar_rd_goal_20261201/baltic_44a7_group4_civil_registry/RESULT_ZH.md)

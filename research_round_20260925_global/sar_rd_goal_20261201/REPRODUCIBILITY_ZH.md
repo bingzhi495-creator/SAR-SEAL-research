@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+3244 先以同次生产记录、精轨与包头锁定风机合法区、实际对象预算和控制区，库中只保存预锁及匿名全／半窗回执。 [公开复算](deepowt_3244_fixed_native_response/RESULT_ZH.md)
+
 芬兰 EB0C 原始数据实际重建两个完整突发，同一网格比较 OS-CFAR 和固定十月同频门，后续两个同期时钟的分母核验按匿名链记录。 [复算与回执](finland_eb0c_fixed_positive_blind/RESULT_ZH.md)
 
 芬兰 EB0C 的公开全支持组已按固定面积和数据上限核验入场，先锁后读波形与同期参照。 [盲扫入口](finland_eb0c_fixed_positive_blind/study.py)

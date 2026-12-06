@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西部黄海同次 3244 原生 IW1/VH 实测建立 15 个手标风机的相干响应，全部在全窗和两半窗高于同支持邻距对照。两个突发 38 个公开对象、7,597,460 B；固定目标先按登记位置定位，未给出盲检测成绩。 [手标设施实测](deepowt_3244_fixed_native_response/RESULT_ZH.md)
+
 芬兰 EB0C 两完整固定突发实际扫 278.625 km²，读取 40,944,346 B 原始公开对象。两臂共域固定门将 222 次报警降到 169 次，收发两个时钟在 15／30 秒均无正式可匹配船位，报警仍待归因。 [实测与同期关联](finland_eb0c_fixed_positive_blind/RESULT_ZH.md)
 
 芬兰 EB0C 按既有参照分组准入两个完整 IW2/VV 组，独立于新波形和单船坐标锁定 278.625 km² 的支持并集及 187 个压缩对象，共 40,944,346 字节。盲扫处理中。 [预登记](finland_eb0c_fixed_positive_blind/PROTOCOL_ZH.md) · [实际入场锁](finland_eb0c_fixed_positive_blind/prelock.json)
