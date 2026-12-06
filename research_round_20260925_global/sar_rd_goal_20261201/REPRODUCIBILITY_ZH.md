@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非既有油气设施邻域只对预定位置复取两个历史 VH 影像的支持盘环，同位与反射错位使用相同实测强度和窗口。 [两期峰型复算](west_residual_facility_two_keys/RESULT_ZH.md)
+
 在相同普通早期资料回构 137 个实际对象的中央及实测偏移，从五折与完整拟合比较各三个种子的原 300 轮曝光计数。500 轮首跑保留五折锁、实测候选聚合和首次本机计时。 [偏移复算](native_rd_offset_robust_500/verify_schedule.py) · [首跑](native_rd_offset_robust_500/RESULT_ZH.md)
 
 西非油气名单按四次采集日期筛选，并在既有实测水域复算 20／50 m 和东移对照。输入、七月锁、晚日分角色匿名回执分别保留。 [设施复算](west_residual_reference_subtypes/FACILITY_RESULT_ZH.md)
