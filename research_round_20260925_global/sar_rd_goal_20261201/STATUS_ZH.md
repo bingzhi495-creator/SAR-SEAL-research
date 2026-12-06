@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+芬兰 EB0C 两个完整 IW2 组复读 187 个公开对象，复现 278.625 km² 内原 222／169 条。新增的有日期芬兰固定航标中 5 个落入实扫，同组同窗 200 m 原位／向西／向东为 1／1／0。近邻不能确认散射身份，正式评分面积未增加。 [同窗实测对照](finland_eb0c_fixed_aid_alerts/RESULT_ZH.md)
+
 同期 GOES‑16 实读证实 ADC5 与 C426 两次公开原始民用母景在近夜间或夜间，云况可复查，红光没有形成船舶真值。长滩旧固定 z≥4 的 3 条真实 RD 报警复读真实回波后均未与所查历史固定设施关联，真实及错频分支都出现聚焦近邻亮点。新增正式评分为零。 [GOES 实读](rfinject_goes16_optical_clock/RESULT_ZH.md) · [长滩固定阈](long_beach_feb02_fixed_alarm_chart_join/RESULT_ZH.md)
 
 5996 的独立核验筹备中，公开 ASF 名义几何给出原地理窗同形 IW3 组的最宽面积 5,978.75 km²。若两条近邻报警最终证为误报，两次单侧 95% 上界所需 6,295.79 km²，即使纳入同母剩余三组也至少缺 317.04 km²，现有正式验收仍无分母。 [面积界](baltic_5996_false_alarm_certification_frontier/RESULT_ZH.md)
