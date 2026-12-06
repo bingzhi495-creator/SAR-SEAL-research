@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非两次独立复算的历史目录锁和开发聚合完全相同，重建已有 RD 回放的回调不改变原收据。波罗的海两次实际盲扫都在引入外部参考前锁告警，随后按各自固定距离关联。 [西非复算](west_fixed_history_at_strong_point/RESULT_ZH.md) · [44A7 回执](baltic_44a7_group1_blind_water/RESULT_ZH.md) · [5996 回执](baltic_5996_group31_blind_pilot/RESULT_ZH.md)
+
 5996 先锁十个固定民用设施和位移对照再读回波，实读 6,294,917 B。直接复匹配滤波核查与两时钟聚合保留。同桶授权与政府通告出处已复核。 [固定设施回波](baltic_5996_fixed_foundation_echo/RESULT_ZH.md)
 
 44A7 先锁候选水格再接入官方报位，最终实读 15 个固定回波块。几何与匹配计划、读取长度、两读数结果独立核验。 [44A7 回执](baltic_44a7_iw3_groups1_4_reference/RESULT_ZH.md)

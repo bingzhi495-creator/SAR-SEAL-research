@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西非早期非船目录叠加强点，七月选中单日后为 133／165 艘、264 次计费额外，明确非船 197→34，也少检 3 艘。丹麦 44A7 实搜 206.875 km²，固定门使 37→29 次报警，240 m 各匹配 4／5 官方 AIS。波兰 5996 连续实搜 369.75 km² 三报警，一条近固定设施。两景真值仍不足以验收。 [西非目录](west_fixed_history_at_strong_point/RESULT_ZH.md) · [44A7 盲扫](baltic_44a7_group1_blind_water/RESULT_ZH.md) · [5996 盲扫](baltic_5996_group31_blind_pilot/RESULT_ZH.md)
+
 波罗的海固定设施 5996 已实读 20 个原生对象。严格预测距格在两时钟都强于四偏位的有 5／10，统一 ±16 距格峰值为 0／10，尚不能稳定确认单体散射归属。 [固定设施回波](baltic_5996_fixed_foundation_echo/RESULT_ZH.md)
 
 丹麦 2024-10-26 的不同母产品 44A7 IW3 VV 实际读 15 个回波块，七条严格同期民船参照中两种固定局部读数均只通过 1／7。1,436.75 km² 是条件面积，正式整域未评分。西非强点即使把未关联全视为真船，当前已计分报警的查准上界为 66.04%。 [丹麦实测](baltic_44a7_iw3_groups1_4_reference/RESULT_ZH.md) · [西非差距](west_existing_gate_stack/RESULT_ZH.md)

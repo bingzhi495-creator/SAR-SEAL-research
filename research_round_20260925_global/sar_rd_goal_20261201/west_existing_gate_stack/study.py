@@ -151,7 +151,7 @@ def overlaps(r, frames, base, cut, n, area):
     return dict(role_table=role_table, base_support= detailed, ideal_remove_nonadjacent_charged=point)
 
 
-def run(project, data, folder):
+def run(project, data, folder, *, observer=None):
     os.environ["SAR_RD_RESEARCH_ROOT"] = str(project)
     sys.path[:0] = [str(project/n) for n in ("tools_local", "power_rd_projection", "local_rd_input", "")]
     gate_dir, confirmed = PUBLIC / COMPLEMENT, PUBLIC / CONFIRM
@@ -197,6 +197,8 @@ def run(project, data, folder):
                             july_support=support, protocol_sha256=digest(HERE / "PROTOCOL_ZH.md"),
                             late_opened_before_lock=False, prior_three_points_exact=True))
     print("July combined decisions:", {k: x["selected"] for k, x in locked.items()}, flush=True)
+    if observer is not None:
+        observer("calibration", r, cfar, early, cuts, n, area)
     late, support = period(r.wind["LATE"])
     area, n = r.engine.SCOPES["full"]
     evaluation = workpoints(r, late, cuts, n, area, cfar)
@@ -210,6 +212,8 @@ def run(project, data, folder):
     r.engine.save(folder / "results.json", dict(views=evaluation, role_tables=role_tables,
                  chosen={k: x["selected"] for k, x in locked.items()}, lock_sha256=digest(lock),
                  support=support, prior_three_points_exact=True, official_confirmation_scored=False))
+    if observer is not None:
+        observer("historical", r, cfar, late, cuts, n, area)
 
 
 def main():
