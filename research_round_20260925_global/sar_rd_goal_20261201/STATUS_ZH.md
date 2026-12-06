@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+OpenSAR 作者留出 4681 的 45 幅公开实测裁片，三段不移频模型复原至原指纹。两个固定窗均由亮度 6／11 艘提高至 10／11，分别维持 11 和 10 个已知非船误判。新增 23 幅只有 2 个合格已知非船，无新增船或正式整景面积。 [固定模型与局部验证](opensar_test_frozen_spectral_readout/RESULT_ZH.md)
+
 波兰四港公开进出港档的 10 份 CSV 实读末段，记录最晚到 2020 年，早于现有 115F 和 44A7／103D 原生回波采集。现场同期清单和可评分水域新增零。 [档案实读](polish_port_historical_csv_time_screen/RESULT_ZH.md)
 
 OpenSAR 作者测试归档在额外 94.501 MiB 的实读预算内共解码 45 个完整裁片，均为 4681／IW1。固定目录无单裁片索引，已抽样的内部压缩段无可跳读帧起点，另两个母景的回波未读到。 [压缩与读取回执](opensar_test_archive_seek_admission/RESULT_ZH.md)
