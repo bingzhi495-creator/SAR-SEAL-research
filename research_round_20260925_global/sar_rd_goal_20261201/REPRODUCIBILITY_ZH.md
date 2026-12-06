@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`dssdd_crop_geo_tiepoints/experimental_match.py` 与 `refine.py` 读取同次公开小窗及 DSSDD 原作者裁片，以双极化、遮盖船框和异地留验复现两处局部配准。 [复算入口和范围](dssdd_crop_geo_tiepoints/RESULT_ZH.md)
+
 `rfinject_danish_digital_ecology_aerial/verify.py` 核 41 个真实飞行日期、两套原始产品目录与公开 128 份 GPS 时钟附件，只有日期范围的候选不计为同期影像。 [公开航测复核](rfinject_danish_digital_ecology_aerial/RESULT_ZH.md)
 
 丹麦固定原生报警的双极化聚焦反差从公开源完全独立复读。两个聚焦产品相同字节范围和原 117 块回波均复现，方案、测量与关联回执逐字节一致。 [独立核验](baltic_44a7_focused_alarm_audit/verification.json)
