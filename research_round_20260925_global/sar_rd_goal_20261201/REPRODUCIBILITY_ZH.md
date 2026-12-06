@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+新增原位相干支撑重读父级 60 个公开相干文件。父级七月锁与历史全回执逐字节复现。新增 165 条原位地图检测位置分角色，坐标未保存。[锁](./west_coherence_support_release/lock.json) · [汇总](./west_coherence_support_release/results.json)
+
 E1 第二次真实运行核对几何锁、源段摘要与整份结果，同时清理临时原始件。[复验](./adriatic_e1_long_aperture/verification.json)
 
 先锁 E1 锚点、四固定移位和实读块，再核对旧 64 及新 256 脉冲响应，共 1,962,277 B 原生回波。[锁](./adriatic_e1_long_aperture/lock.json) · [结果](./adriatic_e1_long_aperture/results.json)
