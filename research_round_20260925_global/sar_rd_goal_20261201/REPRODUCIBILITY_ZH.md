@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+原强纯 RD 点的实测连续／交错等计数脉冲删样、非相干功率与原分对照已执行。两晚日波形 481／603 复现旧支持；独立进程的锁和聚合逐字节一致。 [协议、程序与回执](west_rd_pulse_block_rejection/RESULT_ZH.md)
+
 公开 ALOS‑2 ScanSAR 与 43 个 RFInject 母景的范围和时钟复算，保留已知相交、任务前空窗、逐景响应及状态。 [目录实现与回执](rfinject_alos2_scansar_joint_admission/RESULT_ZH.md)
 
 定量复测实际提议中心的跨半窗斜距偏移。五个早期母采集只锁定分数阈值，四个后期历史母采集只评估已有提议的共同支持。复算锁与结果逐字节一致。 [读分程序、锁和复核](native_rd_cross_half_recenter/RESULT_ZH.md)

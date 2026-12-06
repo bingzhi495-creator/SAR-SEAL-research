@@ -630,6 +630,8 @@ iVision-MRSSD 的 Harvard 完整归档目录和有界 Sentinel 图头已查原�
 
 公开海事标注逐景准入与 Sentinel‑1C／1D 原始档案模式核对 [查看状态](research_round_20260925_global/sar_rd_goal_20261201/STATUS_ZH.md)。
 
+[连续脉冲块的高分报警试验](research_round_20260925_global/sar_rd_goal_20261201/west_rd_pulse_block_rejection/RESULT_ZH.md) 在相同信号支持与预先锁定的剔警规则下，未降低西非连续删样的额外报警，保留交错和原分的公平对照。
+
 [真实提议斜距重定位](research_round_20260925_global/sar_rd_goal_20261201/native_rd_cross_half_recenter/RESULT_ZH.md) 已实测两半独立读分，保留原位、反向与同搜索支持。等召回的已知非船误判上升。
 
 [三个不重叠局部 RD 窗的对齐试验](research_round_20260925_global/sar_rd_goal_20261201/rd_disjoint_spectral_rank/RESULT_ZH.md) 已得到两次公开验证过境的预锁窗分类结果。局部固定点有小幅改善，AUC 和反号对照未支持静止几何补偿稳定增益。
