@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+[公开 ESA 学生的训练记录复算](esa_opensar_student_training_trace/RESULT_ZH.md)读取固定版公开权重的标量统计，核验 300 上限、103 末轮、73 选点及名义步数的条件。四项项目训练预算单元测试通过。
+
 [格丁尼亚 115F 泊位](gdynia_115f_cruise_call_native/RESULT_ZH.md)保存精确原始组、现场旁证范围、距偏移与水面对照、独立原始块复读和动态公共接口摘要。
 
 [剩余报警覆盖](west_retained_alarm_audit/RESULT_ZH.md)逐字节核验七月与晚日的真实宽窗、五档匹配和固定船身份的理想移除。无逐对象清单、波形或模型文件。

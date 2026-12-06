@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+ESA OpenSAR Insight 学生的实际训练记录为 103 轮，八项验证指标匹配第 73 轮。正式对照分别记 103／300／500 等效轮及实际更新。独立整域验收仍未评分。 [公开权重核验](esa_opensar_student_training_trace/RESULT_ZH.md)
+
 格丁尼亚 115F 实读实测 64×2,581 VV，档案及乘客旁证确认航次到港。站址同频约 +10.5 dB，邻水约 +10.3 dB，时刻船体位置及回波身份未确证，独立整域无新评分。 [泊位读数](gdynia_115f_cruise_call_native/RESULT_ZH.md)
 
 Ålesund 新公开高频民用 AIS 日档已实际和六个同日 Sentinel-1 IW 母景相交。8AD9 名义足迹内最近报告距过境 44 秒，接收站未同步且官方匿名 RAW 请求返回 401。没有取得正式可评分水域。 [挪威日档](alesund_2020_native_clock_admission/RESULT_ZH.md)

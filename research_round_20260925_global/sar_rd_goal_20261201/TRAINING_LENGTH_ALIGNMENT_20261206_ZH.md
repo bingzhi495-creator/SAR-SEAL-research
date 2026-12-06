@@ -1,12 +1,12 @@
 # 2026 年 12 月 6 日 SAR→同链 RD 训练长度对照
 
-原生斜距 × 方位多普勒（RD）学习对照采用 **300 等效轮作为主表，500 等效轮作为延长档**。最贴近的是 ESA OpenSAR Insight 的 Sentinel-1 同链距压慢时间特征蒸馏学生。发布模型卡标注 300 轮，作者固定配置也设置 300 轮、640 像素、有效批量 16、AdamW、余弦学习率和 30 轮早停耐心。逐步日志及最终选中的检查点轮次尚未核实。若 405 条训练清单记录各装载一次、保留每轮尾批并跑满，名义为 7,800 次更新。 [ESA 发布模型](https://huggingface.co/opensar-insight/vessel-detection-model/resolve/d585f64625f03d7240f554a78eaec1f462139e65/README.md) · [固定配置](https://github.com/ESA-PhiLab/OpenSARInsight/blob/192ded687391b536180af29d59c07ace9cb0344f/backend/pipeline/dvd_use_case/small_model/config.yaml#L33-L95) · [更新估算及实测](west_rd_update_count_anchor/RESULT_ZH.md)
+原生斜距 × 方位多普勒（RD）学习对照采用 **300 等效轮作为主表，500 等效轮作为延长档**。最贴近的是 ESA OpenSAR Insight 的 Sentinel-1 同链距压慢时间特征蒸馏学生。发布模型卡标注 300 轮，作者固定配置也设置 300 轮、640 像素、有效批量 16、AdamW、余弦学习率和 30 轮早停耐心。固定发布权重内附记录已核实实际到第 **103 轮**，第 **73 轮**与权重内八项验证指标唯一匹配。若 405 条记录各装载一次且保留尾批，末轮累计约 2,678 次优化器调用，7,800 次是跑满 300 轮的名义上限。实际成功更新数待核。 [权重内记录](esa_opensar_student_training_trace/RESULT_ZH.md) [ESA 发布模型](https://huggingface.co/opensar-insight/vessel-detection-model/resolve/d585f64625f03d7240f554a78eaec1f462139e65/README.md) · [固定配置](https://github.com/ESA-PhiLab/OpenSARInsight/blob/192ded687391b536180af29d59c07ace9cb0344f/backend/pipeline/dvd_use_case/small_model/config.yaml#L33-L95) · [更新估算及实测](west_rd_update_count_anchor/RESULT_ZH.md)
 
 ## 公开原文与预算
 
 | 研究 | 输入、训练与可比范围 |
 | --- | --- |
-| OpenSAR Insight | 同一 Sentinel-1 链的斜距 × 方位慢时间。学生发布为 300 轮，作为本项目 RD 训练长度的同链参照。 |
+| OpenSAR Insight | 同一 Sentinel-1 链的斜距 × 方位慢时间。学生配置上限 300 轮，实跑 103 轮，第 73 轮选点。以 103 等效轮对齐实跑长度，以 300／500 等效轮检验完整预算。 |
 | MEGFNet，2026-11-24 | 聚焦 SAR。在 SSDD 同一 812／116／232 划分上，八个对照从头训练 300 轮，输入 640×640。YOLO 组批量 16、SGD 和线性衰减，Faster R-CNN 使用不同批量与累积。论文未列单轮更新数或早停规则。 [原文 §3.2](https://www.mdpi.com/2072-4292/18/23/4043#sec3dot2-remotesensing-18-04043) |
 | FIHL-Net，2026-11-28 | 聚焦 SAR。SSDD 300 轮，HRSID 500 轮。输入 640×640、批量 4、AdamW。 [原文 §3.2](https://www.mdpi.com/1424-8220/26/23/7529#sec3dot2-sensors-26-07529) |
 | TLTA，2026 年 10 月卷期 | 聚焦 SAR。SGD 320 轮，第 280 和第 300 轮将学习率乘 0.1。SSDD 批量 4、800×800，HRSID 批量 2、1024×1024。正式复现 TLTA 保留其 320 轮。 [原文 §4.2](https://doi.org/10.3390/rs18193268) · [作者代码](https://github.com/RUIZHU1217/TLTA#training) |
@@ -18,7 +18,7 @@
 | CAPR-Net，2026 年 12 月 | 出版方摘要公开聚焦 SAR 的 HRSID 方法与成绩。当前训练长度仍待核实。 [出版方记录](https://signalprocessingsociety.org/publications-resources/ieee-signal-processing-letters/2026/12/capr-net-clutter-aware-polyphase-and-receptive-field-routing-sar-ship-detection) |
 | FSARNet，2026 年 12 月卷期 | 聚焦 SAR。出版方预览确认使用 SSDD、OpenSARShip 与 HRSID 的旋转标签，当前可见原文未核实训练轮数。 [出版方预览](https://www.sciencedirect.com/science/article/pii/S0263224126030666) |
 
-复现公开基线沿用各自的官方划分、可核初始化、训练日程和选点。内部做等预算比较时，纯 RD、真实同址蒸馏、错配／乱序教师和对照组训练使用同一母采集切分、可见对象、有效批量、配对种子、初始化、学习率与实际更新数。检查点和工作阈值根据开发验证确定。教师预训练、学生训练、特征生成和整域推理分别计时。平衡抽样有放回时，等效轮等于实际送入模型的样本槽位除以不同拟合对象数，可能反复看见同一候选。跨研究另记实际更新数、训练对象与母采集数量、硬件和时间。
+复现公开基线沿用各自的官方划分、可核初始化、训练日程和选点。原分类分数蒸馏的 300／500 属于同一固定学习率轨迹的两个检查点。斜距特征蒸馏等预算比较的 300／500 是各自独立的余弦日程。内部做等预算比较时，纯 RD、真实同址蒸馏、错配／乱序教师和对照组训练使用同一母采集切分、可见对象、有效批量、配对种子、初始化、学习率与实际更新数。检查点和工作阈值根据开发验证确定。教师预训练、学生训练、特征生成和整域推理分别计时。平衡抽样有放回时，等效轮等于实际送入模型的样本槽位除以不同拟合对象数，可能反复看见同一候选。跨研究另记实际更新数、训练对象与母采集数量、硬件和时间。
 
 ## 已执行的预算对照
 
