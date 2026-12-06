@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+三组公开海事数据实读。新加坡重建 18 景官方 Sentinel‑1 身份，15 景候选均无匿名 RAW 同次；DARTIS 的 1,063 个 IW 产品无同条带且标签是油膜；MaCVi 船摄有 1,136 个实船框，公开帧索引缺 UTC/GNSS。独立工程评分保持未评分。 [元数据复接及船框范围](dartis_macvi_acquisition_label_join/RESULT_ZH.md)
+
 巴斯海峡 2025 年 10 月官方 PDF 记载 512,595 条逐船报位及 15 分钟抽稀。与 5A44 名义足迹约 44,325 km² 几何相交，并实际读到同批次聚焦 VH 的 TIFF 首段。实际 AIS 行及可用原始回波未获得，正式评分面积未增加。 [巴斯海峡证据与名义范围](amsa_bass_strait_subarea_admission/RESULT_ZH.md)
 
 在同一批 592 个原生波形候选上，同侧、异侧和功率平衡控制均未通过七月保船减报门。原合并近轨联合点 136／427 精确复现。中心分支多去 1 条明确非船并漏 1 艘原船。 [同侧近轨实测](west_directional_flank_holdout/RESULT_ZH.md)

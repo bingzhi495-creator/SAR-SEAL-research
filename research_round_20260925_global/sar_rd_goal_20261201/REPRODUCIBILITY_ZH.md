@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+三套公开资料的官方成像身份重建与地理及日期约束，匿名回执另经离线重核。 [聚合与脚本](dartis_macvi_acquisition_label_join/RESULT_ZH.md)
+
 巴斯海峡官方当月元数据、5A44 名义足迹和同期同批次聚焦影像阳性对照。 [实际范围读数](amsa_bass_strait_subarea_admission/RESULT_ZH.md)
 
 西非同侧近轨与反向控制三项数值测试、冻结点二次复跑。 [脚本与复算](west_directional_flank_holdout/RESULT_ZH.md)
