@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+萨凡纳先复现候选银行摘要，再打开 NOAA 全天档做固定工作点与前 20 匹配。原货船对照逐项精确复现，匹配由两种方法独立核对。500 轮蒸馏的四个再生裁片核验后释放 38,354,793 B。 [萨凡纳匹配](savannah_aug03_fixed_noaa_alignment/RESULT_ZH.md) · [蒸馏复算](west_distill_training_length/RESULT_ZH.md)
+
 同址聚焦蒸馏 100、160、300、500 个全批检查点走同一训练轨迹，独立复跑锁和结果逐字节一致，160 全部旧字段精确复现。丹麦组 21／24 回执以同真实组摘要与固定对照核验。 [训练长度与论文配方](west_distill_training_length/RESULT_ZH.md) · [丹麦两组](denmark_0674b9_groups21_24_new_looks/RESULT_ZH.md)
 
 五门互补和两处海图核查已独立字节复算。萨凡纳按原雷达盲规则重放银行摘要，并用完整 NOAA 日档核验五种参照窗。 [五门](west_rd_registered_gate_complement/RESULT_ZH.md) · [海图](west_additional_nav_notice_fixed/RESULT_ZH.md) · [萨凡纳](savannah_aug03_official_ais_scope/RESULT_ZH.md)

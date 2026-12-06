@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+RD 论文主档沿用 ESA 同链距压学生公开配置的 300 等效轮，500 轮作延长档，补核 FIHL-Net 的 SSDD／HRSID 为 300／500。萨凡纳 3.068814 km² 在固定 z≥4 三臂无报警，200 m、双侧 120 秒、前 20 的真实／反号／错频为 2／3／1 艘，分母三艘。 [训练配方](west_distill_training_length/PROTOCOL_ZH.md) · [萨凡纳匹配](savannah_aug03_fixed_noaa_alignment/RESULT_ZH.md)
+
 三臂 RD 监督用同一训练轨迹跑到 500 次全批更新。真配高召从 139／968 降到 139／836，132 次减少均为未关联。事后固定 132 艘，真配 374、原 RD 370。丹麦同次 IW2 新组实测两条严格民船参照均未通过旧固定读数。正式独立验收未评分。 [500 轮对照](west_distill_training_length/RESULT_ZH.md) · [丹麦两组](denmark_0674b9_groups21_24_new_looks/RESULT_ZH.md)
 
 五个既有原生 RD 门用七月锁定任一拒绝即剔除，西非晚日保留相同 136／165 艘，计费 631→539，其中减少 5 条明确非船和 87 条未关联。两处新增海图设施在搜域外，旧 55 条恒定。萨凡纳全天公开 AIS 在 3.068814 km² 内把双侧 120 秒民船参考从 1 增至 3，本次未作匹配。 [五门互补](west_rd_registered_gate_complement/RESULT_ZH.md) · [海图核查](west_additional_nav_notice_fixed/RESULT_ZH.md) · [萨凡纳参考](savannah_aug03_official_ais_scope/RESULT_ZH.md)
