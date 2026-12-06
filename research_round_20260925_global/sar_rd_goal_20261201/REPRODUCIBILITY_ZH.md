@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+纯 RD 谱线留出实测重建两个母期与父级聚合，七月锁及匿名回放已记录，复读继续。[谱线锁](./west_held_multitaper_line/lock.json) · [结果](./west_held_multitaper_line/results.json)
+
 跨半窗谱线测试已验证中心线、跨距共同谱线、整体复增益和短窗拒收；真实数据沿原五列父级 SAFE 支持。[实现](./west_held_multitaper_line/study.py) · [测试](./west_held_multitaper_line/test_line.py)
 
 近设施复跑核对新七月锁与历史结果及两套上游回执的完整字节，普通临时目录已清理。[复验记录](./west_facility_held_real_mirror/verification.json)

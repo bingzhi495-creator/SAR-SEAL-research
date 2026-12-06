@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+多窗五列真实原生 VH 覆盖晚日 568／603 报警、184 条明确非船，真实谱线的两个 64 脉冲晚日组 AUROC 低于等支持正交对照。三组冻结原点 136／447。[结果](./west_held_multitaper_line/RESULT_ZH.md)
+
 纯 RD 136／447 原点新增固定 64／32 脉冲谱线留出和控制。阶段只用普通实测候选，先按七月身份保护锁，尚未打晚日分。[方案](./west_held_multitaper_line/PROTOCOL_ZH.md)
 
 近设施两种实测波形与护带重复读取后重现原冻结 133／224 的局部负结果，正式独立验收仍未评分。[报告](./west_facility_held_real_mirror/RESULT_ZH.md)
