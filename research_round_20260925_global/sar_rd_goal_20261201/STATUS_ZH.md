@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+Ancona E642 的近时报位在独立海深图纳入一对一条件测量，已取得六块原始回波和 64×1,105 原生 RD。该报位同频对比约 −5.3 dB，唯一匹配水面对照约 +0.9 dB，身份未确认。 [近时原生实测](ancona_e642_native_tight_window/RESULT_ZH.md)
+
 RFInject 145 个普通母景新增 EnMAP、NASA、Carbon Mapper 和 INPE 同期查询共 526 个，全为成功无元数据候选。岸基、卫星观测与真实搜索水域仍需匹配。 [公开新目录](rfinject_new_optical_flightline_admission/RESULT_ZH.md)
 
 Ancona 唯一近时报位位于突发前 4.914 秒。假设传输时标加 5 秒可进入官方突发，只有接收端时间、当前船台注册与相隔 360 秒的两端点读数，仍缺采集日时钟及民船类型核验。 [独立时钟复核](ancona_reference_clock_support/RESULT_ZH.md)

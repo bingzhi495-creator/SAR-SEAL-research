@@ -106,7 +106,7 @@ def calibrated(data, sites):
     grd, = [x for x in grids if x["product"] == GRD]
     bound = root / GRD
     manifest = ET.parse(bound / "manifest.safe")
-    lineage = {q.get("role"):q.get("name").rsplit("/",1)[-1] for q in manifest.iter("resource")}
+    lineage = {q.get("role"):q.get("name").rsplit("/",1)[-1] for q in manifest.iter() if q.tag.rsplit("}",1)[-1]=="resource"}
     if lineage.get("Level-0 Product") != archive.PRODUCT+".SAFE" or lineage.get("AUX_CAL") != AUX[0]+".SAFE":
         raise ValueError("Production lineage differs from this native acquisition")
     grid = m.Grid(grd)
