@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+英国 BODC 的公开 OG1 镜像三个早期部署均在威尔士 82C1 和英吉利海峡 CAB1 之前结束。两景前后各 24 小时无档内定位候选，保留为时间覆盖限制。 [档案回查](bodc_og1_celtic_channel_admission/RESULT_ZH.md)
+
 西非对称侧带复积的四臂七月无合格门，历史晚日均维持 136／446。Scripps 与 Argo 九个已实测 IW 母景均无 180 秒内满足规则的近表面非船定位，未产生评分。 [侧带对照](west_rd_mirror_product/RESULT_ZH.md) · [漂流参照](svp_argo_native_reference_admission/RESULT_ZH.md)
 
 双侧同一时块门在七月不具启用资格。预设错时对照在两历史晚日保住原 136 艘、计费 446→439，明确非船 197→193。另一侧错时未通过七月。正式独立整域未评分。 [双护带对照](west_quarter_splitguard_consensus/RESULT_ZH.md)
