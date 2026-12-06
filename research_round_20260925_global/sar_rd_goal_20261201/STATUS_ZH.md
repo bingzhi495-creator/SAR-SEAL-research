@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+Fishers Island MPA Watch 作者报告实读 50 次岸基巡查的起止钟与船事活动，两年 62 条 IW Level-0 目录产品只有 6 条同当地日，最近与巡查仍相隔 7,837.404 秒。正式评分面积零。 [岸基巡查时钟](fishers_mpa_watch_native_admission/RESULT_ZH.md)
+
 实读西非九月港务局锚地、IMO 当月事件与船期媒体档。现行锚地涵盖 156 条未关联中的 1 条和 2 艘已匹配船，同面积移位未关联不减。13 条当月媒体文件没有船期，IMO 唯一当月尼日利亚事件早两天且位于有效搜索外。新增身份、正式面积均为零。 [航海参考验证](west_september_nautical_reference/RESULT_ZH.md)
 
 Fishers Island 航空调查公开 30.469625 km² 范围和 1,551 条可见船记录，7 月 30 日两次 IW Level-0 目录过境覆盖全域。公开船表仅有日期，三个切片在 CDSE、ASF 的匿名范围请求均无原始波形。 [真实档案与时间核对](fishers_aerial_2017_native_admission/RESULT_ZH.md)
