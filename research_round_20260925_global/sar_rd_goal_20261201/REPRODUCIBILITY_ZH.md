@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`west_mixed133_two_key_gate_bounds/bounds.py` 重算设施内原位及反射对照的整数字段边界。`baltic_44a7_opera_weather/probe.py` 复读同期 ODIM 合成，`baltic_44a7_dea_fixed_register/verify.py` 检查固定物登记的距离、日期与范围。 [双证据](west_mixed133_two_key_gate_bounds/RESULT_ZH.md) · [时间窗口](baltic_44a7_opera_weather/RESULT_ZH.md) · [固定物](baltic_44a7_dea_fixed_register/RESULT_ZH.md)
+
 `baltic_44a7_focus_window_detector/study.py` 用原真实回波和公开 AIS 日档回放原窗、近时窗及反向窗。三份匿名摘要由几何锁到报警汇总逐级关联，并复现整组既有原始告警摘要。 [命令、分母和结果](baltic_44a7_focus_window_detector/RESULT_ZH.md)
 
 `baltic_44a7_focus_retimed_geometry/study.py` 复算两时钟与三指向的 64 脉冲窗。`baltic_a86f_e717_archive_admission/verify.py` 离线核验匿名档案回执。`west_september_car_cmems_archive/screen_maritime_archive.py` 核验独立历史日期和官方目录对照。 [丹麦几何](baltic_44a7_focus_retimed_geometry/RESULT_ZH.md) · [匿名入口](baltic_a86f_e717_archive_admission/RESULT_ZH.md) · [西非历史](west_september_car_cmems_archive/RESULT_ZH.md)

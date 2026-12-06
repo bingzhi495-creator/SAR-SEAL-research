@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西非 133／207 的固定设施双证据边界显示，局部相干与真实两期亮峰可共同覆盖 5–8 条明确非船，反射对照 0–3，七月两臂均无减量。丹麦两组实扫区未发现所查在役风机或固定海洋站登记邻近，过境期间两张 OPERA 合成在两组名义足迹无数值反射率。无新增可评分船或海域。 [西非双证据](west_mixed133_two_key_gate_bounds/RESULT_ZH.md) · [天气雷达](baltic_44a7_opera_weather/RESULT_ZH.md) · [固定物目录](baltic_44a7_dea_fixed_register/RESULT_ZH.md)
+
 丹麦 44A7 第 4 组复读原 78 个真实回波对象。保留原波束时，103D 共同区域无可换原起点，固定两个检测臂为 56／35 条且摘要相同。波束放宽分支增加 24.0216 km² 字面重合并改变报警量，该区域无严格 AIS 参考。新增正式评分面积仍为零。 [实测换窗](baltic_44a7_focus_window_detector/RESULT_ZH.md) · [实测成效汇总](RD_EFFECTIVENESS_20261207_ZH.md)
 
 丹麦 44A7／103D 在实测 178.2361 km² 的空间交集上遍历原 −6 dB 波束条件下的 126,949 个合格格窗，未取得字面零多普勒重合。邻景 E717 的真实 RAW 是 A86F，匿名请求未得到回波。西非另一个公开民用船舶记录早于目标过境约 48 小时。三项新增可评分面积均为零。 [格窗复算](baltic_44a7_focus_retimed_geometry/RESULT_ZH.md) · [A86F 官方档案](baltic_a86f_e717_archive_admission/RESULT_ZH.md) · [西非同期参照核验](west_september_car_cmems_archive/RESULT_ZH.md)
