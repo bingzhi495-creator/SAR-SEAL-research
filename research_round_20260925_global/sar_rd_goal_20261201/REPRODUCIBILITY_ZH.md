@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+同一丹麦 84 个波形对象的盲算输出逐字节复现后再读官方 AIS。CMR 原始序列化变动日志与匹配摘要分开，原记录保留。 [原始响应](denmark_0674b9_group27_ais_sensitivity/READ_CMR.md) · [锁与回执校验](denmark_0674b9_group27_ais_sensitivity/verify.py)
+
 614D 的同次采集、已锁原生极化、首包及精确日期 NOAA 部分流都有公开源记录及匿名字节收据。 [公开原生复算](missouri_614d_ais_readout/probe.py) · [源与范围](missouri_614d_ais_readout/receipt.json)
 
 5 月 14 日补读三个隔离参考，同时在相同实测归档复查旧候选与旧峰。独立局部读数复算逐字节一致。 [五月回执](west_may14_remaining_isolated/verification.json)
