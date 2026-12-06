@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+丹麦实扫海面的同轨 103D 和 E717 聚焦 VV／VH 有效像元实读合计 603.9631 km²，占条件海面 99.90%。已建独立判读的本地影像与空白表；E717 由同轨 A86F 原始切片生产，实际照射一致性和独立目标仍需核。 [图件与来源](baltic_44a7_focused_blind_corpus/RESULT_ZH.md)
+
 CNES VENµS 151 次曝光范围请求均成功返回零项。Planet Tanager 23 对同日候选均无足迹交集。Ancona 新找到八个真正的 20 cm 航摄图幅，但公开记录仍缺逐图曝光时刻。 [独立光学路径](rfinject_geodes_venus_and_planet_tanager/RESULT_ZH.md)
 
 11 份 ICES 同期水声月档支持邻域实际监测。最接近的现行站号在波罗的海 5996 第 31 组名义足迹外 2.406 km，单通道平均无可定位的逐船参考。 [水声时空核实](baltic_independent_ices_noise/RESULT_ZH.md)
