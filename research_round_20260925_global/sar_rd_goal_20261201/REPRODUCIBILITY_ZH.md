@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+614D 的同次采集、已锁原生极化、首包及精确日期 NOAA 部分流都有公开源记录及匿名字节收据。 [公开原生复算](missouri_614d_ais_readout/probe.py) · [源与范围](missouri_614d_ais_readout/receipt.json)
+
 5 月 14 日补读三个隔离参考，同时在相同实测归档复查旧候选与旧峰。独立局部读数复算逐字节一致。 [五月回执](west_may14_remaining_isolated/verification.json)
 
 五月 11 日真实群峰按旧协议重新实测，采用同侧不同对象的七月物理复制、同分及相同训练槽控制。六臂三种子独立运行结果和锁逐字节一致。 [训练复验](west_may11_group_peak_training/verification.json)
