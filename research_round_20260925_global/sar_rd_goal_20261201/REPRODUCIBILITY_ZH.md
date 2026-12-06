@@ -1,6 +1,10 @@
 # 两条 SAR–RD 路线的复现入口
 
 
+[历史目录候选替位](west_history_neighbor_reassignment/RESULT_ZH.md)含校准锁、三项测试、晚日聚合和逐字节完整复算。
+
+
+
 [丹麦 44A7 同告警定位对照](baltic_44a7_native_peak_ground_transfer/RESULT_ZH.md)保存固定协议、回放及标签前摘要、来源字节核对、检查脚本与评分摘要。
 
 

@@ -1,6 +1,10 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
 
+西非历史目录的候选替位未获七月启用，纯 RD 仍为 136／165 艘、446 次计费额外。单日历史目录为混合输入，晚日 133／165 艘、263 次额外。向外替位事后恢复一艘但增加 100 次额外。丹麦 44A7 定位的五份运行回执已在完整复跑中逐字节复现。 [替位实验](west_history_neighbor_reassignment/RESULT_ZH.md) · [丹麦复跑](baltic_44a7_native_peak_ground_transfer/verification.json)
+
+
+
 丹麦 44A7 第 1 组沿用原盲扫 37／29 个告警。固定静止峰位反演的 240 米公开参考匹配均由 4／5 到 5／5，简单的原生距离与频率框中点也为 5／5，并在 200 米两路均为 5／5。空间误差和速度控制按臂保留，独立整景验收未评分。 [定位对照](baltic_44a7_native_peak_ground_transfer/RESULT_ZH.md)
 
 
