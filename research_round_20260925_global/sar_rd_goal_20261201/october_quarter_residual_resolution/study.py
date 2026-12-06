@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "observed_motion_phase"))
 from measure import interpolation, rates, read_historical, signal
 
-NFFT = 16_384
+FREQUENCY_STEP = .1
 ANCHOR = np.arange(673, 737)
 BLOCKS = tuple(np.arange(start, start + 336) for start in (0, 337, 737, 1074))
 MODELS = ("historical", "static", "opposite", "rotate_left", "rotate_right")
@@ -19,13 +19,14 @@ METRICS = ("step", "clock_deviation", "predicted_span", "observed_span", "min_co
            "predicted_span_m_equivalent", "half_diff", "half_diff_m_equivalent")
 
 
-def peak(trace, step):
+def peak(trace, times):
     taper = np.hanning(len(trace))
-    grid = np.fft.fftshift(np.fft.fftfreq(NFFT, step))
-    power = abs(np.fft.fftshift(np.fft.fft(taper * trace, n=NFFT))) ** 2
-    bins = np.flatnonzero(abs(grid) <= 80.)
-    j = bins[np.argmax(power[bins])]
-    edge = j in (bins[0], bins[-1])
+    t = times - times[0]
+    grid = np.linspace(-80., 80., 1601)
+    spectrum = np.exp(-2j * np.pi * grid[:, None] * t[None, :]) @ (taper * trace)
+    power = abs(spectrum) ** 2
+    j = int(np.argmax(power))
+    edge = j in (0, len(grid)-1)
     energy = np.sum(taper * abs(trace) ** 2)
     if not np.isfinite(energy) or energy <= 0:
         raise ValueError("Invalid measured energy")
@@ -34,8 +35,8 @@ def peak(trace, step):
         left, center, right = np.log(np.maximum(power[j-1:j+2], np.finfo(float).tiny))
         if left + right < 2 * center:
             refine = np.clip(.5 * (left - right) / (left - 2 * center + right), -.5, .5)
-    hz = grid[j] + refine / (NFFT * step)
-    phasor = np.exp(-2j * np.pi * hz * np.arange(len(trace)) * step)
+    hz = grid[j] + refine * FREQUENCY_STEP
+    phasor = np.exp(-2j * np.pi * hz * t)
     return float(hz), float(abs(np.sum(taper * trace * phasor)) ** 2 / (taper.sum() * energy)), bool(edge)
 
 
@@ -59,9 +60,9 @@ def read_contact(site):
     rc, t, cfg = signal(site.group)
     if len(t) != 1410:
         raise ValueError("Unexpected native pulse support")
-    step = float(np.median(np.diff(t)))
-    if np.max(abs(np.diff(t) - step)) > 2e-7:
-        raise ValueError("FFT assumes nearly regular pulse steps")
+    step, intercept = np.polyfit(np.arange(len(t)), t, 1)
+    if not (5e-4 < step < 7e-4) or not np.all(np.diff(t) > 0):
+        raise ValueError("Unexpected published pulse clock")
     paths, _ = rates(site, t)
     d = paths["static"]
     offset = np.arange(-3, 4)
@@ -76,8 +77,8 @@ def read_contact(site):
     if not supported.all():
         return None
     trace = signal_trace * phase
-    windows = [peak(trace[idx], step) for idx in BLOCKS]
-    halves = [[peak(trace[half], step) for half in np.array_split(idx, 2)] for idx in BLOCKS]
+    windows = [peak(trace[idx], t[idx]) for idx in BLOCKS]
+    halves = [[peak(trace[half], t[half]) for half in np.array_split(idx, 2)] for idx in BLOCKS]
     half_diff = np.asarray([abs(a[0] - b[0]) for a, b in halves])
     observed = np.asarray([r[0] for r in windows])
     coherence = min(r[1] for r in windows)
@@ -88,7 +89,7 @@ def read_contact(site):
     }
     truth = predicted["historical"]
     unit = abs(site.jac[1] @ site.along_en) * carrier / 299792458.
-    return dict(step=step, clock_deviation=float(np.max(abs(t - (t[0] + step * np.arange(len(t)))))),
+    return dict(step=step, clock_deviation=float(np.max(abs(t - (intercept + step * np.arange(len(t)))))),
                 predicted_span=float(np.ptp(truth)), observed_span=float(np.ptp(observed)),
                 half_diff=half_diff.tolist(), half_diff_m_equivalent=(half_diff / unit).tolist(),
                 predicted_span_m_equivalent=float(np.ptp(truth) / unit), min_coherence=coherence,

@@ -17,10 +17,17 @@ class ResidualResolution(unittest.TestCase):
         dt = step * np.arange(336)
         for residual in (-12.34, 3.57, 77.):
             amplitude = (5 + 3j) * np.exp(2j * np.pi * residual * dt)
-            f, fraction, at_edge = peak(amplitude, step)
+            f, fraction, at_edge = peak(amplitude, dt)
             self.assertAlmostEqual(residual, f, places=4)
             self.assertAlmostEqual(1, fraction, places=8)
             self.assertFalse(at_edge)
+
+    def test_recorded_time_grid_supports_small_irregularity(self):
+        dt = .000593184 * np.arange(336) + 1.5e-5 * np.sin(np.arange(336))
+        frequency = -70.234
+        f, fraction, _ = peak(np.exp(2j * np.pi * frequency * dt), dt)
+        self.assertAlmostEqual(frequency, f, places=4)
+        self.assertAlmostEqual(1., fraction, places=8)
 
     def test_independent_offset_fits(self):
         trajectory = np.array([-.5, -.2, .2, .5])
