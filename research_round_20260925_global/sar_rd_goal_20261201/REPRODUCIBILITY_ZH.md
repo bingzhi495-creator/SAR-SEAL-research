@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+[Ancona 实际陆基位置上报](ancona_e642_terrestrial_ais/RESULT_ZH.md)两次完整独立范围请求及 2022 年 SQL 流式解码的结果逐字节一致。用独立包头对齐 37 个官方突发。
+
 [独立港区档案与原始回波准入](nonais_harbor_archive_admission/RESULT_ZH.md)保存受限前缀、官方 STAC/CMR 查询、匿名响应和独立网络重复的可比回执。
 
 [实测包头时钟的子窗频率](october_quarter_residual_resolution/RESULT_ZH.md)保存 14 艘／16 接触的非均匀 DFT 聚合、静止与速度对照、三个合成检查及独立逐字节复现。

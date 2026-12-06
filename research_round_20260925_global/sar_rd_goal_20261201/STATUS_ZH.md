@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+首次读取独立 Ancona 岸基站 E642 同日位置。母景包头时窗有两条报位，但对 37 个实际包头关联组逐突发严格空间时刻相交为 0；一个组 ±30 秒内有两条，最近距边界 4.914 秒。 [同次岸基档案](ancona_e642_terrestrial_ais/RESULT_ZH.md)
+
 巴塞罗那民用水声观测站存在同日官方 IW 649D 名义覆盖。公开样例未证实同时，匿名 Level‑0 响应停在 401。NTNU UTC 时标五个样本实际可读，两个采集日无同地 IW RAW。 [独立非 AIS 入场](nonais_harbor_archive_admission/RESULT_ZH.md)
 
 丹麦十月 14 艘历史民船的同距率对照中，移动与静止的理论四窗差一半低于 0.658 Hz，实际同孔径半窗峰差中位 50.78 Hz；14 艘均有超出各自信号跨度的差值。 [原生定位可测性](october_quarter_residual_resolution/RESULT_ZH.md)
