@@ -632,6 +632,8 @@ iVision-MRSSD 的 Harvard 完整归档目录和有界 Sentinel 图头已查原�
 
 [西非实测成效与验收差距](research_round_20260925_global/sar_rd_goal_20261201/RD_EFFECTIVENESS_20261207_ZH.md) 保留同一批 133 艘，混合点的计费额外由 264 降至 207。独立整景验收未评分。
 
+[西非最强混合点的跨轨真控实测](research_round_20260925_global/sar_rd_goal_20261201/west_mixed_exact_cross_track_replay/RESULT_ZH.md) 355／359 报警具共同观测，异轨降分少 10 条未关联、少 1 艘船，已知非船未降。 [高阶方位覆盖](research_round_20260925_global/sar_rd_goal_20261201/west_mixed_high_order_azimuth_support/RESULT_ZH.md)。
+
 [Escravos 通告点实读回波](research_round_20260925_global/sar_rd_goal_20261201/west_ukho_wreck_1406_measured_echo/RESULT_ZH.md) 已实测原位、平移、同轨重复及独立角度，限制将最近原生 RD 提议归到公开沉船位置的判断。
 
 [西非残余非船的水深分层](research_round_20260925_global/sar_rd_goal_20261201/west_mixed_bathymetry_recheck/RESULT_ZH.md) 已核实固定点 29 条非船的设施邻域和浅水分布，等支持移位对照约束浅水剔警。
