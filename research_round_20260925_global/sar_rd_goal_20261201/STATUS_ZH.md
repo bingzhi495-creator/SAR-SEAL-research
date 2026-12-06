@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+丹麦十月 604.5625 km² 双组实扫在固定斜距门后，102 条分组告警跨组去重至 101，重叠域要求共现后为 100。240 m 保留同 4／6 条 AIS 参考和同告警，96 条未关联。西非 64 脉冲短 VH 压限已共测 481／603 条报警，七月各支均不启用，晚日冻结仍为 136／165 艘、447 次计费额外。正式独立验收未评分。 [丹麦跨组](baltic_44a7_cross_group_alarm_union/RESULT_ZH.md) · [西非短脉冲](west_native_pulse_influence/RESULT_ZH.md)
+
 补核波罗的海独立船载站位、岸基事件时钟和港口档案。四个 CTD 航次实读 188 条有效记录，六个官方 L0 足迹内有记录，±180 秒为零。最近的 1C24 时差 270.617 秒，匿名未获得实测回波，新增正式参考零。 [回执](baltic_nonais_log_frontier/RESULT_ZH.md)
 
 四月丹麦 0674B9 第 21、24 组实际盲扫 99.00 km²，相对旧四月实扫增加 98.125 km² 不重复水面，56→49 告警，两种方法在三个展开半径均匹配同数量 1／2 条严格官方 AIS。十月 44A7 双组实扫域并集核到 604.5625 km²，重复 14.9375 km²。波兰 5996 共同弱段在同一 10 dB 从 6→8 告警。西非 256 脉冲二次相位留出两晚共测 187／603，七月各门关闭，晚日维持 136／165 艘、447 次计费额外。没有新增正式验收面积或评分。 [四月实扫](denmark_0674b9_groups21_24_blind_rd/RESULT_ZH.md) · [面积核算](baltic_engineering_exposure_update/RESULT_ZH.md) · [波兰双段](baltic_5996_disjoint_aperture/RESULT_ZH.md) · [西非相位](west_crossfit_quadratic_motion/RESULT_ZH.md)

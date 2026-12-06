@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+丹麦十月两组独立复读 117 个对象，逐对象和两条原检测摘要一致，后置官方 AIS 只输出匿名身份不变计数。西非短 VH 原位保相位压限与 ±17 脉冲错位控制重跑，读出与阈锁逐字节一致。 [丹麦跨组](baltic_44a7_cross_group_alarm_union/RESULT_ZH.md) · [西非短脉冲](west_native_pulse_influence/RESULT_ZH.md)
+
 复查波兰 CTD 公共三列、实际岸基时钟事件和公开 Level-0 目录。按原时空门复算 188 条剖面记录的交集，1C24 的五路匿名请求未取得科学回波。只保存匿名登记和复算入口。 [独立参照](baltic_nonais_log_frontier/RESULT_ZH.md)
 
 四月两组原生 88 对象先锁实际网格与告警，再读官方 AIS。十月两组的精确空间并集由同一公开海图和原锁窗重建，逐格摘要与对象计划均一致。波兰两段各 32 脉冲通过两次真实输入重算，三回执逐字节一致。西非 256 脉冲四段留出的真实二次相位、三次相位对照和线性相位均独立重跑。 [四月实扫](denmark_0674b9_groups21_24_blind_rd/RESULT_ZH.md) · [面积核算](baltic_engineering_exposure_update/RESULT_ZH.md) · [波兰双段](baltic_5996_disjoint_aperture/RESULT_ZH.md) · [西非相位](west_crossfit_quadratic_motion/RESULT_ZH.md)
