@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+原双侧和峰门的同母波形连续脉冲截短与 44 项复核。 [检查与复算](west_pooled_ridge_nested_aperture/RESULT_ZH.md)
+
 三套公开资料的官方成像身份重建与地理及日期约束，匿名回执另经离线重核。 [聚合与脚本](dartis_macvi_acquisition_label_join/RESULT_ZH.md)
 
 巴斯海峡官方当月元数据、5A44 名义足迹和同期同批次聚焦影像阳性对照。 [实际范围读数](amsa_bass_strait_subarea_admission/RESULT_ZH.md)
