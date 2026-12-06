@@ -1,6 +1,10 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
 
+EVHOE 的公开航迹点进入 82C1 母景但无逐点时钟，实读 156 条 ICES 作业未取得目标日同期记录。SeePerSea 民用视觉／GNSS 小样本实读并核对官方 Sentinel-1 IW 目录，无同期同地母景。两路均未新增可评分独立海域。 [EVHOE](evhoe_civil_navigation_admission/RESULT_ZH.md) · [SeePerSea](seepersea_native_clock_admission/RESULT_ZH.md)
+
+
+
 追加登记固定 3／12／48 个 128 点网格频格的实际多普勒池化宽度，重放上轮 306 个实测对象，并核验上轮原生峰与护带阈完全复现。固定物理频宽用于解释短窗效应。 [预登记](native_rd_equal_object_bandwidth/PROTOCOL_ZH.md)
 
 

@@ -1,6 +1,10 @@
 # 两条 SAR–RD 路线的复现入口
 
 
+两个独立观测入口保留精确时空交会、原目录发放限制及异时阳性对照。 [EVHOE 航迹与作业](evhoe_civil_navigation_admission/RESULT_ZH.md) · [SeePerSea 同步资料](seepersea_native_clock_admission/RESULT_ZH.md)
+
+
+
 [同对象原生孔径](native_rd_equal_object_aperture/RESULT_ZH.md)包含 40 个折外阈、300／500 轮预算和完整匿名复算。[径向背景](west_radial_pedestal_calibration/RESULT_ZH.md)保存输入溯源、保船及角色对照和逐字节结果。
 
 
