@@ -1,5 +1,9 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+3244 两组在不读取风机事件位置和实测回波前锁定 531.75 km² 支撑域、221 个对象／44,000,685 B，以及三臂盲探测。 [预登记](deepowt_3244_blind_fixed_controls/PROTOCOL_ZH.md) · [范围锁](deepowt_3244_blind_fixed_controls/prelock.json)
+
+早期 300／500 轮训练已验证 183 个真实对象的曝光数，初轮遇到历史代码同名导入，单独进程校验并继续整域回放。 [执行入口](west_early_spectrum_transfer/study.py)
+
 已登记三个普通早期历史日期的 300／500 等效轮等预算训练。真实短窗归一谱形、同频错移与公共功率对照在七月校准，未运行晚日评分。 [登记方案](west_early_spectrum_transfer/PROTOCOL_ZH.md)
 
 芬兰有船的名义足迹复核为 3 艘不同船，两组逐项均为 2 个接触、1 个进入完整内退海格、0 个进入实际波束支撑。固定扫描分母保持零同期参照，定位漏斗没有重读回波。 [分母落点核验](finland_eb0c_fixed_positive_blind/REFERENCE_FUNNEL_ZH.md)

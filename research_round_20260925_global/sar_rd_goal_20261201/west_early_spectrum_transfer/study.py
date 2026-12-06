@@ -6,6 +6,8 @@ import json
 from math import ceil
 from pathlib import Path
 import runpy
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -121,17 +123,25 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def run(project, data, output):
+def materialize_training(project, data, path):
     aux = runpy.run_path(str(EARLY / "guard_admission.py"))
-    early_api = aux["admit"]
-    # Apply the same legal native window selection used to admit the parent early cohort.
-    import sys
     sys.path.insert(0, str(PARENT / "west_short_vh_guard_iq_prediction"))
     import guard_iq
     with patch.object(guard_iq, "estimates", measured_features):
-        early_receipt, cohort = early_api(project, data)
+        receipt, values = aux["admit"](project, data)
+    np.savez(path, report=json.dumps(receipt), **values)
 
-    features, labels, day_names = (cohort[k] for k in ("features", "labels", "days"))
+
+def run(project, data, output):
+    scratch = output / "training.npz"
+    subprocess.run([sys.executable, "-B", str(HERE / "study.py"), str(project), str(data),
+                    "--materialize-training", str(scratch)], check=True)
+    with np.load(scratch, allow_pickle=False) as cohort:
+        features, labels, day_names = (cohort[k] for k in ("features", "labels", "days"))
+        early_receipt = json.loads(str(cohort["report"]))
+    scratch.unlink()
+    sys.path.insert(0, str(PARENT / "west_short_vh_guard_iq_prediction"))
+    import guard_iq
     valid = np.isfinite(features).all(axis=1)
     features, labels, day_names = features[valid], labels[valid], day_names[valid]
     folds = {}
@@ -228,7 +238,16 @@ def main():
     parser.add_argument("project",type=Path)
     parser.add_argument("data",type=Path)
     parser.add_argument("--verify",action="store_true")
+    parser.add_argument("--materialize-training", type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args()
+    if args.materialize_training is not None:
+        archive = args.materialize_training.resolve()
+        if (archive.parent.parent != args.data.resolve()
+                or not archive.parent.name.startswith("west_early_spectrum_")
+                or archive.name != "training.npz" or archive.exists()):
+            parser.error("Training scratch must be newly owned by this replay")
+        materialize_training(args.project, args.data, archive)
+        return
     if any((HERE/f).exists()!=args.verify for f in FILES):
         raise ValueError("Check receipts before running")
     with TemporaryDirectory(prefix="west_early_spectrum_",dir=args.data) as tmp:
