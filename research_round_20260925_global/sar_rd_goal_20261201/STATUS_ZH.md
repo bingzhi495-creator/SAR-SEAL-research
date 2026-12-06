@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+挪威 2BCB LoVe 站匹配一物理 IW3 突发。第 12 组真实首包与官方突发相差 9 μs，实读 657,906 B 压缩回波并计算 16×512 原生 RD。站位目前只建立名义足迹对应，LoVe 与 SmartBay 均未取得同期可读声学文件，正式仍未评分。 [原位突发和声学范围](norway_2bcb_love_acoustic_admission/RESULT_ZH.md)
+
 PANGAEA 三艘新增科研船的 21 张导航表实际读取 109,512 条位置。12 条近时均景外，54 条景内最接近也距过境 5.19 天。荷兰 Pelagia 公开站位未增加同期船位，独立整景未评分。 [科研船实测位置核查](pangaea_large_research_vessel_native_join/RESULT_ZH.md)
 
 纯 RD 同一波形最多 64 脉冲时双侧仍 136／430，旧两门联合变为 135／426。最多 32 脉冲联合变 98／404，沿用原阈会少 38 艘。要求最长与短窗同时支持复现 136／427，正式整景仍未评分。 [同源窗长消融](west_pooled_ridge_nested_aperture/RESULT_ZH.md)
