@@ -8,6 +8,7 @@ from pathlib import Path
 import runpy
 
 import requests
+from urllib3.exceptions import HTTPError as StreamingHTTPError
 from shapely.geometry import box, mapping
 
 
@@ -25,13 +26,14 @@ def bounded(url, cap, params=None, headers=None):
             with requests.get(url, params=params, headers=requested, stream=True, auth=lambda z:z,
                               timeout=(7, 11)) as r:
                 b = r.raw.read(cap+1, decode_content=True)
-                receipt = dict(url=r.url, bytes=len(b), status=r.status_code, sha256=sha256(b).hexdigest())
+                receipt = dict(url=r.url, bytes=len(b), status=r.status_code, sha256=sha256(b).hexdigest(),
+                               content_range=r.headers.get("Content-Range"))
             if len(b) > cap:
                 return None, dict(receipt, state="response_exceeded_budget")
             if receipt["status"] in (200,206):
                 return b, receipt
             cause = dict(receipt, state="http_failure")
-        except requests.RequestException as error:
+        except (requests.RequestException, StreamingHTTPError) as error:
             cause = dict(url=url, status="network_exception", state=type(error).__name__)
     return None, cause
 
@@ -116,3 +118,4 @@ def main():
 
 if __name__=="__main__":
     main()
+

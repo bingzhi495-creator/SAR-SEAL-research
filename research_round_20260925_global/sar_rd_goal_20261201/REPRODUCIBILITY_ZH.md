@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+[NOAA 民船船载热盐位置](sumd_civil_trajectory_admission/RESULT_ZH.md)保存公开目录、船位角色聚合、GOSUD 原来源替代、插值误差和精确名义几何，与宽时及实际搜索格的不确定性分开。
+
 [爱尔兰 D3C7 波况与原生 RD](ireland_d3c7_wave_buoy_native/RESULT_ZH.md)核对预锁站位、来源时间、实际回波与独立重读，保留 AMETS B 公布站位互相不一致的地面证据。
 
 [错时护带向三个早期采集迁移](west_quarter_early_transport/RESULT_ZH.md)无重新拟合或选阈。基于既有独立于错时门选择的名册重建 183 个实测窗，固定锁和汇总在二次实际回波复算中逐字节一致。
