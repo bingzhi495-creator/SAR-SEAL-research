@@ -1,6 +1,10 @@
 # 两条 SAR–RD 路线的复现入口
 
 
+[NOAA 公开导航与原始雷达目录](noaa_ex1605l3_ship_navigation_raw_admission/RESULT_ZH.md)保留有界 ZIP 字节范围、实际 NMEA 时钟和两个官方原始产品目录的阳性时空对照。
+
+
+
 [固定多普勒带宽对照](native_rd_equal_object_bandwidth/RESULT_ZH.md)保存 30 条阈和匿名度量、共同宽度和原生峰重放、单测与独立字节核验。
 
 

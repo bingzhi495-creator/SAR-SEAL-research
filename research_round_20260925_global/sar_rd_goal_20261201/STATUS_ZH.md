@@ -1,6 +1,10 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
 
+NOAA Okeanos EX1605L3 匿名读导航档及 9 个有效 UTC 航迹样本。正式航期的两个官方目录在含关岛及北马里亚纳的限制海域均为零 IW 原始场，次季同域正对照有两个过境。没有新增可评分真值。 [航次核查](noaa_ex1605l3_ship_navigation_raw_admission/RESULT_ZH.md)
+
+
+
 登记固定西非全告警的 33 距离列、最长 128 实测脉冲护带，比较 64 上限回退和固定物理多普勒带宽。保留旧候选与身份排序，先用七月锁门。 [预登记](west_long_aperture_physical_guard/PROTOCOL_ZH.md)
 
 
