@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+真实同频背景跨半窗估计首复谱模态，用相同频带无投影和等秩频移作控制。七月先锁，630 个晚日可测候选重现已有共同支持。两次匿名聚合一致。 [投影和复算](west_rd_crossfit_spectral_subspace/RESULT_ZH.md)
+
 核对公开发布完整页、145 商品名、56 个日期合格项、海区相交及唯一相交与三个最近排除景的官方几何。仅保留匿名目录验算。 [复算和校验](norway_rfinject_fresh_2024_coast/RESULT_ZH.md)
 
 偏心增强复训已逐字节复现训练锁和结果，完成后退出有界临时目录。 [核验回执](native_rd_offset_robust_distill/verification.json)

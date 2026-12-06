@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+原生 RD 同频背景的跨半窗首模态投影完成真实复算。清除背景时也移除主峰船舶能量，冻结结果少检两艘。 [整域验证](research_round_20260925_global/sar_rd_goal_20261201/west_rd_crossfit_spectral_subspace/RESULT_ZH.md)
+
 挪威海域的 2024 年以后 RFInject 目录完成实时复查。仅原已知 06685C 相交，继续保留独立采集未评分。 [数据源核验](research_round_20260925_global/sar_rd_goal_20261201/norway_rfinject_fresh_2024_coast/RESULT_ZH.md)
 
 原生 RD 的实测斜距偏心增强已独立重训复现。真实候选的固定工作点尚无蒸馏增益，独立整景验收仍未评分。 [偏心增强结果](research_round_20260925_global/sar_rd_goal_20261201/native_rd_offset_robust_distill/RESULT_ZH.md)
