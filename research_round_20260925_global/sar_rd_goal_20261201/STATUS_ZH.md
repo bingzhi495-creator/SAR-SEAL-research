@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+单格复斜距曲率七月减少 3 次计费但冻结晚日损失 13 艘，召回 74.55%。保留父历史点 136／439。已登记剩余报警的几何与实测孔径审计。 [真实曲率](west_native_range_curvature/RESULT_ZH.md) · [剩余报警预案](west_retained_alarm_audit/PROTOCOL_ZH.md)
+
 NOAA 船载热盐六个名单核读，八个过境均无支持 ±180 s 的母景内直接报位。威尔士一艘渡轮的 10 分钟插值进 G25 名义突发，夹持约 399／201 s，实际波形搜索格覆盖未知。 [民船档案](sumd_civil_trajectory_admission/RESULT_ZH.md)
 
 爱尔兰 D3C7 两处官方波况时序均夹持实际过境窗。实读 12 块，共 2,337,185 B，两组各 64×2,581 原生 RD。名义站址读数受原点影响，尚无实位或独立回波归属，工程评分未变。 [爱尔兰实测](ireland_d3c7_wave_buoy_native/RESULT_ZH.md)
