@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+44A7 同域逐船匿名配对复现真实回波、每窗统计和既有告警字节摘要。匹配先后顺序及集合去留由独立回执校验。 [复算](baltic_44a7_group1_paired_identity/RESULT_ZH.md)
+
 汇总脚本验证独立波罗的海两景的几何、报警与后置参照相互绑定。西非 64×17 VH 同向频带对照独立复跑与原强点逐字节一致。 [验收范围](native_scope_after_baltic_blind/RESULT_ZH.md) · [静止参考频带](west_static_sideband_handedness/RESULT_ZH.md)
 
 西非两次独立复算的历史目录锁和开发聚合完全相同，重建已有 RD 回放的回调不改变原收据。波罗的海两次实际盲扫都在引入外部参考前锁告警，随后按各自固定距离关联。 [西非复算](west_fixed_history_at_strong_point/RESULT_ZH.md) · [44A7 回执](baltic_44a7_group1_blind_water/RESULT_ZH.md) · [5996 回执](baltic_5996_group31_blind_pilot/RESULT_ZH.md)
