@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+按原冻结锁的角色拆分重算查准率和计费密度。两期设施规则的后验读数、300／500 实际候选学习对照和独立场的不同分母并列。 [关联记录](ordinary_progress_west_20261206_ZH.md)
+
 仅重读七月两个和九月四个设施邻域；标准 206 范围约束，同一官方桶的区域路径式入口恢复缺失注记。补读锁与原八月回放保留各自范围。500 轮修正折次序列化，核验原及复跑锁的完整内容、各自结果引用的锁摘要和所有匿名指标。 [原始范围补读](west_residual_facility_two_keys_recovery/RESULT_ZH.md) · [复训校验](native_rd_offset_robust_500/test_replay.py)
 
 巴尔的摩仅用公开 CPHD 文件头、STAC、县水体和原背景条件恢复原共同水格，读取完整 NOAA Zstandard 日流，校验压缩与全对象 MD5。 [数据与域复算](baltimore_20240328_civil_ais/RESULT_ZH.md)

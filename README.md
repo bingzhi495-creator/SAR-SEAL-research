@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+当前西非冻结混合点 133／165 艘、264 次计费，在 3,207.8956 km² 科研回放高于 3 次预算。整域工程表并列四个工作点，记录纯 RD、历史辅助、设施邻船代价及独立参考边界。 [当前工程证据](research_round_20260925_global/sar_rd_goal_20261201/ordinary_progress_west_20261206_ZH.md)
+
 九月缺测补齐后，设施附近的两期同位亮峰规则在历史回放会误删 1 艘真船，综合为 132 艘及 252 次计费。七月未选中该规则，冻结历史混合点保持 133／264。 [读数补齐](research_round_20260925_global/sar_rd_goal_20261201/west_residual_facility_two_keys_recovery/RESULT_ZH.md)
 
 巴尔的摩双星盲扫的 16.739136 km² 实测水域，完整 NOAA 日档提供三条近时独立民船参照。雷达匹配与整域验收仍待核验。 [独立民船参照](research_round_20260925_global/sar_rd_goal_20261201/baltimore_20240328_civil_ais/RESULT_ZH.md)
