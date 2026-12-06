@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+新增了作者公开标注档案与 RFInject 的精确时空查询和发行格式筛选。 [HRSID 实读](hrs_ship_label_provenance/RESULT_ZH.md) · [光学整幅及船迹](spacenet6_ueikap_rfinject_admission/RESULT_ZH.md) · [GPS 全量核对](rfinject_public_maritime_annotation_metadata/RESULT_ZH.md) · [ESA 表 A1 复算](esa_s1cd_uncompressed_mode_admission/RESULT_ZH.md)
+
 `finland_eb0c_fixed_aid_alerts/study.py` 在实际重读原两个组回波与复现匿名报警后，读取芬兰官方 WFS，逐格验证原位及对称同窗位置的固定航标对应。 [历史筛选和复算](finland_eb0c_fixed_aid_alerts/RESULT_ZH.md)
 
 `rfinject_goes16_optical_clock/probe.py` 区间复读两次采集的独立天气和红光背景。`long_beach_feb02_fixed_alarm_chart_join/study.py` 复现原锁定 X 波段 CPHD 三臂、对照历史海图，`gec.py` 限量复读同次聚焦测量。 [GOES 范围读](rfinject_goes16_optical_clock/RESULT_ZH.md) · [长滩同阈点](long_beach_feb02_fixed_alarm_chart_join/RESULT_ZH.md)
