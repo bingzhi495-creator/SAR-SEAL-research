@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+NASA ASF 的 ALOS‑2 ScanSAR 公共目录与现有 43 个 RFInject 名义涉海母景逐景查 ±180 秒，共 43 次成功和零候选。已知数据的同期正对照返回预期产品，任务前负对照返回零。无新增可评分海域。 [目录核查](rfinject_alos2_scansar_joint_admission/RESULT_ZH.md)
+
 四次历史采集的实际提议中心复查，斜距重定位由一个 64 脉冲段选位置、另一个独立段读分。在最近提议共有 101 船、34 明确非船时，固定原位为 94／26，跨半窗为 85／25。同检 81 艘的明确非船 17→21，反向对照为 16。最高原分提议同检 80 艘时 16→23，反向为 15。训练为零，正式新增海域为零。 [重定位及对照](native_rd_cross_half_recenter/RESULT_ZH.md)
 
 JRC 127 个 AIS 关联船舶的尺寸实测论文，可追溯五件原版 IW GRDH 及其中四件覆盖的八个 RAW。八个 RAW ZIP 匿名请求均 401，公开资料缺实际逐船与完整海域清单，无新正式海域。 [历史配对准入](jrc_ais_size_raw_screen/RESULT_ZH.md)
