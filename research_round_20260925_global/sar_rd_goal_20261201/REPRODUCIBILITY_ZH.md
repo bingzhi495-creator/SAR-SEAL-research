@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+偏心增强复训已逐字节复现训练锁和结果，完成后退出有界临时目录。 [核验回执](native_rd_offset_robust_distill/verification.json)
+
 偏心增强共用原始窗口及五种真实斜距偏移支持，单元检查已通过。首次训练保留五个早期留一折、各样本槽、阈值和两类真实候选的结果，复训回执待补。 [复现入口](native_rd_offset_robust_distill/study.py)
 
 按普通发布归档独立复验 128×65 原生斜距跨半窗，晚日覆盖原高召 458／788 个候选，全域排序与冻结另列。挪威实读历史船位和锚泊，爱尔兰实读公开海洋设备轨迹与两个 HDF5，均仅保留匿名查询结果与覆盖。 [跨半窗](west_native_slant_crosslook_gate/RESULT_ZH.md) · [挪威](norway_d14f_2bcb_kystverket_archive/RESULT_ZH.md) · [爱尔兰](ireland_d3c7_noc_surface_audit/RESULT_ZH.md)

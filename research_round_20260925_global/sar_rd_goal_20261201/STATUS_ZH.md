@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+偏心增强的独立复训已结束。五个母采集的校准锁和历史匿名汇总逐字节相同。最近候选中增强同址在等召回时误判 20 个，物理护带 16 个，预锁阈值同址 99／32、纯 RD 99／29。正式联合验收未评分。 [独立复验](native_rd_offset_robust_distill/verification.json)
+
 300 等效轮偏心增强已完成首次训练和真实候选回放。最近组同检 82 艘的明确非船，增强真配／纯 RD／乱序／护带分别 20／24／23／16，冻结点真配 99／32、纯 RD 99／29。历史对象窗，正式验收未评分。独立重训核验进行中。 [训练与回放](native_rd_offset_robust_distill/RESULT_ZH.md)
 
 真实原生单轴跨半窗选位提高有支撑样本的局部判别，整域冻结只匹配 134 艘、594 次额外，事后同检 132 艘需 377 次，原分 370，固定中心 368。两景挪威历史公开位置查询为空而同域同钟 2024 对照为 28／68 个键。爱尔兰 D3C7 实读 NOC 的 6,148 个有效轨迹采样均在母足迹外。正式独立工程验收未评分。 [跨半窗](west_native_slant_crosslook_gate/RESULT_ZH.md) · [挪威船位路径](norway_d14f_2bcb_kystverket_archive/RESULT_ZH.md) · [爱尔兰 NOC 路径](ireland_d3c7_noc_surface_audit/RESULT_ZH.md)
