@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+固定相干与强 RD 历史锁、分数和候选逐字节复现。用现有授权普通 VH 实读近设施和镜像、四条侧带，两向预测及残差保护分别记。[结果](./west_facility_held_real_mirror/results.json)
+
 西非同一海面和分母下的 133／224 与 133／207 均核对原始角色和配对身份。东移超出原实搜域单列。[范围和账本](./ordinary_progress_west_20261206_ZH.md)
 
 长滩几何与盲算逐字节复现并清理临时原始件。西非相干复跑遇目录 HEAD 超时，后续沿用已独立核实的公共对象长度，仍核验每个实际 HTTP 206 段及完整地图摘要。[长滩复核](./long_beach_feb02_disjoint_support/verification.json) · [西非回放](./west_coherence_support_release/study.py)
