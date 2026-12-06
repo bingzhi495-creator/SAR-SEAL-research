@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西非 39 条严格 32×17 缺测报警中，由实测边际可推出 35–39 条具五视图支持，包括全部 3 条明确非船。原异轨有限降分在这 39 条上不能去明确非船。硬门至少触及 2 条明确非船，可能涉及 0–5 艘原匹配船，联合重配待实测。 [缺测域的已有观测界](west_mixed_existing_complement_bounds/RESULT_ZH.md)
+
 Lynnhaven Inlet 岸基正射有 61 日实际档案与 IW L0 目录在 180 秒内，最近 45.015511 秒。三景实读正射水域约 0.718–0.742 km²，三个匿名档案请求均无波形，独立评分未增加。 [民用航道时空与档案](lynnhaven_corpscam_iw_admission/RESULT_ZH.md)
 
 Kapisillit 已实读 68 分钟后 DMI 官方冰图与五个局部 SIGRID‑3 冰多边形，三个港图点及邻点未落入已读冰区。局部水位实测与同期公开逐船均未获得，正式面积为零。 [格陵兰海冰与观测时钟](greenland_f263_kapisillit_reference_window/RESULT_ZH.md)
