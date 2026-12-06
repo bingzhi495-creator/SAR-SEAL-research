@@ -638,6 +638,8 @@ iVision-MRSSD 的 Harvard 完整归档目录和有界 Sentinel 图头已查原�
 
 [原生 RD 三段谱形的固定模型对照](research_round_20260925_global/sar_rd_goal_20261201/opensar_test_frozen_spectral_readout/RESULT_ZH.md) 在 4681 已知对象局部窗，两个中心均由 6 艘增到 10 艘，误判总数分别与亮度模型相同。
 
+[西非三段谱形候选级固定门复核](research_round_20260925_global/sar_rd_goal_20261201/west_mixed_spectral_frozen/RESULT_ZH.md) 排除两个评价母景重新拟合，三段谱形较亮度保留多 1 艘、少 3 条已知非船，召回低于门槛。
+
 [Escravos 通告点实读回波](research_round_20260925_global/sar_rd_goal_20261201/west_ukho_wreck_1406_measured_echo/RESULT_ZH.md) 已实测原位、平移、同轨重复及独立角度，限制将最近原生 RD 提议归到公开沉船位置的判断。
 
 [西非残余非船的水深分层](research_round_20260925_global/sar_rd_goal_20261201/west_mixed_bathymetry_recheck/RESULT_ZH.md) 已核实固定点 29 条非船的设施邻域和浅水分布，等支持移位对照约束浅水剔警。
