@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+格丁尼亚 2AE9 独立日期在双时钟与三指向的 4.75 km² 条件水域实际盲扫 9→8 告警，移除的一条距已登记固定灯标 250 m 内，真实散射类别与完整船位仍未知。西非跨日共享的无标签分位在三次历史后验预算最多匹配 126 艘，交换景分位参照同为 126 艘；真实局部密度划分被同支撑置换对照超过。正式独立验收未评分。 [格丁尼亚盲扫](research_round_20260925_global/sar_rd_goal_20261201/gdynia_2ae9_blind_ocean/RESULT_ZH.md) · [西非跨日证书](research_round_20260925_global/sar_rd_goal_20261201/west_shore_scene_transport/RESULT_ZH.md)
+
 西非父级 SAFE 短窗支持在原地扩大至 597／603 条报警，8 个脉冲的理想剔除在事后同检 132 艘时仍有 5 次计费，实际冻结保持 136／165 艘、447 次。三头各三种子对 186 个真实对象执行每头每种子 2,325 更新和 300 等效轮，跨日风险、汇集与错频分支冻结均为原点。正式独立验收未评分。 [父级短窗](research_round_20260925_global/sar_rd_goal_20261201/west_short_vh_parent_support/RESULT_ZH.md) · [跨日训练](research_round_20260925_global/sar_rd_goal_20261201/west_cross_date_phase_guard/RESULT_ZH.md)
 
 西非最长可测的 64／32／16 脉冲在 570／603 条报警上复算双段留出频率。0.10 门槛的真实支路晚日 96 艘、277 次计费；七月不保原身份，所有门关闭，实际冻结点仍为 136／165 艘、447 次计费。两次独立回放逐字节一致，正式验收未评分。 [短窗留出频率](research_round_20260925_global/sar_rd_goal_20261201/west_adaptive_short_rd/RESULT_ZH.md)
