@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+丹麦第 27 组的同窗匹配在盲告警摘要后才打开同期官方 AIS。固定原生窗、块总量、逐窗有效面积和位移抑制、AIS 时空绑定均可单独检查。 [盲扫回执](denmark_0674b9_group27_blind_rd/blind.json) · [验证入口](denmark_0674b9_group27_blind_rd/verify.py)
+
 五月 14 日原生候选及背景面读取用旧三个归档原分控制，最大绝对误差 4.77×10⁻⁷，实测锁和匿名聚合独立复跑逐字节一致。 [复跑](west_may14_hard_background_admission/verification.json)
 
 丹麦第 27 组的 1,548 包头、16 个实际 64 脉冲窗和原 161 格完全复现。已知参照只在几何锁后读入，并以等用量两核的配对重读确认重合计数为一。 [原生回执](denmark_0674b9_iw2_group27_moving_windows/audit.json) · [同一参照复验](denmark_0674b9_iw2_group27_moving_windows/verify_overlap.json)
