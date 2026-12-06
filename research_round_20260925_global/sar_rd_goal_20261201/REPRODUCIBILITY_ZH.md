@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+公开世界银行 Light Every Night 同时段名义覆盖的原生 GeoTIFF 瓦片按字节解码，联合质量位读出昼夜状态，保存聚合及文件范围回执。 [方法与记录](viirs_public_nightlight_pixel_followup/RESULT_ZH.md)
+
 43 个 RFInject 涉海母景与三个 VIIRS DNB 定位集合的官方范围和时刻复查保留 109 次逐源回执、三套正负对照及两处名义交会。 [复现入口](rfinject_viirs_dnb_nominal_admission/RESULT_ZH.md)
 
 原强纯 RD 点的实测连续／交错等计数脉冲删样、非相干功率与原分对照已执行。两晚日波形 481／603 复现旧支持；独立进程的锁和聚合逐字节一致。 [协议、程序与回执](west_rd_pulse_block_rejection/RESULT_ZH.md)

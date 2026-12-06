@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+8E49 已经从世界银行公开镜像读取 VIIRS DNB 同名义覆盖的辐亮度和标记，共 663,161 B。名义海面 51,636 格中有效 3,376 格，全属白天，48,260 格无数据。船灯与同期船舶真值未得。 [像元复查](viirs_public_nightlight_pixel_followup/RESULT_ZH.md) · [NOAA镜像覆盖](rfinject_viirs_dnb_nominal_admission/NOAA_NODD_ZH.md)
+
 两条 VIIRS 夜光名义交会的精确 NetCDF 路径均匿名跳转后 401，OPeNDAP 描述请求终点是登录 HTML，实际科学像元仍未取得。 [实际读取状态](rfinject_viirs_dnb_nominal_admission/DATA_ACCESS_ZH.md)
 
 三套 NASA VIIRS DNB 的 109 次公开涉海范围查询获得两条新名义交会。2BCB 整个 RAW 窗在 NOAA20 定位条带目录包络内，8E49 后 14 秒进入 Suomi NPP 目录包络。逐行采集时刻、辐亮像元与船身份未核，新增正式海域零。 [目录新交会](rfinject_viirs_dnb_nominal_admission/RESULT_ZH.md)
