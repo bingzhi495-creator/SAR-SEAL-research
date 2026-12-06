@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import runpy
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 
 import numpy as np
 
@@ -38,6 +39,22 @@ def extended_masks(curve, east_observed):
 
 def run(project, data, output):
     parent = runpy.run_path(str(COHERENCE / "study.py"))
+    # The previous independently verified public map receipt provides sizes.
+    # Every 206 segment still checks the current size and the full object SHA.
+    original_atlas = parent["Atlas"]
+    objects = read(COHERENCE / "lock.json")["atlas"]["archive_objects"]
+
+    def atlas_from_verified_manifest(sampler):
+        def metadata(key):
+            facts = objects["/".join(key)]
+            if facts["status"] != 200 or facts["payload_bytes"] <= 0:
+                raise ValueError("Invalid previously admitted public map receipt")
+            return facts["status"], facts["payload_bytes"]
+
+        view = SimpleNamespace(**{**vars(sampler), "metadata": metadata})
+        return original_atlas(view)
+
+    parent["run"].__globals__["Atlas"] = atlas_from_verified_manifest
     target_lock = output / "lock.json"
 
     def observer(phase, rank, frames, cut, n, area, receipt):
@@ -89,6 +106,8 @@ def run(project, data, output):
                                      protocol_sha256=digest(HERE / "PROTOCOL_ZH.md"),
                                      reference_ships=n, area_km2=area, formal_confirmation_scored=False, **cross))
         print(phase, chosen, {a: (x["tp"], x["fp"]) for a, x in points.items()}, flush=True)
+        if early:
+            objects.update(read(COHERENCE / "results.json")["atlas"]["archive_objects"])
 
     with TemporaryDirectory(prefix="west_coh_release_source_", dir=data) as original:
         scratch = Path(original)
