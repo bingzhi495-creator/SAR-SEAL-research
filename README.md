@@ -28,6 +28,8 @@
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
+丹麦 44A7 IW3 两组实读回波与七条同期民船，原固定局部读数各仅 1／7 通过。 [丹麦新原生实测](research_round_20260925_global/sar_rd_goal_20261201/baltic_44a7_iw3_groups1_4_reference/RESULT_ZH.md)
+
 波罗的海 5996 第 31 组新增 10 个有日期的固定非船参照。旧两种照射时钟对共同有效格的判断不同，待同点回波核验。 [固定参照](research_round_20260925_global/sar_rd_goal_20261201/baltic_5996_dated_nongeneric_reference/RESULT_ZH.md)
 
 墨西哥湾新增公开船舶资料实核 194 个聚焦产品。五个同次 RAW 匿名样例均转登录，唯一 RFInject 同 datatake 至少差 321 秒。 [公开原始数据准入](research_round_20260925_global/sar_rd_goal_20261201/gulf_ship_scene_admission/RESULT_ZH.md)

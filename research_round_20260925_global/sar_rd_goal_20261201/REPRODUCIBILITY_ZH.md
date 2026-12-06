@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+44A7 先锁候选水格再接入官方报位，最终实读 15 个固定回波块。几何与匹配计划、读取长度、两读数结果独立核验。 [44A7 回执](baltic_44a7_iw3_groups1_4_reference/RESULT_ZH.md)
+
 格丁尼亚当期设施通告及随后生效的通告已实读复核，核验十个固定位置进入两个旧几何模型的差异。数据回执仅存聚合和来源。 [固定参照](baltic_5996_dated_nongeneric_reference/RESULT_ZH.md)
 
 墨西哥湾公开目录、五个同次 ASF 原始入口、对应 NOAA 文件头和唯一公有 RFInject 时钟冲突已经独立实读逐字节复现。 [原始数据准入](gulf_ship_scene_admission/RESULT_ZH.md)

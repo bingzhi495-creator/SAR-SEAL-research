@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+丹麦 2024-10-26 的不同母产品 44A7 IW3 VV 实际读 15 个回波块，七条严格同期民船参照中两种固定局部读数均只通过 1／7。1,436.75 km² 是条件面积，正式整域未评分。西非强点即使把未关联全视为真船，当前已计分报警的查准上界为 66.04%。 [丹麦实测](baltic_44a7_iw3_groups1_4_reference/RESULT_ZH.md) · [西非差距](west_existing_gate_stack/RESULT_ZH.md)
+
 波罗的海 5996 的格丁尼亚有效通告新增 10 个已立桩固定参照，均落于 IW3 第 31 组原 500 m 条件格。三指向共同名义 −6 dB 在正向地址为 10、聚焦时钟为 0。新目标回波尚未读。 [日期和实测范围核查](baltic_5996_dated_nongeneric_reference/RESULT_ZH.md)
 
 墨西哥湾新公开资料 194 个 Sentinel-1 聚焦图分布 67 日期。五个分层同次 RAW 匿名请求均转登录，NOAA 五日文件实读头成功。唯一 RFInject 同 datatake 实差至少 321 秒，当前无新增正式评分。 [公开准入](gulf_ship_scene_admission/RESULT_ZH.md)
