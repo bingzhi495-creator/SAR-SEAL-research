@@ -1,6 +1,10 @@
 # 两条 SAR–RD 路线的复现入口
 
 
+[四时块护带变化](west_quarter_guard_exchange/RESULT_ZH.md)保留七月阈值、错块和等量对照、角色变化、定向测试及锁与结果逐字节独立复算。
+
+
+
 [NOAA OMAO 逐秒自主导航](noaa_daily_gga_public_iw_admission/RESULT_ZH.md)保留完整时窗、前移对照、限定读取字节与匿名空间排除。
 
 

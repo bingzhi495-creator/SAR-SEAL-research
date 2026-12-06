@@ -1,6 +1,10 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
 
+按护带变化停用四个时块之一，七月冻结 6 dB。两次晚日 136／446→135／431，少9明确非船和6未关联，漏1艘九月船。等删17条时真实块优于两个错时及全窗分支，但其他力度不一致。保136身份的主线不变，正式未评分。 [四时块实测](west_quarter_guard_exchange/RESULT_ZH.md)
+
+
+
 NOAA OMAO 两艘民用科研船精确逐秒定位与 Savannah 和 Houston 的三个名义 IW 母片交会。各母片时窗有 32 条实际定位，均距相应母片数百千米以上，不计作独立同期目标。 [逐秒导航核验](noaa_daily_gga_public_iw_admission/RESULT_ZH.md)
 
 
