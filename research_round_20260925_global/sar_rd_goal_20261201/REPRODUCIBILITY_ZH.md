@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+先锁 E1 锚点、四固定移位和实读块，再核对旧 64 及新 256 脉冲响应，共 1,962,277 B 原生回波。[锁](./adriatic_e1_long_aperture/lock.json) · [结果](./adriatic_e1_long_aperture/results.json)
+
 长滩复用完整相位史元数据，传输前锁定窗口与水面，通过 ETag 比对三段实际源数据。[入口](./long_beach_feb02_disjoint_support/study.py)
 
 西非原生 VH 设施真／镜像对照复用相干回放的普通候选，确认真实列、最长可测脉冲与固定护带，已通过三项算法检查。[程序](./west_facility_held_real_mirror/study.py) · [检查](./west_facility_held_real_mirror/test_study.py)
