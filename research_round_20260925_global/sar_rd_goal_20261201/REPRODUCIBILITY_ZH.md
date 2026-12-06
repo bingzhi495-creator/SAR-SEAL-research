@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+3244 先封存 221 对象与盲报警，后读 DeepOWT，报告同组同窗与三距配对。复算链验证预锁、回波、告警和参照计数。 [盲扫与回执](deepowt_3244_blind_fixed_controls/RESULT_ZH.md)
+
 芬兰分块接力从公共仪器时标核对采样连续，盲封后才读船参照。西非静止补偿两次重读和三项控制逐字节与冻结锁一致。 [芬兰复算](finland_eb0c_partial_native_blind/RESULT_ZH.md) · [西非复算](west_stationary_center_coherence/RESULT_ZH.md)
 
 芬兰补充回执从公开同期档重建名义足迹、内退全海格、双时钟天线支持及具体测量窗门槛。 [分母核查](finland_eb0c_fixed_positive_blind/REFERENCE_FUNNEL_ZH.md)
