@@ -1,6 +1,10 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
 
+登记西非强纯 RD 点的跨半窗静止谱线扣除，用实时 VH 原生窗比较扣线后的保护功率、正负错频和原功率。七月只启用逐日保全原船且减少明确非船的阈值，正式独立采集不评分。 [预登记](west_held_stationary_line_residual/PROTOCOL_ZH.md)
+
+
+
 挪威 06685C 原样保留 2,686 条告警，固定地面反演使 120 m 公共参照由 2／4 至 3／4，两档宽半径保持 3／4。所有波形摘要、位置锁和匿名评分复算一致，官方 AIS 响应字节长度与散列有变动。论文工作稿已收入丹麦、挪威和黄海位置对照。独立工程工作点未评分。 [挪威结果](norway_06685c_peak_ground_transfer/RESULT_ZH.md) · [工作稿](paper_native_rd_comparison_20261203/RESULTS_UPDATE_ZH.md)
 
 
