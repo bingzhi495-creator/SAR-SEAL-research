@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+五月分六个 512 地块的同类身份群由公开原始裁片重建，旧分数控制误差 2.38×10⁻⁷，独立复跑逐字节相同。瓦伦西亚以真实 AIS 归档字节及卫星原生读数核对。 [群复验](west_may11_nonship_group_admission/verification.json) · [原生回波与 AIS 回执](valencia_ec7f_upc_ais/receipt.json)
+
 挪威地形细网补测严格保持同一五个公开原波形块及门限。Long Beach 按预登记字节计划重建 CPHD 差分 RD，并独立范围读取当天 AIS 分区。 [配对回执](norway_2bcb_offaxis_geometry_pairs/audit.json) · [跨平台复算](long_beach_feb02_native_reference/receipt.json)
 
 两个五月场景非船重新读取双极化并加入相同原分、相同采样索引的独立身份与复制对照，训练锁和晚日回放独立复现逐字节一致。挪威配对只沿预锁几何在两个原窗内小范围实读。 [五月复算](west_may11_near_identity_training/verification.json) · [岸水实测](norway_2bcb_terrain_matched_RD/audit.json)
