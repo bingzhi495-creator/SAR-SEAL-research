@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+同一候选由真实 64、32、16 脉冲构造等频网格，重读并逐候选核对旧支撑角色，错频与同窗对照同源。两次匿名结果逐字节一致。 [短窗留出频率](west_adaptive_short_rd/RESULT_ZH.md)
+
 64／32／16 脉冲在相同普通中心和真实双半窗上重读，逐字节核对匿名覆盖。岸线后验整数复算加入重复及固定顺序，用穷举和原评分器独立核对。GFW 作者的测试 CSV 与基础 Zarr 测试标签精确一致，全量标签与普通原生目录的匹配两次匿名读回执一致。 [短窗覆盖](west_pulse_support_downshift/RESULT_ZH.md) · [历史计费证书](west_shore_operating_witness/RESULT_ZH.md) · [GFW 原始对照](industrial_ship_label_raw_join/RESULT_ZH.md)
 
 丹麦十月两组独立复读 117 个对象，逐对象和两条原检测摘要一致，后置官方 AIS 只输出匿名身份不变计数。西非短 VH 原位保相位压限与 ±17 脉冲错位控制重跑，读出与阈锁逐字节一致。 [丹麦跨组](baltic_44a7_cross_group_alarm_union/RESULT_ZH.md) · [西非短脉冲](west_native_pulse_influence/RESULT_ZH.md)
