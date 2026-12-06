@@ -1,5 +1,13 @@
 # 公开海事 SAR 和 RD 船检的训练预算口径
 
+### 跨域 Mamba、教师与学生的训练长度
+
+星载同链蒸馏继续以 ESA 可核发布的 **300 轮**为 RD 学生主档，**500 等效轮**检查延长影响。物理输入最接近的机载原生 RD 对照（Loran 等）正式复现用其原 **60 轮**。跨成像域的 Mamba-UDA §III-A 明确采用 **源域预训练 300 轮、教师学生域适配 150 轮**。适配输入边长 640，文中批量 2、初始学习率 0.01、EMA 0.99，实际更新数和训练用时尚未核实。将其复现时保留两个阶段的预算。将其机制迁移到我们原生 RD 时，150 轮可作为专门的适配敏感性，三种学生统一目标域批次和优化器步数后再解释差别。这一适配档尚未在原生 RD 成组执行。 [ESA 发布模型卡](https://huggingface.co/opensar-insight/vessel-detection-model/blob/d585f64625f03d7240f554a78eaec1f462139e65/README.md) · [Loran 原文 §III](https://elib.dlr.de/189078/1/Ship_Detection_Based_on_Faster_R-CNN_Using_Range-Compressed_Airborne_Radar_Data.pdf#page=2) · [Mamba-UDA 作者稿 §III-A](https://www.researchgate.net/publication/394335910_Mamba-UDA_Mamba_Unsupervised_Domain_Adaptation_for_SAR_Ship_Detection)
+
+跨域方法的可执行配方还包括 2026 年 TAPO（单卡，1 源域图＋1 目标域图，12,000 次迭代，SGD）和 DAIR（配置上限 70,000 次迭代，全局批量 2，SGD，500 步预热、50,000 步衰减，训练循环可跳过更新）。两者的任务是聚焦图之间的训练，原始运行的实际步数和用时待核实。2026 年 SGDANet 作者稿件索引确认光学到聚焦 SAR 的少样本适配，列出的作者仓库当前匿名查询 404，轮数、批量和更新数待核实。 [TAPO §4.2](https://www.mdpi.com/2072-4292/18/17/2953#sec4dot2) · [DAIR 固定配置](https://github.com/whatbb/DAIR/blob/48c3d4adb77151a9a6564be57f26f982f6f5dbe4/configs/DAIR_sar/e2e_da_faster_rcnn_R_50_C4_SARdior_to_sar.yaml#L24-L41) · [DAIR 训练循环](https://github.com/whatbb/DAIR/blob/48c3d4adb77151a9a6564be57f26f982f6f5dbe4/maskrcnn_benchmark/engine/trainer.py#L137-L158) · [SGDANet](https://doi.org/10.1109/TNNLS.2026.3699093)
+
+独立记录训练输入、不同实物量、有效批量、实际更新和运行时间。最近的双极化地图排序头在 190 个已知对象上以每批 24 训练，300 等效轮对应每臂每种子 2,375 次实际更新，含标签和无身份样本各 57,000 个槽。同一历史开发域，单向升分约束严格点检出 18／165 艘且计费额外 2 次，未达到整体召回门槛。七月原高召截止±0.25 logit 中只有 10 艘船，明确非船为 0，累计 85,500 个负样本槽未改变这一覆盖。对已测配方的增训结果继续保持原范围，后续重点测试含阈值附近难负样本的有身份覆盖。 [300 轮新控制](west_ground_one_sided_guard/RESULT_ZH.md) · [训练曝光实证](west_train_margin_exposure/RESULT_ZH.md)
+
 ### 近期配方复核与本项目采用口径
 
 最近核实的成像域参照中，11 月下旬 FIHL-Net 在 SSDD／HRSID 分别用 300／500 轮。SARES-DEIM v2 的聚焦图自复现 DETR、YOLO 及消融共享 300 轮、640×640、批量 8；主模型采用 AdamW，最后 12 轮停用 Mosaic、Mixup。SLA-YOLO 的自复现组使用 400 轮、640×640、批量 4 与 SGD。最新可检索但只获摘要的 PASE-Det、CAPR-Net 仍保留为训练长度待核实。复现各外部模型时保留对应数据、配方与停训规则。原生 RD 的配对主表维持 300 等效轮，最接近的星载同链蒸馏参照是 ESA 发布的 300 轮距压学生。500 等效轮用作延长核验。 [FIHL-Net §3.2](https://www.mdpi.com/1424-8220/26/23/7529#sec3dot2-sensors-26-07529) · [SARES-DEIM v2 实验设置](https://arxiv.org/html/2604.04127v2#S4.SS1) · [SLA-YOLO §4.1](https://www.mdpi.com/1424-8220/26/19/6317#sec4dot1-sensors-26-06317) · [ESA 公开模型卡](https://huggingface.co/opensar-insight/vessel-detection-model)

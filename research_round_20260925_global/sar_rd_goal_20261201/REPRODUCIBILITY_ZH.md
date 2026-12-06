@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+双极化两类单向误报约束按同一批序和初始化完整复跑，锁定及晚日汇总逐字节复现。阈值附近已知标签计数重新生成三个训练批次序列并独立核对。挪威仅检查既有盲扫告警在更新几何下是否存留，墨西哥湾保留匿名来源与母景配对回执。 [训练复验](west_ground_one_sided_guard/verification.json) · [曝光复验](west_train_margin_exposure/verification.json) · [挪威回执](norway_06685c_blind_hydrographic_retention/audit.json) · [墨西哥湾](gulf_shaya_194_raw_admission/receipt.json)
+
 挪威逐格逐窗复现已发布的几何和原生 RD 测格，再独立引入官方水文高度和潮位并保持原读取掩膜。 [几何与测格复算](norway_06685c_hydrographic_matched_water/audit.json)
 
 西非两原生读数共享候选摘要和 200 m 关联，保留实测可用性、强制重复及上下界。四折冻结分数独立复算，Santos 实读正式轨道和突发时间。 [支持复跑](west_rd_observed_support_frontier/verification.json) · [四折复跑](west_block_date_calibration/verification.json) · [轨道和突发](santos_1684_orbit_burst_clock/receipt.json)
