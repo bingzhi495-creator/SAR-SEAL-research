@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西非谱线四日期独立重读逐字节一致。丹麦 0674B9 第 15、18 组在已登记的面积与数据限额内，固定先并集后核对同期参照。[西非](./west_held_multitaper_line/RESULT_ZH.md) · [丹麦](./denmark_0674b9_groups15_18_blind_rd/PROTOCOL_ZH.md)
+
 多窗五列真实原生 VH 覆盖晚日 568／603 报警、184 条明确非船，真实谱线的两个 64 脉冲晚日组 AUROC 低于等支持正交对照。三组冻结原点 136／447。[结果](./west_held_multitaper_line/RESULT_ZH.md)
 
 纯 RD 136／447 原点新增固定 64／32 脉冲谱线留出和控制。阶段只用普通实测候选，先按七月身份保护锁，尚未打晚日分。[方案](./west_held_multitaper_line/PROTOCOL_ZH.md)
