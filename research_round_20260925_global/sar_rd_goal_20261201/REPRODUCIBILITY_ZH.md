@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`annaba_473c_dualpol_grd/measure.py` 从同次公开 VH 读取等支撑聚焦窗口，对齐旧 VV 掩膜及原生 RD 地面中心，验收脚本复查原数值。 [结果与范围](annaba_473c_dualpol_grd/RESULT_ZH.md)
+
 `annaba_473c_native_aperture_control/study.py` 用两个发射时钟、固定原三个中心和等物理频率网格，独立读 36 个公开对象，复现 64 脉冲并增加 128／256 与等脉冲非相干控制。 [方案和执行](annaba_473c_native_aperture_control/RESULT_ZH.md)
 
 `ls_ssdd_gibraltar_institutional_routes/probe.py` 按同次 RAW 精确身份限量核查官方目录、实际原始对象响应和原 xView3 路径。 [公开请求回执](ls_ssdd_gibraltar_institutional_routes/RESULT_ZH.md)

@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+安纳巴 E297 在和原生完全同一组 11 地面中心补读 VH。11×11 两堤第 90 分位振幅仍列九对照之上，反差由原 VV 8.95／10.38 dB 到同极化 VH 4.98／2.77 dB。与原生诊断的孔径、统计量仍分别记录。 [双极化匹配实测](annaba_473c_dualpol_grd/RESULT_ZH.md)
+
 安纳巴同极化真实嵌套 64／128／256 脉冲及等脉冲分段功率已独立复读，256 脉冲粗格南堤多 1 次超过九对照，细格未重复，南堤等宽错频峰在各孔径持续。未改变正式检测评分。 [等支撑孔径对照](annaba_473c_native_aperture_control/RESULT_ZH.md)
 
 LS‑SSDD 直布罗陀第 15 景同次 RAW 8D3A 在 NASA、CODE-DE 和 CDSE 官方目录均可核，实际匿名测量请求分别返回 403／401／401。xView3 可识别的 200 个验证及公开榜单场景均已查同次源。无新增评分。 [机构实测](ls_ssdd_gibraltar_institutional_routes/RESULT_ZH.md)
