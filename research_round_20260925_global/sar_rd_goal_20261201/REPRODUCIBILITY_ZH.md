@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+`noaa_0315137_8693_science_clock/screen_science_gps.py` 从 NOAA 逐文件用有限范围定位真实时钟，查原生同窗名义足迹和反向 Sentinel-1 公开目录。 [复算与范围](noaa_0315137_8693_science_clock/RESULT_ZH.md)
+
 `embed2scale_rfinject_annotation_join/probe.py` 限量读取作者三份固定表，对 291,450 对地理和采集时钟做匹配，核查替代日期但只留匿名聚合。 [核查结果](embed2scale_rfinject_annotation_join/RESULT_ZH.md)
 
 `annaba_473c_dualpol_grd/measure.py` 从同次公开 VH 读取等支撑聚焦窗口，对齐旧 VV 掩膜及原生 RD 地面中心，验收脚本复查原数值。 [结果与范围](annaba_473c_dualpol_grd/RESULT_ZH.md)

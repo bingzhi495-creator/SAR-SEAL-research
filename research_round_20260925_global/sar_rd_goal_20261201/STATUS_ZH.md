@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+NOAA 公共商船科研 GPS 与中美洲 8693 原生窗前后 ±180 秒有 2 条报位，均距名义足迹约 2,838 km。当日反向目录查零件，邻日对照有 2 件。iVision 官方记录未取得十景完备产品号，交集保留未知。 [时空负对照](noaa_0315137_8693_science_clock/RESULT_ZH.md) · [iVision 目录结果](embed2scale_rfinject_annotation_join/ivision_access.json)
+
 Embed2Scale 的 2,010 条人工核验单船元数据及两列公开标签完整实读，与 145 个公开 RFInject RAW 名义足迹的点和船框相交均为零。最近时差 3,613 秒，两个公开日期口径也无时空重合。 [完整联表](embed2scale_rfinject_annotation_join/RESULT_ZH.md)
 
 安纳巴 E297 在和原生完全同一组 11 地面中心补读 VH。11×11 两堤第 90 分位振幅仍列九对照之上，反差由原 VV 8.95／10.38 dB 到同极化 VH 4.98／2.77 dB。与原生诊断的孔径、统计量仍分别记录。 [双极化匹配实测](annaba_473c_dualpol_grd/RESULT_ZH.md)
