@@ -325,13 +325,13 @@ def focused_grid(doc, point, height):
                     "prediction_method":"Earth-fixed zero-Doppler root plus annotated slant-to-ground polynomial"}
 
 
-def focused(point, height, doc):
+def focused(point, ellipsoid_height, doc):
     url = GRD+"measurement/iw-vh.tiff"
     pfx, hr = exact_range(url,0,131072)
     with tifffile.TiffFile(BytesIO(pfx)) as ds:
         page = ds.pages[0]
         tags = np.asarray(page.tags[33922].value).reshape(-1,6)
-        height,width = page.shape
+        _,width = page.shape
         h,w = page.tilelength,page.tilewidth
         offsets,counts = page.dataoffsets,page.databytecounts
         assert int(page.compression)==8 and int(page.predictor)==1 and page.dtype == np.dtype("uint16")
@@ -340,7 +340,7 @@ def focused(point, height, doc):
     low = np.isfinite(tags[:,5]) & (abs(tags[:,5])<=25)
     near = np.linalg.norm(metric,axis=1)<40000
     domain = low & near
-    result, ref = focused_grid(doc,point,height)
+    result, ref = focused_grid(doc,point,ellipsoid_height)
     result_scope = {"measurement_header_receipt":hr,"matching_raw_name_in_manifest":True,
                     "distinct_low_elevation_local_tiepoints":int(domain.sum()), **ref}
     if ref["annotation_geometry_checkpoints_within_45km"]<5 or ref["annotation_pixel_projection_error_m_median_P95_max"][1]>100:

@@ -56,6 +56,8 @@ LoVe 官方站位较整分坐标差约 887 米。第 12 组实测定出站上方
 
 挪威 2BCB 七艘 VMS 有真实前后报位，但两边各在 180 秒内的为零。两艘推算落第 12 组，其约一小时端点间隔的同日插值经验只有 58.5% 在 200 米内，未做原生命中判定。 [挪威时空诊断](./research_round_20260925_global/sar_rd_goal_20261201/norway_2bcb_vms_bracket_geometry/RESULT_ZH.md) · [CSIRO 新航次](./research_round_20260925_global/sar_rd_goal_20261201/csiro_hobart_additional_ownship/RESULT_ZH.md)
 
+2BCB 养殖调查的历史聚焦定位程序将影像行数当作海面高度，局部取样中心偏移约 19.02 km。已修复并实读校正像元，原 +3.79/+7.54 dB 替换为 +9.89/+11.88 dB；原生 RD 未走该函数。 [公开更正](./research_round_20260925_global/sar_rd_goal_20261201/norway_2bcb_hovden_focused_controls/HEIGHT_CORRECTION_ZH.md) · [新相机实读](./research_round_20260925_global/sar_rd_goal_20261201/norway_2bcb_lillevik_camera_native_join/RESULT_ZH.md)
+
 [SAR→RD 当前实测成效与验收差距](./research_round_20260925_global/sar_rd_goal_20261201/RD_EFFECTIVENESS_20261207_ZH.md)。同源共享斜距表征已有实证；丹麦真实回波筛查和西非历史重放均减少报警，独立整景仍未评分。
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。

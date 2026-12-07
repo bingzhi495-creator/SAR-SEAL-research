@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+2BCB 养殖调查的历史聚焦定位程序将影像行数当作海面高度，局部取样中心偏移约 19.02 km。已修复并实读校正像元，原 +3.79/+7.54 dB 替换为 +9.89/+11.88 dB；原生 RD 未走该函数。 [聚焦结果更正](norway_2bcb_hovden_focused_controls/HEIGHT_CORRECTION_ZH.md)
+
 挪威 2BCB 七艘 VMS 有真实前后报位，但两边各在 180 秒内的为零。两艘推算落第 12 组，其约一小时端点间隔的同日插值经验只有 58.5% 在 200 米内，未做原生命中判定。 [位移范围与目标身份](norway_2bcb_vms_bracket_geometry/RESULT_ZH.md)
 
 CSIRO 新航次 BB9E 获得独立 5 秒 GPS 夹逼与同批 GRD 9,409 个有效像元。中心比等面积背景峰中位高 10.01 dB，仍低于最强背景 9.96 dB；匿名 RAW 0 字节，正式未评分。 [独立高频 GPS](csiro_hobart_additional_ownship/RESULT_ZH.md)
