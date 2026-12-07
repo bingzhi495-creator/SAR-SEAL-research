@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+Fira 母景公开气象逐平台、实际航运日表、岸机档案、光学范围与逐船目录均有可复算读取边界。 [匿名回执](aegean_dd75_independent_census_frontier/RESULT_ZH.md)
+
 三幅 128×128 同次 RD／聚焦栅格的偏轴线搜索、旋转及横移对照、两种定位和作者多边形核验可逐字节复算。 [独立回执及代码](wake_axis_crosscheck/RESULT_ZH.md)
 
 两组固定报警的 3×3 原生谱、独立对数二次邻点拟合、旧地面子点与同量反号对照均可复算，两个合成测试及两次波形完整回放已通过。 [实测与验证](baltic_44a7_fixed_alarm_subbin/RESULT_ZH.md)
