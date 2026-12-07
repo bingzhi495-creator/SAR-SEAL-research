@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+092712 主瓣和尾窗各精确读 32 个原生 VH 包，两次公共端点实测结果逐字节一致；对照窗不与另一已知参照的 33 列邻域相交。 [逐窗复现](horten_a8bd_092712_native_fixed_recheck/RESULT_ZH.md)
+
 Horten–Moss 秒级来源实读复核包含相机四份完整 EXIF、VTS 公共路由、两款产品 64 B 的 ZIP 头及独立对应目录。 [入口和结果](horten_moss_official_clock_sources/RESULT_ZH.md)
 
 A8BD 的公开同母 SLC 4283、生产辅助、原生首末及相邻包头和两条独立参照已实际核查。 [第二过境复算](horten_a8bd_092712_geometry/RESULT_ZH.md)
