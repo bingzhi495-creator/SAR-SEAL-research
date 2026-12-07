@@ -1,6 +1,8 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
-OpenSAR 4681 母采集虽未进对应三段模型拟合，但 99.9999972% 名义母景范围被拟合母景覆盖。该头训练还直接含西非两晚日 44 船和 19 非船。北欧 44A7 宽域 200 m 已有候选至多覆盖 9／14 个 AIS，须至少再覆盖 3 个才能达到历史条件召回 80%。正式独立全域仍未评分。 [采集与候选分母](west_rd_held_acquisition_and_location_audit/RESULT_ZH.md)
+西非历史纯 RD 点检出 136／165 艘，召回 82.42%、计费查准 24.16%，仍有 189 条明确非船。混合历史诊断同样只到 42.72% 计费查准。丹麦 44A7 七段 200 m 匹配中，原经典与 CNN 候选并集至多覆盖 9／14；实际细子格或粗格全部正分分别能覆盖 12／14、13／14，前 280 条均仍只匹配 1 艘。正式独立全域可评分面积为 0 km²。 [成效与验收差距](RD_EFFECTIVENESS_20261207_ZH.md) · [实测子格](october_subcell_sampling/RESULT_ZH.md) · [粗格提议](october_external_proposal_order/RESULT_ZH.md)
+
+OpenSAR 4681 母采集虽未进对应三段模型拟合，但 99.9999972% 名义母景范围被拟合母景覆盖。该头训练还直接含西非两晚日 44 船和 19 非船。 [采集与候选分母](west_rd_held_acquisition_and_location_audit/RESULT_ZH.md)
 
 格但斯克 115F 当日两艘民船、十张原 JPG 实读有统一拍摄时钟。港口锚点准确落入同次 E297 突发，最有利时钟解释下照片仍早 5,668.437 秒。新增正式评分面积 0 km²。 [同日岸照与雷达时窗](gdansk_115f_shore_photo_clock/RESULT_ZH.md)
 

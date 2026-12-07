@@ -1,6 +1,10 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
-已核三段小头的日期和场区隔离。4681 是未见采集和已见名义地点，西非晚日参与该头拟合。44A7 较宽解算显示 200 m 现有候选不足以达到条件召回。 [隔离及覆盖算术](west_rd_held_acquisition_and_location_audit/RESULT_ZH.md)
+**实测支持共享斜距带、降低部分报警和改善局部定位。独立整景验收仍未评分。** 西非历史纯 RD 点找到 136／165 艘，召回 82.42%、计费查准 24.16%；在 3,207.8956 km² 内仍有 189 条明确非船。同址重访与短谱联合的历史混合诊断找到 132／165 艘，召回 80.00%、计费查准 42.72%，仍有 25 条明确非船。按同一面积最多 3 条的预算，混合诊断还需至少消除 22 条明确非船且不损失已检出的 132 艘。 [纯 RD 复现](west_branch_specific_native_apertures/RESULT_ZH.md) · [历史混合诊断](west_mixed_cross_track_missing_32/RESULT_ZH.md)
+
+丹麦 44A7 七段的 200 m 一对一匹配中，原经典与 CNN 候选并集至多覆盖 9／14。保留真实约 60 m 子点后，全候选可覆盖 12／14。放开旧粗格局部极大值要求的另一支可覆盖 13／14。这两支各自的前 280 条均只匹配 1 艘。完整候选池的覆盖量与固定报警量的检测效果应分别报告。三支沿用同一次历史采集与 14 条参考。 [原联合池](scandinavia_candidate_union/RESULT_ZH.md) · [细子点](october_subcell_sampling/RESULT_ZH.md) · [粗格提议](october_external_proposal_order/RESULT_ZH.md)
+
+已核三段小头的日期和场区隔离。4681 是未见采集和已见名义地点，西非晚日参与该头拟合。 [隔离及覆盖算术](west_rd_held_acquisition_and_location_audit/RESULT_ZH.md)
 
 CAB1 补齐第 19 组真实跨块照射后，三个行政地点都具备固定 64 个连续脉冲。新读 NOAA 与民事档案尚未确认同刻船体或正式评分面积。 [实读及身份边界](manche_cab1_secmar_cross_chunk_support/RESULT_ZH.md)
 

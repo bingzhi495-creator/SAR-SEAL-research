@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+从既有真实宽域账本复核 200 m 候选上限和固定报警预算，厘清原联合候选池与约 60 m 子格的适用范围，并核对西非纯 RD 和混合诊断的误报差距。 [成效核验](RD_EFFECTIVENESS_20261207_ZH.md)
+
 从官方 ASF 实读 11 个 SLC 名义足迹，复算 OpenSAR 采集与地点隔离，并从匿名原有账本核 44A7 几何覆盖和统计口径。 [数据范围审计](west_rd_held_acquisition_and_location_audit/RESULT_ZH.md)
 
 格但斯克公开相册的十个 JPEG 前缀、同日时钟及精确同次局部突发目录配对均实际读出。 [岸照时钟核证](gdansk_115f_shore_photo_clock/RESULT_ZH.md)
