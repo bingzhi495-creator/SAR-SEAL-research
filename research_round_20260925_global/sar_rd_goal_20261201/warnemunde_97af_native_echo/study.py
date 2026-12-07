@@ -175,6 +175,14 @@ def acquire(pol, source_plan, expected):
     return block,headers,source
 
 
+def matched_filter(iq, reference):
+    iq = np.asarray(iq, dtype=np.complex128)
+    x = fftconvolve(iq, reference[None, ::-1].conj(), mode="valid", axes=1)
+    checks = ((0, 100), (16, x.shape[1]//2), (31, x.shape[1]-101))
+    residual = max(abs(x[i,j]-np.vdot(reference,iq[i,j:j+len(reference)])) for i,j in checks)
+    return x, residual/abs(x).max()
+
+
 def decode(blob, receiver):
     from sentinel1decoder import _headers, _sentinel1decoder, constants as C
     from sentinel1decoder.utilities import range_dec_to_sample_rate
@@ -205,12 +213,10 @@ def decode(blob, receiver):
         raise ValueError("Packet and batch decode disagree")
     t=np.arange(chirp_width)/hz
     reference=np.exp(2j*np.pi*(freq*t+.5*ramp*t**2))/np.sqrt(chirp_width)
-    x=fftconvolve(iq,reference[None,::-1].conj(),mode="valid",axes=1)
-    err=max(abs(x[i,j]-np.vdot(reference,iq[i,j:j+chirp_width]))
-            for i,j in ((0,100),(16,x.shape[1]//2),(31,x.shape[1]-101)))/abs(x).max()
+    x,err=matched_filter(iq,reference)
     rd=np.fft.fftshift(np.fft.fft(x*np.hanning(N)[:,None],axis=0,norm="ortho"),axes=0)
     if err>2e-12 or not np.isfinite(rd).all():
-        raise ValueError("Direct range-compression or Doppler finite-value check failed")
+        raise ValueError(f"Direct range-compression or Doppler finite-value check failed: normalized error={err}")
     return {"header_datatake":product,"receive_channel":rx,"FDBAQ":baq,"full_raw_iq_shape":list(iq.shape),
             "rd_shape":list(rd.shape),"sample_rate_hz":hz,"native_range_spacing_m":C.SPEED_OF_LIGHT_MPS/(2*hz),
             "pri_s":stable(C.PRI_FIELD_NAME),"rank":stable(C.RANK_FIELD_NAME),"swst_s":stable(C.SWST_FIELD_NAME),
@@ -222,11 +228,14 @@ def write_json(path, body):
         file.write(json.dumps(body,indent=2,sort_keys=True,allow_nan=False)+"\n")
 
 
-def run(preflight_path, resume=False):
+def run(preflight_path, resume=False, transport_receipt=None):
     if sha256((HERE/"PROTOCOL_ZH.md").read_bytes()).hexdigest()!=PROTOCOL_SHA:
         raise ValueError("The before-science plan changed")
     if resume:
-        preflight=json.loads(preflight_path.read_bytes())
+        blob=preflight_path.read_bytes()
+        if sha256(blob).hexdigest()!="3e3974f6ea2246f90d127abbd054c697305148d740db9aca223d21dd5b38a2aa":
+            raise ValueError("Expected the archived ordinary verified preflight for a resume")
+        preflight=json.loads(blob)
         if preflight["protocol_sha256"]!=PROTOCOL_SHA or preflight["source"]!=URL:
             raise ValueError("Preflight for resume is from a different original public product")
     else:
@@ -262,13 +271,15 @@ def run(preflight_path, resume=False):
         for key in keys:
             if key in h and h[key]!=v.get(key):
                 raise ValueError("Original two-channel pulse clocks, chirps or beams are different")
-    return {"protocol_sha256":PROTOCOL_SHA,"official_archive":URL,"physical_receive_window":pulse_plan,
+    report={"protocol_sha256":PROTOCOL_SHA,"official_archive":URL,"physical_receive_window":pulse_plan,
             "used_matched_physical_pri":N,"science_bytes":science_bytes,"total_annotation_transfer_bytes":transport,
             "selected_utc_bounds":[(EPOCH+timedelta(microseconds=t)).isoformat() for t in (expected[0],expected[-1])],
             "absolute_target_points_read":0,"all_original_raw_or_complex_arrays_saved":0,
             "sources":{p:values[2] for p,values in outputs.items()},
-            "decoded":{p:decode(values[0],0 if p=="vv" else 1) for p,values in outputs.items()},
             "independent_complete_water_scoreable_km2":0}
+    if transport_receipt is not None:
+        write_json(transport_receipt,report)
+    return report | {"decoded":{p:decode(values[0],0 if p=="vv" else 1) for p,values in outputs.items()}}
 
 
 if __name__=="__main__":
@@ -276,6 +287,7 @@ if __name__=="__main__":
     p.add_argument("output",type=Path)
     p.add_argument("--preflight",required=True,type=Path)
     p.add_argument("--resume-preflight",action="store_true")
+    p.add_argument("--transport-receipt",type=Path)
     args=p.parse_args()
-    result=run(args.preflight,args.resume_preflight)
+    result=run(args.preflight,args.resume_preflight,args.transport_receipt)
     write_json(args.output,result)
