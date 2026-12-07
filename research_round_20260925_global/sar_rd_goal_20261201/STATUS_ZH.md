@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+纯 RD 136／427 历史点的 189 条明确非船中， 至少 188 条的参考有人工来源，至少 187 条在五个关联半径内保持非船。实测 VH 有 188 条。即便 237 条未关联全视为不同真船，历史计费查准上界 66.25%；已知非船和重复超过面积预算。正式仍未评分。 [身份分层与数据边界](west_rd_confirmed_nonship_evidence_bounds/RESULT_ZH.md)
+
 舟山、泰晤士和 Solent 的三个民用独立观测与现有 145 个公开 IW 原始母景无同时空候选。泰晤士匿名实读并核了 24 个标签文件、351 行，材料未给这批标签绝对 UTC 或完整核验水域。本轮正式面积仍为 0 km²。 [三源查询与实读](civil_lidar_rfinject_admission/RESULT_ZH.md)
 
 纯 RD 双侧模板用最多 64 脉冲、峰门保留原窗，逐报警复现历史 136／427。双侧有效输入脉冲减 47.0%，两分支合计减 23.6%，未实测延迟或回波读量节省。加拿大 Amundsen 实测导航扫描 145 个公开母景，挪威 2BCB 精确核对 ICES 实测和 NorVTS 公开事件，均未新增同期场内船位。正式面积仍为 0 km²。 [窗长实测](west_branch_specific_native_apertures/RESULT_ZH.md) · [逐秒导航](amundsen_second_navigation_iw_roster/RESULT_ZH.md) · [挪威航管及拖采](norway_2bcb_ices_norvts_independent_join/RESULT_ZH.md)
