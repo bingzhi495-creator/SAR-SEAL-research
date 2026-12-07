@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+OpenSAR 三个原生读出已在两个开发验证母景复算并锁定子波束偏移对照。IW3 在验证无明确非船，依预登记保持零校正。留区真实回放及排序上界待核验。 [协议](opensar_swath_false_budget/PROTOCOL_ZH.md) · [阈值](opensar_swath_false_budget/calibration.json)
+
 Iffezheim 同源正式生产时延40DA/79BF约+95.52m。相同实读短窗复验，40DA合并背景的名义频优势消失，两景均低于等量错频，实际照射及占用未判，正式0 km²。 [生产证据](iffezheim_exact_production/RESULT_ZH.md) · [真实重算](iffezheim_production_range_recheck/RESULT_ZH.md)
 
 Iffezheim 同期独立参照已核公开视频目录及DLR原水掩膜，731格的闸区外框有704格无数据，未取得占用证据。目标原生读数的两侧参照敏感性亦已补记。 [同期档案](iffezheim_independent_witness/RESULT_ZH.md)

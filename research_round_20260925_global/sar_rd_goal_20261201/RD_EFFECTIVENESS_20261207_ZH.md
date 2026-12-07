@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+OpenSAR 三个原生读出已在两个开发验证母景复算并锁定子波束偏移对照。IW3 在验证无明确非船，依预登记保持零校正。留区真实回放及排序上界待核验。 [协议](opensar_swath_false_budget/PROTOCOL_ZH.md) · [阈值](opensar_swath_false_budget/calibration.json)
+
 Iffezheim 同一窗口引入生产原点改正，真实重算名义频带为5.57与5.60 dB，均低于同窗两个错频对照。此前40DA的名义频带优势对校准敏感。 [生产修正的验证范围](iffezheim_production_range_recheck/RESULT_ZH.md)
 
 Iffezheim 确知局部波形，但公开影像的曝光或闸室覆盖无法提供占用真值。40DA 名义分数对远近侧背景敏感，停航日错频更亮。 [独立来源限制](iffezheim_independent_witness/RESULT_ZH.md)
