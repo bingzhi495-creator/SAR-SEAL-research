@@ -222,6 +222,8 @@ def test(ref, models, validation):
     finally:
         transport.close()
     proof = stream.proof()
+    decoded = {scene: {str(swath): total for swath, total in groups.items()}
+               for scene, groups in decoded.items()}
     intact = (count == expected == prior["expected_crops"] and decoded == prior["decoded"]
               and proof["prefix_sha256"] == prior["prefix_sha256"]
               and proof["actual_compressed_bytes"] == prior["actual_compressed_bytes"])
@@ -246,13 +248,14 @@ def test(ref, models, validation):
                             raise ValueError("Previous frozen baseline failed to reproduce")
                     out[name] = packet
                 test_scores[scene][area][str(center)] = out
-    return proof | {"full_prior_stream_reproduced": intact, "decoded": decoded, "eligible_crop_target": expected,
+    return validation | proof | {"full_prior_stream_reproduced": intact, "decoded": decoded, "eligible_crop_target": expected,
                     "decoded_crop_count": count, "stop": stop, "range_requests": transport.ranges_opened,
                     "range_retries": transport.retries, "source_labels": label_receipt, "test": test_scores}
 
 
-def save(path, result):
-    path.write_text(json.dumps(result, sort_keys=True, indent=2, allow_nan=False) + "\n",
+def save(path, result, *, compact=False):
+    layout = {"separators": (",", ":")} if compact else {"indent": 2}
+    path.write_text(json.dumps(result, sort_keys=True, allow_nan=False, **layout) + "\n",
                     encoding="utf-8", newline="\n")
 
 
@@ -271,5 +274,5 @@ if __name__ == "__main__":
         if args.calibration_lock is None or json.loads(args.calibration_lock.read_bytes()) != validation:
             raise ValueError("Persist and verify existing calibration before reading held-out data")
         report = test(ref, models, validation)
-        save(args.output, {"calibration_sha256": sha256(args.calibration_lock.read_bytes()).hexdigest()} | report)
+        save(args.output, {"calibration_sha256": sha256(args.calibration_lock.read_bytes()).hexdigest()} | report, compact=True)
         print(json.dumps({k: report[k] for k in ("decoded", "stop", "full_prior_stream_reproduced")}), flush=True)

@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+OpenSAR 六个新分支先锁两个验证母景，才顺序回放220张合格裁片。已核 SHA 与旧分数48组复跑，`verify.py` 逐景检查预算、回放、原阈值和分母。 [确证回执与代码](opensar_spectral_tail_holdout/RESULT_ZH.md)
+
 44A7 EODMS／EMSA 的官方目录响应用全球阳性对照，年度事件统计用 `python -B probe.py receipt.json --verify` 离线复核。 [实际字段、口径及代码](baltic_44a7_eodms_emsa_reference/RESULT_ZH.md)
 
 OpenSAR 难负例方案按10训练母景拟合、2作者验证母景锁阈，第103、300次更新均保留，`study.py` 先校准第二次加载同锁才读目标归档。Marconi 附公开对象访问边界。 [协议](opensar_spectral_tail_holdout/PROTOCOL_ZH.md) · [岸机回执说明](marconi_coastcam_s1_native_join/RECORDING_FOLLOWUP_ZH.md)

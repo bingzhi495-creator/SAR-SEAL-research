@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+OpenSAR 低误报实跑复现全部220张裁片和三旧模型48组计数。103更新的三段谱难负例臂在验证锁下为21船／0非船，但在2228比全部配对多报33–34个明确非船。延至300更新未解决，正式仍 0 km²。 [回放结果](opensar_spectral_tail_holdout/RESULT_ZH.md)
+
 44A7 的加拿大 EODMS 官方目录实查在同期未给 RCM／RADARSAT‑2 区域条目；EMSA 年度表实读出外框中 33 个年度事件，缺采集时刻和完整逐船参照。正式新增面积 0 km²。 [两档实际核查](baltic_44a7_eodms_emsa_reference/RESULT_ZH.md)
 
 OpenSAR 六个受控小头完成训练，两个作者验证母景已独立锁阈。全部分支均未在两验证母景同时达到对象查准 90% 与召回 80%。测试流式复验进行中。Marconi 两个过境与17分钟录制名义重合，但确切帧未获。 [验证协议](opensar_spectral_tail_holdout/PROTOCOL_ZH.md) · [岸机补证](marconi_coastcam_s1_native_join/RECORDING_FOLLOWUP_ZH.md)
