@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+三个同期美国船闸位置各解码 Sentinel-1D GRD VV／VH 两个 25×25 窗，合计 3,750 个有效非零像元。包含真实跨瓦片窗口，原始回波访问边界不变。该数据支持聚焦局部复核，正式原生 RD 面积仍为 0 km²。 [闸区聚焦像元](usace_gulf_florida_grd_lock_tiles/RESULT_ZH.md)
+
 USACE 墨西哥湾和佛罗里达三个船闸的过闸实录新增 5 个闸区与过境配对，涉及三次独立 Sentinel-1D 采集。三份 Level-0 匿名访问均未交付回波。Valencia 两次同期采集各实读 625 个聚焦 VH 像元，位置以水听器为准。正式独立面积仍为 0 km²。 [美国船闸](usace_gulf_florida_independent_lock_native_join/RESULT_ZH.md) · [西班牙实际像元](portia_valencia_public_grd_tiles/RESULT_ZH.md)
 
 纯 RD 近轨同期谱峰漂移特征用相同波形实测。七月三组峰支撑中无明确非船，晚日只覆盖 23／189 条明确非船且真实门会漏掉大量原船。冻结规则再现 136 艘、427 条计费。正式整景仍未评分。 [漂移与同删错序对照](west_local_peak_drift_control/RESULT_ZH.md)

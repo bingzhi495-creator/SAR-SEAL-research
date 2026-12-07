@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+美国新增三个同期闸区聚焦产品的八段公开字节解码和 25×25 窗跨块核验。 [科学瓦片与计数](usace_gulf_florida_grd_lock_tiles/RESULT_ZH.md)
+
 234 个 USACE 闸点与 145 个原始母景配对、三次同期过闸与 NOAA 目标日访问，以及 Valencia 两个匿名科学瓦片实读。 [船闸复算](usace_gulf_florida_independent_lock_native_join/RESULT_ZH.md) · [聚焦幅度复算](portia_valencia_public_grd_tiles/RESULT_ZH.md)
 
 64 实际脉冲的双半窗峰漂移脚本、内圈错序与远轨及固定背景对照，七月冻结及晚日两次真波形复跑匹配。 [协议与核验](west_local_peak_drift_control/RESULT_ZH.md)
