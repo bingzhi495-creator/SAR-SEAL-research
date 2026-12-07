@@ -1,7 +1,7 @@
 """Verify exact, already registered A8BD two-window VV/VH pair availability."""
 from argparse import ArgumentParser
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
+from datetime import datetime, timedelta
 from hashlib import sha256
 from itertools import accumulate
 import json
@@ -155,7 +155,7 @@ def validate_decode(raw):
             "distance_compression_direct_error_relative":residual}
 
 
-def run(decode,preflight=None):
+def run(decode, preflight=None, consumer=None):
     geom,old,windows=inputs()
     source=old["source_public_archive"]
     maps={pol:HELPERS["package"](pol,source,windows) for pol in ("vh","vv")}
@@ -190,13 +190,23 @@ def run(decode,preflight=None):
     counts={pol:{k:x[k] for k in ("index_sha256","text_and_index_transport_bytes","member_bytes")}
             | {"public_annotation_partial_metadata":{arm:{k:z[k] for k in ("annotation_sha256","annotation_bytes","verified_index_boundary_anchors")}
                         for arm,z in x["bounded_annotation"].items()}} for pol,x in maps.items()}
-    return {"source":source,"acquisition":"A8BD / 092712 / IW3","matched_packet_audit":paired,
+    result = {"source":source,"acquisition":"A8BD / 092712 / IW3","matched_packet_audit":paired,
             "complete_same_pulse_pairs":sum(x["exact_synchronous_pairs"] for x in paired.values()),
             "unique_archived_science_packets":len(windows)*2*N,"public_science_bytes_by_polarization":budget,
             "public_indexed_metadata":counts,"previous_public_geometry_receipt_sha256":NEXT_HASH,
             "previous_public_vh_receipt_sha256":VH_HASH,"protocol_sha256":PROTOCOL_HASH,
             "previously_recorded_independent_references":2,"new_AIS_labels_or_vessel_locations_read":0,
             "formal_independent_scoring_area_km2":0,"decoded_in_current_trial":decode}
+    if consumer is not None:
+        frames = {}
+        for (arm, pol), (raw, _, _) in measured.items():
+            block = maps[pol]["bounded_annotation"][arm]
+            utc = datetime.fromisoformat(windows[arm]["clock_bounds_utc"][0])
+            index = HELPERS["nearest_start"](block["clocks"], SPAN["microseconds"](utc-EPOCH), 20)
+            times = [EPOCH+timedelta(microseconds=int(x)) for x in block["clocks"][index:index+N]]
+            frames[arm, pol] = raw, times
+        consumer(result, frames, geom)
+    return result
 
 
 if __name__=="__main__":

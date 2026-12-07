@@ -310,6 +310,8 @@ Oulu 申报船轴、同频和两个同支撑水侧偏移已在同一真实 VV �
 
 公开 RD 第三过境 A8BD 已复核双极化真实波形。意大利协调海试同期原始目录可定位，MIT 与克罗地亚公开观察已确切对时。 [第三过境与复算](research_round_20260925_global/sar_rd_goal_20261201/horten_a8bd_092712_vv_vh_pair/RESULT_ZH.md) · [现场真值调查](research_round_20260925_global/sar_rd_goal_20261201/ueikap_controlled_campaign_rd_admission/RESULT_ZH.md)
 
+A8BD 第三次过境固定阈值的 VV 出现重复检出增量，在共同水域相同前 10 条的比较持平。 [第三次盲扫](research_round_20260925_global/sar_rd_goal_20261201/horten_a8bd_092712_dualpol_blind/RESULT_ZH.md)
+
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
 挪威同频背景与分半相位实验已独立复跑。候选锁逐字节一致，八个分支评分一致，官方 AIS 响应长度相差 1 B。[复配实测与复核](./research_round_20260925_global/sar_rd_goal_20261201/norway_06685c_civil_fixed_filters/RESULT_ZH.md)
