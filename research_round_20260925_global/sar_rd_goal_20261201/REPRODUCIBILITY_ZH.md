@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+三地民用独立观测的 145 景预筛，泰晤士两次 Range CRC 核验，另用 NASA CMR 正式四角复核 Solent 粗候选。 [来源、查询与回执](civil_lidar_rfinject_admission/RESULT_ZH.md)
+
 纯 RD 分支窗长锁定、历史两日逐条匹配与独立波形重跑，SHA-256 一致。逐秒导航和挪威同期记录保留查询及聚合验算。 [原生重跑](west_branch_specific_native_apertures/verification.json) · [预算核算](west_branch_specific_native_apertures/aggregate_check.json) · [加拿大预筛](amundsen_second_navigation_iw_roster/RESULT_ZH.md) · [挪威精筛](norway_2bcb_ices_norvts_independent_join/RESULT_ZH.md)
 
 Hovden 同次实测 VV 与 VH 校准、独立水陆格和相邻风场固定控制。 [公开科学读数](norway_2bcb_hovden_focused_controls/RESULT_ZH.md)
