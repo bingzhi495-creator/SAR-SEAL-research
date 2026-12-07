@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+CAB1 三处静态事件位置已补读与原中心窗无交集的斜距列。新增 1,628,354 字节公开复波形、三个 32×64 原生 RD 窗，直接相关与 DFT 核验。独立船位仍缺，正式面积 0 km²。 [三个事件斜距实读](manche_cab1_secmar_event_columns/RESULT_ZH.md)
+
 CAB1 三处独立行政事件地点用精轨和同批公开生产标定投影到原生快时间。三个敏感性距离区间均与已实读的 4938–5449 格无交集。船体曝光点尚未知，正式面积仍为 0 km²。 [事件几何复算](manche_cab1_secmar_point_geometry/RESULT_ZH.md)
 
 英吉利海峡 CAB1 公开原始回波新增两组 IW3 VH 实测，1,734,971 字节及两幅 32×512 原生 RD。法国 CROSS 同期事件表有三个货运或服务船分类关联，事件位置没有证明曝光船位。正式面积仍为 0 km²。 [事件记录和真实回波](manche_cab1_secmar_operational_raw_join/RESULT_ZH.md)

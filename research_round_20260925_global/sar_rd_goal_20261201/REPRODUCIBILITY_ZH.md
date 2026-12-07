@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+CAB1 使用预定三处距离格的 五 个独立公共回波对象及直接计算，实际重跑逐字节相同。 [协议及实测](manche_cab1_secmar_event_columns/RESULT_ZH.md)
+
 CAB1 两组包头、真实精轨和生产标定复算三个静态事件点，与已读窗的距离覆盖关系可独立验算。 [地理计算与回执](manche_cab1_secmar_point_geometry/RESULT_ZH.md)
 
 法国公开 SECMAR 的事件位置时间与官方聚焦突发目录取得联合回执，并在两个真实距压窗对照直接相关和 DFT。 [回波与复算](manche_cab1_secmar_operational_raw_join/RESULT_ZH.md)

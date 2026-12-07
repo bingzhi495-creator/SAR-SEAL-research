@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+CAB1 三处行政事件地点在同一真实过境有补读的预测斜距窗。已获取复波形并复算原生 RD；事件登记无法确认曝光船体，未形成正式评分。 [三个实测窗口](manche_cab1_secmar_event_columns/RESULT_ZH.md)
+
 法国 CAB1 两个原生窗口同次时钟首包与名义聚焦 burst 各差 4 与 13 μs。有三份独立登记的同期商业船事件关联，尚无船体曝光点和完整独立搜域。 [海峡同次波形及其范围](manche_cab1_secmar_operational_raw_join/RESULT_ZH.md)
 
 当前纯 RD 父点在历史两处航海固定点的同次复波形上核对。晚日设施静止门诊断为 136／426，少 1 条明确非船。七月无合格点因而保持 136／427；工程主指标没有变化。 [复验和证据边界](west_chart_asof_current_gate/RESULT_ZH.md)
