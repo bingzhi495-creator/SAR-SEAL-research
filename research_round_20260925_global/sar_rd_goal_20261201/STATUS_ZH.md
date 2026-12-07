@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+已实读加拿大 DFO 与法国 MEDOBS 民用航拍资源。DFO 可定位53,050行与145可读母景无地理交集；MEDOBS缺逐次时刻，同年范围也未接到。正式新增面积0 km²。 [航拍证据](civil_aerial_boat_census_admission/RESULT_ZH.md)
+
 RD 相邻斜距真实谱、保列次错序、同列错频均已按同容量完成训练和独立场景校准。5% 明确非船预算的验证命中分别 3、11、5 艘，均零误判；旧九维为 4 艘。历史两个留区回放进行中。 [固定方案](opensar_range_adjacency/PROTOCOL_ZH.md)
 
 Kattegat 公开补充档识别71个联合母景，新增22个 Anholt 来源，仍晚于已知145个可读母产品。未取得独立全域船表，新增正式面积0 km²。 [补充档核验](kattegat_public_reference_raw_join/ARCHIVE_SCOPE_FOLLOWUP_ZH.md)

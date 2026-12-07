@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+DFO 和 MEDOBS 海上观察来源用 `screen.py` 实读表和目录，离线复算范围、列解码和时间缺额，保留匿名聚合。 [复算](civil_aerial_boat_census_admission/RESULT_ZH.md)
+
 新斜距谱相邻对照沿用普通十训练母景及二验证母景。控制秩和乱序端点先修正再锁，透传真实波形及冻结旧阈，详见方案及校准。 [协议](opensar_range_adjacency/PROTOCOL_ZH.md)
 
 Kattegat 追加了公开检索与嵌入档场景集合关系的聚合及远端版本记录，按补充报告的字段和采集键可重复验证。 [核验范围](kattegat_public_reference_raw_join/ARCHIVE_SCOPE_FOLLOWUP_ZH.md)
