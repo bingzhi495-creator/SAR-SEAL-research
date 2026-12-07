@@ -223,7 +223,7 @@ def counts(grid, comparator):
     return outputs
 
 
-def run(candidate_consumer=None):
+def run(candidate_consumer=None, sample_consumer=None):
     B["verify_sign_and_periodicity"]()
     geometry=runpy.run_path(str(ROOT/"horten_311802_blind_grid_geometry"/"geometry.py"))
     beam,product,baseline=M["verified_receipts"]()
@@ -266,6 +266,8 @@ def run(candidate_consumer=None):
             for name,origin in origins.items():
                 trace=(ranges-origin)/decoding["raw_spacing_m"]-columns[0]
                 results[name][arm].append(power_trace(compressed,trace,ranges))
+                if sample_consumer is not None:
+                    sample_consumer(name, arm, cell, compressed, trace, ranges)
     receipt = result | {"science":receipt,"decoding":decoding,"blind_candidates":counts(rows,results),
                      "protocol_sha256":sha256((HERE/"PROTOCOL_ZH.md").read_bytes()).hexdigest(),
                      "input_ferry_or_ais_positions":0,"saved_blind_cell_locations_or_waveforms":0,
