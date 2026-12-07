@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+官方 H2API 站点与光学历史权限、WCMC 两种 CDN 响应和秒级文件名均以普通网络响应核验。 [实读复查](kystverket_camera_iw_archive/RESULT_ZH.md)
+
 西非两路短窗的分角色边际重新闭合，42 个可行分配和 405 个穷举校验复现。只使用已发布历史汇总。 [复算](west_mixed_final_nuisance_bounds/RESULT_ZH.md)
 
 跨半窗联合、等边际及错频支路两次在真实输入上复算，阈值和聚合逐字节一致。武汉岸机公开示例按同秒同框核对，三个岸机站点对 145 母景做空间复核。 [原生信号实验](opensar_crosshalf_joint_support/RESULT_ZH.md) · [岸机来源](wuhan_qingdao_shore_sensor_pair_admission/RESULT_ZH.md)
