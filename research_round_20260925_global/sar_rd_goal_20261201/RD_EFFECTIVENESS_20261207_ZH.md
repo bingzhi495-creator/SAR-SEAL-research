@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+Oulu 港务、原生真实 64 脉冲测量及同期报位现已在两个局部窗关联到各自参照。OR 有严双侧报位，修正锚点 +13.05 dB，但对距离原点变化敏感；NS 的固定附近对照可强于锚点。独立完整评分仍待。 [同次局部实测](oulu_eb0c_berth_native_windows/RESULT_ZH.md) · [报位时钟](oulu_eb0c_ais_berth_reference/RESULT_ZH.md)
+
 64×33 真频距谱的峰到外侧连通，在保持频距边际的两控制下仍未找到七月可用的保船拒警点，晚日固定 136／427。事后 0.20 档仅少 2 条明确非船，同时少 3 艘。 [阈值、同量和实复算](west_native_rd_peak_connectivity/RESULT_ZH.md)
 
 芬兰 Oulu 取得两个不同 Portnet 同期泊位登记及相同 IW2 突发首段真实回波。样窗尚未定址两个泊位，也不能确认船心。 [独立实录及波形](oulu_eb0c_portnet_presence/RESULT_ZH.md)

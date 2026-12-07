@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+Oulu 两处在泊登记附近已用实测 64×1116 VV RD 定址，并重读初值和修正两组。OR/102 的实际窗双时钟都获中央 15 秒严格夹持，NS/201 只有窗末后 0.335 秒单次接收。尚未独立识别回波船体或查全港池，旧水域分母不变。 [真实双窗](oulu_eb0c_berth_native_windows/RESULT_ZH.md) · [同期广播](oulu_eb0c_ais_berth_reference/RESULT_ZH.md)
+
 Oulu 两个既有港区代表点所在 250 m 格均与旧 EB0C 350 m 内退后的必要水域无交。旧第 1、4 组 278.625 km² 保持自身面积；新 32 脉冲与旧首 64 窗只共有 16 个脉冲。 [旧域空间和包范围核验](oulu_eb0c_legacy_water_scope/RESULT_ZH.md)
 
 纯 RD 原生二维谱峰连通的冻结点不增不减。0.20 档历史诊断保住 133 艘，明确非船 189→187；七月没有任何明确非船通过，故该阈未经独立验证。0.10 等删量主臂和两对照均剩 182 个明确非船，主臂历史召回仅 78.18%。 [原生谱拓扑](west_native_rd_peak_connectivity/RESULT_ZH.md)

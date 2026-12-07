@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+Oulu 两组 64×1116 的真实频距、两档初始/精细岸线和两种报位时钟均已复算。普通目录字段封装差异与科学值分开核对。 [实读](oulu_eb0c_berth_native_windows/RESULT_ZH.md) · [大学 AIS 匿名聚合](oulu_eb0c_ais_berth_reference/RESULT_ZH.md)
+
 用固定 Natural Earth 水域与既有分组足迹复算 Oulu 两处代表点对旧 250 m / 岸退 350 m 海面口径。 [复算](oulu_eb0c_legacy_water_scope/RESULT_ZH.md)
 
 原生二维频距谱四邻连通对两种保边际对照有合成回归；真实父名单与两次冻结结果逐字节复算。 [原谱和对照](west_native_rd_peak_connectivity/RESULT_ZH.md)
