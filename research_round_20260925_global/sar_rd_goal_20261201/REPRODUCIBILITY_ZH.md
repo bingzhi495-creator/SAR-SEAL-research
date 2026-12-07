@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+A8BD 第三过境固定 200 m 盲网共 750 个完整距频对照格，水面交叠 28.789142 km²，稳健主瓣子层 100 格、3.820136 km²。真实注解、两极化覆盖及海图已复验。 [固定水域与复算](horten_a8bd_092712_blind_water_geometry/RESULT_ZH.md)
+
 194F 第二过境重现全量双极化盲扫，再回读同期已知渡轮。主窗固定 8 dB 的 VV 两原点均找到此前 VH 漏掉的一船，各出 26 或 22 条候选，VH 各 10 条。同频固定门仍漏检。候选量各限 10 条时，VV、VH 与同频三者均关联一船；正式独立评分仍为 0 km²。 [第二过境正参照实测](horten_194f_vv_vh_positive_check/RESULT_ZH.md)
 
 194F 独立正参照复演会先核对全部既有盲扫汇总并冻结候选次序。修复公开档案读取在单个子段失败时重读已成功段而提前耗尽限额的问题。 [复演源码](horten_194f_vv_vh_positive_check/study.py) · [同脉冲范围读取](horten_194f_vv_vh_synchronous/pair.py)
