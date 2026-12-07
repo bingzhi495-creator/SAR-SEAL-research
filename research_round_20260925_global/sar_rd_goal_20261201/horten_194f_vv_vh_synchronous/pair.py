@@ -39,11 +39,12 @@ class StrictArchive(N["Archive"]):
         if start<0 or count<1 or self.transferred+count>self.cap:
             raise ValueError("Exact byte budget exceeded")
         last=start+count-1
+        chunk_size=64_000
+        if count>chunk_size:
+            return b"".join(self.get(i,min(chunk_size,last-i+1))
+                            for i in range(start,last+1,chunk_size))
         for trial in range(3):
             try:
-                if count>240_000:
-                    pieces=[self.get(i,min(240_000,last-i+1)) for i in range(start,last+1,240_000)]
-                    return b"".join(pieces)
                 with self.http.get(self.url,timeout=(8,15),stream=True,
                                    headers={"Range":f"bytes={start}-{last}","Accept-Encoding":"identity"}) as reply:
                     if reply.status_code in (429,500,502,503,504):

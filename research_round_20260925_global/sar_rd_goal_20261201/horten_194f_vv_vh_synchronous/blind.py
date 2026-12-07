@@ -82,38 +82,70 @@ def reductions(traces):
     return result
 
 
-def branch_counts(scores,rows,index):
-    counts,alerts,ranked={},{},{}
-    suppress=B["suppressed"]
-    for mode,allscores in scores.items():
-        a=[(i,allscores[i,0]) for i in index if allscores[i,0]>0 and allscores[i,1]>=8]
-        relax=[(i,allscores[i,0]) for i in index if allscores[i,0]>0]
-        z=suppress(a,rows)
-        alerts[mode]=z
-        ranked[mode]=suppress([(i,allscores[i,0]) for i in index],rows)
-        counts[mode]={"fixed_8db_pre_merge":len(a),"fixed_8db_post_merge":len(z),
-                      "six_only_pre_merge":len(relax),"six_only_post_merge":len(suppress(relax,rows))}
-    common_budget=min(map(len,alerts.values()))
-    equal={m:rows[:common_budget] for m,rows in ranked.items()}
-    pair=lambda group:{m:len(set(group["synchronous"])&set(group[m])) for m in MODES if m!="synchronous"}
-    return {"threshold_counts":counts,"fixed_8db_shared_centres_vs_synchronous":pair(alerts),
-            "equal_budget":common_budget,"equal_budget_shared_centres_vs_synchronous":pair(equal)}
+def candidates(scores, rows, index):
+    """Select the fixed two gates and the unthresholded order on one blind domain."""
+    chosen, pre_merge = {}, {}
+    indices = [int(i) for i in index]
+    for mode, values in scores.items():
+        broad = [(i, values[i, 0]) for i in indices if values[i, 0] > 0]
+        strict = [(i, value) for i, value in broad if values[i, 1] >= 8]
+        ranked = [(i, values[i, 0]) for i in indices]
+        chosen[mode] = {
+            "fixed_8db": B["suppressed"](strict, rows),
+            "six_only": B["suppressed"](broad, rows),
+            "ranked": B["suppressed"](ranked, rows),
+        }
+        pre_merge[mode] = len(strict), len(broad)
+    return chosen, pre_merge
 
 
-def run(output,pairs_output):
+def select(scores, rows, index):
+    """Select the existing gates and one blind common VH-based candidate count."""
+    chosen, _ = candidates(scores, rows, index)
+    budget = len(chosen["vh"]["fixed_8db"])
+    return {
+        mode: {"fixed_8db": item["fixed_8db"], "six_only": item["six_only"],
+               "top_at_vh_fixed_8db": item["ranked"][:budget]}
+        for mode, item in chosen.items()
+    }
+
+
+def branch_counts(scores, rows, index):
+    chosen, pre_merge = candidates(scores, rows, index)
+    counts = {mode: {"fixed_8db_pre_merge": pre_merge[mode][0],
+                     "fixed_8db_post_merge": len(item["fixed_8db"]),
+                     "six_only_pre_merge": pre_merge[mode][1],
+                     "six_only_post_merge": len(item["six_only"])}
+              for mode, item in chosen.items()}
+    alerts = {mode: item["fixed_8db"] for mode, item in chosen.items()}
+    common_budget = min(map(len, alerts.values()))
+    equal = {mode: item["ranked"][:common_budget] for mode, item in chosen.items()}
+
+    def overlaps(group):
+        return {mode: len(set(group["synchronous"]) & set(group[mode]))
+                for mode in MODES if mode != "synchronous"}
+
+    return {"threshold_counts": counts, "fixed_8db_shared_centres_vs_synchronous": overlaps(alerts),
+            "equal_budget": common_budget, "equal_budget_shared_centres_vs_synchronous": overlaps(equal)}
+
+
+def read_transient_endpoint(operation, *args):
+    for attempt in range(3):
+        try:
+            return operation(*args)
+        except (RequestException, StreamError):
+            if attempt == 2:
+                raise
+
+
+def run(output=None, pairs_output=None, consumer=None):
     with ThreadPoolExecutor(4) as pool:
-        focal=pool.submit(A.read_focused)
-        cat=pool.submit(A.catalogues)
-        antenna=pool.submit(B["GEOMETRY"].auxiliary_names)
-        coverage,_,_=cat.result()
-        for i in range(3):
-            try:
-                scope,base=B["fixed_water"](coverage)
-                break
-            except (RequestException,StreamError):
-                if i==2:
-                    raise
-        root,_,_=focal.result()
+        focal=pool.submit(read_transient_endpoint, A.read_focused)
+        cat=pool.submit(read_transient_endpoint, A.catalogues)
+        antenna=pool.submit(read_transient_endpoint, B["GEOMETRY"].auxiliary_names)
+        coverage, catalogue, _ = cat.result()
+        water,base=read_transient_endpoint(B["fixed_water"], coverage)
+        root,charts,_=focal.result()
         beam=antenna.result()
         paired, waves=acquire()
         if pairs_output:
@@ -168,9 +200,13 @@ def run(output,pairs_output):
     result={"paired_provenance":paired,"published_vh_single_channel_counts_reproduced":True,
             "blind_grids":{k:len(v) for k,v in domains.items()},"waveform_decoding":"batch and single packet agree in each arm",
             "blind_paired_output":results,"AIS_or_label_rows_read":0,"formal_independent_water_km2":0}
-    with output.open("x",encoding="utf-8") as f:
-        f.write(json.dumps(result,sort_keys=True,indent=2,allow_nan=False)+"\n")
-    print(json.dumps(results,sort_keys=True),flush=True)
+    if output:
+        with output.open("x",encoding="utf-8") as f:
+            f.write(json.dumps(result,sort_keys=True,indent=2,allow_nan=False)+"\n")
+        print(json.dumps(results,sort_keys=True),flush=True)
+    if consumer:
+        consumer(result, rows, domains, echoes, (coverage, catalogue, charts, water, lock))
+    return result
 
 
 if __name__=="__main__":
