@@ -1,0 +1,332 @@
+{
+  "kystverket_official_openapi": {
+    "source": "https://kystdatahuset.kystverket.no/ws/swagger/v1/swagger.json",
+    "http": 200,
+    "bytes": 567414,
+    "sha256": "38846c64c277f074f7b5f266a91206f55a66f459079e6df2a050e2fdb6074c20",
+    "content_type": "application/json;charset=utf-8",
+    "positions_are_ais_track_vertices": true,
+    "nonpublic_ships_hidden": true
+  },
+  "entur_public_archive_frontend": {
+    "source": "https://realtime-archive.entur.org/assets/index-eae115f3.js",
+    "http": 200,
+    "bytes": 580681,
+    "sha256": "dc1950b94052c1fe48c98443e80048b92f82398fa53a7757d2a7a051800e8693",
+    "content_type": "text/javascript; charset=utf-8",
+    "markers": {
+      "estimatedVehicleJourneys": true,
+      "vehiclePositions": false,
+      "VehicleMonitoring": false,
+      "VehicleLocation": false,
+      "siriVM": false
+    }
+  },
+  "entur_live_vm_control": {
+    "source": "https://api.entur.io/realtime/v1/rest/vm?datasetId=BFO",
+    "http": 200,
+    "bytes": 45794,
+    "sha256": "9de636bc184c05603b91ef75e092b405f5c628c85b3f1de743e74e8e717fea10",
+    "content_type": null,
+    "is_xml": true,
+    "vehicle_monitoring_marker_in_prefix": true
+  },
+  "prior_ordinary_receipt_sha256": "3fd801963f4e03a1df6e96e30bfc8115b5213de97d97432ad189f64b15cd36ba",
+  "scans": {
+    "015480": {
+      "ais": {
+        "source": "https://kystdatahuset.kystverket.no/ws/api/ais/positions/within-bbox-time",
+        "http": 200,
+        "bytes": 156226,
+        "sha256": "a41f6ee2735284a2308e314823d94b0f635db9a2921cf51ecbea49872f32d5eb",
+        "content_type": "application/json",
+        "provider_documents_ais_track_vertices": true,
+        "parameters": {
+          "bbox": "10.480,59.405,10.667,59.440",
+          "start": "202612051645",
+          "end": "202612051722",
+          "minSpeed": -1.0
+        },
+        "position_rows_received": 1786,
+        "distinct_anonymous_keys_in_box": 15
+      },
+      "burst_geometries_read": [
+        {
+          "source": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?concept_id=G4441008447-ASF",
+          "http": 200,
+          "bytes": 4320,
+          "sha256": "5e39f85f39927b4483e55ba8a7d73fb0bc93b29e8378581e8ba97b00ec13594e",
+          "content_type": "application/vnd.nasa.cmr.umm_results+json;version=1.6.7; charset=utf-8"
+        },
+        {
+          "source": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?concept_id=G4441008527-ASF",
+          "http": 200,
+          "bytes": 4321,
+          "sha256": "6b96050a46370fa8583317db9eec1bca203fac2c532a0aec576b81bcdcc535a9",
+          "content_type": "application/vnd.nasa.cmr.umm_results+json;version=1.6.7; charset=utf-8"
+        }
+      ],
+      "result": {
+        "preserved_burst_clocks": [
+          "2026-12-05T17:01:45.372392Z",
+          "2026-12-05T17:01:48.488615Z"
+        ],
+        "parent_products": [
+          "S1C_IW_RAW__0SDV_20261205T170125_20261205T170157_010642_015480_A8BD.SAFE"
+        ],
+        "official_burst_concepts": [
+          {
+            "granule": "S1_092712_IW3_20261205T170144_VV_4283-BURST",
+            "id": "G4441008447-ASF"
+          },
+          {
+            "granule": "S1_092712_IW3_20261205T170144_VH_4283-BURST",
+            "id": "G4441008527-ASF"
+          }
+        ],
+        "trip_matching": [
+          {
+            "direction": [
+              "Moss",
+              "Horten"
+            ],
+            "matches_at_90s_350m": 1,
+            "alternate_time_distance_gate_counts": {
+              "30s_120m": 1,
+              "60s_120m": 1,
+              "90s_120m": 1,
+              "90s_200m": 1,
+              "120s_350m": 1,
+              "150s_500m": 1
+            },
+            "endpoint_distances_m": [
+              82.18,
+              81.532
+            ],
+            "endpoint_abs_time_offsets_s": [
+              44.0,
+              1.0
+            ],
+            "before_burst_s": 1.372392,
+            "after_burst_s": 1.511385,
+            "two_fix_gap_s": 6.0,
+            "direct_fixes_inside_burst_count": 0,
+            "bounding_fix_separation_m": 49.428,
+            "segmented_average_speed_mps": 8.238,
+            "midpoint_distance_to_bounding_fixes_m": [
+              24.141,
+              25.286
+            ],
+            "before_after_and_midpoint_in_vv_and_vh_geometry": true,
+            "neighboring_leave_one_out_trials": 12,
+            "neighboring_leave_one_out_max_m": 1.375
+          },
+          {
+            "direction": [
+              "Horten",
+              "Moss"
+            ],
+            "matches_at_90s_350m": 1,
+            "alternate_time_distance_gate_counts": {
+              "30s_120m": 0,
+              "60s_120m": 1,
+              "90s_120m": 1,
+              "90s_200m": 1,
+              "120s_350m": 1,
+              "150s_500m": 1
+            },
+            "endpoint_distances_m": [
+              81.722,
+              84.289
+            ],
+            "endpoint_abs_time_offsets_s": [
+              74.0,
+              76.0
+            ],
+            "before_burst_s": 6.372392,
+            "after_burst_s": 0.511385,
+            "two_fix_gap_s": 10.0,
+            "direct_fixes_inside_burst_count": 0,
+            "bounding_fix_separation_m": 67.992,
+            "segmented_average_speed_mps": 6.799,
+            "midpoint_distance_to_bounding_fixes_m": [
+              53.921,
+              14.071
+            ],
+            "before_after_and_midpoint_in_vv_and_vh_geometry": true,
+            "neighboring_leave_one_out_trials": 6,
+            "neighboring_leave_one_out_max_m": 8.192
+          }
+        ],
+        "positive_distinct_anonymous_track_count": 2
+      }
+    },
+    "00B231": {
+      "ais": {
+        "source": "https://kystdatahuset.kystverket.no/ws/api/ais/positions/within-bbox-time",
+        "http": 200,
+        "bytes": 268788,
+        "sha256": "cced0a0129d7bb7a45ea37dd318367fa00f2ee506175810c422402dc72955955",
+        "content_type": "application/json",
+        "provider_documents_ais_track_vertices": true,
+        "parameters": {
+          "bbox": "10.480,59.405,10.667,59.440",
+          "start": "202612061630",
+          "end": "202612061719",
+          "minSpeed": -1.0
+        },
+        "position_rows_received": 3070,
+        "distinct_anonymous_keys_in_box": 19
+      },
+      "burst_geometries_read": [
+        {
+          "source": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?concept_id=G4442601200-ASF",
+          "http": 200,
+          "bytes": 4322,
+          "sha256": "951c2af63c8f939dcac3ccd10e354eeac119627c6c06e1a8f8cb54fef0d3d160",
+          "content_type": "application/vnd.nasa.cmr.umm_results+json;version=1.6.7; charset=utf-8"
+        },
+        {
+          "source": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?concept_id=G4442601345-ASF",
+          "http": 200,
+          "bytes": 4322,
+          "sha256": "2a67a8b95628857a2b0dd8621db167b348acf6a85a7204270c95c0d131ca28fc",
+          "content_type": "application/vnd.nasa.cmr.umm_results+json;version=1.6.7; charset=utf-8"
+        }
+      ],
+      "result": {
+        "preserved_burst_clocks": [
+          "2026-12-06T16:53:46.466957Z",
+          "2026-12-06T16:53:49.552347Z"
+        ],
+        "parent_products": [
+          "S1D_IW_RAW__0SDV_20261206T165344_20261206T165416_005787_00B231_0C85.SAFE",
+          "S1D_IW_RAW__0SDV_20261206T165319_20261206T165351_005787_00B231_379E.SAFE"
+        ],
+        "official_burst_concepts": [
+          {
+            "granule": "S1_311802_IW1_20261206T165345_VH_24FB-BURST",
+            "id": "G4442601200-ASF"
+          },
+          {
+            "granule": "S1_311802_IW1_20261206T165345_VV_24FB-BURST",
+            "id": "G4442601345-ASF"
+          }
+        ],
+        "trip_matching": [
+          {
+            "direction": [
+              "Moss",
+              "Horten"
+            ],
+            "matches_at_90s_350m": 1,
+            "alternate_time_distance_gate_counts": {
+              "30s_120m": 0,
+              "60s_120m": 0,
+              "90s_120m": 1,
+              "90s_200m": 1,
+              "120s_350m": 1,
+              "150s_500m": 1
+            },
+            "endpoint_distances_m": [
+              82.607,
+              82.117
+            ],
+            "endpoint_abs_time_offsets_s": [
+              86.0,
+              87.0
+            ],
+            "before_burst_s": 4.466957,
+            "after_burst_s": 3.447653,
+            "two_fix_gap_s": 11.0,
+            "direct_fixes_inside_burst_count": 0,
+            "bounding_fix_separation_m": 66.996,
+            "segmented_average_speed_mps": 6.091,
+            "midpoint_distance_to_bounding_fixes_m": [
+              36.602,
+              30.394
+            ],
+            "before_after_and_midpoint_in_vv_and_vh_geometry": true,
+            "neighboring_leave_one_out_trials": 6,
+            "neighboring_leave_one_out_max_m": 6.876
+          },
+          {
+            "direction": [
+              "Horten",
+              "Moss"
+            ],
+            "matches_at_90s_350m": 1,
+            "alternate_time_distance_gate_counts": {
+              "30s_120m": 0,
+              "60s_120m": 1,
+              "90s_120m": 1,
+              "90s_200m": 1,
+              "120s_350m": 1,
+              "150s_500m": 1
+            },
+            "endpoint_distances_m": [
+              80.383,
+              84.292
+            ],
+            "endpoint_abs_time_offsets_s": [
+              81.0,
+              70.0
+            ],
+            "before_burst_s": 6.466957,
+            "after_burst_s": 1.447653,
+            "two_fix_gap_s": 11.0,
+            "direct_fixes_inside_burst_count": 0,
+            "bounding_fix_separation_m": 73.038,
+            "segmented_average_speed_mps": 6.64,
+            "midpoint_distance_to_bounding_fixes_m": [
+              53.182,
+              19.855
+            ],
+            "before_after_and_midpoint_in_vv_and_vh_geometry": true,
+            "neighboring_leave_one_out_trials": 5,
+            "neighboring_leave_one_out_max_m": 1.071
+          },
+          {
+            "direction": [
+              "Moss",
+              "Horten"
+            ],
+            "matches_at_90s_350m": 1,
+            "alternate_time_distance_gate_counts": {
+              "30s_120m": 1,
+              "60s_120m": 1,
+              "90s_120m": 1,
+              "90s_200m": 1,
+              "120s_350m": 1,
+              "150s_500m": 1
+            },
+            "endpoint_distances_m": [
+              81.041,
+              80.591
+            ],
+            "endpoint_abs_time_offsets_s": [
+              39.0,
+              52.0
+            ],
+            "before_burst_s": 1.466957,
+            "after_burst_s": 4.447653,
+            "two_fix_gap_s": 9.0,
+            "direct_fixes_inside_burst_count": 0,
+            "bounding_fix_separation_m": 61.364,
+            "segmented_average_speed_mps": 6.818,
+            "midpoint_distance_to_bounding_fixes_m": [
+              20.52,
+              40.843
+            ],
+            "before_after_and_midpoint_in_vv_and_vh_geometry": true,
+            "neighboring_leave_one_out_trials": 4,
+            "neighboring_leave_one_out_max_m": 1.112
+          }
+        ],
+        "positive_distinct_anonymous_track_count": 3
+      }
+    }
+  },
+  "new_native_raw_science_bytes": 0,
+  "new_independently_scoreable_water_km2": 0
+}
