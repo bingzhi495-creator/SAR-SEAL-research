@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+实测 OpenSAR 同址聚焦特征能改部分难对的排名，但两地点留区没有超过同组同类错配中位，也未达到每景8对。全验证两景前5%部分AUC均低于原生读出。 [验证范围](opensar_teacher_hard_pair_audit/RESULT_ZH.md)
+
 Iffezheim 细化了两个母景的官方突发和实际包时，保存了可复算的公开入口和同期通航证据，正式区尚无船体占用标签。 [原生与时标](iffezheim_rhine_closed_reach_native/RESULT_ZH.md)
 
 Iffezheim 公布过境候选完成两个独立母景短窗真实波形实读。历史航段限制、测量实际支持及闸室无船真值尚需分别核对。 [限行与实读](iffezheim_rhine_closed_reach_native/ECHO_INTAKE_ZH.md)

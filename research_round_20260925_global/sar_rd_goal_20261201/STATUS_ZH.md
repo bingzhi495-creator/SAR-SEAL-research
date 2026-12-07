@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+OpenSAR 同址聚焦教师严格留区实测16船／26非船，两景只有4与2个近分难对。710B净纠错4但同组错配中位也4，CD9E净增为零。没有达到选择性蒸馏启用条件，正式仍0 km²。 [双域实读](opensar_teacher_hard_pair_audit/RESULT_ZH.md)
+
 Iffezheim 两次已实读原始短窗现有公开复算程序和三个 ASF 突发几何及时间核查。79BF 实际首包比目录突发约晚 0.310 秒，原始窗未定址闸室。 [完整回执](iffezheim_rhine_closed_reach_native/RESULT_ZH.md)
 
 莱茵 Iffezheim 对应两次公开母景各实读32×512局部 RD。79BF 目录时刻落在公开高水位停航期间。读数未定址到船闸，航运限制未核成无船真值，正式面积0 km²。 [实读](iffezheim_rhine_closed_reach_native/ECHO_INTAKE_ZH.md)

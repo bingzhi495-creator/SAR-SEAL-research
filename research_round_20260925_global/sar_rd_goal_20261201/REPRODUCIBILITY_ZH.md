@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+OpenSAR 教师难对使用 `intake.py` 实际核双域，`study.py` 做母景留一及固定错配。两次完整复跑字节一致，`verify.py` 核对计数和预锁门。 [实现与结果](opensar_teacher_hard_pair_audit/RESULT_ZH.md)
+
 Iffezheim 双窗口通过 `python -B verify.py` 验算摘要，`repro.py` 从公开 Zarr 元数据与实际短窗重新生成聚合。 [复现入口](iffezheim_rhine_closed_reach_native/RESULT_ZH.md)
 
 Iffezheim 双短窗回执保留各公开 Zarr 头、测量块及 FFT 数值检查，原波形未发布。 [来源及聚合](iffezheim_rhine_closed_reach_native/ECHO_INTAKE_ZH.md)
