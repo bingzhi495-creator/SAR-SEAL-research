@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+Horten–Moss 秒级来源实读复核包含相机四份完整 EXIF、VTS 公共路由、两款产品 64 B 的 ZIP 头及独立对应目录。 [入口和结果](horten_moss_official_clock_sources/RESULT_ZH.md)
+
 A8BD 的公开同母 SLC 4283、生产辅助、原生首末及相邻包头和两条独立参照已实际核查。 [第二过境复算](horten_a8bd_092712_geometry/RESULT_ZH.md)
 
 311802 先锁定三条参照的共同主瓣中心 32 包，再从 NBS 原生档案按并集有限读取；复算同时核对真实逐包时标、尾窗指纹、FDBAQ 双路径、两种斜距原点和预锁功率对照。 [实际实验与复算](horten_moss_311802_native_main_beam_recheck/RESULT_ZH.md)
