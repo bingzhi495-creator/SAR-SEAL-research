@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+跨半窗斜距竞争两次从三种子原 CNN 拟合至固定点和标签辅助对照均逐字节一致。 [结果与复算](opensar_crossfit_range_competition/RESULT_ZH.md)
+
 官方 H2API 站点与光学历史权限、WCMC 两种 CDN 响应和秒级文件名均以普通网络响应核验。 [实读复查](kystverket_camera_iw_archive/RESULT_ZH.md)
 
 西非两路短窗的分角色边际重新闭合，42 个可行分配和 405 个穷举校验复现。只使用已发布历史汇总。 [复算](west_mixed_final_nuisance_bounds/RESULT_ZH.md)
