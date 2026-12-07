@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+已登记相同训练预算的 IW3 新负例抽样对照，保留八景及两个内部地理留区，检验单例过采样的影响。状态为设计已锁。 [权重补充试验](opensar_iw3_exposure_weighting/PROTOCOL_ZH.md)
+
 福建 14 个手工光学产品扩大到官方全球所有 Sentinel-1 RAW，9 个真实曝光时刻前后各 180 秒有 51 个近时产品对，全部空间不交。公开 Figshare 只有月度矩阵，新增正式海面 0。 [官方目录核验](fujian_manual_global_raw_clock/RESULT_ZH.md)
 
 芬兰休闲船光学旧版五个 GeoPackage 实读。15 个旧物理采集瓦片已全部在此前核验的新版，新增同期原生海域为 0。 [版本核查](finnish_recreational_optical_version_check/RESULT_ZH.md)

@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+IW3 新非船的母景等权、平方根加权和对象等权对照已预先登记。 [验证与训练条件](opensar_iw3_exposure_weighting/PROTOCOL_ZH.md)
+
 福建光学对齐官方 Sentinel-1 RAW 三批查询共 51 对真实近时足迹，保留匿名计数、时钟差和可复算接口。 [实际核验](fujian_manual_global_raw_clock/RESULT_ZH.md)
 
 芬兰旧版 GeoPackage 已实际读取并逐文件核验摘要，按卫星、曝光、轨道、瓦片审查版本重合。 [复现入口](finnish_recreational_optical_version_check/RESULT_ZH.md)
