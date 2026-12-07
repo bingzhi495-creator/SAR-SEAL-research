@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+英吉利海峡 CAB1 公开原始回波新增两组 IW3 VH 实测，1,734,971 字节及两幅 32×512 原生 RD。法国 CROSS 同期事件表有三个货运或服务船分类关联，事件位置没有证明曝光船位。正式面积仍为 0 km²。 [事件记录和真实回波](manche_cab1_secmar_operational_raw_join/RESULT_ZH.md)
+
 过境前归档的 NOSDRA 调查档实读 46 条海上相关事故。具明确平台字样和既有调查日期的点都不在两次的实际搜索中心域，未新增可归因固定设施点。 [调查年代与真实搜索域](west_predated_facility_nosdra_coverage/RESULT_ZH.md)
 
 2019 年两处航海固定点在纯 RD 136／427 父名单上实测。七月没有合格配对，冻结保持 136／427。八月回顾可撤回 1 条明确非船而保原船，错频对照无撤回，真实波形与位置规则撤回同一条。正式整景仍未评分。 [航海与同次回波](west_chart_asof_current_gate/RESULT_ZH.md)

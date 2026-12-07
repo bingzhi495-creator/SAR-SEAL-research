@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+法国公开 SECMAR 的事件位置时间与官方聚焦突发目录取得联合回执，并在两个真实距压窗对照直接相关和 DFT。 [回波与复算](manche_cab1_secmar_operational_raw_join/RESULT_ZH.md)
+
 事前归档的 NOSDRA 要素按发行时间、事件位置和真实搜索覆盖复核，保存匿名计数及独立公开查询。 [复算和证据边界](west_predated_facility_nosdra_coverage/RESULT_ZH.md)
 
 两处先于采集的航海固定物，按海面实际支持和同一次 VH 实测波形复核。重建锁表与历史逐角色记录均逐字节复现。 [协议及源码](west_chart_asof_current_gate/RESULT_ZH.md)
