@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+直布罗陀 8D3A 有界匿名复查现行 OData、STAC 和原文件入口，保留字节、状态、范围及正式参照限制。 [实际核验](ls_ssdd_8d3a_modern_repositories/RESULT_ZH.md)
+
 NASA JSC 公开配准照片目录由母产品实际精确足迹确定瓦片，执行两次有界核查。 [复算](adc5_5996_nasa_civil_clock/RESULT_ZH.md)
 
 OpenSAR 中心敏感性保持同一普通裁片、实际偏移和固定工作点。 [方案](opensar_measured_center_sensitivity/PROTOCOL_ZH.md)

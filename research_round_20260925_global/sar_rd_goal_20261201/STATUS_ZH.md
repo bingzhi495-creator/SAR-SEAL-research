@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+直布罗陀 LS-SSDD 原始 8D3A 的 CREODIAS 和 EODC 现行精确目录均实际可读。四个分极化匿名数据请求均需认证，原始回波 0 字节。既有 234 标注仍为名义足迹内。 [目录和访问边界](ls_ssdd_8d3a_modern_repositories/RESULT_ZH.md)
+
 ADC5 和 5996 实查 NASA 公开地理配准航天照片目录八张足迹瓦片，±180 s 及 ±24 h 都无时空共面；5996 两条赛事时钟也晚逾三小时。 [同期独立来源核查](adc5_5996_nasa_civil_clock/RESULT_ZH.md)
 
 已登记原生距压实测的中心偏差压力测试，同一裁片的 ±4 脉冲、±2 斜距列无填补偏移。仅对已有冻结小头诊断，不加入正式面积。 [协议](opensar_measured_center_sensitivity/PROTOCOL_ZH.md)
