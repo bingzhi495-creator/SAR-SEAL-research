@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+从官方 ASF 实读 11 个 SLC 名义足迹，复算 OpenSAR 采集与地点隔离，并从匿名原有账本核 44A7 几何覆盖和统计口径。 [数据范围审计](west_rd_held_acquisition_and_location_audit/RESULT_ZH.md)
+
 格但斯克公开相册的十个 JPEG 前缀、同日时钟及精确同次局部突发目录配对均实际读出。 [岸照时钟核证](gdansk_115f_shore_photo_clock/RESULT_ZH.md)
 
 CAB1 两个读出都可复现，跨块后实际 64×47，另有当日 NOAA 报告、三个 SECMAR 记录字段和公开事故文档的独立位置核验。 [合并索引](manche_cab1_secmar_cross_chunk_support/RESULT_ZH.md) · [外部核查](manche_cab1_independent_exposure/RESULT_ZH.md)

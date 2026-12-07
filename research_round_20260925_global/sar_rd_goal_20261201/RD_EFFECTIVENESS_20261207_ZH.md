@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+已核三段小头的日期和场区隔离。4681 是未见采集和已见名义地点，西非晚日参与该头拟合。44A7 较宽解算显示 200 m 现有候选不足以达到条件召回。 [隔离及覆盖算术](west_rd_held_acquisition_and_location_audit/RESULT_ZH.md)
+
 CAB1 补齐第 19 组真实跨块照射后，三个行政地点都具备固定 64 个连续脉冲。新读 NOAA 与民事档案尚未确认同刻船体或正式评分面积。 [实读及身份边界](manche_cab1_secmar_cross_chunk_support/RESULT_ZH.md)
 
 CAB1 筛掉三个旧首段波束外位置，并在第 22 组两处静态事件地点实读共同照射原生窗。正式船舶评分待曝光位置和完整搜索分母。 [真实采样范围](manche_cab1_secmar_beam_support/RESULT_ZH.md)

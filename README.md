@@ -98,6 +98,8 @@ Hovden 固定航标附近实读同期 VV/VH 两极化科学像元。比水对照
 
 [格但斯克同日岸拍与雷达曝光](research_round_20260925_global/sar_rd_goal_20261201/gdansk_115f_shore_photo_clock/RESULT_ZH.md) 核对两个商用船观察与同次雷达窗的时差。
 
+[RD 留出采集、地点与候选覆盖复核](research_round_20260925_global/sar_rd_goal_20261201/west_rd_held_acquisition_and_location_audit/RESULT_ZH.md) 给出外部三段小头的训练复用与北欧候选几何改进量。
+
 [SAR→RD 当前实测成效与验收差距](./research_round_20260925_global/sar_rd_goal_20261201/RD_EFFECTIVENESS_20261207_ZH.md)。同源共享斜距表征已有实证；丹麦真实回波筛查和西非历史重放均减少报警，独立整景仍未评分。
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。

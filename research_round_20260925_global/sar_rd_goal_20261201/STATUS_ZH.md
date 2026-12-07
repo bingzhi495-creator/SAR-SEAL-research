@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+OpenSAR 4681 母采集虽未进对应三段模型拟合，但 99.9999972% 名义母景范围被拟合母景覆盖。该头训练还直接含西非两晚日 44 船和 19 非船。北欧 44A7 宽域 200 m 已有候选至多覆盖 9／14 个 AIS，须至少再覆盖 3 个才能达到历史条件召回 80%。正式独立全域仍未评分。 [采集与候选分母](west_rd_held_acquisition_and_location_audit/RESULT_ZH.md)
+
 格但斯克 115F 当日两艘民船、十张原 JPG 实读有统一拍摄时钟。港口锚点准确落入同次 E297 突发，最有利时钟解释下照片仍早 5,668.437 秒。新增正式评分面积 0 km²。 [同日岸照与雷达时窗](gdansk_115f_shore_photo_clock/RESULT_ZH.md)
 
 CAB1 第 19 组跨相邻存储块再实读一个 64×47、通过方位有效照射的波形窗。至此三个行政地点均有经核验的照射窗。法国和 NOAA 公共档案的独立曝光船位仍为零，正式面积 0 km²。 [跨块实读](manche_cab1_secmar_cross_chunk_support/RESULT_ZH.md) · [独立位置证据](manche_cab1_independent_exposure/RESULT_ZH.md)
