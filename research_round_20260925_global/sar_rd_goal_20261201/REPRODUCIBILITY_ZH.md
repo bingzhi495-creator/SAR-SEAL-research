@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+联合工作点复算：西非纯 RD 双筛查 132／165 艘、408 条计费，仍有 179 条明确非船和 1 条重复，面积容许最多 3 条。波兰 3,153.75 km² 条件实扫仅六个候选；点指标要求六条皆为独立真船且总船数至多七艘，身份和独立面积仍待核。 [联合约束与复现](rd_joint_acceptance_budget_audit/RESULT_ZH.md)
+
 基尔民用 DOP20 候选的六顶点与中心共有 51 个稳健主瓣 PRI，真实参数地面散射窗 17:00:22.291738–22.320974 UTC。州 LoD2 实查三个同高屋角约束不足，四种小残差配准的水域投影面积相差近一倍。地图水面与光学轮廓未成立共同定位，正式面积 0 km²。 [地图候选主瓣](kiel_a9f3_map_roi_support/RESULT_ZH.md) · [相机校准实测](kiel_a9f3_camera_calibration_review/RESULT_ZH.md)
 
 浦项民用航道 PoLaRIS 导航档 6 组经校验实读 66,878 条。ASF／CDSE 同地 IW 原始目录均无同时观测，论文标注时段中最接近仍相差 12,802.716 秒。新增正式独立可评分面积 0 km²。 [韩国公开独立源准入](pohang_poLaRIS_native_clock_admission/RESULT_ZH.md)
