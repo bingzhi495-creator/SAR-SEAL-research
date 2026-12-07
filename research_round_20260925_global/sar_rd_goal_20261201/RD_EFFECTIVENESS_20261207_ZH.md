@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+ADC5 和 5996 实查 NASA 公开地理配准航天照片目录八张足迹瓦片，±180 s 及 ±24 h 都无时空共面；5996 两条赛事时钟也晚逾三小时。 [同期独立来源核查](adc5_5996_nasa_civil_clock/RESULT_ZH.md)
+
 已登记原生距压实测的中心偏差压力测试，同一裁片的 ±4 脉冲、±2 斜距列无填补偏移。仅对已有冻结小头诊断，不加入正式面积。 [协议](opensar_measured_center_sensitivity/PROTOCOL_ZH.md)
 
 Valencia 1F23 精确足迹内五处官方航摄档 2025 均无框。五处 2024 同址及两处 2025 年异地均实读阳性记录。目录局部结果未形成同期船位或已核验海水面。 [航摄档核验](valencia_1f23_cnig_airframe_admission/RESULT_ZH.md)

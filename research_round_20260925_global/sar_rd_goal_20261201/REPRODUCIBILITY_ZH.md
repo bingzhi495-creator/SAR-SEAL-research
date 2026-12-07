@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+NASA JSC 公开配准照片目录由母产品实际精确足迹确定瓦片，执行两次有界核查。 [复算](adc5_5996_nasa_civil_clock/RESULT_ZH.md)
+
 OpenSAR 中心敏感性保持同一普通裁片、实际偏移和固定工作点。 [方案](opensar_measured_center_sensitivity/PROTOCOL_ZH.md)
 
 Valencia CNIG 13 次官方有界目录响应，含相同时地条件的阳性控制和实际覆盖准入。 [复现](valencia_1f23_cnig_airframe_admission/RESULT_ZH.md)
