@@ -1,5 +1,7 @@
 # 公开海事 SAR→原生 RD 的实测成效与验收差距
 
+在 311802 真实原始 IW1 VH 32 脉冲中，3 条独立船位参照有 2 条在几何预测的距频窗同时强于六个定长对照，主原点对同频侧窗的功率中位差 +1.56 dB。生产等效原点同为 2／3。含未通过的一条和时标复核，正式独立整景评分仍为 0 km²。 [原生复回波对照](horten_moss_311802_native_reference_contrast/RESULT_ZH.md)
+
 311802 的三个独立渡轮参照均进入实际 32 脉冲的全斜距支撑，原中央 512 格无一覆盖。生成三个独立位置预定的 32×257 RD 窗，SLC 独立有效掩膜同样全覆盖。原始与生产等效距离原点分开核验，天线和散射归属待定。 [真实距离支撑](horten_moss_311802_projected_support/RESULT_ZH.md) · [距时标](horten_311802_range_clock_audit/RESULT_ZH.md) · [聚焦几何](horten_moss_slc_annotation_geometry/RESULT_ZH.md)
 
 挪威 NBS 匿名精确范围实读并解码 0C85 的 32 个连续目标 IW1 VH 回波，产出 32×512 原生 RD，真实包头 UTC 与 SAFE 注记吻合。同期 IW2 作为独立波束负对照。与三条 AIS 插值参照的实际格点配准未建立，正式水面仍为 0 km²。 [首次同窗实测 RD](horten_moss_311802_native_transform/RESULT_ZH.md)

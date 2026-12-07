@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+311802 原生复参考对照在两次公开实网输入重读中汇总逐字节一致。保留同频异距和同距异频等尺寸对照、PDU/生产两原点、合成复相位符号校验及低强度参照。 [原生复回波对照](horten_moss_311802_native_reference_contrast/RESULT_ZH.md)
+
 311802 两份真实公开轨道、原包头、AIS 内存参照、SLC XML 和生产三项辅助数据实读。三次独立运行的 3／3 全斜距支撑及 0／3 中央窗覆盖一致。 [原生范围验证](horten_moss_311802_projected_support/RESULT_ZH.md)
 
 311802 两极化足迹、N50 海面、航道及 1 m 渲染各有实读原入口，保存公开汇总。 [复算](horten_moss_311802_water_scope/RESULT_ZH.md)
