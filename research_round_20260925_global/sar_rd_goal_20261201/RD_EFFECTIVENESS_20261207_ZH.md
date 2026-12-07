@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+芬兰休闲船光学旧版五个 GeoPackage 实读。15 个旧物理采集瓦片已全部在此前核验的新版，新增同期原生海域为 0。 [版本核查](finnish_recreational_optical_version_check/RESULT_ZH.md)
+
 四臂训练采样已按三个原种子序列复核。新增 128 个对象均有呈现，四个单例母景占新增负例槽的 42.6%–44.4%。首次历史归档未齐，已增大传输时限并从固定阈值复算，试验口径不变。 [实际曝光](opensar_cyclic_doppler/EXPOSURE_AUDIT_ZH.md)
 
 IW3 在两个与拟合和验证皆无裁片足迹重叠的内部留区复验。补 71 负例后，主读出 5% 锁点的名义 IW3 从 2／14 到 1／3、从 6／8 到 0／3，数字为船／明确非船误判。减误报伴随漏船，排序收益未跨地点复现。 [独立地理留区](opensar_iw3_geo_holdout/RESULT_ZH.md)

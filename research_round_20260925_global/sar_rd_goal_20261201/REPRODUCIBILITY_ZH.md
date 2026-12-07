@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+芬兰旧版 GeoPackage 已实际读取并逐文件核验摘要，按卫星、曝光、轨道、瓦片审查版本重合。 [复现入口](finnish_recreational_optical_version_check/RESULT_ZH.md)
+
 归档传输失败时报告已读压缩字节、合格裁片和校验结论。确认完全相同裁片与指纹后才计分。 [回放程序](opensar_cyclic_doppler/study.py)
 
 新增 IW3 负例的八母景拟合与两地点留区已从输入复跑两次，匿名聚合逐字节相同。 [分区、锁和回放](opensar_iw3_geo_holdout/RESULT_ZH.md)
