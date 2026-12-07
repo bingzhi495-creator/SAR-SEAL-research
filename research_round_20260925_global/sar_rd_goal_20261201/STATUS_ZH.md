@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+Warnemünde 97AF 与实际读取的 5A1C 聚焦 SAFE 注解严格同源，确认 IW1 双极化秒钟。官方 ATKIS 港池和海水面共同名义覆盖 19.286798 km²，正式评分待同期完整可见性。 [同源与公用水面地理](warnemunde_97af_311771_focused_geometry/RESULT_ZH.md)
+
 美国 USGS Oregon 海岸白昼航空调查实核 3,930 个相机点、三份真实 JPEG GPS 时间和邻近 Sentinel-1D 目录。最乐观亦差 8 小时 16 分 42 秒。没有新完整船舶真值或正式面积。 [白昼航空档核查](oregon_usgs_aerial_clock_native_join/RESULT_ZH.md)
 
 Warnemünde 两岸机有可匿名解码的近时原片，三份匹配原始档案均实读有效前缀。按当地冬令时解释，97AF 的 3.09 秒突发夹在两张实际照片之间，末侧差 4.954 秒。夜雾、照明、UTC 校准和水面足迹仍不支持整景独立评分。 [近时原片和雷达时钟](warnemunde_dual_shore_camera_native/RESULT_ZH.md)
