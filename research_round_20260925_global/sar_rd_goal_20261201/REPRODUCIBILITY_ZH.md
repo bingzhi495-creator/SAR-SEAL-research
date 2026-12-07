@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+Iffezheim 已从两件同母生产清单和有效仪器值复算生产距离修正；`study.py` 检查同一波形哈希、原始读数和相同目标换位，两次新回执字节一致。 [生产校验](iffezheim_exact_production/RESULT_ZH.md) · [重算](iffezheim_production_range_recheck/RESULT_ZH.md)
+
 Iffezheim 公共见证核查实读 MP4 头及洪水掩膜压缩成员，`check.py` 可复核 CRC、缺测和公开日期。 [固定证据](iffezheim_independent_witness/RESULT_ZH.md)
 
 Iffezheim 定距窗实际读取1,764,338 B含元数据，两个独立进程回执字节一致，`verify.py`核固定窗、块与等面积频距对照。 [真实样本度量](iffezheim_targeted_native_windows/RESULT_ZH.md)
