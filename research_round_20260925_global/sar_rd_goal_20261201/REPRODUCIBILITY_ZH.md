@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+A8BD 的公开同母 SLC 4283、生产辅助、原生首末及相邻包头和两条独立参照已实际核查。 [第二过境复算](horten_a8bd_092712_geometry/RESULT_ZH.md)
+
 311802 先锁定三条参照的共同主瓣中心 32 包，再从 NBS 原生档案按并集有限读取；复算同时核对真实逐包时标、尾窗指纹、FDBAQ 双路径、两种斜距原点和预锁功率对照。 [实际实验与复算](horten_moss_311802_native_main_beam_recheck/RESULT_ZH.md)
 
 311802 首末回波包与相邻信号码、生产 AUX_INS 计数和 AUX_CAL 401 点实测增益互证。公开轨道与注记曲线共时差 0.0194 m，轴角模型的绝对零点仍是推定。 [核验脚本与读数](horten_311802_beam_support_audit/RESULT_ZH.md)
