@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+97AF 原生 IW1 实读 58 个包头，核出 1,409 个连续物理脉冲，接收时长 0.819977 秒。固定 32 PRI 两路的原始注解时钟已锁，完整载荷读取仍在复核。 [包头时间和范围](warnemunde_97af_native_echo/PREFLIGHT_ZH.md)
+
 Warnemünde 97AF 与实际读取的 5A1C 聚焦 SAFE 注解严格同源，确认 IW1 双极化秒钟。官方 ATKIS 港池和海水面共同名义覆盖 19.286798 km²，正式评分待同期完整可见性。 [同源与公用水面地理](warnemunde_97af_311771_focused_geometry/RESULT_ZH.md)
 
 美国 USGS Oregon 海岸白昼航空调查实核 3,930 个相机点、三份真实 JPEG GPS 时间和邻近 Sentinel-1D 目录。最乐观亦差 8 小时 16 分 42 秒。没有新完整船舶真值或正式面积。 [白昼航空档核查](oregon_usgs_aerial_clock_native_join/RESULT_ZH.md)
