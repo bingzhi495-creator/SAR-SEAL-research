@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+97AF 三个地理主窗和中央对照实际读取 128 对 VV/VH。地理选窗后 12 个组合中 11 项绝对功率提高、7 项相对六对照提高，中央严格门 0、主窗 2 个组合过门。独立船位和正式误报仍待核查。 [实波形选窗](warnemunde_97af_positioned_aperture/RESULT_ZH.md) · [公开独立档案](warnemunde_97af_independent_clock_sources/RESULT_ZH.md)
+
 97AF 公开海面有 481 个满足逐格主瓣及中央窗控制域的 200 m 格。以两极化实际包大小对称限预算后保留 357 格、13.531170 km²，含中央对照两路共 347 对物理 PRI、计划 12,418,300 B。此为实际注解和几何读取计划。 [逐格计划](warnemunde_97af_200m_blind_plan/RESULT_ZH.md)
 
 97AF 用实际双极化原生距压校准后，中央 32 脉冲在三处固定民用锚点仍无稳健 −3 dB 主瓣覆盖。每处有 57 个连续全扫频脉冲，三处共同覆盖为零。单时窗不足以验证跨港区搜索。 [实际参数孔径](warnemunde_97af_311771_focused_geometry/NATIVE_GATE_ZH.md)

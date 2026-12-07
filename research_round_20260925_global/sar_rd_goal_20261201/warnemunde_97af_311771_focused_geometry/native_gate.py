@@ -11,7 +11,9 @@ import numpy as np
 import requests
 from scipy.interpolate import CubicHermiteSpline
 
-import study as S
+from types import SimpleNamespace
+
+S=SimpleNamespace(**runpy.run_path(str(Path(__file__).resolve().with_name("study.py"))))
 
 
 def focused_vectors_from_exact_xml(proven):
