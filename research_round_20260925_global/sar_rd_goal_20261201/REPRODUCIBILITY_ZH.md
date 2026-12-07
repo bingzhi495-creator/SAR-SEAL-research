@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+两组固定报警的 3×3 原生谱、独立对数二次邻点拟合、旧地面子点与同量反号对照均可复算，两个合成测试及两次波形完整回放已通过。 [实测与验证](baltic_44a7_fixed_alarm_subbin/RESULT_ZH.md)
+
 圣托里尼原始包首时钟、公档多边形、科学块和 40 张相册头均有公开读取回执。 [同采集核查](aegean_dd75_santorini_civil_clock/RESULT_ZH.md)
 
 复算 Klaipėda 同次 6 个 GeoTIFF 存储块、四条官方泊位线和双极化岸线连通对照。 [回执及核验](klaipeda_5996_focused_berth_reference/RESULT_ZH.md)
