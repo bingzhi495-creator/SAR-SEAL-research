@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+宽域预算用七份普通匿名结果逐项重算。塞图巴尔港实读原生回波及官方地方港口记录，并复核同轨旁片覆盖。 [预算复算](baltic_44a7_wide_candidate_budgets/RESULT_ZH.md) · [原生回波与港务时钟](setubal_f2a8_port_clock_boundary/RESULT_ZH.md)
+
 从既有真实宽域账本复核 200 m 候选上限和固定报警预算，厘清原联合候选池与约 60 m 子格的适用范围，并核对西非纯 RD 和混合诊断的误报差距。 [成效核验](RD_EFFECTIVENESS_20261207_ZH.md)
 
 从官方 ASF 实读 11 个 SLC 名义足迹，复算 OpenSAR 采集与地点隔离，并从匿名原有账本核 44A7 几何覆盖和统计口径。 [数据范围审计](west_rd_held_acquisition_and_location_audit/RESULT_ZH.md)

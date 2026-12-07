@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+丹麦 44A7 宽域复算显示，仅 2／14 个历史参照可由两个突发共同看到。局部复扫从前 280 扩到 560 个入口，多扫 239.26 km²，几何可覆盖仍为 11／14；前 883 才到 12／14。塞图巴尔组 33 实读原生 RD，实际港区在相邻原始切片 3133，未获该片回波或历史曝光船位。正式独立可评分面积仍为 0 km²。 [宽域复算](baltic_44a7_wide_candidate_budgets/RESULT_ZH.md) · [塞图巴尔查证](setubal_f2a8_port_clock_boundary/RESULT_ZH.md)
+
 西非历史纯 RD 点检出 136／165 艘，召回 82.42%、计费查准 24.16%，仍有 189 条明确非船。混合历史诊断同样只到 42.72% 计费查准。丹麦 44A7 七段 200 m 匹配中，原经典与 CNN 候选并集至多覆盖 9／14；实际细子格或粗格全部正分分别能覆盖 12／14、13／14，前 280 条均仍只匹配 1 艘。正式独立全域可评分面积为 0 km²。 [成效与验收差距](RD_EFFECTIVENESS_20261207_ZH.md) · [实测子格](october_subcell_sampling/RESULT_ZH.md) · [粗格提议](october_external_proposal_order/RESULT_ZH.md)
 
 OpenSAR 4681 母采集虽未进对应三段模型拟合，但 99.9999972% 名义母景范围被拟合母景覆盖。该头训练还直接含西非两晚日 44 船和 19 非船。 [采集与候选分母](west_rd_held_acquisition_and_location_audit/RESULT_ZH.md)
