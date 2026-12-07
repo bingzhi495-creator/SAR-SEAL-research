@@ -1,5 +1,7 @@
 # 公开海事 SAR→原生 RD 的实测成效与验收差距
 
+同频侧带中值归一与 CNN 合取，在两个内部 IW3 地点保住原已检船，每中心分别减少 2、1 个明确非船。全频与同频高分位对照均无减量。作者 TEST 4681/IW1 未复现，原有绝对峰在该景的候选幅度分布也更低。无新增正式海域。 [局部背景与幅度诊断](opensar_repeat_peak_gain_transport/RESULT_ZH.md)
+
 作者 TEST 4681 的冻结复验中，中央重复峰及两个邻组竞争未改变原 CNN，仍为 3／11 船，两个中心误判 2／16、1／16。西非两个历史开发日的 NASA 和 Copernicus 六类目录及配准照片无近时可裁决范围。 [4681 原锁复验](opensar_4681_crossfit_range_replay/RESULT_ZH.md) · [西非独立时钟](west_independent_swath_clock/RESULT_ZH.md)
 
 西非最低计费的历史混合点保留 132 艘、25 条明确非船、148 条未关联及 1 条重复，计费查准 43.14%。复算显示，直接叠加原位浅水删行门后最多保住 94 艘；即使无损去掉全部 25 条已知非船，仍有 149 条计费告警待处理。 [误报分层与保船容量](west_mixed_final_nuisance_bounds/RESULT_ZH.md)

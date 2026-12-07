@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+复现三种子 CNN 和完整 4681 有界来源后，分别核对三景的同频、全频和同频高分位归一及角色增删。 [实测及读数](opensar_repeat_peak_gain_transport/RESULT_ZH.md)
+
 JRC 两幅整景以公开出版资料逐项核身份范围，复算母景名称、时钟和几何，三个匹配原始产品分别实测三个匿名访问路径。 [数据来源](jrc_sumo_full_scene_exact_parent_admission/RESULT_ZH.md)
 
 作者 TEST 4681 从完整既有匿名前缀严格复现样本和三种子旧参数，不重新锁阈。独立西非轨道目录带整日同覆盖阳性对照。 [原生读取](opensar_4681_crossfit_range_replay/RESULT_ZH.md) · [非雷达目录](west_independent_swath_clock/RESULT_ZH.md)

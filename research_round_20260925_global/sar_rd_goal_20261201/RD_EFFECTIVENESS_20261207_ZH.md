@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+同频侧带中值归一与 CNN 合取，在两个内部 IW3 地点保住原已检船，每中心分别减少 2、1 个明确非船。全频与同频高分位对照均无减量。作者 TEST 4681/IW1 未复现，原有绝对峰在该景的候选幅度分布也更低。无新增正式海域。 [局部背景与幅度诊断](opensar_repeat_peak_gain_transport/RESULT_ZH.md)
+
 JRC SUMO 的 965A 聚焦整景确认三份同批原始产品，CEA9 完整覆盖 24.999 秒目录时段，名义几何覆盖 90.17%。九次匿名范围请求均未获波形。作者同期插值 AIS 报位 32、关联 25，仍有 51 个疑似身份与非 AIS 查全缺口。 [整景与公开来源核验](jrc_sumo_full_scene_exact_parent_admission/RESULT_ZH.md)
 
 作者 TEST 4681 的冻结复验中，中央重复峰及两个邻组竞争未改变原 CNN，仍为 3／11 船，两个中心误判 2／16、1／16。西非两个历史开发日的 NASA 和 Copernicus 六类目录及配准照片无近时可裁决范围。 [4681 原锁复验](opensar_4681_crossfit_range_replay/RESULT_ZH.md) · [西非独立时钟](west_independent_swath_clock/RESULT_ZH.md)
