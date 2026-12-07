@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非二级阈带按实际支撑、逐同分断点和一对一计费完整复算两次。挪威新 DAT、实际渡轮和 ESA 计划均实读。 [二级诊断](west_bounded_second_pass_workload/RESULT_ZH.md) · [渡口匹配](oksfjord_entur_prospective_iw/RESULT_ZH.md)
+
 复现三种子 CNN 和完整 4681 有界来源后，分别核对三景的同频、全频和同频高分位归一及角色增删。 [实测及读数](opensar_repeat_peak_gain_transport/RESULT_ZH.md)
 
 JRC 两幅整景以公开出版资料逐项核身份范围，复算母景名称、时钟和几何，三个匹配原始产品分别实测三个匿名访问路径。 [数据来源](jrc_sumo_full_scene_exact_parent_admission/RESULT_ZH.md)

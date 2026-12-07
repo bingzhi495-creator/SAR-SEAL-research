@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+西非既有实际双极化背景支持在 30,606 个候选中，标签辅助的最小可变阈带为 520 条，±1 时其中至少要纠正 162 个原决定。Øksfjord 三次已编目突发与 22 条实到离港核查，最近一条仍差 450.605 秒，原始波形读取为零。ESA 计划另有 12 月 7–10 日候选时段，正式独立面积不变。 [二级判别量](west_bounded_second_pass_workload/RESULT_ZH.md) · [挪威时钟](oksfjord_entur_prospective_iw/RESULT_ZH.md)
+
 同频侧带中值归一与 CNN 合取，在两个内部 IW3 地点保住原已检船，每中心分别减少 2、1 个明确非船。全频与同频高分位对照均无减量。作者 TEST 4681/IW1 未复现，原有绝对峰在该景的候选幅度分布也更低。无新增正式海域。 [局部背景与幅度诊断](opensar_repeat_peak_gain_transport/RESULT_ZH.md)
 
 JRC SUMO 的 965A 聚焦整景确认三份同批原始产品，CEA9 完整覆盖 24.999 秒目录时段，名义几何覆盖 90.17%。九次匿名范围请求均未获波形。作者同期插值 AIS 报位 32、关联 25，仍有 51 个疑似身份与非 AIS 查全缺口。 [整景与公开来源核验](jrc_sumo_full_scene_exact_parent_admission/RESULT_ZH.md)
