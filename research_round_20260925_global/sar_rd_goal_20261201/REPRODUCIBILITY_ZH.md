@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+使用 `opensar_train_iw3_nonship_intake/verify.py PROJECT DATA` 核验旧样本、原参数指纹及两地点留出的几何。 [原输入复核](opensar_train_iw3_nonship_intake/verification.json)
+
 新增 IW3 对象的实际信号从既有普通公开 VH 副本核验，循环多普勒的共享边界不变性单元测试通过。 [输入账本](opensar_train_iw3_nonship_intake/receipt.json) · [四臂程序](opensar_cyclic_doppler/study.py)
 
 OpenSAR 四臂预先固定 FFT、训练槽和阈值规则。 [时期、窗口及预算](opensar_cyclic_doppler/PROTOCOL_ZH.md)

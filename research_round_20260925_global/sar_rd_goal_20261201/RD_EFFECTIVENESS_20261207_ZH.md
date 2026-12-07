@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+IW3 输入独立核验逐样本复现原 351 条和五组模型指纹，128 条新增明确非船均有两个实测中心。7727 与 ABAE 地点可作内部留区，EA99 与其余四景相交。 [样本及地点核验](opensar_train_iw3_nonship_intake/RESULT_ZH.md)
+
 OpenSAR 作者训练区新增 128 个有双中心真实支持的 IW3 明确非船，完成 4 臂×3 种子同容量核验和两景锁阈。所有臂无验证双景联合 90%／80% 阈，历史回放待核验。Satlas 光学档和巴塔哥尼亚 C426 海事记录均未增加同期整景真值。 [模型与锁](opensar_cyclic_doppler/calibration.json) · [光学档](satlas_marine_infrastructure_signal_admission/RESULT_ZH.md) · [智利海道](patagonia_c426_pilotage_incident_scope/RESULT_ZH.md)
 
 OpenSAR 低误报剩余排序缺口转为同容量周期多普勒卷积与 IW3 非船增量的独立对照，尚未得到效果。 [四臂方案](opensar_cyclic_doppler/PROTOCOL_ZH.md)
