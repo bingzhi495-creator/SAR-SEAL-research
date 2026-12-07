@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+原生 RD 的三种子 CNN 初始化、训练参数和批量计划指纹均复现。两次冻结工作点与留区回执逐字节一致。128 个含同分合成例独立核查双分数单调零误报上限。 [源码](opensar_iw3_score_pair_frontier/study.py) · [实测口径](opensar_iw3_score_pair_frontier/RESULT_ZH.md)
+
 同频护带实训的三等容量小头复跑逐字节一致。HearMyShip 实查公开 UTC 事件与真实母景。 [四臂复验](opensar_simultaneous_flank/verification.json) · [岸机读数](adriatic_hearmyship_optical_clock_admission/RESULT_ZH.md)
 
 两侧协方差诊断两次复算逐字节一致。拉韦纳精确 IW1 与两重叠 RAW 切片、官方回波地址已实读。 [诊断](opensar_flank_background_disagreement/RESULT_ZH.md) · [访问核验](ravenna_d584_2bba_native_access/RESULT_ZH.md)

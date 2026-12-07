@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+在相同的作者验证误报预算下锁定原生 RD 的 CNN 或浓度。两个内部留区的 IW3 两个实测中心均增加 1–2 艘检出，明确非船数与原 CNN 相同。用留区标签事后择阈，达到八成召回仍至少误判 11–28 个明确非船。正式独立整景评分仍为 0 km²。 [联合阈值结果](opensar_iw3_score_pair_frontier/RESULT_ZH.md)
+
 OpenSAR 同频强侧护带四臂实训，两地点 IW3 主点均未减已知误报，ABAE 等容量错频控制保船与减误报较好。HearMyShip 1,149 条实读过船记录未与 145 RAW 同期同位。 [训练复核](opensar_simultaneous_flank/RESULT_ZH.md) · [克罗地亚岸机时钟](adriatic_hearmyship_optical_clock_admission/RESULT_ZH.md)
 
 OpenSAR 已核两侧总功率相近时仍有复协方差形状分歧，船与非船均出现。拉韦纳 D584、2BBA 核至共享 12/5 港区 IW1，匿名精确分极化回波仍 0 字节。 [双侧测量](opensar_flank_background_disagreement/RESULT_ZH.md) · [源与港时](ravenna_d584_2bba_native_access/RESULT_ZH.md)
