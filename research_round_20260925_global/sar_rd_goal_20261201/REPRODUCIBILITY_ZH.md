@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+以两期同轨对比原位和东西错移，先复现已发布 100 m 盲扫再固定所有三路排序。 [实际读数与复现](horten_311802_history_rerank/RESULT_ZH.md)
+
 311802 两期同轨 GRD 四个匿名 COG 精确实读并校验原注记，用同一水掩膜比较三个固定位置。 [历史图像读取](horten_311802_historical_grd_access/RESULT_ZH.md)
 
 以完整历史未标候选分布校正两日分数，两个独立运行逐字节一致，且训练态和旧阈均复现。 [刻度复现](west_conditional_shape_quantile_lock/RESULT_ZH.md)

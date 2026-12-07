@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+Horten 311802 两期同轨历史原位扣分在共同 1703 格、16.945872 km² 内，主 PDU 宽门 141→143、严格 6→7，200 m 已知船匹配 3／3→2／3、240 m 仍 3／3。生产等效宽门少两条但低于东、西错位减量。历史原位未建立特异减报。 [历史同址实测](horten_311802_history_rerank/RESULT_ZH.md)
+
 Horten 311802 实读两期同平台同轨 146 历史 VH/VV GRD，共 9,842,274 B。原位历史场共同有 2,126 格，原位和东西错位三臂共同 1,703 格。历史输入不使用船位，实际排序范围和结果单列。 [历史影像和几何支撑](horten_311802_historical_grd_access/RESULT_ZH.md)
 
 加拿大 Prince Rupert 两路 ONC 公开岸机实读近时相片目录及 HLS 视频。两机位目录均只在对应公开 Umbra CPHD 真实时窗前 193.000685 秒和后 84.360978 秒有绝对时间照片。日视频无逐帧 UTC。新增正式完整评分面积 0 km²。 [独立岸机实读](prince_rupert_onc_surface_umbra_clock/receipt.json)
