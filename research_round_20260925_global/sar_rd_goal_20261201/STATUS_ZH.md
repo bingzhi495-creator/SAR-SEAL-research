@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+基尔民用 DOP20 候选的六顶点与中心共有 51 个稳健主瓣 PRI，真实参数地面散射窗 17:00:22.291738–22.320974 UTC。州 LoD2 实查三个同高屋角约束不足，四种小残差配准的水域投影面积相差近一倍。地图水面与光学轮廓未成立共同定位，正式面积 0 km²。 [地图候选主瓣](kiel_a9f3_map_roi_support/RESULT_ZH.md) · [相机校准实测](kiel_a9f3_camera_calibration_review/RESULT_ZH.md)
+
 浦项民用航道 PoLaRIS 导航档 6 组经校验实读 66,878 条。ASF／CDSE 同地 IW 原始目录均无同时观测，论文标注时段中最接近仍相差 12,802.716 秒。新增正式独立可评分面积 0 km²。 [韩国公开独立源准入](pohang_poLaRIS_native_clock_admission/RESULT_ZH.md)
 
 基尔 A9F3 NikolaiKam 单机 25 张相邻实帧复查，9,076 px 固定水带未辨明船体。按 :18／:27 两帧夹住局部地面回波，所需曝光误差上界 <4.298727 s；6 点地图水带仅条件侵蚀，地理对应和实际船型可查性仍待验，正式可评分 0 km²。 [25 帧复查](kiel_a9f3_optical_water_sequence/RESULT_ZH.md) · [夹持条件](kiel_a9f3_truth_bracketing/RESULT_ZH.md)
