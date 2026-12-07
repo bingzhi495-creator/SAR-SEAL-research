@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+OpenSAR 两轴边际浓度从原窗到 16×33 保留真实组，阈值和聚合两次全量复算。 [固定读出](opensar_range_doppler_dependence_readout/RESULT_ZH.md)
+
 真实二维结构与完全独立、局部等边际控制使用同一批原生 128×33 窗。 [协议](opensar_joint_rd_shape/PROTOCOL_ZH.md)
 
 两处 OpenSAR 五偏移窗实读检查 139 个旧窗字节和 112 个配对分数汇总。正式范围及冻结阈值保留。 [核验](opensar_measured_center_sensitivity/verification.json)
