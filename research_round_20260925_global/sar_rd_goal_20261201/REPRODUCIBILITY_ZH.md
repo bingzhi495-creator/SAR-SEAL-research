@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+斜距邻列读出两阶段先校准后读取；220张及旧前缀逐项复现，`verify.py` 审核扩展秩与回放匹配。 [协议、代码和回执](opensar_range_adjacency/RESULT_ZH.md)
+
 DFO 和 MEDOBS 海上观察来源用 `screen.py` 实读表和目录，离线复算范围、列解码和时间缺额，保留匿名聚合。 [复算](civil_aerial_boat_census_admission/RESULT_ZH.md)
 
 新斜距谱相邻对照沿用普通十训练母景及二验证母景。控制秩和乱序端点先修正再锁，透传真实波形及冻结旧阈，详见方案及校准。 [协议](opensar_range_adjacency/PROTOCOL_ZH.md)

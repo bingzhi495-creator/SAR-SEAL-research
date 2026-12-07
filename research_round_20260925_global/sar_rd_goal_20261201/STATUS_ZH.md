@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+OpenSAR 原生邻列同频读出完整实测220张，2228少9–10次明确非船误判且少检2–5艘；1D44同误判少检0–3艘。保持原检测门，正式整景仍为0 km²。 [实测报告](opensar_range_adjacency/RESULT_ZH.md)
+
 已实读加拿大 DFO 与法国 MEDOBS 民用航拍资源。DFO 可定位53,050行与145可读母景无地理交集；MEDOBS缺逐次时刻，同年范围也未接到。正式新增面积0 km²。 [航拍证据](civil_aerial_boat_census_admission/RESULT_ZH.md)
 
 RD 相邻斜距真实谱、保列次错序、同列错频均已按同容量完成训练和独立场景校准。5% 明确非船预算的验证命中分别 3、11、5 艘，均零误判；旧九维为 4 艘。历史两个留区回放进行中。 [固定方案](opensar_range_adjacency/PROTOCOL_ZH.md)

@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+同容量邻列功率相似性、保端点错距和原边错频对比，真实邻接未能同时减明确非船和保船，亦未稳定提高近亮度对象排序。 [同窗阈值与排序](opensar_range_adjacency/RESULT_ZH.md)
+
 民用航拍参照补充核查 DFO 和 MEDOBS，获取实际观测表和年度层目录，未取得同次原生观测及完整船舶分母。 [航拍核验](civil_aerial_boat_census_admission/RESULT_ZH.md)
 
 原生相邻列功率特征已与同秩控制完成两个验证母景锁阈。真实邻接的局部低误报收益在验证未建立，待完成真实归档复验。 [记录](opensar_range_adjacency/PROTOCOL_ZH.md)
