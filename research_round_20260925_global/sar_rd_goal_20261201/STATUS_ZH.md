@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+OpenSAR 已核两侧总功率相近时仍有复协方差形状分歧，船与非船均出现。拉韦纳 D584、2BBA 核至共享 12/5 港区 IW1，匿名精确分极化回波仍 0 字节。 [双侧测量](opensar_flank_background_disagreement/RESULT_ZH.md) · [源与港时](ravenna_d584_2bba_native_access/RESULT_ZH.md)
+
 OpenSAR 双侧护带学习已先登记同频较大背景、同频平均与错频等容量对照。保留两个内部地点和验证冻结规则。 [协议](opensar_simultaneous_flank/PROTOCOL_ZH.md)
 
 边际浓度在另两历史母景完成 220 VH 裁片实读，原锁零明确非船收益未迁移。2228 IW3 检出 8–9／60，误判 38／359，原亮度检出 23 并误判 35。无正式评分。 [双景复验](opensar_marginal_concentration_replay/RESULT_ZH.md)

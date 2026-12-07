@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+两侧协方差诊断两次复算逐字节一致。拉韦纳精确 IW1 与两重叠 RAW 切片、官方回波地址已实读。 [诊断](opensar_flank_background_disagreement/RESULT_ZH.md) · [访问核验](ravenna_d584_2bba_native_access/RESULT_ZH.md)
+
 双侧局部性使用 128×33 原生真实窗，当前为固定协议，训练待复核。 [基线和控制](opensar_simultaneous_flank/PROTOCOL_ZH.md)
 
 无训练边际分数的历史波形回放通过原标签摘要、真实源归档和 12 项分层总量核验。 [复算](opensar_marginal_concentration_replay/RESULT_ZH.md)
