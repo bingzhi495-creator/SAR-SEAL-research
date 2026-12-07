@@ -1,5 +1,6 @@
 """Check exact 97AF receive-window physical support at fixed public civil anchors."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from hashlib import sha256
 import json
@@ -7,9 +8,45 @@ from pathlib import Path
 import runpy
 
 import numpy as np
+import requests
 from scipy.interpolate import CubicHermiteSpline
 
 import study as S
+
+
+def focused_vectors_from_exact_xml(proven):
+    """Read only the pinned stored XML; verify identity before parsing."""
+    archive=S.PACK["StrictArchive"](S.ARCHIVE,cap=100_000)
+    with S.ZipFile(archive) as package:
+        member,=[m for m in package.infolist() if m.filename.endswith("/"+proven["vh_annotation_name"])]
+        base=S.PACK["N"]["member_start"](archive,member)
+    total=member.file_size
+    if total!=proven["real_vh_annotation_bytes"]:
+        raise ValueError("XML member length differs from verified 5A1C")
+    blocks=[(base+offset,min(64_000,total-offset)) for offset in range(0,total,64_000)]
+    def chunk(item):
+        start,n=item
+        last=start+n-1
+        target=f"bytes {start}-{last}/{archive.known_bytes}"
+        for env in (True,False,True,False):
+            try:
+                with requests.Session() as session:
+                    session.trust_env=env
+                    session.auth=lambda q:q
+                    with session.get(S.ARCHIVE,headers={"Range":f"bytes={start}-{last}",
+                                     "Accept-Encoding":"identity"},stream=True,timeout=(6,10)) as r:
+                        if r.status_code==206 and r.headers.get("Content-Range")==target:
+                            d=r.raw.read(n)
+                            if len(d)==n:
+                                return d
+            except (requests.RequestException,S.StreamError):
+                continue
+        raise ValueError("Official focused XML subsection timed out on both transports")
+    with ThreadPoolExecutor(6) as pool:
+        xml=b"".join(pool.map(chunk,blocks))
+    if sha256(xml).hexdigest()!=proven["real_vh_annotation_sha256"]:
+        raise ValueError("Original real focused XML differs from its verified public artifact")
+    return S.ET.fromstring(xml)
 
 
 def run(native_receipt):
@@ -18,10 +55,9 @@ def run(native_receipt):
     original=native["physical_receive_window"]
     geom=(S.HERE/"results.json").read_bytes()
     proven=json.loads(geom)
-    root,chart,verified=S.exact_focused()
     previous=proven["exact_focused_and_parent"]
-    if verified["real_vh_annotation_sha256"]!=previous["real_vh_annotation_sha256"]:
-        raise ValueError("Exact public 5A1C focus changed")
+    root=focused_vectors_from_exact_xml(previous)
+    verified=previous
     beam=S.production_from_exact_receipt(verified)
     nominal=beam["prior_97af_native_range_not_measured"]
     decoded="decoded" in native
@@ -73,6 +109,14 @@ def run(native_receipt):
     origins={"pdu":pdu*S.C/2,"production_equivalent":(pdu-cat["reference_replica_delay_s"]+6.4576909e-9)*S.C/2}
     wavelength=S.C/cat["carrier_hz"]
     checks={}
+    common={key:np.ones(count,dtype=bool) for key in ("range",*fall)}
+    def count_for(mask):
+        e=np.flatnonzero(np.diff(np.r_[False,mask,False]))
+        lengths=e[1::2]-e[::2]
+        best=int(np.argmax(lengths)) if len(lengths) else None
+        return {"fixed_center_pulses":int(mask[selected].sum()),"all_sweep_supported_pulses":int(mask.sum()),
+                "longest_range_and_aperture_run":int(lengths.max(initial=0)),
+                "longest_run_echo_offsets_inclusive":([int(e[2*best]),int(e[2*best+1]-1)] if best is not None else None)}
     for label,point in S.ANCHORS.items():
         distance=np.ones(count,dtype=bool)
         lobes={k:np.ones(count,dtype=bool) for k in fall}
@@ -96,11 +140,9 @@ def run(native_receipt):
                 ang=los-steering-yaw
                 for key,(a,b) in fall.items():
                     lobes[key]&=(ang>=a+.05)&(ang<=b-.05)
-        def count_for(mask):
-            e=np.flatnonzero(np.diff(np.r_[False,mask,False]))
-            lengths=e[1::2]-e[::2]
-            return {"fixed_center_pulses":int(mask[selected].sum()),"all_sweep_supported_pulses":int(mask.sum()),
-                    "longest_range_and_aperture_run":int(lengths.max(initial=0))}
+        common["range"]&=distance
+        for db,mask in lobes.items():
+            common[db]&=mask&distance
         checks[label]={"range":count_for(distance),"robust_lobe":{k:count_for(v&distance) for k,v in lobes.items()}}
     return {"exact_physical_receive_window_UTC":original["actual_utc_bounds"],
             "fixed_centre_window_UTC":selected_clock,"actual_97AF_parent":previous["verified_level0_science_parent"],
@@ -108,6 +150,7 @@ def run(native_receipt):
             "range_origin_and_valid_columns_basis":"actual_dual_pol_native_decode" if decoded else
                   "verified_raw_receive_times_with_provisional_same_take_range_geometry",
             "pdu_and_production_range_origins_m":origins,"fixed_public_civil_anchor_support":checks,
+            "all_three_anchors_common_support":{k:count_for(v) for k,v in common.items()},
             "scoped_new_science_bytes":0,"AIS_rows_read":0,"formal_independent_scoring_area_km2":0}
 
 
