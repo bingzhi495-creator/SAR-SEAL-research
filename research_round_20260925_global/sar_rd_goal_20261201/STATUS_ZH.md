@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+IW3 召回边界五臂完成 3 种子、同批同预算实训。ABAE 全条带事后三误报档改善，7727 退步；预锁点无双方位同时保船减误报。两次相同输入独立复现，正式可评分面积 0。 [完整结果](opensar_recall_margin_loss/RESULT_ZH.md)
+
 由已发布两地点标准化 5% 部分 AUC 复算保守零误报上界。7727 IW3 七个分数全为零船，ABAE IW3 两中心的最宽上界为 3、2 艘。 [推导和匿名上界](opensar_iw3_pauc_ceiling/RESULT_ZH.md)
 
 IW3 弱船与强非船比较已锁定五臂，现比较 80% 召回边界上的船排序和等数量随机船对照。 [登记](opensar_recall_margin_loss/PROTOCOL_ZH.md)
