@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+Hovden 同次实测 VV 与 VH 校准、独立水陆格和相邻风场固定控制。 [公开科学读数](norway_2bcb_hovden_focused_controls/RESULT_ZH.md)
+
 挪威 2BCB 历史函数修复和前后实际 GeoTIFF 块核验，Lillevik 另有公开原始回波及档案照核验。 [独立回归](norway_2bcb_hovden_focused_controls/HEIGHT_CORRECTION_ZH.md) · [照片与第 21 组](norway_2bcb_lillevik_camera_native_join/RESULT_ZH.md)
 
 挪威 VMS 两次完整读取、夹逼模型与留中点误差；澳洲新独立船载导航和原像元对照。 [回执与复跑](norway_2bcb_vms_bracket_geometry/RESULT_ZH.md) · [像元查核](csiro_hobart_additional_ownship/RESULT_ZH.md)
