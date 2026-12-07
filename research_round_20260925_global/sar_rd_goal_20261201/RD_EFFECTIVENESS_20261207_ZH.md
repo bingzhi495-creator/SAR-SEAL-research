@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+Horten 311802 实读两期同平台同轨 146 历史 VH/VV GRD，共 9,842,274 B。原位历史场共同有 2,126 格，原位和东西错位三臂共同 1,703 格。历史输入不使用船位，实际排序范围和结果单列。 [历史影像和几何支撑](horten_311802_historical_grd_access/RESULT_ZH.md)
+
 加拿大 Prince Rupert 两路 ONC 公开岸机实读近时相片目录及 HLS 视频。两机位目录均只在对应公开 Umbra CPHD 真实时窗前 193.000685 秒和后 84.360978 秒有绝对时间照片。日视频无逐帧 UTC。新增正式完整评分面积 0 km²。 [独立岸机实读](prince_rupert_onc_surface_umbra_clock/receipt.json)
 
 西非同一四模型用全域无标签候选经验秩重新跨日期固定工作点。原功率晚日从 0 到 3 船／0 明确非船，功率条件形状保持 0 船，置换对照 11 船／6 明确非船。给定位置的 80% 召回负担没有实质改善。 [无标签百分位实测](west_conditional_shape_quantile_lock/RESULT_ZH.md)

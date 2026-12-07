@@ -80,7 +80,7 @@ def matches(all_sets, positions):
 
 
 def driver():
-    provider=runpy.run_path(str(ROOT/"horten_311802_historical_grd_access"/"probe.py"))
+    provider=runpy.run_path(str(ROOT/"horten_311802_historical_grd_access"/"provider.py"))
     returned=[]
     def compare(blind,cells,scores):
         C["verify_blind"](blind)

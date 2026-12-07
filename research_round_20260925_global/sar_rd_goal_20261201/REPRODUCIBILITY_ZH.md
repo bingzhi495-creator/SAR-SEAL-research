@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+311802 两期同轨 GRD 四个匿名 COG 精确实读并校验原注记，用同一水掩膜比较三个固定位置。 [历史图像读取](horten_311802_historical_grd_access/RESULT_ZH.md)
+
 以完整历史未标候选分布校正两日分数，两个独立运行逐字节一致，且训练态和旧阈均复现。 [刻度复现](west_conditional_shape_quantile_lock/RESULT_ZH.md)
 
 西非功率条件形状 3 种子、300 次 update 的两次独立拟合与正负中心回放逐字节一致。 [复算参数](west_conditional_shape_tail_rank/RESULT_ZH.md)
