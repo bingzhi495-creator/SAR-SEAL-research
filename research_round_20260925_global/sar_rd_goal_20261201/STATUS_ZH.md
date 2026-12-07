@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+特隆赫姆公开港口资料通过匿名 Range 实际解包两个带精确 UTC 的相机帧。相机采集日与现有 145 个可读原始母景均无同日重合；对应官方目录三景均在两次相机采集之间。正式面积仍为 0 km²。 [同步与实读边界](trondheim_mut_native_clock_admission/RESULT_ZH.md)
+
 三个同期美国船闸位置各解码 Sentinel-1D GRD VV／VH 两个 25×25 窗，合计 3,750 个有效非零像元。包含真实跨瓦片窗口，原始回波访问边界不变。该数据支持聚焦局部复核，正式原生 RD 面积仍为 0 km²。 [闸区聚焦像元](usace_gulf_florida_grd_lock_tiles/RESULT_ZH.md)
 
 USACE 墨西哥湾和佛罗里达三个船闸的过闸实录新增 5 个闸区与过境配对，涉及三次独立 Sentinel-1D 采集。三份 Level-0 匿名访问均未交付回波。Valencia 两次同期采集各实读 625 个聚焦 VH 像元，位置以水听器为准。正式独立面积仍为 0 km²。 [美国船闸](usace_gulf_florida_independent_lock_native_join/RESULT_ZH.md) · [西班牙实际像元](portia_valencia_public_grd_tiles/RESULT_ZH.md)
