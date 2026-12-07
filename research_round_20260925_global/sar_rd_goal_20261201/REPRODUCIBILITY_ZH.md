@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+挪威站定位的两次公开真回波复读和海上历史航标，以及澳洲另两次独立 GPS 的聚焦控制。 [原生窗口与参数](norway_2bcb_love_surface_geometry/RESULT_ZH.md) · [聚焦像元及控制](csiro_cross_take_focused_control/RESULT_ZH.md)
+
 CSIRO 民用航次两种采样间隔、实际同窗、局部聚焦原像元及标准 RAW 请求回执。 [公开复算](csiro_public_ownship_iw_admission/RESULT_ZH.md)
 
 2BCB 的第 12 组距压和实际 RD 算法对直接卷积核验，另有两个官方声学的近时访问记录。 [重算入口](norway_2bcb_love_acoustic_admission/RESULT_ZH.md)
