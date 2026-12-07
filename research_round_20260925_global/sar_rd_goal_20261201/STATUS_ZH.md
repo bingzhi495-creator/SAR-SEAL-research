@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+Kattegat 公开补充档识别71个联合母景，新增22个 Anholt 来源，仍晚于已知145个可读母产品。未取得独立全域船表，新增正式面积0 km²。 [补充档核验](kattegat_public_reference_raw_join/ARCHIVE_SCOPE_FOLLOWUP_ZH.md)
+
 OpenSAR 低误报实跑复现全部220张裁片和三旧模型48组计数。103更新的三段谱难负例臂在验证锁下为21船／0非船，但在2228比全部配对多报33–34个明确非船。延至300更新未解决，正式仍 0 km²。 [回放结果](opensar_spectral_tail_holdout/RESULT_ZH.md)
 
 44A7 的加拿大 EODMS 官方目录实查在同期未给 RCM／RADARSAT‑2 区域条目；EMSA 年度表实读出外框中 33 个年度事件，缺采集时刻和完整逐船参照。正式新增面积 0 km²。 [两档实际核查](baltic_44a7_eodms_emsa_reference/RESULT_ZH.md)

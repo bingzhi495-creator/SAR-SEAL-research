@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+Kattegat 再实读两份作者公开场景索引，联合71个母景均与已知可读原始母景时间不相交，公开实景目视及AIS比较未给全域船舶分母。 [档案覆盖核验](kattegat_public_reference_raw_join/ARCHIVE_SCOPE_FOLLOWUP_ZH.md)
+
 确证新小头的低误报收益不能跨场稳定。103更新时，在1D44难负例多4船且多1非船，在2228多3–6船且多33–34非船。原场景的平均谱后验高召回收益与低误报目标分别保留。 [整齐口径的全量与随机对照](opensar_spectral_tail_holdout/RESULT_ZH.md)
 
 44A7 夜间候选追加加拿大官方目录与欧盟事件原表实测，33 条同空间年度记录没有时钟和足迹，均未增加独立海面评分。 [官方档案证据](baltic_44a7_eodms_emsa_reference/RESULT_ZH.md)

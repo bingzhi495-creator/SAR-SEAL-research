@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+Kattegat 追加了公开检索与嵌入档场景集合关系的聚合及远端版本记录，按补充报告的字段和采集键可重复验证。 [核验范围](kattegat_public_reference_raw_join/ARCHIVE_SCOPE_FOLLOWUP_ZH.md)
+
 OpenSAR 六个新分支先锁两个验证母景，才顺序回放220张合格裁片。已核 SHA 与旧分数48组复跑，`verify.py` 逐景检查预算、回放、原阈值和分母。 [确证回执与代码](opensar_spectral_tail_holdout/RESULT_ZH.md)
 
 44A7 EODMS／EMSA 的官方目录响应用全球阳性对照，年度事件统计用 `python -B probe.py receipt.json --verify` 离线复核。 [实际字段、口径及代码](baltic_44a7_eodms_emsa_reference/RESULT_ZH.md)
