@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+Warnemünde 近九日 5 个 ESA 官方 IW 计划的当地太阳高度均在 −18.47° 到 −13.96°，以实际图像验证夜间可判水面。 [规划与日照复算](warnemunde_prospective_iw_light/RESULT_ZH.md)
+
 单 VV 在三个开发过境固定门均找到更多已知船，0→3、0→1、1→2，也增加固定门候选。同等候选量只有 0C85 两预算下稳定多于 VH，194F 和 A8BD 的共同域前 10 条持平。 [三过境主窗实测对照](native_rd_three_pass_polarisation/RESULT_ZH.md)
 
 Saltstraumen 实读三份近期 NBS RAW 的合法 ZIP 前缀及该地双极化目录秒钟。官方新岸机有直播但缺已核验的回看帧 UTC 与连续视域。2016 年 NRK 同地实况六节可识别，窄水道当天 RAW 目录为零。正式可评分 0 km²。 [现场和卫星时钟](saltstraumen_live_native_prospective/RESULT_ZH.md)
