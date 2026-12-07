@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+由已发布两地点标准化 5% 部分 AUC 复算保守零误报上界。7727 IW3 七个分数全为零船，ABAE IW3 两中心的最宽上界为 3、2 艘。 [推导和匿名上界](opensar_iw3_pauc_ceiling/RESULT_ZH.md)
+
 IW3 弱船与强非船比较已锁定五臂，现比较 80% 召回边界上的船排序和等数量随机船对照。 [登记](opensar_recall_margin_loss/PROTOCOL_ZH.md)
 
 周期多普勒四臂完成真实两采集和 220 裁片。整数频移数值不变，但 1D44 低误报收益未在 2228 复现；补 IW3 少误报伴随漏船。工程验收 0 km²。 [固定点与压力回放](opensar_cyclic_doppler/RESULT_ZH.md)

@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+IW3 零误报阈值上界由已发布 pAUC 离线逆算，以十进制容差检查同分排序及真实固定点。 [实现与验证](opensar_iw3_pauc_ceiling/RESULT_ZH.md)
+
 沿用 7727／ABAE 地理隔离及相同批序与训练预算，五臂排序待实跑。 [损失与验证](opensar_recall_margin_loss/PROTOCOL_ZH.md)
 
 周期多普勒真实回放匹配公开 220 裁片原指纹，并复现 12 个原工作点。用 `opensar_cyclic_doppler/verify.py receipt.json calibration.json aggregate.json` 复验报告。 [匿名聚合](opensar_cyclic_doppler/aggregate.json)
