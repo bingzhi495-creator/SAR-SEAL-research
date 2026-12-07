@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+美国 USGS Oregon 海岸白昼航空调查实核 3,930 个相机点、三份真实 JPEG GPS 时间和邻近 Sentinel-1D 目录。最乐观亦差 8 小时 16 分 42 秒。没有新完整船舶真值或正式面积。 [白昼航空档核查](oregon_usgs_aerial_clock_native_join/RESULT_ZH.md)
+
 Warnemünde 两岸机有可匿名解码的近时原片，三份匹配原始档案均实读有效前缀。按当地冬令时解释，97AF 的 3.09 秒突发夹在两张实际照片之间，末侧差 4.954 秒。夜雾、照明、UTC 校准和水面足迹仍不支持整景独立评分。 [近时原片和雷达时钟](warnemunde_dual_shore_camera_native/RESULT_ZH.md)
 
 A8BD 第二次在线复算重现固定海图面积、几何时钟、候选次序摘要与全部关联，只有 ASF HTTP 包装的两个摘要变化。 [复验回执](horten_a8bd_092712_dualpol_blind/verification.json)
