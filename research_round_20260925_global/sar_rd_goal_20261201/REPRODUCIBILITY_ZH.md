@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+四邻距复列、错时和错列对照在西非四次历史采集按同一父洪重新计算匹配。两次复跑的锁和结果逐字节一致。 [程序和回执](west_rd_flank_complex_prediction/RESULT_ZH.md)
+
 Fira 两种包头时间、两个近时聚焦产品的 RAW 来源、64 脉冲局部回波及距离与频率控制可复算并离线验证。 [先验范围与结果](aegean_dd75_fira_native/RESULT_ZH.md)
 
 Fira 母景公开气象逐平台、实际航运日表、岸机档案、光学范围与逐船目录均有可复算读取边界。 [匿名回执](aegean_dd75_independent_census_frontier/RESULT_ZH.md)
