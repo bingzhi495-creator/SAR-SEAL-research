@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+风机真实剖面的预测侧比镜像侧高 ≥2 dB 的为 664／812，反向 14，5 个降轨中不复现，不能用作通用减误报。Marconi 实拍时钟已读，最近公开首帧距覆盖场景 298 秒。两个独立来源都未形成工程评分。 [设施读数](deepowt_look_side_negative/RESULT_ZH.md) · [岸机时钟](marconi_coastcam_s1_native_join/RESULT_ZH.md)
+
 OpenSAR 1D44 由公开标签候选推进至 8 张真实 VH 距压阵列和 302 个 RD 窗，未另存回波。合格船舶标签逐片计 7 条，明确非船为 0。该早段未逐片重核地理隔离，2228 仍无真实阵列。 [流式实读](opensar_streaming_evaluation_intake/RESULT_ZH.md)
 
 OpenSAR 2228 的 405 个作者测试裁片通过 25 km 地点隔离，有 159 个船舶和 578 个高／中置信明确非船源编号可作为读取前候选。尚未实读这一景或 1D44 的距压阵列。Oulu 同次邻切片名义重叠 7.400 秒，晚 12 天同轨聚焦实测出现明显变化的离岸对照，缺原生回波和同刻完整船体真值。两项均未新增正式独立评分。 [留区标签](opensar_region_heldout_nonship_intake/RESULT_ZH.md) · [同轨对照](oulu_6c9d_adjacent_revisit/RESULT_ZH.md)

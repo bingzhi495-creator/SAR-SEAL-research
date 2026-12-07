@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+DeepOWT 1,482 条实际聚焦剖面补充了设施方向对照，升轨证据明显且降轨仅 5 个已建事件，不设置原生 RD 硬门。Marconi 16,212 条实拍首帧与 66 条覆盖岸机的 RAW 记录没有 ±180 秒重合，两件最近原档未获匿名波形。两项正式新增面积均为 0 km²。 [设施方向读数](deepowt_look_side_negative/RESULT_ZH.md) · [岸机同步核查](marconi_coastcam_s1_native_join/RESULT_ZH.md)
+
 OpenSAR 固定版 1 GiB 流式实读已解码新测试母景 1D44 的 8 张 VH 距压裁片，得到 302 个完整 RD 窗。按片计有 7 条满足双索引和两种非零支持的船舶标签，明确非船 0。2228 尚未读到，正式独立评分仍为 0 km²。 [实际入场](opensar_streaming_evaluation_intake/RESULT_ZH.md)
 
 OpenSAR 2228 留区核查确认 405 个作者测试裁片均离作者训练与验证裁片超过 25 km，159 个船舶和 578 个明确非船源编号具备高／中置信度、距压框和双索引。2228、1D44 均未实读距压阵列。Oulu 晚 12 天同轨聚焦对照已实读，原始邻片没有匿名回波。正式独立评分面积仍为 0 km²。 [OpenSAR 留区](opensar_region_heldout_nonship_intake/RESULT_ZH.md) · [Oulu 重访](oulu_6c9d_adjacent_revisit/RESULT_ZH.md)
