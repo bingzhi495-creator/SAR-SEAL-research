@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+边际浓度在另两历史母景完成 220 VH 裁片实读，原锁零明确非船收益未迁移。2228 IW3 检出 8–9／60，误判 38／359，原亮度检出 23 并误判 35。无正式评分。 [双景复验](opensar_marginal_concentration_replay/RESULT_ZH.md)
+
 实读 ESA Sentinel-1C/D 最新两份计划，拉韦纳港 12/9 的 015641 是有两港点名义覆盖的最近未来段；12/5 两个过去同条带 RAW 目录覆盖港点，日期超现有港务回看。未取得科学回波或整景真值。 [实际计划和目录](ravenna_december_iw_prospective_join/RESULT_ZH.md)
 
 意大利公开港务 API 取得拉韦纳 12/6 的 7 条实到和 5 条实离，11 条带泊位名。时钟仅实测到分钟；2022 过境请求未取得。现有接口可供后续新采集做旁证。 [实读与访问窗](italy_mnsw_public_actual_port_call/RESULT_ZH.md)

@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+无训练边际分数的历史波形回放通过原标签摘要、真实源归档和 12 项分层总量核验。 [复算](opensar_marginal_concentration_replay/RESULT_ZH.md)
+
 拉韦纳近期前瞻日期由两份官方 KML 的实际多边形和同条带 RAW 精确目录筛选。 [聚合记录](ravenna_december_iw_prospective_join/RESULT_ZH.md)
 
 意大利海岸警卫队公开到离港接口已核验官方 OpenAPI、实际事件与可用日期窗口。 [匿名复现](italy_mnsw_public_actual_port_call/RESULT_ZH.md)
