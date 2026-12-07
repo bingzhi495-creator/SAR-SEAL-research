@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+A8BD 第二次在线复算重现固定海图面积、几何时钟、候选次序摘要与全部关联，只有 ASF HTTP 包装的两个摘要变化。 [复验回执](horten_a8bd_092712_dualpol_blind/verification.json)
+
 Saltstraumen 实读三份近期 NBS RAW 的合法 ZIP 前缀及该地双极化目录秒钟。官方新岸机有直播但缺已核验的回看帧 UTC 与连续视域。2016 年 NRK 同地实况六节可识别，窄水道当天 RAW 目录为零。正式可评分 0 km²。 [现场和卫星时钟](saltstraumen_live_native_prospective/RESULT_ZH.md)
 
 第三次过境 A8BD 在 750 格真实盲扫中，主窗固定 8 dB 的 VV 在两原点均找到 2／2 艘，VH 与同频合取为 1／2。共同域各取前 10 条时三者均为 1／2；稳健主瓣按 VH 固定候选量时 VV 保全两船。正式独立评分仍为 0 km²。 [A8BD 双极化盲扫](horten_a8bd_092712_dualpol_blind/RESULT_ZH.md)
