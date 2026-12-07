@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+Warnemünde 两岸机有可匿名解码的近时原片，三份匹配原始档案均实读有效前缀。按当地冬令时解释，97AF 的 3.09 秒突发夹在两张实际照片之间，末侧差 4.954 秒。夜雾、照明、UTC 校准和水面足迹仍不支持整景独立评分。 [近时原片和雷达时钟](warnemunde_dual_shore_camera_native/RESULT_ZH.md)
+
 A8BD 第二次在线复算重现固定海图面积、几何时钟、候选次序摘要与全部关联，只有 ASF HTTP 包装的两个摘要变化。 [复验回执](horten_a8bd_092712_dualpol_blind/verification.json)
 
 Saltstraumen 实读三份近期 NBS RAW 的合法 ZIP 前缀及该地双极化目录秒钟。官方新岸机有直播但缺已核验的回看帧 UTC 与连续视域。2016 年 NRK 同地实况六节可识别，窄水道当天 RAW 目录为零。正式可评分 0 km²。 [现场和卫星时钟](saltstraumen_live_native_prospective/RESULT_ZH.md)

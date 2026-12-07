@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+Warnemünde 两岸机有可匿名解码的近时原片，三份匹配原始档案均实读有效前缀。按当地冬令时解释，97AF 的 3.09 秒突发夹在两张实际照片之间，末侧差 4.954 秒。夜雾、照明、UTC 校准和水面足迹仍不支持整景独立评分。 [近时原片和雷达时钟](warnemunde_dual_shore_camera_native/RESULT_ZH.md)
+
 Warnemünde 近九日 5 个 ESA 官方 IW 计划的当地太阳高度均在 −18.47° 到 −13.96°，以实际图像验证夜间可判水面。 [规划与日照复算](warnemunde_prospective_iw_light/RESULT_ZH.md)
 
 单 VV 在三个开发过境固定门均找到更多已知船，0→3、0→1、1→2，也增加固定门候选。同等候选量只有 0C85 两预算下稳定多于 VH，194F 和 A8BD 的共同域前 10 条持平。 [三过境主窗实测对照](native_rd_three_pass_polarisation/RESULT_ZH.md)
