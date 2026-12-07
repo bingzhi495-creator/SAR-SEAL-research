@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+实读 ESA Sentinel-1C/D 最新两份计划，拉韦纳港 12/9 的 015641 是有两港点名义覆盖的最近未来段；12/5 两个过去同条带 RAW 目录覆盖港点，日期超现有港务回看。未取得科学回波或整景真值。 [实际计划和目录](ravenna_december_iw_prospective_join/RESULT_ZH.md)
+
 意大利公开港务 API 取得拉韦纳 12/6 的 7 条实到和 5 条实离，11 条带泊位名。时钟仅实测到分钟；2022 过境请求未取得。现有接口可供后续新采集做旁证。 [实读与访问窗](italy_mnsw_public_actual_port_call/RESULT_ZH.md)
 
 真实二维支路四臂完成等预算小规模训练。IW3 少误报伴随漏船，同容量完全去联合关联的对照在 ABAE 低误报端领先，7727 不能复现。两次全量复算逐字节一致。 [两地点实测](opensar_joint_rd_shape/RESULT_ZH.md)
