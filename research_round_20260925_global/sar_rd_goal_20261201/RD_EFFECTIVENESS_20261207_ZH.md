@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+周期多普勒四臂完成真实两采集和 220 裁片。整数频移数值不变，但 1D44 低误报收益未在 2228 复现；补 IW3 少误报伴随漏船。工程验收 0 km²。 [固定点与压力回放](opensar_cyclic_doppler/RESULT_ZH.md)
+
 实训验证更改 IW3 对象抽样权重可挽回部分漏船。对象等权比母景等权在两个内部居地和两中心均多检船，但误报也上升，弱船排序收益未稳定。正式面积 0。 [实测、种子与边界](opensar_iw3_exposure_weighting/RESULT_ZH.md)
 
 已登记相同训练预算的 IW3 新负例抽样对照，保留八景及两个内部地理留区，检验单例过采样的影响。状态为设计已锁。 [权重补充试验](opensar_iw3_exposure_weighting/PROTOCOL_ZH.md)
