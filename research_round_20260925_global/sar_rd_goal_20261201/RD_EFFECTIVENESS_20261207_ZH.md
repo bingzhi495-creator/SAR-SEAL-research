@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+0C85 实测 239 对同脉冲 VV／VH，双通道接收注解零偏差，实包注解最大差 1 µs，两个通道均实际有效距压。丹麦 Helgenæs 从公开作者文件精确取读 11 个人工观测窗，与 3 次候选 Sentinel-1 采集零重合。 [双通道实包](horten_311802_native_dualpol_access/RESULT_ZH.md) · [丹麦独立参考时钟](helgenaes_theodolite_native_join/RESULT_ZH.md)
+
 同轨 146 的 311802 三日期独立精确 NBS SLC 实读 12,558,860 B 元数据。同平台 11/24 与当前使用同三份生产辅助文件，三个事先固定水域锚在各日期有效掩膜均无完整 5×5 窗。11/30 另实核一条独立渡轮。 [逐物理条带和航次核查](horten_311802_same_track_history/RESULT_ZH.md)
 
 Prince Rupert 从绝对岸机时钟反查了 10 个独立同地 Sentinel-1 突发，找到 60 条独立照片登记，0 张在雷达窗内。最近只晚 11.285562 秒，实际原生公开读取仍为 0。 [照片时钟与原始入口](prince_rupert_onc_still_first_native_join/receipt.json)

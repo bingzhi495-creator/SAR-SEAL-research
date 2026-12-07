@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+0C85 实测 239 对同脉冲 VV／VH，双通道接收注解零偏差，实包注解最大差 1 µs，两个通道均实际有效距压。丹麦 Helgenæs 从公开作者文件精确取读 11 个人工观测窗，与 3 次候选 Sentinel-1 采集零重合。 [双通道实包](horten_311802_native_dualpol_access/RESULT_ZH.md) · [丹麦独立参考时钟](helgenaes_theodolite_native_join/RESULT_ZH.md)
+
 以两期同轨对比原位和东西错移，先复现已发布 100 m 盲扫再固定所有三路排序。 [实际读数与复现](horten_311802_history_rerank/RESULT_ZH.md)
 
 311802 两期同轨 GRD 四个匿名 COG 精确实读并校验原注记，用同一水掩膜比较三个固定位置。 [历史图像读取](horten_311802_historical_grd_access/RESULT_ZH.md)
