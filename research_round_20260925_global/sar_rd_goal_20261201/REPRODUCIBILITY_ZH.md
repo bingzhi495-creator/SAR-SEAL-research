@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+事前归档的 NOSDRA 要素按发行时间、事件位置和真实搜索覆盖复核，保存匿名计数及独立公开查询。 [复算和证据边界](west_predated_facility_nosdra_coverage/RESULT_ZH.md)
+
 两处先于采集的航海固定物，按海面实际支持和同一次 VH 实测波形复核。重建锁表与历史逐角色记录均逐字节复现。 [协议及源码](west_chart_asof_current_gate/RESULT_ZH.md)
 
 特隆赫姆相机压缩档前缀的帧解码、时间戳与现有真回波母景目录配对。 [采集时钟核查](trondheim_mut_native_clock_admission/RESULT_ZH.md)
