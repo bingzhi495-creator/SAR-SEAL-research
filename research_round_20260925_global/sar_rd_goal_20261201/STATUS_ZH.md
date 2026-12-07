@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+挪威 Entur 秒级民渡近期实录正对照成立，四个已有原生母景日的历史接口均空。4681 相邻斜距重复峰锁点及新版复验尚待运行。 [渡轮实际档案](oksfjord_entur_realtime_reference/RESULT_ZH.md) · [4681 协议](opensar_4681_crossfit_range_replay/PROTOCOL_ZH.md)
+
 两内部留区的相邻斜距竞争门未减少原 CNN 冻结点误报。中央重复峰与 CNN 并用，在相同明确非船数下补检 2–3 艘。ABAE 同频控制在留区标签辅助下可达 19／23 船、3／4 个明确非船，另一母景未复现。 [相邻斜距读出](opensar_crossfit_range_competition/RESULT_ZH.md)
 
 官方相机档实读覆盖四个原始母景名义范围的挪威 25 个站点，25 个匿名相机集合均返回需认证。威尔士三个可读相机图册的 75 个公开时标均晚于 82C1 雷达过境。无同期图像与新增正式面积。 [挪威与威尔士官方相机档](kystverket_camera_iw_archive/RESULT_ZH.md)

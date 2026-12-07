@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+Øksfjord 民用渡轮的实际到离港有新的秒级公开正对照，已知覆盖渡口的 6669 当日档案为空。 [实读](oksfjord_entur_realtime_reference/RESULT_ZH.md)
+
 两内部留区的相邻斜距竞争门未减少原 CNN 冻结点误报。中央重复峰与 CNN 并用，在相同明确非船数下补检 2–3 艘。ABAE 同频控制在留区标签辅助下可达 19／23 船、3／4 个明确非船，另一母景未复现。 [相邻斜距读出](opensar_crossfit_range_competition/RESULT_ZH.md)
 
 官方相机档实读覆盖四个原始母景名义范围的挪威 25 个站点，25 个匿名相机集合均返回需认证。威尔士三个可读相机图册的 75 个公开时标均晚于 82C1 雷达过境。无同期图像与新增正式面积。 [挪威与威尔士官方相机档](kystverket_camera_iw_archive/RESULT_ZH.md)
