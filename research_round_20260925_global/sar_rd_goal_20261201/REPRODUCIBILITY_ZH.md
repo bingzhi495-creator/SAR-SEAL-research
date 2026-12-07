@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+Oulu 4E82/6093 生产清单、双极化控制点覆盖和岸侧对照的实际 GeoTIFF 读取可复算。 [源码](oulu_focused_grd_boundary/study.py) · [真实读数](oulu_focused_grd_boundary/receipt.json)
+
 Oulu OR 的 AIS 静态尺寸及天线偏置，精细岸线几何和同日上午两个 SCL 实测瓦片可复算。 [数据与程序](oulu_eb0c_or102_hull_geometry/RESULT_ZH.md)
 
 OR/102 实读三个原对象并逐项核对 SHA-256、真实双时钟地理与相同波形的同频、错频控制。 [窗口和复验](oulu_eb0c_ais_native_support/RESULT_ZH.md)
