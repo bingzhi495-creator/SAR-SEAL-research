@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+DLR Bremerhaven 岸基 ShipSG 两份完整公开 COCO 实读 3,505 个图像条目，绝对曝光时间字段全空。三个实际 JPEG 的 EXIF 未提供时钟。无法建立 Sentinel-1 同次配对，新增正式独立评分为 0 km²。 [独立岸基标签准入](dlr_shipsg_absolute_time_audit/RESULT_ZH.md)
+
 311802 盲扫汇总复现后才回放三条独立 AIS 正例。固定 8 dB 门在两种原点及三个关联半径下均为 0／3。仅六对照的主 PDU 在 240 m 下保持 3／3，但主瓣增至 156 条候选，其中 153 条身份未知。主瓣选窗的局部功率收益没有转为此固定检测门的有效收获。正式独立评分仍为 0 km²。 [盲后关联](horten_311802_blind_water_rd/ASSOCIATION_RESULT_ZH.md)
 
 311802 在不读取 AIS 的情况下，对 541 个固定水格的真实 238 脉冲、3,681,584 B 完成盲扫，覆盖网格与官方海面交 20.790359 km²。固定门下主 PDU 9→13 个候选、生产等效 10→12 个候选。该计数无完整独立船舶真值，正式可评分面积 0 km²。 [实测盲扫](horten_311802_blind_water_rd/RESULT_ZH.md)
