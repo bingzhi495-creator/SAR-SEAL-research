@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+双侧局部性使用 128×33 原生真实窗，当前为固定协议，训练待复核。 [基线和控制](opensar_simultaneous_flank/PROTOCOL_ZH.md)
+
 无训练边际分数的历史波形回放通过原标签摘要、真实源归档和 12 项分层总量核验。 [复算](opensar_marginal_concentration_replay/RESULT_ZH.md)
 
 拉韦纳近期前瞻日期由两份官方 KML 的实际多边形和同条带 RAW 精确目录筛选。 [聚合记录](ravenna_december_iw_prospective_join/RESULT_ZH.md)
