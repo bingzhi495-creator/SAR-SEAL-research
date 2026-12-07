@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+OpenSAR 1D44 同一固定 64×33 功率读出用 `study.py` 实读 1,050,148,864 B，`geojoin.py` 逐片复核原源、原框和地理隔离。三谱固定读出已登记为下一次复算。 [实测回执及依赖](opensar_2228_targeted_intake/RESULT_ZH.md)
+
 设施方向对照从固定 Zenodo ZIP 分片及公开人工标签取聚合统计。Marconi 从 USGS 完整时间索引、两幅控制 JPEG 和 ASF 目录复算，`python -B verify.py` 验证固定回执。两处均无源图落盘。 [设施复算](deepowt_look_side_negative/RESULT_ZH.md) · [岸机复算](marconi_coastcam_s1_native_join/RESULT_ZH.md)
 
 OpenSAR 流式实读使用 `python -B study.py NEW_RECEIPT_JSON --mib 1024` 将压缩段限在 1 GiB，并验证旧 256 KiB SHA。1D44 解码 8 张且每张做傅里叶前后逐距能量核验，程序只写聚合回执。 [输入与计数](opensar_streaming_evaluation_intake/RESULT_ZH.md)

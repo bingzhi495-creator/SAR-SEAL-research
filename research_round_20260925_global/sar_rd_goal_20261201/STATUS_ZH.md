@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+1D44 留区实测已得到 55 船和 26 明确非船。给定框的固定亮度 AUC 为 0.4804／0.4776，四错位校正没有恢复可靠分离。同一次网络读取在 1,050,148,864 B 后超时，2228 无实读。三模型固定复验已登记，当前正式独立评分 0 km²。 [1D44 实测](opensar_2228_targeted_intake/RESULT_ZH.md)
+
 DeepOWT 1,482 条实际聚焦剖面补充了设施方向对照，升轨证据明显且降轨仅 5 个已建事件，不设置原生 RD 硬门。Marconi 16,212 条实拍首帧与 66 条覆盖岸机的 RAW 记录没有 ±180 秒重合，两件最近原档未获匿名波形。两项正式新增面积均为 0 km²。 [设施方向读数](deepowt_look_side_negative/RESULT_ZH.md) · [岸机同步核查](marconi_coastcam_s1_native_join/RESULT_ZH.md)
 
 OpenSAR 固定版 1 GiB 流式实读已解码新测试母景 1D44 的 8 张 VH 距压裁片，得到 302 个完整 RD 窗。按片计有 7 条满足双索引和两种非零支持的船舶标签，明确非船 0。2228 尚未读到，正式独立评分仍为 0 km²。 [实际入场](opensar_streaming_evaluation_intake/RESULT_ZH.md)

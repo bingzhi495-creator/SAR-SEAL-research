@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+OpenSAR 1D44 新台账在距作者训练／验证 25 km 外实测 55 船和 26 明确非船。真实局部亮度的两个脉冲中心 AUC 约 0.48；严格同突发均为 0.427。范围为给定框，新增工程面积 0 km²。 [留区复验](opensar_2228_targeted_intake/RESULT_ZH.md)
+
 风机真实剖面的预测侧比镜像侧高 ≥2 dB 的为 664／812，反向 14，5 个降轨中不复现，不能用作通用减误报。Marconi 实拍时钟已读，最近公开首帧距覆盖场景 298 秒。两个独立来源都未形成工程评分。 [设施读数](deepowt_look_side_negative/RESULT_ZH.md) · [岸机时钟](marconi_coastcam_s1_native_join/RESULT_ZH.md)
 
 OpenSAR 1D44 由公开标签候选推进至 8 张真实 VH 距压阵列和 302 个 RD 窗，未另存回波。合格船舶标签逐片计 7 条，明确非船为 0。该早段未逐片重核地理隔离，2228 仍无真实阵列。 [流式实读](opensar_streaming_evaluation_intake/RESULT_ZH.md)
