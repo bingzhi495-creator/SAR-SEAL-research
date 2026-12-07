@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+浦项民用航道 PoLaRIS 导航档 6 组经校验实读 66,878 条。ASF／CDSE 同地 IW 原始目录均无同时观测，论文标注时段中最接近仍相差 12,802.716 秒。新增正式独立可评分面积 0 km²。 [韩国公开独立源准入](pohang_poLaRIS_native_clock_admission/RESULT_ZH.md)
+
 基尔 A9F3 NikolaiKam 单机 25 张相邻实帧复查，9,076 px 固定水带未辨明船体。按 :18／:27 两帧夹住局部地面回波，所需曝光误差上界 <4.298727 s；6 点地图水带仅条件侵蚀，地理对应和实际船型可查性仍待验，正式可评分 0 km²。 [25 帧复查](kiel_a9f3_optical_water_sequence/RESULT_ZH.md) · [夹持条件](kiel_a9f3_truth_bracketing/RESULT_ZH.md)
 
 基尔官方 DOP20 与单机图分别确认民用渡轮码头间的局部开水候选，正射圈选 0.011397 km²；相机水面像区与正射尚无可复核的透视地理变换。远岸红色候选未定为民用船，所以正式可评分面积仍为 0 km²。 [候选水域与光学空间边界](kiel_a9f3_optical_geometry/RESULT_ZH.md)
