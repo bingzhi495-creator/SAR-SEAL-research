@@ -324,6 +324,8 @@ Warnemünde 97AF 已公开实读双极化距频窗，前后港口画面可辨民
 
 基尔候选水面已完成原生主瓣包络、相机外参可辨性与时序空水域复查，浦项多传感器独立档案也完成同场准入。 [基尔配准实测](research_round_20260925_global/sar_rd_goal_20261201/kiel_a9f3_camera_calibration_review/RESULT_ZH.md) · [浦项定时核验](research_round_20260925_global/sar_rd_goal_20261201/pohang_poLaRIS_native_clock_admission/RESULT_ZH.md)
 
+新增公开海事 RD 联合误报预算复算，以及瑞典和挪威民用观测源的实际计时核验。 [联合预算](research_round_20260925_global/sar_rd_goal_20261201/rd_joint_acceptance_budget_audit/RESULT_ZH.md) · [瑞典相机归档](research_round_20260925_global/sar_rd_goal_20261201/goteborg_alvsborgsbron_aisaux_independent_clock/RESULT_ZH.md) · [挪威港相机](research_round_20260925_global/sar_rd_goal_20261201/kristiansand_road_camera_prospective_iw/RESULT_ZH.md)
+
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
 挪威同频背景与分半相位实验已独立复跑。候选锁逐字节一致，八个分支评分一致，官方 AIS 响应长度相差 1 B。[复配实测与复核](./research_round_20260925_global/sar_rd_goal_20261201/norway_06685c_civil_fixed_filters/RESULT_ZH.md)

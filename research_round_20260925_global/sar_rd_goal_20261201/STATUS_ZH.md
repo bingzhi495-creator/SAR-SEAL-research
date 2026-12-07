@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+瑞典 Älvsborgsbron 原生档索引看似与 ASF 目录同期，但实际帧烧录偏差达 686 秒，最近可见图像仍晚于 CDSE 精确突发 28.09 秒。挪威 Kristiansand 港实读水面直播和三份匿名 RAW 归档头，发现标签与分片时钟相差 4 秒，近期计划全在民用曙暮光之外。两条正式评分仍 0 km²。 [哥德堡时标](goteborg_alvsborgsbron_aisaux_independent_clock/RESULT_ZH.md) · [Kristiansand 公开取证](kristiansand_road_camera_prospective_iw/RESULT_ZH.md)
+
 联合工作点复算：西非纯 RD 双筛查 132／165 艘、408 条计费，仍有 179 条明确非船和 1 条重复，面积容许最多 3 条。波兰 3,153.75 km² 条件实扫仅六个候选；点指标要求六条皆为独立真船且总船数至多七艘，身份和独立面积仍待核。 [联合约束与复现](rd_joint_acceptance_budget_audit/RESULT_ZH.md)
 
 基尔民用 DOP20 候选的六顶点与中心共有 51 个稳健主瓣 PRI，真实参数地面散射窗 17:00:22.291738–22.320974 UTC。州 LoD2 实查三个同高屋角约束不足，四种小残差配准的水域投影面积相差近一倍。地图水面与光学轮廓未成立共同定位，正式面积 0 km²。 [地图候选主瓣](kiel_a9f3_map_roi_support/RESULT_ZH.md) · [相机校准实测](kiel_a9f3_camera_calibration_review/RESULT_ZH.md)
