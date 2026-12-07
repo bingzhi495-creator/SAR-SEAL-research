@@ -1,6 +1,6 @@
 # 两条 SAR–RD 路线的复现入口
 
-Fira 两种包头时间、两个近时聚焦产品的 RAW 来源、64 脉冲局部回波及风格控制可复算并离线验证。 [先验范围与结果](aegean_dd75_fira_native/RESULT_ZH.md)
+Fira 两种包头时间、两个近时聚焦产品的 RAW 来源、64 脉冲局部回波及距离与频率控制可复算并离线验证。 [先验范围与结果](aegean_dd75_fira_native/RESULT_ZH.md)
 
 Fira 母景公开气象逐平台、实际航运日表、岸机档案、光学范围与逐船目录均有可复算读取边界。 [匿名回执](aegean_dd75_independent_census_frontier/RESULT_ZH.md)
 
