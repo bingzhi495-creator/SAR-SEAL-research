@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+OpenSAR 作者训练区新增 128 个有双中心真实支持的 IW3 明确非船，完成 4 臂×3 种子同容量核验和两景锁阈。所有臂无验证双景联合 90%／80% 阈，历史回放待核验。Satlas 光学档和巴塔哥尼亚 C426 海事记录均未增加同期整景真值。 [模型与锁](opensar_cyclic_doppler/calibration.json) · [光学档](satlas_marine_infrastructure_signal_admission/RESULT_ZH.md) · [智利海道](patagonia_c426_pilotage_incident_scope/RESULT_ZH.md)
+
 OpenSAR 低误报剩余排序缺口转为同容量周期多普勒卷积与 IW3 非船增量的独立对照，尚未得到效果。 [四臂方案](opensar_cyclic_doppler/PROTOCOL_ZH.md)
 
 OpenSAR 子波束校准完成两留区实读。两场主档未见稳定收益；2228 即使用标签逐束任选三个读出与阈值，80% 召回仍至少误判 240–247 个明确非船，查准最高 32.70%–33.33%。这约束已测评分族，正式面积仍为 0。 [完整结果](opensar_swath_false_budget/RESULT_ZH.md)
