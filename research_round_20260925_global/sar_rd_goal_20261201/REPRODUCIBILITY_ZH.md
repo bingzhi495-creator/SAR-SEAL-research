@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+基尔港全景实际拆回左右两个同索引源画面，其中左侧标签为 19:00:22、右侧晚一秒。实际曝光与可见水面仍未校准。Hunte 河 71 次秒级岸基 LiDAR 记录与 24 件 IW 原始母片在 ±180 秒内无配对，最接近相差 475.990 秒。两条路线均新增 0 km² 正式可评分水域。 [基尔双机实测](kiel_daylight_optical_time_bound/RESULT_ZH.md) · [Hunte LiDAR 核验](hunte_lidar_iw_clock_admission/RESULT_ZH.md)
+
 同等告警数审计以每景前 10 条比较，VV 的已知船增量只在 0C85 得到确认，另外两次过境持平；西非四期真位历史 SAR 与错位均只能夹定为 132–134 艘。基尔港两目录识别同一 4641 IW1 突发，但标签 17:00:22 相对 CDSE 停止时刻晚 2.804 ms，曝光时钟未知，仍无独立可评分面积。 [等量告警证据](RD_MATCHED_ALERT_AUDIT_20261207_ZH.md) · [基尔双目录实测](kiel_eb63_physical_clock/CATALOGUE_ZH.md)
 
 Warnemünde 97AF 的 357 个预登记水格真实盲扫已完成，覆盖 13.531170 km²，实读 347 对 VV/VH、12,418,300 B。逐格主窗使 VV 固定门在两个原点均增加 9 个候选，六对照余量中位变化接近零，候选身份未知。基尔港白天画面显示时间与另一过境名义重合，实际绝对曝光仍待校准。正式可评分仍为 0 km²。 [盲扫实测](warnemunde_97af_positioned_blind_scan/RESULT_ZH.md) · [基尔独立真值线索](kiel_july_daylight_camera_native_join/RESULT_ZH.md)
