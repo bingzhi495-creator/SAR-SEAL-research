@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+Oulu 2015 港图与 2020 市政正射的六个岸角配准与留一误差已复算，保留历史岸段、方向和科学读窗先验。 [位置核验](oulu_eb0c_berth_georeference/RESULT_ZH.md)
+
 Oulu 两组 64×1116 的真实频距、两档初始/精细岸线和两种报位时钟均已复算。普通目录字段封装差异与科学值分开核对。 [实读](oulu_eb0c_berth_native_windows/RESULT_ZH.md) · [大学 AIS 匿名聚合](oulu_eb0c_ais_berth_reference/RESULT_ZH.md)
 
 用固定 Natural Earth 水域与既有分组足迹复算 Oulu 两处代表点对旧 250 m / 岸退 350 m 海面口径。 [复算](oulu_eb0c_legacy_water_scope/RESULT_ZH.md)

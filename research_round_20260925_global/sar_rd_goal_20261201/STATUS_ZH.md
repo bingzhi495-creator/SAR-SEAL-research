@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+Oulu 六个固定岸角配准的 OR/102 与 NS/201 岸线中点与已实测的修正先验分别差 10.43 m、7.36 m，均在原局部检查范围。地图点和实际曝光船心尚无可核等价。 [历史地理核验](oulu_eb0c_berth_georeference/RESULT_ZH.md)
+
 Oulu 两处在泊登记附近已用实测 64×1116 VV RD 定址，并重读初值和修正两组。OR/102 的实际窗双时钟都获中央 15 秒严格夹持，NS/201 只有窗末后 0.335 秒单次接收。尚未独立识别回波船体或查全港池，旧水域分母不变。 [真实双窗](oulu_eb0c_berth_native_windows/RESULT_ZH.md) · [同期广播](oulu_eb0c_ais_berth_reference/RESULT_ZH.md)
 
 Oulu 两个既有港区代表点所在 250 m 格均与旧 EB0C 350 m 内退后的必要水域无交。旧第 1、4 组 278.625 km² 保持自身面积；新 32 脉冲与旧首 64 窗只共有 16 个脉冲。 [旧域空间和包范围核验](oulu_eb0c_legacy_water_scope/RESULT_ZH.md)
