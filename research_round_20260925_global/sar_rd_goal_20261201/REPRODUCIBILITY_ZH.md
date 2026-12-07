@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+OpenSAR 四臂预先固定 FFT、训练槽和阈值规则。 [时期、窗口及预算](opensar_cyclic_doppler/PROTOCOL_ZH.md)
+
 OpenSAR 实读 220 裁片，复现 12 个固定历史工作点。`opensar_swath_false_budget/verify_aggregate.py` 核对锁、指纹、分层及排序限值。 [实测回执](opensar_swath_false_budget/receipt.json)
 
 RNLI 独立参照用 `probe.py receipt.json --verify` 核验 UTC 对照，输出匿名计数。 [爱尔兰查询与局限](ireland_d3c7_rnli_incident_clock/RESULT_ZH.md)

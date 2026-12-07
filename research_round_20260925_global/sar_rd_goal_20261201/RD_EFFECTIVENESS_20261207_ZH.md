@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+OpenSAR 低误报剩余排序缺口转为同容量周期多普勒卷积与 IW3 非船增量的独立对照，尚未得到效果。 [四臂方案](opensar_cyclic_doppler/PROTOCOL_ZH.md)
+
 OpenSAR 子波束校准完成两留区实读。两场主档未见稳定收益；2228 即使用标签逐束任选三个读出与阈值，80% 召回仍至少误判 240–247 个明确非船，查准最高 32.70%–33.33%。这约束已测评分族，正式面积仍为 0。 [完整结果](opensar_swath_false_budget/RESULT_ZH.md)
 
 公开 SAR→同链 RD 共享距离带、历史检测实效、同预算训练以及工程验收差距已有简明账本。爱尔兰 D3C7 的独立 RNLI 记录最近差 7 小时 8 分，新增可评分水面 0 km²。 [成效总账](RD_RESEARCH_OUTCOME_20261207_ZH.md) · [公开时钟核对](ireland_d3c7_rnli_incident_clock/RESULT_ZH.md)
