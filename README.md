@@ -288,6 +288,8 @@ Oulu 申报船轴、同频和两个同支撑水侧偏移已在同一真实 VV �
 
 [Horten–Moss 三渡轮的原生 RD 距离支撑](research_round_20260925_global/sar_rd_goal_20261201/horten_moss_311802_projected_support/RESULT_ZH.md) 已实测，仍待局部天线与散射归属验证。
 
+[SAR→RD 实测成效与工程差距](research_round_20260925_global/sar_rd_goal_20261201/RD_RESEARCH_OUTCOME_20261207_ZH.md) 已更新三次过境和 311802 全海面格的跨半窗同预算对照，保留固定 8 dB 失败。
+
 [SAR→RD 实测成效与工程差距](research_round_20260925_global/sar_rd_goal_20261201/RD_RESEARCH_OUTCOME_20261207_ZH.md) 已更新预先圈定水面的原生盲扫、告警变化及独立整景验收口径。
 
 [SAR→RD 实测成效与工程差距](research_round_20260925_global/sar_rd_goal_20261201/RD_RESEARCH_OUTCOME_20261207_ZH.md) 已更新挪威两次独立过境的主瓣选窗等预算实测和整景验收状态。

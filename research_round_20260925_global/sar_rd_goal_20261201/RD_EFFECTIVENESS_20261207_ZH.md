@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+311802 实际 541 格盲扫的连续半窗交叉在主瓣宽门把 PDU 156→38、生产处理等效 157→48 条，240 m 正参照分别从 3／3 到 2／3、3／3 到 3／3。等候选前 13 条没有超过同半窗控制，8 dB 两种原点各为 0／3。±50 m 的 4,328 个几何偏移都落在原 ±16 斜距格内，最薄余量 1.96 m。无新增官方独立整景面积。 [原生跨半窗复验](horten_311802_split_pulse_blind/RESULT_ZH.md) · [半格范围](horten_311802_subcell_100m_bound/RESULT_ZH.md)
+
 311802 的 200 m 盲网中，4,328 个固定格边／角对照仅 1,082 进入 ±16 斜距格，最大偏差 70.63 m，连续多普勒偏移均小于 0.729 格。12 月 7 日第三次过境 140336 实读主瓣／尾窗各 32 个 VH 脉冲，单条独立船位的两原点局部对比提高 6.74–7.09 dB。两项均无新增独立整景评分。 [定位几何](horten_311802_subcell_geometry/RESULT_ZH.md) · [第三过境实际回波](horten_dec07_194f_140336_fixed_recheck/RESULT_ZH.md)
 
 DLR Bremerhaven 岸基 ShipSG 两份完整公开 COCO 实读 3,505 个图像条目，绝对曝光时间字段全空。三个实际 JPEG 的 EXIF 未提供时钟。无法建立 Sentinel-1 同次配对，新增正式独立评分为 0 km²。 [独立岸基标签准入](dlr_shipsg_absolute_time_audit/RESULT_ZH.md)

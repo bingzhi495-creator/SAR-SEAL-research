@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+311802 连续和交错半窗从同一波形精确公开重读，候选排序与正参照各半径关联重复一致。 [确证与对照](horten_311802_split_pulse_blind/RESULT_ZH.md)
+
 311802 格偏斜距和多普勒复核重复逐字节一致，第三过境分两个精确原始窗口复查波束支撑。 [几何范围](horten_311802_subcell_geometry/RESULT_ZH.md) · [真实第三过境](horten_dec07_194f_140336_fixed_recheck/RESULT_ZH.md)
 
 311802 盲后回放保留全部盲科学和计数复现，并只对已核 CMR 动态全文摘要例外；一对一关联分别报 120、200、240 m。 [实测后证据](horten_311802_blind_water_rd/ASSOCIATION_RESULT_ZH.md)
