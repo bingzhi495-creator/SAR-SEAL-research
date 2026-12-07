@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import runpy
 import sys
+import time
 
 import numpy as np
 import torch
@@ -29,6 +30,7 @@ STEPS = 1130
 CLASSIC = ("brightness", "zero", "average")
 ARMS = ("standard_original", "cyclic_original", "standard_iw3", "cyclic_iw3")
 SHIFTS = (8, 16, 24, 32)
+TRANSPORT_SECONDS = 840
 
 
 def callback(waveform, rate):
@@ -193,6 +195,7 @@ def replay(model_state, lock):
     join = load_join(source.study.input_csv(), test_labels=labels)
     incoming = runpy.run_path(str(PUBLIC / "opensar_test_frozen_spectral_readout/study.py"))
     transport = source.RangedDownload(prior["source_url"], source.study.LIMIT)
+    transport.deadline = time.monotonic() + TRANSPORT_SECONDS
     prefix = source.study.CheckedPrefix(transport, source.study.LIMIT)
     prefix.deadline = transport.deadline
     try:
@@ -204,7 +207,10 @@ def replay(model_state, lock):
     if not (count == total == 220 and decoded == prior["decoded"]
             and stream["prefix_sha256"] == prior["prefix_sha256"]
             and stream["actual_compressed_bytes"] == prior["actual_compressed_bytes"]):
-        raise ValueError("Complete previous held-out physical input did not reproduce")
+        raise ValueError(f"Held-out archive {stop}: {count}/{total} crop members, "
+                         f"{stream['actual_compressed_bytes']} compressed bytes, "
+                         f"{transport.retries} retries; matches old fingerprint: "
+                         f"{stream['prefix_sha256'] == prior['prefix_sha256']}")
     report = {}
     for scene, groups in selected.items():
         unique = list(groups["all"].values())
@@ -240,6 +246,7 @@ def replay(model_state, lock):
             report[scene][str(center)] = arms
     return stream | {"historical_acquisitions": report, "decoded": decoded, "stop": stop,
                      "range_requests": transport.ranges_opened, "network_retries": transport.retries,
+                     "transport_deadline_s": TRANSPORT_SECONDS,
                      "test_training_updates": 0, "formal_scored_water_km2": 0}
 
 

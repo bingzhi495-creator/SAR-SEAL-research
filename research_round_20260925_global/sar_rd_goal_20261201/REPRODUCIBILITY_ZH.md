@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+归档传输失败时报告已读压缩字节、合格裁片和校验结论。确认完全相同裁片与指纹后才计分。 [回放程序](opensar_cyclic_doppler/study.py)
+
 新增 IW3 负例的八母景拟合与两地点留区已从输入复跑两次，匿名聚合逐字节相同。 [分区、锁和回放](opensar_iw3_geo_holdout/RESULT_ZH.md)
 
 使用 `opensar_train_iw3_nonship_intake/verify.py PROJECT DATA` 核验旧样本、原参数指纹及两地点留出的几何。 [原输入复核](opensar_train_iw3_nonship_intake/verification.json)
