@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+原生 RD 同频物理撤回门在同时保全作者及 EA99 原船条件下，两个内部留区未少报明确非船。只用 EA99 保船时，均值在 7727 少 5 条且保原船，ABAE 漏 1 艘。西非固定高召点的朝向分区、交错及合并背景都未通过七月保船锁。 [IW3 船身份保全](opensar_iw3_identity_preserving_veto/RESULT_ZH.md) · [西非方向控制](west_sector_background_repeat/RESULT_ZH.md)
+
 西非阈带二级门先在七月锁阈，晚日实际复核 788 条候选，保住 136／165 艘，计费 631→628。真、平、反三种背景决定完全相同。舟山独立标注的 MarScenes3D 两个采集日经两官方原始目录检索无同期 IW，最近同地产品晚 87,881 秒。 [西非真实二级门](west_band_two_gate_replay/RESULT_ZH.md) · [舟山同期筛查](marscenes3d_native_clock_admission/RESULT_ZH.md)
 
 IW3 单独校准加入 64 个拟合外明确非船。两个内部母景少误报 3–8 个，但漏原来 1–3 艘。Horten–Moss 两次实际 Sentinel-1 全突发时间均有渡轮实际离港及对端到港记录夹住，分别支持 2、3 个航次；船位和原始回波尚无。 [IW3 阈值](opensar_iw3_explicit_calibration/RESULT_ZH.md) · [渡轮实际正例](horten_moss_entur_burst_backtest/RESULT_ZH.md)
