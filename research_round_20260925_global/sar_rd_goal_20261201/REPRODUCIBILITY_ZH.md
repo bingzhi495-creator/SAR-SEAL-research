@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+共同 16×33 FFT 功率的等边际控制、两次同条件试验和 56 个分组核验。 [复算回执](opensar_joint_rd_shape/verification.json)
+
 挪威原片目录核对 4 母景公开范围，逐项读取项目级日期并保留端点覆盖边界。 [复算](norway_airborne_frame_archive_admission/RESULT_ZH.md)
 
 OpenSAR 两轴边际浓度从原窗到 16×33 保留真实组，阈值和聚合两次全量复算。 [固定读出](opensar_range_doppler_dependence_readout/RESULT_ZH.md)

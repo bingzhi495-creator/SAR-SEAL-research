@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+真实二维支路四臂完成等预算小规模训练。IW3 少误报伴随漏船，同容量完全去联合关联的对照在 ABAE 低误报端领先，7727 不能复现。两次全量复算逐字节一致。 [两地点实测](opensar_joint_rd_shape/RESULT_ZH.md)
+
 挪威公开航拍档对四个有实测原生回波的完整母目录足迹返回 1,598 条项目记录。最近项目日期差三天；无合格原片时钟。新增正式面积 0。 [航拍目录复核](norway_airborne_frame_archive_admission/RESULT_ZH.md)
 
 无需训练的斜距–多普勒边际浓度在 OpenSAR 7727 与 ABAE 的 IW3 预锁点分别检出 2、12 艘且零明确非船误判；真实联合 JS 距离在低误报端较弱。已登记两历史母景实读。Ravenna 仅找到邮轮计划和多个小时之后的证据。 [标量实测](opensar_range_doppler_dependence_readout/RESULT_ZH.md) · [历史复验协议](opensar_marginal_concentration_replay/PROTOCOL_ZH.md) · [Ravenna 证据](e642_ravenna_harbour_observation/RESULT_ZH.md)
