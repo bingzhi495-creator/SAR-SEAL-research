@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+Warnemünde 97AF 的 357 个预登记水格真实盲扫已完成，覆盖 13.531170 km²，实读 347 对 VV/VH、12,418,300 B。逐格主窗使 VV 固定门在两个原点均增加 9 个候选，六对照余量中位变化接近零，候选身份未知。基尔港白天画面显示时间与另一过境名义重合，实际绝对曝光仍待校准。正式可评分仍为 0 km²。 [盲扫实测](warnemunde_97af_positioned_blind_scan/RESULT_ZH.md) · [基尔独立真值线索](kiel_july_daylight_camera_native_join/RESULT_ZH.md)
+
 97AF 三个地理主窗和中央对照实际读取 128 对 VV/VH。地理选窗后 12 个组合中 11 项绝对功率提高、7 项相对六对照提高，中央严格门 0、主窗 2 个组合过门。独立船位和正式误报仍待核查。 [实波形选窗](warnemunde_97af_positioned_aperture/RESULT_ZH.md) · [公开独立档案](warnemunde_97af_independent_clock_sources/RESULT_ZH.md)
 
 97AF 公开海面有 481 个满足逐格主瓣及中央窗控制域的 200 m 格。以两极化实际包大小对称限预算后保留 357 格、13.531170 km²，含中央对照两路共 347 对物理 PRI、计划 12,418,300 B。此为实际注解和几何读取计划。 [逐格计划](warnemunde_97af_200m_blind_plan/RESULT_ZH.md)

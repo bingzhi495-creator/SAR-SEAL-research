@@ -1,5 +1,7 @@
 # SAR→RD 成效核对与下一轮比较条件
 
+Warnemünde 97AF 的 357 个预登记水格真实盲扫已完成，覆盖 13.531170 km²，实读 347 对 VV/VH、12,418,300 B。逐格主窗使 VV 固定门在两个原点均增加 9 个候选，六对照余量中位变化接近零，候选身份未知。基尔港白天画面显示时间与另一过境名义重合，实际绝对曝光仍待校准。正式可评分仍为 0 km²。 [盲扫实测](warnemunde_97af_positioned_blind_scan/RESULT_ZH.md) · [基尔独立真值线索](kiel_july_daylight_camera_native_join/RESULT_ZH.md)
+
 截至 2026 年 12 月 7 日，真实同链数据取得了斜距特征和检测原型两项进展。 [累计实测总账](RD_RESEARCH_OUTCOME_20261207_ZH.md)
 
 - **共享坐标。** 在三个保留日期的 154 组同次 SAR／RD 配对上，正确图、正确斜距带在九个日期×种子组合中均胜过错图和同图反向带对照。该证据支持用同一斜距组织跨域特征，逐船对应和另一传感器的迁移仍需独立测量。 [斜距带实测](native_rd_band_alignment/PAIR_CHECK_ZH.md)
