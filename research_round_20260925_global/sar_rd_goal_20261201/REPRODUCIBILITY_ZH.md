@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+圣托里尼原始包首时钟、公档多边形、科学块和 40 张相册头均有公开读取回执。 [同采集核查](aegean_dd75_santorini_civil_clock/RESULT_ZH.md)
+
 复算 Klaipėda 同次 6 个 GeoTIFF 存储块、四条官方泊位线和双极化岸线连通对照。 [回执及核验](klaipeda_5996_focused_berth_reference/RESULT_ZH.md)
 
 Klaipėda 四个原生 64 脉冲局部窗共实读 20 个科学对象。匿名回执、两种时钟、对象重用、直接距离相关及慢时 DFT 已核验。 [复算入口](klaipeda_5996_iw1_berth_echo/RESULT_ZH.md)

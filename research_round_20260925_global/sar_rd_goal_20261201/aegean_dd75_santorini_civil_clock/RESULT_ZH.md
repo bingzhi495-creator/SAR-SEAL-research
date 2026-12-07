@@ -1,0 +1,9 @@
+# 圣托里尼 DD75 同次原始回波与民用邮轮旁证
+
+**2022 年 10 月 25 日，有一条港务计划和同航次旅客观察相符的邮轮到访记录。** 圣托里尼港务局当月公开分配表实读到 99 条，当日唯一一条为 VOLENDAM，计划在港 **10:00–20:00 EEST／07:00–17:00 UTC**。独立旅客记录确认当天由邮轮乘驳艇到 Fira 旧港，并在日落后乘缆车返回码头方向。旅客同航次页面写明船名，还记录经过时区时船钟拨快一小时。资料支持邮轮当天确有到访，港务表的时间字段来自调度计划，材料中缺实际过境船心与照片覆盖分母。 [港务局计划表](https://berth-allocation.santoriniports.gr/berth_allocation_data/ArrivalsMonthly?m=10&y=2022) · [系统用途](https://www.santoriniports.gov.gr/en/cruise) · [旅客记录 A](https://mrsakwok.blogspot.com/2023/02/santorini-25102022-part-a.html) · [旅客记录 B](https://mrsakwok.blogspot.com/2023/02/santorini-25102022-part-b.html) · [同航次船名](https://mrsakwok.blogspot.com/2023/02/volendam.html)
+
+两页相册的 **40 张**公开照片均匿名实读 JPEG 头，共 **2,621,440 B**。其中 **37 张**有当天的 EXIF 原拍摄时刻，只有 **1 张**有明确 `+03:00` 偏移，距雷达突发中点 **6,702.194 s**，全组无有效 GPS 定位。未带时区照片若按 UTC 解读，最小绝对时差 **101.806 s**，若按当日 EEST 则为 **1,230.194 s**。两组最小值只是时钟敏感性，照片是否覆盖船体、摄影机或船体在快照时的位置不能由时间字段或场景锚点推定。 [时区转换日期](https://www.timeanddate.com/time/change/greece/santorini?year=2022) · [实际 EXIF 回执](receipt.json)
+
+NASA ASF 的 DD75 母产品和同次 3289/IW1（VV、VH）精确目录多边形都覆盖 Fira 旧港相邻的固定水面参考点。该突发目录区间为 **16:15:27.650–16:15:30.738 UTC**。RFInject 的 VV 第 1 组原始回波首包是 **16:15:27.650749 UTC**，与目录起点差 **0.749 ms**。只匿名读取一块 **200,560 B** 的压缩复回波，解码 **89 × 1,493** 个复 I/Q 单元，全部有限、**125,662** 个非零。这一步确认同次原始对象存在且可实际解码，尚未以完整几何和有效照射支持核定该块对近岸参考点的测量覆盖。 [港务局旧港说明](https://www.santoriniports.gov.gr/en/fira) · [DD75 母产品](https://cmr.earthdata.nasa.gov/search/concepts/G2525061474-ASF.json) · [VV 突发](https://cmr.earthdata.nasa.gov/search/concepts/G2967381592-ASF.json) · [VH 突发](https://cmr.earthdata.nasa.gov/search/concepts/G2967381597-ASF.json) · [VV 原始回波](https://huggingface.co/buckets/ESA-philab/RFInject-v1-L0/tree/s1a-iw-raw-s-vv-20221025t161527-20221025t161559-045601-0573d8.zarr/burst_1)
+
+本轮新增同日民用邮轮到访旁证 **1**、秒级可评分船舶 **0**、可评分水域 **0 km²**。旧港规划只表列邮轮，旅客记录实际提及驳艇，不能以名单中的一艘邮轮作为周边水域全部船舶。执行 `python -B probe.py --output another_receipt.json` 可按同样上限匿名复算。照片与原始波形只在内存读取，未随回执存留。 [复算程序](probe.py)

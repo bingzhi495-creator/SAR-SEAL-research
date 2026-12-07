@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+圣托里尼 DD75 在同日民用邮轮到访旁证下完成原始 VV 第 1 组的 200,560 B 实测，89×1493 个复数可解码。港务计划和相册不支持秒级船心及完整水面，正式新增 0 km²。 [原始回波及 EXIF](aegean_dd75_santorini_civil_clock/RESULT_ZH.md)
+
 Klaipėda 四处登记泊位实读同次 VV/VH 聚焦水域并核查正式泊位线。三处最大强散射块均连到岸线邻域，第四处近带无双亮响应。现有影像无法独立确认船体，正式可评分面积仍为 0 km²。 [岸线连通对照](klaipeda_5996_focused_berth_reference/RESULT_ZH.md)
 
 Klaipėda 5996 原生组 14 在四处同期登记泊位附近取得互不重叠的 64 脉冲 VV 局部窗。实读 4,349,578 B，双时钟 −6 dB 通过、−3 dB 无可用 64 脉冲窗。实际波形和同期泊位证据齐备，仍待曝光船心及完整独立水域核验。正式新增 0 km²。 [四窗真实回波](klaipeda_5996_iw1_berth_echo/RESULT_ZH.md)
