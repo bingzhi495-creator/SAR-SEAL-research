@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+311802 真包核出实际扫频 1,409 PRI。原 32 脉冲未为三条船位提供稳定共同主瓣支撑。在轴角与水高敏感性下，时间更早的模型窗口为三条参照各给出 58 个 −3 dB 共同支持脉冲。后续中心 32 脉冲比较已登记，新窗波形待实读。 [主瓣与真包时](horten_311802_beam_support_audit/RESULT_ZH.md) · [后续已登记](horten_moss_311802_native_main_beam_recheck/PROTOCOL_ZH.md)
+
 同次 24FB 聚焦复数图实读 111,248 B。3 条独立船位的目标窗口均有效，2 条具备两侧同尺寸水面对照。在主窗，VH 峰值 0／2、VV 1／2 超过两侧，双极化同时超过为 0／2。对照只有地理水面支持，正式独立评分仍为 0 km²。 [聚焦复数像元对照](horten_moss_311802_slc_ferry_controls/RESULT_ZH.md)
 
 Horten 港两次过境的三个官方摄像机位实际解码 30 张近时帧，局部泊位可辨认船体。水印只有本地分钟，夜间外水域昏暗且缺少地面视域标定。摄像新增可评分海面 0 km²。 [官方岸基回放](horten_moss_cid_camera_archive/RESULT_ZH.md)

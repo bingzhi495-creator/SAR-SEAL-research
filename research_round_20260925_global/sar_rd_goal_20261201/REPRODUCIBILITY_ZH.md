@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+311802 首末回波包与相邻信号码、生产 AUX_INS 计数和 AUX_CAL 401 点实测增益互证。公开轨道与注记曲线共时差 0.0194 m，轴角模型的绝对零点仍是推定。 [核验脚本与读数](horten_311802_beam_support_audit/RESULT_ZH.md)
+
 公共 Horten/CID 岸基六份 MP4 仅访问必要字节段，完成 30 张近时帧与 4 张午夜控制实读，发布无媒体汇总。 [复放方法与范围](horten_moss_cid_camera_archive/RESULT_ZH.md)
 
 311802 原生复参考对照在两次公开实网输入重读中汇总逐字节一致。保留同频异距和同距异频等尺寸对照、PDU/生产两原点、合成复相位符号校验及低强度参照。 [原生复回波对照](horten_moss_311802_native_reference_contrast/RESULT_ZH.md)
