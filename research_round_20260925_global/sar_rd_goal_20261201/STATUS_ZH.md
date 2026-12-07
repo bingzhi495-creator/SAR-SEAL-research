@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+Iffezheim 精轨及两处闸室门点的实际投影均排除上轮已读短窗覆盖船闸。40DA与79BF最近斜距6.416与14.522 km，无闸室原生占用或正式面积。 [几何闭合](iffezheim_lock_geolocation/RANGE_CHECK_ZH.md)
+
 E642 既有固定设施对照从17补齐至22处。公布聚焦22/22亮于背景，原生预报与反号13/22、14/22，预报逐点仅9/22更亮。未加入正式误报，独立仍0 km²。 [实际补测](adriatic_e642_fixed_support_extension/RESULT_ZH.md)
 
 OpenSAR 同址聚焦教师严格留区实测16船／26非船，两景只有4与2个近分难对。710B净纠错4但同组错配中位也4，CD9E净增为零。没有达到选择性蒸馏启用条件，正式仍0 km²。 [双域实读](opensar_teacher_hard_pair_audit/RESULT_ZH.md)
