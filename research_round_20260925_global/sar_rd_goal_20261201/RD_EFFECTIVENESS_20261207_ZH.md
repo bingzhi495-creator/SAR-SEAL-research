@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+311802 的三个独立渡轮参照均进入实际 32 脉冲的全斜距支撑，原中央 512 格无一覆盖。生成三个独立位置预定的 32×257 RD 窗，SLC 独立有效掩膜同样全覆盖。原始与生产等效距离原点分开核验，天线和散射归属待定。 [真实距离支撑](horten_moss_311802_projected_support/RESULT_ZH.md) · [距时标](horten_311802_range_clock_audit/RESULT_ZH.md) · [聚焦几何](horten_moss_slc_annotation_geometry/RESULT_ZH.md)
+
 Horten–Moss 311802 名义共极化海面 21.504 km²，三渡轮外另有两条独立同期公开 AIS 证据，都在航道外，并由官方 FKB 水面填色复核。名义研究海面没有完整可观测船舶普查。 [边界和同期轨迹](horten_moss_311802_water_scope/RESULT_ZH.md)
 
 MET Norway NBS 公开字节范围另取得 A8BD 的正确 IW3 突发，并在 379E 重叠母景逐字节复现 0C85 IW1。两个独立过境共 917,840 B 去重原生回波，另有两期聚焦对照，其中 S1D GRD 不覆盖原生短窗实际起时。无全水域独立评分。 [精确原生包与聚焦对照](horten_moss_exact_native_focus_access/RESULT_ZH.md)

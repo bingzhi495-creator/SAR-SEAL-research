@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+311802 两份真实公开轨道、原包头、AIS 内存参照、SLC XML 和生产三项辅助数据实读。三次独立运行的 3／3 全斜距支撑及 0／3 中央窗覆盖一致。 [原生范围验证](horten_moss_311802_projected_support/RESULT_ZH.md)
+
 311802 两极化足迹、N50 海面、航道及 1 m 渲染各有实读原入口，保存公开汇总。 [复算](horten_moss_311802_water_scope/RESULT_ZH.md)
 
 MET Norway 的三份对应母产品辅助索引、包头及重复切片回波由严格字节范围复算。另核 Earth Search 聚焦格和合法数据时钟。 [源读取](horten_moss_exact_native_focus_access/RESULT_ZH.md)
