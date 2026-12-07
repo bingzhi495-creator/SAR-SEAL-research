@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+Iffezheim 双窗口通过 `python -B verify.py` 验算摘要，`repro.py` 从公开 Zarr 元数据与实际短窗重新生成聚合。 [复现入口](iffezheim_rhine_closed_reach_native/RESULT_ZH.md)
+
 Iffezheim 双短窗回执保留各公开 Zarr 头、测量块及 FFT 数值检查，原波形未发布。 [来源及聚合](iffezheim_rhine_closed_reach_native/ECHO_INTAKE_ZH.md)
 
 斜距邻列读出两阶段先校准后读取；220张及旧前缀逐项复现，`verify.py` 审核扩展秩与回放匹配。 [协议、代码和回执](opensar_range_adjacency/RESULT_ZH.md)

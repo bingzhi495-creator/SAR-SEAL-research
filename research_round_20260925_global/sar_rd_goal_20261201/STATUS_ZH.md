@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+Iffezheim 两次已实读原始短窗现有公开复算程序和三个 ASF 突发几何及时间核查。79BF 实际首包比目录突发约晚 0.310 秒，原始窗未定址闸室。 [完整回执](iffezheim_rhine_closed_reach_native/RESULT_ZH.md)
+
 莱茵 Iffezheim 对应两次公开母景各实读32×512局部 RD。79BF 目录时刻落在公开高水位停航期间。读数未定址到船闸，航运限制未核成无船真值，正式面积0 km²。 [实读](iffezheim_rhine_closed_reach_native/ECHO_INTAKE_ZH.md)
 
 OpenSAR 原生邻列同频读出完整实测220张，2228少9–10次明确非船误判且少检2–5艘；1D44同误判少检0–3艘。保持原检测门，正式整景仍为0 km²。 [实测报告](opensar_range_adjacency/RESULT_ZH.md)
