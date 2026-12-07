@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+纯 RD 在相同波形、阈值与候选上，用短双侧和原峰门逐报警复现历史工作点，136／165 艘，427 条计费报警，计费查准 24.16%、召回 82.42%。双侧 FFT 有效输入少 47.0%，两分支输入合计少 23.6%。原回波读取保留，正式独立面积仍为 0 km²。 [分支窗长实测](west_branch_specific_native_apertures/RESULT_ZH.md)
+
 Hovden 固定航标附近实读同期 VV/VH 两极化科学像元。比水对照最强峰，目标邻域 VH/VV 高 6.02/7.35 dB；比陆对照最强峰分别低 4.64、高 4.44 dB。背景和极化会改变固定位置相对亮度，尚未确认独立散射体，正式整景仍未评分。 [实体与当地背景控制](norway_2bcb_hovden_focused_controls/RESULT_ZH.md)
 
 2BCB 养殖调查的历史聚焦定位程序将影像行数当作海面高度，局部取样中心偏移约 19.02 km。已修复并实读校正像元，原 +3.79/+7.54 dB 替换为 +9.89/+11.88 dB；原生 RD 未走该函数。 [聚焦结果更正](norway_2bcb_hovden_focused_controls/HEIGHT_CORRECTION_ZH.md)

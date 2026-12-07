@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+纯 RD 双侧模板用最多 64 脉冲、峰门保留原窗，逐报警复现历史 136／427。双侧有效输入脉冲减 47.0%，两分支合计减 23.6%，未实测延迟或回波读量节省。加拿大 Amundsen 实测导航扫描 145 个公开母景，挪威 2BCB 精确核对 ICES 实测和 NorVTS 公开事件，均未新增同期场内船位。正式面积仍为 0 km²。 [窗长实测](west_branch_specific_native_apertures/RESULT_ZH.md) · [逐秒导航](amundsen_second_navigation_iw_roster/RESULT_ZH.md) · [挪威航管及拖采](norway_2bcb_ices_norvts_independent_join/RESULT_ZH.md)
+
 Hovden 固定航标附近实读同期 VV/VH 两极化科学像元。比水对照最强峰，目标邻域 VH/VV 高 6.02/7.35 dB；比陆对照最强峰分别低 4.64、高 4.44 dB。背景和极化会改变固定位置相对亮度，尚未确认独立散射体，正式整景仍未评分。 [两极化水陆观察](norway_2bcb_hovden_focused_controls/RESULT_ZH.md)
 
 2BCB 养殖调查的历史聚焦定位程序将影像行数当作海面高度，局部取样中心偏移约 19.02 km。已修复并实读校正像元，原 +3.79/+7.54 dB 替换为 +9.89/+11.88 dB；原生 RD 未走该函数。 [修正与前后实际回放](norway_2bcb_hovden_focused_controls/HEIGHT_CORRECTION_ZH.md)
