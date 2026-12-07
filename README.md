@@ -130,6 +130,8 @@ MSSWD 光学标注可恢复的 42 个母产品与 145 个公开 IW 原始母景�
 
 芬兰 Oulu 取得两个不同船舶登记的泊位同期旁证及同次原生突发真实回波，正式评分仍待独立定址。 [港务与回波](research_round_20260925_global/sar_rd_goal_20261201/oulu_eb0c_portnet_presence/RESULT_ZH.md)
 
+西非原生频距谱连通又保留了 136／427 父点，历史诊断未建立可上线的减误报收益。 [谱峰连接验证](research_round_20260925_global/sar_rd_goal_20261201/west_native_rd_peak_connectivity/RESULT_ZH.md)
+
 [SAR→RD 实测成效与工程差距](research_round_20260925_global/sar_rd_goal_20261201/RD_EFFECTIVENESS_20261207_ZH.md)　同次斜距共享表征有实证，西非纯 RD 历史回放召回 82.42%、计费查准 24.16%。北欧扩充候选可覆盖更多 AIS 参考，固定报警量的关联仍少。独立整景尚未评分。
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。

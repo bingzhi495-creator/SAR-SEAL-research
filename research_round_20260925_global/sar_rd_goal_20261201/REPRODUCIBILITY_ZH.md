@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+原生二维频距谱四邻连通对两种保边际对照有合成回归；真实父名单与两次冻结结果逐字节复算。 [原谱和对照](west_native_rd_peak_connectivity/RESULT_ZH.md)
+
 Oulu 官方 Portnet 两个日期区间查询、官方 VV/VH 突发多边形和 32 个连续原生 VV 样本已查证。 [读数及复现](oulu_eb0c_portnet_presence/RESULT_ZH.md)
 
 MSSWD 两个发布包 903,602 B 有界目录读取、关联 145 个普通公开母景和同日 STAC 足迹复算。 [读取与筛选回执](msswd_native_clock_geo/RESULT_ZH.md)

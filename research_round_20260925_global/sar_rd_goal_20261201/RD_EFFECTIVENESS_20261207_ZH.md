@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+64×33 真频距谱的峰到外侧连通，在保持频距边际的两控制下仍未找到七月可用的保船拒警点，晚日固定 136／427。事后 0.20 档仅少 2 条明确非船，同时少 3 艘。 [阈值、同量和实复算](west_native_rd_peak_connectivity/RESULT_ZH.md)
+
 芬兰 Oulu 取得两个不同 Portnet 同期泊位登记及相同 IW2 突发首段真实回波。样窗尚未定址两个泊位，也不能确认船心。 [独立实录及波形](oulu_eb0c_portnet_presence/RESULT_ZH.md)
 
 已把原 64×17 侧轨复预测扩到纯 RD 136／427 父名单上的 64×33 支持和固定四轨。七月未找到可减明确非船且保住船的点。晚日预留比较保持父点，事后同删量未验证同步附加价值。 [实测父名单](west_rd_flank_complex_prediction/RESULT_ZH.md)
