@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+OpenSAR 实读 220 裁片，复现 12 个固定历史工作点。`opensar_swath_false_budget/verify_aggregate.py` 核对锁、指纹、分层及排序限值。 [实测回执](opensar_swath_false_budget/receipt.json)
+
 RNLI 独立参照用 `probe.py receipt.json --verify` 核验 UTC 对照，输出匿名计数。 [爱尔兰查询与局限](ireland_d3c7_rnli_incident_clock/RESULT_ZH.md)
 
 OpenSAR 子波束校准对照先运行 `study.py PROJECT DATA calibration.json --calibrate-only`，留区实读用 `study.py PROJECT DATA receipt.json --lock calibration.json`。 [预登记](opensar_swath_false_budget/PROTOCOL_ZH.md)
