@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+44A7 的加拿大 EODMS 官方目录实查在同期未给 RCM／RADARSAT‑2 区域条目；EMSA 年度表实读出外框中 33 个年度事件，缺采集时刻和完整逐船参照。正式新增面积 0 km²。 [两档实际核查](baltic_44a7_eodms_emsa_reference/RESULT_ZH.md)
+
 OpenSAR 六个受控小头完成训练，两个作者验证母景已独立锁阈。全部分支均未在两验证母景同时达到对象查准 90% 与召回 80%。测试流式复验进行中。Marconi 两个过境与17分钟录制名义重合，但确切帧未获。 [验证协议](opensar_spectral_tail_holdout/PROTOCOL_ZH.md) · [岸机补证](marconi_coastcam_s1_native_join/RECORDING_FOLLOWUP_ZH.md)
 
 44A7 新核四个夜间公共雷达档，未获得同时间与同海域的独立影像。101 条实扫报警有 6 艘 AIS 匹配，95 条未裁决。603.963 km² 图材只有 178.236 km² 与同 RAW 母片，正式评分仍为 0。 [夜间准入及账本](baltic_44a7_night_reference_frontier/RESULT_ZH.md)

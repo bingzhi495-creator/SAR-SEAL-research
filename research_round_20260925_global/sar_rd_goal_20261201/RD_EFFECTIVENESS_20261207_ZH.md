@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+44A7 夜间候选追加加拿大官方目录与欧盟事件原表实测，33 条同空间年度记录没有时钟和足迹，均未增加独立海面评分。 [官方档案证据](baltic_44a7_eodms_emsa_reference/RESULT_ZH.md)
+
 同预算全量配对、难负例与随机同量小头在两个作者验证母景锁定0%、5%、10%误判。当前所有臂均无两景同步达对象查准90%、召回80%的阈值。Marconi 同期录制只公开派生图件，未增加正式评分。 [预先固定](opensar_spectral_tail_holdout/PROTOCOL_ZH.md) · [Marconi续核](marconi_coastcam_s1_native_join/RECORDING_FOLLOWUP_ZH.md)
 
 44A7 的 604.5625 km² 历史实扫范围按固定密度最多 0 条误报，现有 95 条待判。夜间独立雷达新核未补到同期图像，同 RAW 的可盲审聚焦图材为 178.236 km²。 [补源与工程缺额](baltic_44a7_night_reference_frontier/RESULT_ZH.md)
