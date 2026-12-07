@@ -1,0 +1,284 @@
+{
+  "gdansk_115f": {
+    "weather": {
+      "station": "GDAŃSK-ŚWIBNO",
+      "observations": [
+        {
+          "utc": "2023-06-15T16:00:00Z",
+          "wind_from_deg": 32.0,
+          "wind_mps": 6.0,
+          "air_temperature_c": 16.3,
+          "sea_level_pressure_hpa": 1016.0,
+          "automatic_visibility_m": 39652.0
+        },
+        {
+          "utc": "2023-06-15T17:00:00Z",
+          "wind_from_deg": 85.0,
+          "wind_mps": 4.0,
+          "air_temperature_c": 14.8,
+          "sea_level_pressure_hpa": 1015.6,
+          "automatic_visibility_m": 15893.0
+        }
+      ],
+      "package": {
+        "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/terminowe/synop/2023/2023_155_s.zip",
+        "method": "GET",
+        "http": 200,
+        "bytes": 336120,
+        "sha256": "f6b06e200f37a634ab0adf08603c96636a24419d91c71a9c9e9bfd8d49035aba"
+      },
+      "column_header": {
+        "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/terminowe/synop/s_t_nag%C5%82%C3%B3wek.csv",
+        "method": "GET",
+        "http": 200,
+        "bytes": 561,
+        "sha256": "e1f9cfcddd4ed60d5044a110f0f120abc508177c6b0cd7ca106877aaa86e53f6"
+      }
+    },
+    "public_polish_vessel_directory": {
+      "receipt": {
+        "url": "https://api.dane.gov.pl/1.4/datasets/1468/resources?page=1&per_page=50",
+        "method": "GET",
+        "http": 200,
+        "bytes": 38618,
+        "sha256": "e6d986d03019a6283377ad6019b01b20a44a6ac8cc757e7c5292dff07ce742eb"
+      },
+      "total": 18,
+      "matching_four_resources": {
+        "24935": "Dane archiwalne PRZYBYCIA statków do portu Gdańsk Nowy Port 2005-06.2020",
+        "24942": "Dane archiwalne PRZYBYCIA statków do portu Gdańsk 2005-06.2020",
+        "24938": "Dane archiwalne WYJŚCIA statków z portu Gdańsk Nowy Port 2005-06.2020",
+        "24941": "Dane archiwalne WYJŚCIA statków z portu Gdańsk 2005-06.2020"
+      }
+    },
+    "cameras": {
+      "civilian_city_public_live_embeds": [
+        "//player.webcamera.pl/gdansk_cam_77aeaf"
+      ],
+      "city_receipt": {
+        "url": "https://www.gdansk.pl/tv/Kamera-online-widok-na-plaze-w-Brzeznie,v,4134",
+        "method": "GET",
+        "http": 200,
+        "bytes": 104091,
+        "sha256": "2f01e007ca64da7c64240c61a9a985b74d8f1b1d58c8dda7975870505b6a97ad"
+      },
+      "port_stop_message_on_checked_page": false,
+      "port_receipt": {
+        "url": "https://www.portgdansk.pl/port/kamery/",
+        "method": "GET",
+        "http": 200,
+        "bytes": 95721,
+        "sha256": "87bc8e2e61769014d0b5711792f3e91043f1214a73506057b3975aef45e359be"
+      }
+    }
+  },
+  "klaipeda_5996": {
+    "register_one_day": {
+      "url": "https://api.dataportal.gov.lt/v1/data/organizations/240329870/tables/laivas/query",
+      "method": "POST",
+      "http": 200,
+      "bytes": 3910,
+      "sha256": "3c3c33abeaf97918797c73543facfa170aaf1da488aa4478a6738fe0c8978280",
+      "request_body": {
+        "select": "faktinis_atvykimas_isvykimas,laivo_plaukimo_kryptis,laivo_registracijos_numeris,stovejimo_vieta,stovejimo_vietos_tipas",
+        "filter": "faktinis_atvykimas_isvykimas._ge='2025-07-24 00:00:00'&faktinis_atvykimas_isvykimas._lt='2025-07-25 00:00:00'",
+        "sort": "faktinis_atvykimas_isvykimas",
+        "limit": 80
+      }
+    },
+    "register_seven_days": {
+      "url": "https://api.dataportal.gov.lt/v1/data/organizations/240329870/tables/laivas/query",
+      "method": "POST",
+      "http": 200,
+      "bytes": 27232,
+      "sha256": "473181845357af9c132cec889564c3af92fd75bec1cd130d4e9568b9072e2c6e",
+      "request_body": {
+        "select": "faktinis_atvykimas_isvykimas,laivo_plaukimo_kryptis,laivo_registracijos_numeris,stovejimo_vieta,stovejimo_vietos_tipas",
+        "filter": "faktinis_atvykimas_isvykimas._ge='2025-07-21 00:00:00'&faktinis_atvykimas_isvykimas._lt='2025-07-28 00:00:00'",
+        "sort": "faktinis_atvykimas_isvykimas",
+        "limit": 500
+      }
+    },
+    "community_ais_gate_archive": {
+      "receipt": {
+        "url": "https://www.klaipedatraffic.lt/ais/gate-statistics-data.php",
+        "method": "GET",
+        "http": 200,
+        "bytes": 19224,
+        "sha256": "73ded460227bdd80f8950ce0ad4ad6316f4af9ea8a0fdfbc0db09c0e8b889eab"
+      },
+      "schema": "gate-history-v2",
+      "timezone": "Europe/Vilnius",
+      "first_event_utc": "2025-12-07T01:09:23Z",
+      "last_event_utc": "2026-12-07T01:08:29Z",
+      "totals": {
+        "in": 9306,
+        "out": 9451,
+        "total": 18757
+      },
+      "invalid_lines": 0,
+      "includes_5996": false
+    },
+    "community_berth_map": {
+      "url": "https://www.klaipedatraffic.lt/overlays/berth_numbers.geojson",
+      "method": "GET",
+      "http": 200,
+      "bytes": 21934,
+      "sha256": "c52d5f8518e9f8b21a6e19ac4cac61e7e40fe9f2ca437fc70c39aa7f42f749e1"
+    },
+    "official_scenes": {
+      "5996_raw": {
+        "receipt": {
+          "url": "https://cmr.earthdata.nasa.gov/search/concepts/G3621632688-ASF.json",
+          "method": "GET",
+          "http": 200,
+          "bytes": 1717,
+          "sha256": "8ce0ea373b7e5f63aea733103d2a66f22bf855d0b9295610cb6f076780b80b77"
+        },
+        "product": "S1A_IW_RAW__0SDV_20250724T045956_20250724T050028_060221_077BCD_5996",
+        "concept": "G3621632688-ASF",
+        "utc": [
+          "2025-07-24T04:59:56.146Z",
+          "2025-07-24T05:00:28.546Z"
+        ]
+      },
+      "f02a_264936_vv": {
+        "receipt": {
+          "url": "https://cmr.earthdata.nasa.gov/search/concepts/G3621643701-ASF.json",
+          "method": "GET",
+          "http": 200,
+          "bytes": 1767,
+          "sha256": "fc06a5027bbcd22f2e73c0ff389b80f5a985aaba18cc1d1f322f35acfd31b84b"
+        },
+        "product": "S1_264936_IW1_20250724T050004_VV_F02A-BURST",
+        "concept": "G3621643701-ASF",
+        "utc": [
+          "2025-07-24T05:00:05.861Z",
+          "2025-07-24T05:00:08.959Z"
+        ]
+      },
+      "f02a_264936_vh": {
+        "receipt": {
+          "url": "https://cmr.earthdata.nasa.gov/search/concepts/G3621647649-ASF.json",
+          "method": "GET",
+          "http": 200,
+          "bytes": 1767,
+          "sha256": "f85e2be83878a43e0e413be336bd286f431961213bc07ce7e6aa4f83e8cbcdf0"
+        },
+        "product": "S1_264936_IW1_20250724T050004_VH_F02A-BURST",
+        "concept": "G3621647649-ASF",
+        "utc": [
+          "2025-07-24T05:00:05.861Z",
+          "2025-07-24T05:00:08.959Z"
+        ]
+      },
+      "f02a_264937_vv": {
+        "receipt": {
+          "url": "https://cmr.earthdata.nasa.gov/search/concepts/G3621647611-ASF.json",
+          "method": "GET",
+          "http": 200,
+          "bytes": 1766,
+          "sha256": "b3cc3799fd73b257c6fdb13a91e019b963d658e93941cfbfc7fb31bd8bbebe13"
+        },
+        "product": "S1_264937_IW1_20250724T050007_VV_F02A-BURST",
+        "concept": "G3621647611-ASF",
+        "utc": [
+          "2025-07-24T05:00:08.619Z",
+          "2025-07-24T05:00:11.717Z"
+        ]
+      },
+      "f02a_264937_vh": {
+        "receipt": {
+          "url": "https://cmr.earthdata.nasa.gov/search/concepts/G3621643349-ASF.json",
+          "method": "GET",
+          "http": 200,
+          "bytes": 1766,
+          "sha256": "662534d57f49a21890fa3f5738256c105c556ee13d2a003fcc46e6e1be2a71d5"
+        },
+        "product": "S1_264937_IW1_20250724T050007_VH_F02A-BURST",
+        "concept": "G3621643349-ASF",
+        "utc": [
+          "2025-07-24T05:00:08.619Z",
+          "2025-07-24T05:00:11.717Z"
+        ]
+      }
+    },
+    "metrics": {
+      "event_count_one_day": 21,
+      "event_day_directions": {
+        "ATV": 10,
+        "ISV": 11
+      },
+      "event_count_seven_days": 148,
+      "event_window_second_fields": {
+        "59": 61,
+        "0": 87
+      },
+      "earliest_scene_reference": "2025-07-24T05:00:10.168Z",
+      "closest_port_event_to_f02a_264937_midpoint": {
+        "api_utc": {
+          "abs_gap_s": 1848.832,
+          "direction_code": "ISV",
+          "within_15min_events": 0
+        },
+        "possible_vilnius_wall_clock": {
+          "abs_gap_s": 10.168,
+          "direction_code": "ATV",
+          "within_15min_events": 1
+        }
+      },
+      "strict_matching_pairs_by_time_assumption": {
+        "api_utc": 5,
+        "possible_vilnius_wall_clock": 5
+      },
+      "stable_same_ship_same_berth_same_event_pair_count": 4,
+      "stable_pairs_with_raw_and_f02a_264937_vv_anchor_count": 4,
+      "stable_bounded_berth_anchors": [
+        "100",
+        "143",
+        "3",
+        "80a"
+      ],
+      "berth_map_coverage_by_product": {
+        "100": [
+          "5996_raw",
+          "f02a_264937_vh",
+          "f02a_264937_vv"
+        ],
+        "143": [
+          "5996_raw",
+          "f02a_264937_vh",
+          "f02a_264937_vv"
+        ],
+        "3": [
+          "5996_raw",
+          "f02a_264936_vh",
+          "f02a_264936_vv",
+          "f02a_264937_vh",
+          "f02a_264937_vv"
+        ],
+        "60": [
+          "5996_raw",
+          "f02a_264936_vh",
+          "f02a_264936_vv",
+          "f02a_264937_vh",
+          "f02a_264937_vv"
+        ],
+        "70": [
+          "5996_raw",
+          "f02a_264936_vh",
+          "f02a_264936_vv",
+          "f02a_264937_vh",
+          "f02a_264937_vv"
+        ],
+        "80a": [
+          "5996_raw",
+          "f02a_264937_vh",
+          "f02a_264937_vv"
+        ]
+      },
+      "scoreable_ships_added": 0,
+      "scoreable_water_sq_km_added": 0
+    }
+  }
+}
