@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+OpenSAR 1D44 由公开标签候选推进至 8 张真实 VH 距压阵列和 302 个 RD 窗，未另存回波。合格船舶标签逐片计 7 条，明确非船为 0。该早段未逐片重核地理隔离，2228 仍无真实阵列。 [流式实读](opensar_streaming_evaluation_intake/RESULT_ZH.md)
+
 OpenSAR 2228 的 405 个作者测试裁片通过 25 km 地点隔离，有 159 个船舶和 578 个高／中置信明确非船源编号可作为读取前候选。尚未实读这一景或 1D44 的距压阵列。Oulu 同次邻切片名义重叠 7.400 秒，晚 12 天同轨聚焦实测出现明显变化的离岸对照，缺原生回波和同刻完整船体真值。两项均未新增正式独立评分。 [留区标签](opensar_region_heldout_nonship_intake/RESULT_ZH.md) · [同轨对照](oulu_6c9d_adjacent_revisit/RESULT_ZH.md)
 
 Oulu OR 申报几何中心实测 +9.85–9.93 dB，申报船轴比两个水侧错位控制有更多过门站点。但高分水点、岸线位置不确定及速度敏感性仍使船体未独立核验。 [同窗真回波](oulu_or102_hull_axis_rd_comparison/RESULT_ZH.md)

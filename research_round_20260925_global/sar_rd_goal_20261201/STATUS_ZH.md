@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+OpenSAR 固定版 1 GiB 流式实读已解码新测试母景 1D44 的 8 张 VH 距压裁片，得到 302 个完整 RD 窗。按片计有 7 条满足双索引和两种非零支持的船舶标签，明确非船 0。2228 尚未读到，正式独立评分仍为 0 km²。 [实际入场](opensar_streaming_evaluation_intake/RESULT_ZH.md)
+
 OpenSAR 2228 留区核查确认 405 个作者测试裁片均离作者训练与验证裁片超过 25 km，159 个船舶和 578 个明确非船源编号具备高／中置信度、距压框和双索引。2228、1D44 均未实读距压阵列。Oulu 晚 12 天同轨聚焦对照已实读，原始邻片没有匿名回波。正式独立评分面积仍为 0 km²。 [OpenSAR 留区](opensar_region_heldout_nonship_intake/RESULT_ZH.md) · [Oulu 重访](oulu_6c9d_adjacent_revisit/RESULT_ZH.md)
 
 OR/102 申报船轴在同一真实 VV 窗的五站中有 3 个通过 8 dB 和两错频门，水侧移 40/80 m 的同样五站分别为 1/0。船轴仍处岸线几何缓冲，回波归属和正式整景待核。 [固定船轴与错位](oulu_or102_hull_axis_rd_comparison/RESULT_ZH.md)

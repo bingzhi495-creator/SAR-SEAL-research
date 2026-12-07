@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+OpenSAR 流式实读使用 `python -B study.py NEW_RECEIPT_JSON --mib 1024` 将压缩段限在 1 GiB，并验证旧 256 KiB SHA。1D44 解码 8 张且每张做傅里叶前后逐距能量核验，程序只写聚合回执。 [输入与计数](opensar_streaming_evaluation_intake/RESULT_ZH.md)
+
 OpenSAR 留区复算实际读取作者公开几何及标注元数据，回执仅保留聚合，调用 `python -B study.py PATH_TO_PUBLIC_SLCVALIDATION_CSV --verify`。Oulu 同轨对照程序从普通父回执与公开档案复算时标和聚焦统计，不保存回波或个体记录。 [留区复算](opensar_region_heldout_nonship_intake/RESULT_ZH.md) · [邻片与重访复算](oulu_6c9d_adjacent_revisit/RESULT_ZH.md)
 
 Oulu 原 VV 窗复读、AIS 天线及两种船轴错位参数固定，两次科学字段实测可复算。 [匿名结果](oulu_or102_hull_axis_rd_comparison/RESULT_ZH.md)
