@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+西非阈带二级门先在七月锁阈，晚日实际复核 788 条候选，保住 136／165 艘，计费 631→628。真、平、反三种背景决定完全相同。舟山独立标注的 MarScenes3D 两个采集日经两官方原始目录检索无同期 IW，最近同地产品晚 87,881 秒。 [西非真实二级门](west_band_two_gate_replay/RESULT_ZH.md) · [舟山同期筛查](marscenes3d_native_clock_admission/RESULT_ZH.md)
+
 IW3 单独校准加入 64 个拟合外明确非船。两个内部母景少误报 3–8 个，但漏原来 1–3 艘。Horten–Moss 两次实际 Sentinel-1 全突发时间均有渡轮实际离港及对端到港记录夹住，分别支持 2、3 个航次；船位和原始回波尚无。 [IW3 阈值](opensar_iw3_explicit_calibration/RESULT_ZH.md) · [渡轮实际正例](horten_moss_entur_burst_backtest/RESULT_ZH.md)
 
 Planet 实读 25 个场景且比较 145 个 IW 母景，3,625 个时间比较均未落入 ±180 秒。Copernicus EMS 唯一同地可读任务的最近一项 SPOT-6 晚约 3.70 日。正式独立评分面积仍为 0 km²。 [独立光学档](rfinject_planet_ems_optical_clock_join/RESULT_ZH.md)

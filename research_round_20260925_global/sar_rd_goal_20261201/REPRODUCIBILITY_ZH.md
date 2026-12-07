@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+西非三种坡度背景实际带内复核的锁点及晚日结果逐字节复现。舟山使用两公开原始档案各两日按整日和真实钟检索。 [实训后的二级复核](west_band_two_gate_replay/RESULT_ZH.md) · [独立源](marscenes3d_native_clock_admission/RESULT_ZH.md)
+
 IW3 明确非船保留阈值验证、拟合足迹排除和两次等预算完整训练一致。Horten–Moss 固定正例航次的时钟、足迹与相邻突发去重实算。 [低误报校准](opensar_iw3_explicit_calibration/RESULT_ZH.md) · [运营旁证](horten_moss_entur_burst_backtest/RESULT_ZH.md)
 
 公开 Planet 和 Copernicus EMS 档案实读，由独立回算核对 3,625 次光学与原始母景时钟比较。 [回执](rfinject_planet_ems_optical_clock_join/receipt.json)
