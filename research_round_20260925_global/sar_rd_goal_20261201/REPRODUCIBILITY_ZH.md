@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+194F 第二次过境复核 64 对同脉冲 VV／VH，并固定盲扫共同支撑 739 格。主窗固定 8 dB 下，VH 10 条，VV 26 或 22 条，同时通过为 10 或 8 条，两个折叠错频更少。未使用该轮的船舶标签，新增正式面积 0 km²。 [第二过境实测](horten_194f_vv_vh_synchronous/RESULT_ZH.md)
+
 311802 的 2,153 个盲格和 239 对实读 VV／VH 在固定 8 dB 门下，主瓣 VV 由 VH 的 0／3 提至 3／3，候选由 14 或 15 增至 34 或 38。同频合取宽门降至 106 或 105 条且保留三船，但固定门仍为零；高 3 格错频控制亦可保船并更少报。身份未知单列，正式可评分 0 km²。 [双极化盲扫](horten_311802_native_dualpol_blind/RESULT_ZH.md)
 
 0C85 实测 239 对同脉冲 VV／VH，双通道接收注解零偏差，实包注解最大差 1 µs，两个通道均实际有效距压。丹麦 Helgenæs 从公开作者文件精确取读 11 个人工观测窗，与 3 次候选 Sentinel-1 采集零重合。 [双通道实包](horten_311802_native_dualpol_access/RESULT_ZH.md) · [丹麦独立参考时钟](helgenaes_theodolite_native_join/RESULT_ZH.md)
