@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+Iffezheim 从一般中心窗推进到覆盖两个闸室名义距离的原生回波。79BF的名义频带对比低于两个等支持错频，不能判占用。 [两景与控制](iffezheim_targeted_native_windows/RESULT_ZH.md)
+
 Iffezheim 加入精轨、实际原始块宽和闸门端点几何，排除了将已读两张中心距离短窗直接当闸室真值的做法。 [距离区间](iffezheim_lock_geolocation/RANGE_CHECK_ZH.md)
 
 E642 同次固定物的原生与聚焦已补齐优先22处。测试的正负频率不足以稳定区分本组固定地物；该结果属于实际波形物理对照。 [五处实读扩展](adriatic_e642_fixed_support_extension/RESULT_ZH.md)

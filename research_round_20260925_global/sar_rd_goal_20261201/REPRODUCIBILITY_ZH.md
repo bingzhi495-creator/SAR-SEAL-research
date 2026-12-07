@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+Iffezheim 定距窗实际读取1,764,338 B含元数据，两个独立进程回执字节一致，`verify.py`核固定窗、块与等面积频距对照。 [真实样本度量](iffezheim_targeted_native_windows/RESULT_ZH.md)
+
 Iffezheim 闸室范围用 `geometry.py` 从两份官方精轨、公开门点、原包头和已验证距离块复算。 [截图之外的坐标依据](iffezheim_lock_geolocation/RANGE_CHECK_ZH.md)
 
 E642 补测复用精轨、既定块窗和固定范围限额；实读14块新波形及一个聚焦块，`verify.py` 闭合回执与历史17处。 [复算入口](adriatic_e642_fixed_support_extension/RESULT_ZH.md)
