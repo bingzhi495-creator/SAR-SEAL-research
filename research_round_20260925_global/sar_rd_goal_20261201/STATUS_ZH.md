@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+OR/102 的同期双时钟 AIS 天线在同一个真实 64×1116 窗内，距原水侧锚点 95.46 m。固定零速频距读数 +11.16–11.32 dB，原水点 +12.98–13.05 dB，换 ±1 m/s 后不通过 8 dB。未独立分辨船体，正式评分仍为零。 [同窗真实对照](oulu_eb0c_ais_native_support/RESULT_ZH.md)
+
 Oulu 六个固定岸角配准的 OR/102 与 NS/201 岸线中点与已实测的修正先验分别差 10.43 m、7.36 m，均在原局部检查范围。地图点和实际曝光船心尚无可核等价。 [历史地理核验](oulu_eb0c_berth_georeference/RESULT_ZH.md)
 
 Oulu 两处在泊登记附近已用实测 64×1116 VV RD 定址，并重读初值和修正两组。OR/102 的实际窗双时钟都获中央 15 秒严格夹持，NS/201 只有窗末后 0.335 秒单次接收。尚未独立识别回波船体或查全港池，旧水域分母不变。 [真实双窗](oulu_eb0c_berth_native_windows/RESULT_ZH.md) · [同期广播](oulu_eb0c_ais_berth_reference/RESULT_ZH.md)
