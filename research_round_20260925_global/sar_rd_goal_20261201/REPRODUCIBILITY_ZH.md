@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+311802 预锁固定湿网后有界实读一个公开原始 ZIP Range，238 个包。同尾窗指纹、距压保护带和固定去重可复算。 [盲扫实现](horten_311802_blind_water_rd/RESULT_ZH.md)
+
 092712 主瓣和尾窗各精确读 32 个原生 VH 包，两次公共端点实测结果逐字节一致；对照窗不与另一已知参照的 33 列邻域相交。 [逐窗复现](horten_a8bd_092712_native_fixed_recheck/RESULT_ZH.md)
 
 Horten–Moss 秒级来源实读复核包含相机四份完整 EXIF、VTS 公共路由、两款产品 64 B 的 ZIP 头及独立对应目录。 [入口和结果](horten_moss_official_clock_sources/RESULT_ZH.md)
