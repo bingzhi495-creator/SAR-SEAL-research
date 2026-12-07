@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+跨半窗联合、等边际及错频支路两次在真实输入上复算，阈值和聚合逐字节一致。武汉岸机公开示例按同秒同框核对，三个岸机站点对 145 母景做空间复核。 [原生信号实验](opensar_crosshalf_joint_support/RESULT_ZH.md) · [岸机来源](wuhan_qingdao_shore_sensor_pair_admission/RESULT_ZH.md)
+
 原生 RD 的三种子 CNN 初始化、训练参数和批量计划指纹均复现。两次冻结工作点与留区回执逐字节一致。128 个含同分合成例独立核查双分数单调零误报上限。 [源码](opensar_iw3_score_pair_frontier/study.py) · [实测口径](opensar_iw3_score_pair_frontier/RESULT_ZH.md)
 
 同频护带实训的三等容量小头复跑逐字节一致。HearMyShip 实查公开 UTC 事件与真实母景。 [四臂复验](opensar_simultaneous_flank/verification.json) · [岸机读数](adriatic_hearmyship_optical_clock_admission/RESULT_ZH.md)

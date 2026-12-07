@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+OpenSAR 的跨半窗联合位置在 7727 的事后 3 非船预算检出 8／15 艘，两中心一致。作者验证将原位支路停用。等边际跨半窗与 CNN 联合在 ABAE 检出 13 艘、明确非船 9 个，原 CNN 为 9、8 艘，各误判 9 个。武汉与青岛岸基资料未和已核可读母景同期同位。 [跨半窗实验](opensar_crosshalf_joint_support/RESULT_ZH.md) · [岸机实读](wuhan_qingdao_shore_sensor_pair_admission/RESULT_ZH.md)
+
 在相同的作者验证误报预算下锁定原生 RD 的 CNN 或浓度。两个内部留区的 IW3 两个实测中心均增加 1–2 艘检出，明确非船数与原 CNN 相同。用留区标签事后择阈，达到八成召回仍至少误判 11–28 个明确非船。正式独立整景评分仍为 0 km²。 [联合阈值结果](opensar_iw3_score_pair_frontier/RESULT_ZH.md)
 
 OpenSAR 同频强侧护带四臂实训，两地点 IW3 主点均未减已知误报，ABAE 等容量错频控制保船与减误报较好。HearMyShip 1,149 条实读过船记录未与 145 RAW 同期同位。 [训练复核](opensar_simultaneous_flank/RESULT_ZH.md) · [克罗地亚岸机时钟](adriatic_hearmyship_optical_clock_admission/RESULT_ZH.md)
