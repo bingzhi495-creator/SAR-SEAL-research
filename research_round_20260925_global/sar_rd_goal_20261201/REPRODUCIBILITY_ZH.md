@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+沿用 7727／ABAE 地理隔离及相同批序与训练预算，五臂排序待实跑。 [损失与验证](opensar_recall_margin_loss/PROTOCOL_ZH.md)
+
 周期多普勒真实回放匹配公开 220 裁片原指纹，并复现 12 个原工作点。用 `opensar_cyclic_doppler/verify.py receipt.json calibration.json aggregate.json` 复验报告。 [匿名聚合](opensar_cyclic_doppler/aggregate.json)
 
 IW3 对象及母景加权四臂完成预锁开发阈值和 56 个测试汇总核查。 [预算和结果核对](opensar_iw3_exposure_weighting/verification.json)
