@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+IW3 单独校准加入 64 个拟合外明确非船。两个内部母景少误报 3–8 个，但漏原来 1–3 艘。Horten–Moss 两次实际 Sentinel-1 全突发时间均有渡轮实际离港及对端到港记录夹住，分别支持 2、3 个航次；船位和原始回波尚无。 [IW3 阈值](opensar_iw3_explicit_calibration/RESULT_ZH.md) · [渡轮实际正例](horten_moss_entur_burst_backtest/RESULT_ZH.md)
+
 Planet 实读 25 个场景且比较 145 个 IW 母景，3,625 个时间比较均未落入 ±180 秒。Copernicus EMS 唯一同地可读任务的最近一项 SPOT-6 晚约 3.70 日。正式独立评分面积仍为 0 km²。 [独立光学档](rfinject_planet_ems_optical_clock_join/RESULT_ZH.md)
 
 西非既有实际双极化背景支持在 30,606 个候选中，标签辅助的最小可变阈带为 520 条，±1 时其中至少要纠正 162 个原决定。Øksfjord 三次已编目突发与 22 条实到离港核查，最近一条仍差 450.605 秒，原始波形读取为零。ESA 计划另有 12 月 7–10 日候选时段，正式独立面积不变。 [二级判别量](west_bounded_second_pass_workload/RESULT_ZH.md) · [挪威时钟](oksfjord_entur_prospective_iw/RESULT_ZH.md)

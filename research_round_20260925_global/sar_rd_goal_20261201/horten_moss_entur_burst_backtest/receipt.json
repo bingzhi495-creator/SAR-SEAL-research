@@ -1,0 +1,736 @@
+{
+  "official_station_lookup": {
+    "url": "https://api.entur.io/journey-planner/v3/graphql",
+    "status": 200,
+    "bytes": 2897,
+    "sha256": "e18fa8392a8b5aef63f4559aac67e2da375e2a12489d05839c50daaec2da23f8",
+    "content_type": "application/json"
+  },
+  "quays": {
+    "Moss": {
+      "id": "NSR:StopPlace:58092",
+      "longitude": 10.654348,
+      "latitude": 59.430486,
+      "quays": [
+        {
+          "id": "NSR:Quay:99768",
+          "name": "Moss ferjekai",
+          "longitude": 10.654268,
+          "latitude": 59.429368
+        },
+        {
+          "id": "NSR:Quay:99769",
+          "name": "Moss ferjekai",
+          "longitude": 10.654005,
+          "latitude": 59.430215
+        }
+      ]
+    },
+    "Horten": {
+      "id": "NSR:StopPlace:58374",
+      "longitude": 10.488057,
+      "latitude": 59.41222,
+      "quays": [
+        {
+          "id": "NSR:Quay:99766",
+          "name": "Horten ferjekai",
+          "longitude": 10.488917,
+          "latitude": 59.411812
+        },
+        {
+          "id": "NSR:Quay:99767",
+          "name": "Horten ferjekai",
+          "longitude": 10.48921,
+          "latitude": 59.412151
+        },
+        {
+          "id": "NSR:Quay:32736",
+          "name": "Horten ferjekai",
+          "longitude": 10.488003,
+          "latitude": 59.412325
+        }
+      ]
+    }
+  },
+  "route": {
+    "codespaceID": "BFO",
+    "lineID": "BFO:Line:364ee089-185b-4d84-93a2-2b5b9eed4edb"
+  },
+  "official_radar_and_aggregate_matches": {
+    "015447": {
+      "cdse": {
+        "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=Collection%2FName+eq+%27SENTINEL-1%27+and+%28startswith%28Name%2C%27S1C_IW_RAW%27%29+or+startswith%28Name%2C%27S1D_IW_RAW%27%29%29+and+contains%28Name%2C%27_015447_%27%29+and+ContentDate%2FStart+ge+2026-12-05T00%3A00%3A00Z+and+OData.CSC.Intersects%28area%3Dgeography%27SRID%3D4326%3BPOLYGON%28%2810.47+59.40%2C10.67+59.40%2C10.67+59.44%2C10.47+59.44%2C10.47+59.40%29%29%27%29&%24select=Name%2CId%2COnline%2CContentDate%2CGeoFootprint&%24top=20",
+        "status": 200,
+        "bytes": 935,
+        "sha256": "aa71f617f0490c1a06d302f4302a35e0dee2ab06c929ce896e4103ec96ad0054",
+        "content_type": "application/json"
+      },
+      "burst_query": {
+        "url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?collection_concept_id=C2709161906-ASF&bounding_box=10.47%2C59.40%2C10.67%2C59.44&temporal=2026-12-05T05%3A46%3A56Z%2C2026-12-05T05%3A47%3A58Z&page_size=30",
+        "status": 200,
+        "bytes": 8611,
+        "sha256": "810e87e9a5b68a0670917dda5319684396cccfddf16420db8f58430e63628e76",
+        "content_type": "application/vnd.nasa.cmr.umm_results+json;version=1.6.7; charset=utf-8"
+      },
+      "records": [
+        {
+          "BeginningDateTime": "2026-12-05T05:47:25.025834Z",
+          "EndingDateTime": "2026-12-05T05:47:28.125613Z",
+          "points": [
+            "NSR:Quay:32736",
+            "NSR:Quay:99766",
+            "NSR:Quay:99767"
+          ],
+          "concepts": [
+            {
+              "granule": "S1_078044_IW1_20261205T054723_VV_AAF7-BURST",
+              "id": "G4440161874-ASF"
+            },
+            {
+              "granule": "S1_078044_IW1_20261205T054723_VH_AAF7-BURST",
+              "id": "G4440161900-ASF"
+            }
+          ],
+          "parents": [
+            {
+              "name": "S1C_IW_RAW__0SDV_20261205T054723_20261205T054755_010635_015447_3ED6.SAFE",
+              "id": "feb0cee8-f139-4b27-9d50-56dcd85fe810",
+              "quays": [
+                "NSR:Quay:32736",
+                "NSR:Quay:99766",
+                "NSR:Quay:99767"
+              ]
+            },
+            {
+              "name": "S1C_IW_RAW__0SDV_20261205T054658_20261205T054730_010635_015447_0B6C.SAFE",
+              "id": "6d32b460-4ae6-4b29-99bf-8b78aaa3aced",
+              "quays": [
+                "NSR:Quay:32736",
+                "NSR:Quay:99766",
+                "NSR:Quay:99767"
+              ]
+            }
+          ],
+          "closest_actual_event": {
+            "signed_offset_s": -18.025834,
+            "terminal": "Horten",
+            "kind": "departure"
+          },
+          "inside_event_count": 0,
+          "brackets": {}
+        }
+      ]
+    },
+    "015480": {
+      "cdse": {
+        "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=Collection%2FName+eq+%27SENTINEL-1%27+and+%28startswith%28Name%2C%27S1C_IW_RAW%27%29+or+startswith%28Name%2C%27S1D_IW_RAW%27%29%29+and+contains%28Name%2C%27_015480_%27%29+and+ContentDate%2FStart+ge+2026-12-05T00%3A00%3A00Z+and+OData.CSC.Intersects%28area%3Dgeography%27SRID%3D4326%3BPOLYGON%28%2810.47+59.40%2C10.67+59.40%2C10.67+59.44%2C10.47+59.44%2C10.47+59.40%29%29%27%29&%24select=Name%2CId%2COnline%2CContentDate%2CGeoFootprint&%24top=20",
+        "status": 200,
+        "bytes": 513,
+        "sha256": "9c28bc4baf78e08e10337c4ed911080a4c69c141857df2b4f9ed136bef76f263",
+        "content_type": "application/json"
+      },
+      "burst_query": {
+        "url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?collection_concept_id=C2709161906-ASF&bounding_box=10.47%2C59.40%2C10.67%2C59.44&temporal=2026-12-05T17%3A01%3A23Z%2C2026-12-05T17%3A02%3A24Z&page_size=30",
+        "status": 200,
+        "bytes": 8611,
+        "sha256": "fb7b1ea13fa12649e1d9a284b4f0e39be7740d464fbfedaf323da9f07e56f186",
+        "content_type": "application/vnd.nasa.cmr.umm_results+json;version=1.6.7; charset=utf-8"
+      },
+      "records": [
+        {
+          "BeginningDateTime": "2026-12-05T17:01:45.372392Z",
+          "EndingDateTime": "2026-12-05T17:01:48.488615Z",
+          "points": [
+            "NSR:Quay:32736",
+            "NSR:Quay:99766",
+            "NSR:Quay:99767",
+            "NSR:Quay:99768",
+            "NSR:Quay:99769"
+          ],
+          "concepts": [
+            {
+              "granule": "S1_092712_IW3_20261205T170144_VV_4283-BURST",
+              "id": "G4441008447-ASF"
+            },
+            {
+              "granule": "S1_092712_IW3_20261205T170144_VH_4283-BURST",
+              "id": "G4441008527-ASF"
+            }
+          ],
+          "parents": [
+            {
+              "name": "S1C_IW_RAW__0SDV_20261205T170125_20261205T170157_010642_015480_A8BD.SAFE",
+              "id": "3edbb3ea-0d7b-417a-b00d-c3a9f4b4d0ee",
+              "quays": [
+                "NSR:Quay:32736",
+                "NSR:Quay:99766",
+                "NSR:Quay:99767",
+                "NSR:Quay:99768",
+                "NSR:Quay:99769"
+              ]
+            }
+          ],
+          "closest_actual_event": {
+            "signed_offset_s": -240.372392,
+            "terminal": "Moss",
+            "kind": "arrival"
+          },
+          "inside_event_count": 0,
+          "brackets": {
+            "actual_two_endpoint_crossing": [
+              {
+                "direction": [
+                  "Moss",
+                  "Horten"
+                ],
+                "lower_margin_s": 550.372392,
+                "upper_margin_s": 1103.511385,
+                "endpoint_chord_in_one_burst_polygon": true
+              },
+              {
+                "direction": [
+                  "Horten",
+                  "Moss"
+                ],
+                "lower_margin_s": 813.372392,
+                "upper_margin_s": 944.511385,
+                "endpoint_chord_in_one_burst_polygon": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "00B1EC": {
+      "cdse": {
+        "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=Collection%2FName+eq+%27SENTINEL-1%27+and+%28startswith%28Name%2C%27S1C_IW_RAW%27%29+or+startswith%28Name%2C%27S1D_IW_RAW%27%29%29+and+contains%28Name%2C%27_00B1EC_%27%29+and+ContentDate%2FStart+ge+2026-12-06T00%3A00%3A00Z+and+OData.CSC.Intersects%28area%3Dgeography%27SRID%3D4326%3BPOLYGON%28%2810.47+59.40%2C10.67+59.40%2C10.67+59.44%2C10.47+59.44%2C10.47+59.40%29%29%27%29&%24select=Name%2CId%2COnline%2CContentDate%2CGeoFootprint&%24top=20",
+        "status": 200,
+        "bytes": 938,
+        "sha256": "27bb55b6a096c5ea18062d22b36290a7b8a662a57630e14370520c209494d76d",
+        "content_type": "application/json"
+      },
+      "burst_query": {
+        "url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?collection_concept_id=C2709161906-ASF&bounding_box=10.47%2C59.40%2C10.67%2C59.44&temporal=2026-12-06T05%3A38%3A56Z%2C2026-12-06T05%3A39%3A58Z&page_size=30",
+        "status": 200,
+        "bytes": 17205,
+        "sha256": "0352a6387f3942a0b3d230a29eb1f2b277b9874adefa4532c621f7e59543535b",
+        "content_type": "application/vnd.nasa.cmr.umm_results+json;version=1.6.7; charset=utf-8"
+      },
+      "records": [
+        {
+          "BeginningDateTime": "2026-12-06T05:39:26.107594Z",
+          "EndingDateTime": "2026-12-06T05:39:29.229984Z",
+          "points": [
+            "NSR:Quay:99768",
+            "NSR:Quay:99769"
+          ],
+          "concepts": [
+            {
+              "granule": "S1_297133_IW2_20261206T053925_VH_B3C8-BURST",
+              "id": "G4442451411-ASF"
+            },
+            {
+              "granule": "S1_297133_IW2_20261206T053925_VV_B3C8-BURST",
+              "id": "G4442451491-ASF"
+            }
+          ],
+          "parents": [
+            {
+              "name": "S1D_IW_RAW__0SDV_20261206T053858_20261206T053931_005780_00B1EC_E8F6.SAFE",
+              "id": "3f531e31-c754-4e23-9acd-09972a67ce1a",
+              "quays": [
+                "NSR:Quay:99768",
+                "NSR:Quay:99769"
+              ]
+            },
+            {
+              "name": "S1D_IW_RAW__0SDV_20261206T053923_20261206T053956_005780_00B1EC_41B9.SAFE",
+              "id": "f6e9f05c-171d-4af7-843d-76a2a95a4c5f",
+              "quays": [
+                "NSR:Quay:99768",
+                "NSR:Quay:99769"
+              ]
+            }
+          ],
+          "closest_actual_event": {
+            "signed_offset_s": -424.107594,
+            "terminal": "Moss",
+            "kind": "departure"
+          },
+          "inside_event_count": 0,
+          "brackets": {}
+        },
+        {
+          "BeginningDateTime": "2026-12-06T05:39:28.865870Z",
+          "EndingDateTime": "2026-12-06T05:39:31.988260Z",
+          "points": [
+            "NSR:Quay:32736",
+            "NSR:Quay:99766",
+            "NSR:Quay:99767"
+          ],
+          "concepts": [
+            {
+              "granule": "S1_297134_IW2_20261206T053927_VV_AE0A-BURST",
+              "id": "G4442459902-ASF"
+            },
+            {
+              "granule": "S1_297134_IW2_20261206T053927_VH_AE0A-BURST",
+              "id": "G4442459928-ASF"
+            }
+          ],
+          "parents": [
+            {
+              "name": "S1D_IW_RAW__0SDV_20261206T053923_20261206T053956_005780_00B1EC_41B9.SAFE",
+              "id": "f6e9f05c-171d-4af7-843d-76a2a95a4c5f",
+              "quays": [
+                "NSR:Quay:32736",
+                "NSR:Quay:99766",
+                "NSR:Quay:99767"
+              ]
+            }
+          ],
+          "closest_actual_event": {
+            "signed_offset_s": -396.86587,
+            "terminal": "Horten",
+            "kind": "departure"
+          },
+          "inside_event_count": 0,
+          "brackets": {}
+        }
+      ]
+    },
+    "00B231": {
+      "cdse": {
+        "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=Collection%2FName+eq+%27SENTINEL-1%27+and+%28startswith%28Name%2C%27S1C_IW_RAW%27%29+or+startswith%28Name%2C%27S1D_IW_RAW%27%29%29+and+contains%28Name%2C%27_00B231_%27%29+and+ContentDate%2FStart+ge+2026-12-06T00%3A00%3A00Z+and+OData.CSC.Intersects%28area%3Dgeography%27SRID%3D4326%3BPOLYGON%28%2810.47+59.40%2C10.67+59.40%2C10.67+59.44%2C10.47+59.44%2C10.47+59.40%29%29%27%29&%24select=Name%2CId%2COnline%2CContentDate%2CGeoFootprint&%24top=20",
+        "status": 200,
+        "bytes": 937,
+        "sha256": "597596baa6ea625da0555278948bc487906367f7c4ff48629649ca0aafb3a79b",
+        "content_type": "application/json"
+      },
+      "burst_query": {
+        "url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?collection_concept_id=C2709161906-ASF&bounding_box=10.47%2C59.40%2C10.67%2C59.44&temporal=2026-12-06T16%3A53%3A17Z%2C2026-12-06T16%3A54%3A18Z&page_size=30",
+        "status": 200,
+        "bytes": 17199,
+        "sha256": "b8e7c16aa5de1299a121abddcbb2d4ee3138c921b2260ad2f6562ed82a4c13e3",
+        "content_type": "application/vnd.nasa.cmr.umm_results+json;version=1.6.7; charset=utf-8"
+      },
+      "records": [
+        {
+          "BeginningDateTime": "2026-12-06T16:53:46.466957Z",
+          "EndingDateTime": "2026-12-06T16:53:49.552347Z",
+          "points": [
+            "NSR:Quay:32736",
+            "NSR:Quay:99766",
+            "NSR:Quay:99767",
+            "NSR:Quay:99768",
+            "NSR:Quay:99769"
+          ],
+          "concepts": [
+            {
+              "granule": "S1_311802_IW1_20261206T165345_VH_24FB-BURST",
+              "id": "G4442601200-ASF"
+            },
+            {
+              "granule": "S1_311802_IW1_20261206T165345_VV_24FB-BURST",
+              "id": "G4442601345-ASF"
+            }
+          ],
+          "parents": [
+            {
+              "name": "S1D_IW_RAW__0SDV_20261206T165344_20261206T165416_005787_00B231_0C85.SAFE",
+              "id": "af7da84e-4736-47bd-991a-40e3c5d8b18e",
+              "quays": [
+                "NSR:Quay:32736",
+                "NSR:Quay:99766",
+                "NSR:Quay:99767",
+                "NSR:Quay:99768",
+                "NSR:Quay:99769"
+              ]
+            },
+            {
+              "name": "S1D_IW_RAW__0SDV_20261206T165319_20261206T165351_005787_00B231_379E.SAFE",
+              "id": "6e5656a4-b6d1-4ad6-bf23-bd472a3a21c0",
+              "quays": [
+                "NSR:Quay:32736",
+                "NSR:Quay:99766",
+                "NSR:Quay:99767",
+                "NSR:Quay:99768",
+                "NSR:Quay:99769"
+              ]
+            }
+          ],
+          "closest_actual_event": {
+            "signed_offset_s": -223.466957,
+            "terminal": "Moss",
+            "kind": "arrival"
+          },
+          "inside_event_count": 0,
+          "brackets": {
+            "actual_two_endpoint_crossing": [
+              {
+                "direction": [
+                  "Moss",
+                  "Horten"
+                ],
+                "lower_margin_s": 317.466957,
+                "upper_margin_s": 1396.447653,
+                "endpoint_chord_in_one_burst_polygon": true
+              },
+              {
+                "direction": [
+                  "Horten",
+                  "Moss"
+                ],
+                "lower_margin_s": 664.466957,
+                "upper_margin_s": 1080.447653,
+                "endpoint_chord_in_one_burst_polygon": true
+              },
+              {
+                "direction": [
+                  "Moss",
+                  "Horten"
+                ],
+                "lower_margin_s": 1322.466957,
+                "upper_margin_s": 532.447653,
+                "endpoint_chord_in_one_burst_polygon": true
+              }
+            ]
+          }
+        },
+        {
+          "BeginningDateTime": "2026-12-06T16:53:49.225233Z",
+          "EndingDateTime": "2026-12-06T16:53:52.310623Z",
+          "points": [
+            "NSR:Quay:32736",
+            "NSR:Quay:99766",
+            "NSR:Quay:99767",
+            "NSR:Quay:99768",
+            "NSR:Quay:99769"
+          ],
+          "concepts": [
+            {
+              "granule": "S1_311803_IW1_20261206T165348_VH_E59D-BURST",
+              "id": "G4442601729-ASF"
+            },
+            {
+              "granule": "S1_311803_IW1_20261206T165348_VV_E59D-BURST",
+              "id": "G4442601871-ASF"
+            }
+          ],
+          "parents": [
+            {
+              "name": "S1D_IW_RAW__0SDV_20261206T165344_20261206T165416_005787_00B231_0C85.SAFE",
+              "id": "af7da84e-4736-47bd-991a-40e3c5d8b18e",
+              "quays": [
+                "NSR:Quay:32736",
+                "NSR:Quay:99766",
+                "NSR:Quay:99767",
+                "NSR:Quay:99768",
+                "NSR:Quay:99769"
+              ]
+            }
+          ],
+          "closest_actual_event": {
+            "signed_offset_s": -226.225233,
+            "terminal": "Moss",
+            "kind": "arrival"
+          },
+          "inside_event_count": 0,
+          "brackets": {
+            "actual_two_endpoint_crossing": [
+              {
+                "direction": [
+                  "Moss",
+                  "Horten"
+                ],
+                "lower_margin_s": 320.225233,
+                "upper_margin_s": 1393.689377,
+                "endpoint_chord_in_one_burst_polygon": true
+              },
+              {
+                "direction": [
+                  "Horten",
+                  "Moss"
+                ],
+                "lower_margin_s": 667.225233,
+                "upper_margin_s": 1077.689377,
+                "endpoint_chord_in_one_burst_polygon": true
+              },
+              {
+                "direction": [
+                  "Moss",
+                  "Horten"
+                ],
+                "lower_margin_s": 1325.225233,
+                "upper_margin_s": 529.689377,
+                "endpoint_chord_in_one_burst_polygon": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "bounded_anonymous_raw_requests": [
+    {
+      "source_product": "S1C_IW_RAW__0SDV_20261205T054658_20261205T054730_010635_015447_0B6C.SAFE",
+      "nodes": {
+        "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(6d32b460-4ae6-4b29-99bf-8b78aaa3aced)/Nodes(S1C_IW_RAW__0SDV_20261205T054658_20261205T054730_010635_015447_0B6C.SAFE)/Nodes",
+        "status": 200,
+        "bytes": 4048,
+        "sha256": "0485984953c39c2225a8bbd7e0618362b6dc7ccad7b0591f3508e24e5ace6171",
+        "content_type": "application/json"
+      },
+      "scientific_ranges": {
+        "vv": {
+          "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(6d32b460-4ae6-4b29-99bf-8b78aaa3aced)/Nodes(S1C_IW_RAW__0SDV_20261205T054658_20261205T054730_010635_015447_0B6C.SAFE)/Nodes(s1c-iw-raw-s-vv-20261205t054658-20261205t054730-010635-015447.dat)/$value",
+          "status": 401,
+          "bytes": 96,
+          "sha256": "4a8cd12076dda5444ae263ea5b42ba4132e9fde48156ac01aed396747d8ccfd4",
+          "content_type": "application/json; charset=utf-8",
+          "requested_range": "bytes=0-255",
+          "content_range": null
+        },
+        "vh": {
+          "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(6d32b460-4ae6-4b29-99bf-8b78aaa3aced)/Nodes(S1C_IW_RAW__0SDV_20261205T054658_20261205T054730_010635_015447_0B6C.SAFE)/Nodes(s1c-iw-raw-s-vh-20261205t054658-20261205t054730-010635-015447.dat)/$value",
+          "status": 401,
+          "bytes": 96,
+          "sha256": "44fab9b2774e309dca5513d44681d30f68078a9efc697b1dc066b032c1d19fab",
+          "content_type": "application/json; charset=utf-8",
+          "requested_range": "bytes=0-255",
+          "content_range": null
+        }
+      }
+    },
+    {
+      "source_product": "S1C_IW_RAW__0SDV_20261205T054723_20261205T054755_010635_015447_3ED6.SAFE",
+      "nodes": {
+        "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(feb0cee8-f139-4b27-9d50-56dcd85fe810)/Nodes(S1C_IW_RAW__0SDV_20261205T054723_20261205T054755_010635_015447_3ED6.SAFE)/Nodes",
+        "status": 200,
+        "bytes": 4048,
+        "sha256": "0ad6f6f5b4f9fb260c5d236b4384997a53ddcb01d3944a940297d217489f6460",
+        "content_type": "application/json"
+      },
+      "scientific_ranges": {
+        "vv": {
+          "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(feb0cee8-f139-4b27-9d50-56dcd85fe810)/Nodes(S1C_IW_RAW__0SDV_20261205T054723_20261205T054755_010635_015447_3ED6.SAFE)/Nodes(s1c-iw-raw-s-vv-20261205t054723-20261205t054755-010635-015447.dat)/$value",
+          "status": 401,
+          "bytes": 96,
+          "sha256": "84a6f366c4805a2fbebf7cef7a9ef0d167f42767013dcc5446083401fa988fc0",
+          "content_type": "application/json; charset=utf-8",
+          "requested_range": "bytes=0-255",
+          "content_range": null
+        },
+        "vh": {
+          "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(feb0cee8-f139-4b27-9d50-56dcd85fe810)/Nodes(S1C_IW_RAW__0SDV_20261205T054723_20261205T054755_010635_015447_3ED6.SAFE)/Nodes(s1c-iw-raw-s-vh-20261205t054723-20261205t054755-010635-015447.dat)/$value",
+          "status": 401,
+          "bytes": 96,
+          "sha256": "ca1048a98fa57aa0ea8f0cf309a296bf5ff1acd34c214438777435ff64bfcbf6",
+          "content_type": "application/json; charset=utf-8",
+          "requested_range": "bytes=0-255",
+          "content_range": null
+        }
+      }
+    },
+    {
+      "source_product": "S1C_IW_RAW__0SDV_20261205T170125_20261205T170157_010642_015480_A8BD.SAFE",
+      "nodes": {
+        "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(3edbb3ea-0d7b-417a-b00d-c3a9f4b4d0ee)/Nodes(S1C_IW_RAW__0SDV_20261205T170125_20261205T170157_010642_015480_A8BD.SAFE)/Nodes",
+        "status": 200,
+        "bytes": 4048,
+        "sha256": "cdbccadd6e05e8c7c5d0ef78bf66ba56f3699d970dcbc4d4aa8e6f998bf9600d",
+        "content_type": "application/json"
+      },
+      "scientific_ranges": {
+        "vv": {
+          "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(3edbb3ea-0d7b-417a-b00d-c3a9f4b4d0ee)/Nodes(S1C_IW_RAW__0SDV_20261205T170125_20261205T170157_010642_015480_A8BD.SAFE)/Nodes(s1c-iw-raw-s-vv-20261205t170125-20261205t170157-010642-015480.dat)/$value",
+          "status": 401,
+          "bytes": 96,
+          "sha256": "e72401dd148dd9e0acaa0ab31a8a991a23499d741dbdcce07343020568deb7c6",
+          "content_type": "application/json; charset=utf-8",
+          "requested_range": "bytes=0-255",
+          "content_range": null
+        },
+        "vh": {
+          "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(3edbb3ea-0d7b-417a-b00d-c3a9f4b4d0ee)/Nodes(S1C_IW_RAW__0SDV_20261205T170125_20261205T170157_010642_015480_A8BD.SAFE)/Nodes(s1c-iw-raw-s-vh-20261205t170125-20261205t170157-010642-015480.dat)/$value",
+          "status": 401,
+          "bytes": 96,
+          "sha256": "60708c552a67ba4b67e9cf742e5335d6cbaeb9ea96d0221faeb35fe1ee249e57",
+          "content_type": "application/json; charset=utf-8",
+          "requested_range": "bytes=0-255",
+          "content_range": null
+        }
+      }
+    },
+    {
+      "source_product": "S1D_IW_RAW__0SDV_20261206T053858_20261206T053931_005780_00B1EC_E8F6.SAFE",
+      "nodes": {
+        "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(3f531e31-c754-4e23-9acd-09972a67ce1a)/Nodes(S1D_IW_RAW__0SDV_20261206T053858_20261206T053931_005780_00B1EC_E8F6.SAFE)/Nodes",
+        "status": 200,
+        "bytes": 4048,
+        "sha256": "4e1ab3799ad32a4719be71a13ed16a22692056c793da384da2e31d5eb4425e0f",
+        "content_type": "application/json"
+      },
+      "scientific_ranges": {
+        "vv": {
+          "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(3f531e31-c754-4e23-9acd-09972a67ce1a)/Nodes(S1D_IW_RAW__0SDV_20261206T053858_20261206T053931_005780_00B1EC_E8F6.SAFE)/Nodes(s1d-iw-raw-s-vv-20261206t053858-20261206t053931-005780-00b1ec.dat)/$value",
+          "status": 401,
+          "bytes": 96,
+          "sha256": "7cba4e5036212ee5f23f0614a5ef58c944492db083fff591084768b689fd838d",
+          "content_type": "application/json; charset=utf-8",
+          "requested_range": "bytes=0-255",
+          "content_range": null
+        },
+        "vh": {
+          "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(3f531e31-c754-4e23-9acd-09972a67ce1a)/Nodes(S1D_IW_RAW__0SDV_20261206T053858_20261206T053931_005780_00B1EC_E8F6.SAFE)/Nodes(s1d-iw-raw-s-vh-20261206t053858-20261206t053931-005780-00b1ec.dat)/$value",
+          "status": 401,
+          "bytes": 96,
+          "sha256": "0631e220780dfde669ac5b6af0663b256f6ff9707bb9c6555fab28b47db36702",
+          "content_type": "application/json; charset=utf-8",
+          "requested_range": "bytes=0-255",
+          "content_range": null
+        }
+      }
+    },
+    {
+      "source_product": "S1D_IW_RAW__0SDV_20261206T053923_20261206T053956_005780_00B1EC_41B9.SAFE",
+      "nodes": {
+        "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(f6e9f05c-171d-4af7-843d-76a2a95a4c5f)/Nodes(S1D_IW_RAW__0SDV_20261206T053923_20261206T053956_005780_00B1EC_41B9.SAFE)/Nodes",
+        "status": 200,
+        "bytes": 4048,
+        "sha256": "9d5a0dbe83bea6e79f9a8f000e951cd4cf6941b9a35e344a36d6fda168766cef",
+        "content_type": "application/json"
+      },
+      "scientific_ranges": {
+        "vv": {
+          "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(f6e9f05c-171d-4af7-843d-76a2a95a4c5f)/Nodes(S1D_IW_RAW__0SDV_20261206T053923_20261206T053956_005780_00B1EC_41B9.SAFE)/Nodes(s1d-iw-raw-s-vv-20261206t053923-20261206t053956-005780-00b1ec.dat)/$value",
+          "status": 401,
+          "bytes": 96,
+          "sha256": "60f712d0219fb922cc2c48ab4f02d2dd2693ff8f7ba881fcaf6b2bbd04c8ed4e",
+          "content_type": "application/json; charset=utf-8",
+          "requested_range": "bytes=0-255",
+          "content_range": null
+        },
+        "vh": {
+          "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(f6e9f05c-171d-4af7-843d-76a2a95a4c5f)/Nodes(S1D_IW_RAW__0SDV_20261206T053923_20261206T053956_005780_00B1EC_41B9.SAFE)/Nodes(s1d-iw-raw-s-vh-20261206t053923-20261206t053956-005780-00b1ec.dat)/$value",
+          "status": 401,
+          "bytes": 96,
+          "sha256": "98ee870711fdc6a463807fafc4927ae224f3e88115b39bf6e88c705946ebe31d",
+          "content_type": "application/json; charset=utf-8",
+          "requested_range": "bytes=0-255",
+          "content_range": null
+        }
+      }
+    },
+    {
+      "source_product": "S1D_IW_RAW__0SDV_20261206T165319_20261206T165351_005787_00B231_379E.SAFE",
+      "nodes": {
+        "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(6e5656a4-b6d1-4ad6-bf23-bd472a3a21c0)/Nodes(S1D_IW_RAW__0SDV_20261206T165319_20261206T165351_005787_00B231_379E.SAFE)/Nodes",
+        "status": 200,
+        "bytes": 4048,
+        "sha256": "8d1a743d20bf07c8f645f17591e31aa5d6f3f3af578cda0082b3216ac9763d82",
+        "content_type": "application/json"
+      },
+      "scientific_ranges": {
+        "vv": {
+          "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(6e5656a4-b6d1-4ad6-bf23-bd472a3a21c0)/Nodes(S1D_IW_RAW__0SDV_20261206T165319_20261206T165351_005787_00B231_379E.SAFE)/Nodes(s1d-iw-raw-s-vv-20261206t165319-20261206t165351-005787-00b231.dat)/$value",
+          "status": 401,
+          "bytes": 96,
+          "sha256": "cb11327020be3494a02e04a30b911313849de55c1d986305dea7566d3cd525f4",
+          "content_type": "application/json; charset=utf-8",
+          "requested_range": "bytes=0-255",
+          "content_range": null
+        },
+        "vh": {
+          "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(6e5656a4-b6d1-4ad6-bf23-bd472a3a21c0)/Nodes(S1D_IW_RAW__0SDV_20261206T165319_20261206T165351_005787_00B231_379E.SAFE)/Nodes(s1d-iw-raw-s-vh-20261206t165319-20261206t165351-005787-00b231.dat)/$value",
+          "status": 401,
+          "bytes": 96,
+          "sha256": "8839f1a59f20363f7c99e8b668d10d7c8d95795ba3897ada9f3a9517a2e969aa",
+          "content_type": "application/json; charset=utf-8",
+          "requested_range": "bytes=0-255",
+          "content_range": null
+        }
+      }
+    },
+    {
+      "source_product": "S1D_IW_RAW__0SDV_20261206T165344_20261206T165416_005787_00B231_0C85.SAFE",
+      "nodes": {
+        "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(af7da84e-4736-47bd-991a-40e3c5d8b18e)/Nodes(S1D_IW_RAW__0SDV_20261206T165344_20261206T165416_005787_00B231_0C85.SAFE)/Nodes",
+        "status": 200,
+        "bytes": 4048,
+        "sha256": "cad133fd6da23a65542b0bf8bb3fd6e1f32c22c4d7461bb9db31406ef0dafd93",
+        "content_type": "application/json"
+      },
+      "scientific_ranges": {
+        "vv": {
+          "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(af7da84e-4736-47bd-991a-40e3c5d8b18e)/Nodes(S1D_IW_RAW__0SDV_20261206T165344_20261206T165416_005787_00B231_0C85.SAFE)/Nodes(s1d-iw-raw-s-vv-20261206t165344-20261206t165416-005787-00b231.dat)/$value",
+          "status": 401,
+          "bytes": 96,
+          "sha256": "4efa2c99d8fa16ad81e69dfab40b4c6dfcb75fd3a853d4ea178ef19a55c66d10",
+          "content_type": "application/json; charset=utf-8",
+          "requested_range": "bytes=0-255",
+          "content_range": null
+        },
+        "vh": {
+          "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(af7da84e-4736-47bd-991a-40e3c5d8b18e)/Nodes(S1D_IW_RAW__0SDV_20261206T165344_20261206T165416_005787_00B231_0C85.SAFE)/Nodes(s1d-iw-raw-s-vh-20261206t165344-20261206t165416-005787-00b231.dat)/$value",
+          "status": 401,
+          "bytes": 96,
+          "sha256": "8cff7f1233a0b0f24192e6c7b564519b713adde56beb5e39ca4f8450f31a10e9",
+          "content_type": "application/json; charset=utf-8",
+          "requested_range": "bytes=0-255",
+          "content_range": null
+        }
+      }
+    }
+  ],
+  "entur_journey_indices": {
+    "2026-12-05": {
+      "index": {
+        "url": "https://api.entur.io/realtime/invalid-et/graphql",
+        "status": 200,
+        "bytes": 13530,
+        "sha256": "7d757acd20dfd39464763371b59699540a4c5209e2134be7876c043f322977fa",
+        "content_type": "application/json"
+      },
+      "operator": {
+        "url": "https://api.entur.io/realtime/invalid-et/graphql",
+        "status": 200,
+        "bytes": 879,
+        "sha256": "245bde49f2ff2055e1ce942386152da00583da2be276cad073eb0b70f31a0077",
+        "content_type": "application/json",
+        "ID": "BFO",
+        "numberOfUpdates": 5100
+      },
+      "index_journeys": 66,
+      "selected_journeys": 15
+    },
+    "2026-12-06": {
+      "index": {
+        "url": "https://api.entur.io/realtime/invalid-et/graphql",
+        "status": 200,
+        "bytes": 18421,
+        "sha256": "0ac16b358bf4ae72c2a0074a421aef736e3d4a1ca22381a68c95cd70aaf7ea08",
+        "content_type": "application/json"
+      },
+      "operator": {
+        "url": "https://api.entur.io/realtime/invalid-et/graphql",
+        "status": 200,
+        "bytes": 876,
+        "sha256": "9594db1645bb53ccc5cfce395a1875246ac64829f89b53ffd623787f2ea9b3c1",
+        "content_type": "application/json",
+        "ID": "BFO",
+        "numberOfUpdates": 6373
+      },
+      "index_journeys": 90,
+      "selected_journeys": 18
+    }
+  },
+  "entur_operational_aggregate": {
+    "journeys": 33,
+    "updates": 2576,
+    "bytes": 458224,
+    "valid_quay_events": 66
+  },
+  "anonymous_science_bytes": 0,
+  "independently_scoreable_water_km2": 0
+}

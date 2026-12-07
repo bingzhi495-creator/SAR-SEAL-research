@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+IW3 明确非船保留阈值验证、拟合足迹排除和两次等预算完整训练一致。Horten–Moss 固定正例航次的时钟、足迹与相邻突发去重实算。 [低误报校准](opensar_iw3_explicit_calibration/RESULT_ZH.md) · [运营旁证](horten_moss_entur_burst_backtest/RESULT_ZH.md)
+
 公开 Planet 和 Copernicus EMS 档案实读，由独立回算核对 3,625 次光学与原始母景时钟比较。 [回执](rfinject_planet_ems_optical_clock_join/receipt.json)
 
 西非二级阈带按实际支撑、逐同分断点和一对一计费完整复算两次。挪威新 DAT、实际渡轮和 ESA 计划均实读。 [二级诊断](west_bounded_second_pass_workload/RESULT_ZH.md) · [渡口匹配](oksfjord_entur_prospective_iw/RESULT_ZH.md)
