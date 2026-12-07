@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+新斜距谱相邻对照沿用普通十训练母景及二验证母景。控制秩和乱序端点先修正再锁，透传真实波形及冻结旧阈，详见方案及校准。 [协议](opensar_range_adjacency/PROTOCOL_ZH.md)
+
 Kattegat 追加了公开检索与嵌入档场景集合关系的聚合及远端版本记录，按补充报告的字段和采集键可重复验证。 [核验范围](kattegat_public_reference_raw_join/ARCHIVE_SCOPE_FOLLOWUP_ZH.md)
 
 OpenSAR 六个新分支先锁两个验证母景，才顺序回放220张合格裁片。已核 SHA 与旧分数48组复跑，`verify.py` 逐景检查预算、回放、原阈值和分母。 [确证回执与代码](opensar_spectral_tail_holdout/RESULT_ZH.md)
