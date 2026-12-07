@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+64 实际脉冲的双半窗峰漂移脚本、内圈错序与远轨及固定背景对照，七月冻结及晚日两次真波形复跑匹配。 [协议与核验](west_local_peak_drift_control/RESULT_ZH.md)
+
 Valencia 七景和 11 个局部突发的覆盖与公开访问核证；以独立合成反例重算两半谱峰、相位频心与近距背景漂移的歧义。 [突发核证及回执](portia_valencia_all_iw_sources/RESULT_ZH.md) · [合成复算](west_rd_reciprocal_peak_phase_evidence/synthetic_receipt.json)
 
 Ballard 同一物理采集的双极化真实 TIFF 瓦片按小范围解码，另附 NOAA 官方正确日档目录及公开摄像实读回执。 [聚焦数据与核算代码](ballard_lock_coincident_grd_tiles/RESULT_ZH.md) · [时间与公开观测范围](ballard_lock_independent_visibility/RESULT_ZH.md)
