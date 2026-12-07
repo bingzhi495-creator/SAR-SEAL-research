@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+OpenSAR 留区复算实际读取作者公开几何及标注元数据，回执仅保留聚合，调用 `python -B study.py PATH_TO_PUBLIC_SLCVALIDATION_CSV --verify`。Oulu 同轨对照程序从普通父回执与公开档案复算时标和聚焦统计，不保存回波或个体记录。 [留区复算](opensar_region_heldout_nonship_intake/RESULT_ZH.md) · [邻片与重访复算](oulu_6c9d_adjacent_revisit/RESULT_ZH.md)
+
 Oulu 原 VV 窗复读、AIS 天线及两种船轴错位参数固定，两次科学字段实测可复算。 [匿名结果](oulu_or102_hull_axis_rd_comparison/RESULT_ZH.md)
 
 Oulu 聚焦产品的实际同轨邻片双极化对照已补正式报告及离线核验。 [两片绑定与局部控制](oulu_focused_grd_boundary/RESULT_ZH.md)
