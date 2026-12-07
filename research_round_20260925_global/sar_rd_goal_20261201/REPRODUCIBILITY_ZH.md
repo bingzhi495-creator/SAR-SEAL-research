@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+Ballard 同一物理采集的双极化真实 TIFF 瓦片按小范围解码，另附 NOAA 官方正确日档目录及公开摄像实读回执。 [聚焦数据与核算代码](ballard_lock_coincident_grd_tiles/RESULT_ZH.md) · [时间与公开观测范围](ballard_lock_independent_visibility/RESULT_ZH.md)
+
 同频谱峰与半 PRF 对照实际使用相同 VH 读数。合成对照、七月锁、晚日记录和两次重跑的逐字节结果随报告可查。 [原生波形回放](west_native_flank_spectral_specificity/RESULT_ZH.md) · [复跑校验](west_native_flank_spectral_specificity/verification.json)
 
 USACE 官方过闸实录、ASF 与 CDSE 同批目录及匿名范围访问，另读 Valencia 三个声学基准的窗口标签和镜像阳性对照。 [船闸实录](ballard_lock_operational_native_candidate/RESULT_ZH.md) · [声学标注同期](portia_valencia_public_raw_admission/RESULT_ZH.md)

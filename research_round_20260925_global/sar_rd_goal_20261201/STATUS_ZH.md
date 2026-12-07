@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+Ballard 同一过闸运行参照下，Sentinel-1C 同次聚焦 VV、VH 各解码 625 个闸站邻窗像元。NOAA 2026 日目录实读 181 天仅到六月末，目标日公开对象 404；当地已查摄像无同期核验帧。未取得同次原始回波，正式面积仍为 0 km²。 [聚焦瓦片](ballard_lock_coincident_grd_tiles/RESULT_ZH.md) · [AIS 和摄像核对](ballard_lock_independent_visibility/RESULT_ZH.md)
+
 原生 RD 同频重叠减邻域的附加筛查未通过七月保船减非船门，晚日保持 136 艘、427 条计费和 189 条明确非船。相同晚日删量的半 PRF 对照在 0.10 档保住原船并去掉更多明确非船。该诊断未参与选点，正式整景仍未评分。 [真实回波对照](west_native_flank_spectral_specificity/RESULT_ZH.md)
 
 新增两个独立同期证据。西雅图闸室作业实录给出一个有驳船的过闸区间，同次 IW2 突发落在区间内；Valencia 七个名义母时窗与 28 个民用标注声学窗重叠。西雅图对应源和 Valencia 最强同期母景的测试入口未取得匿名原始回波。正式评分面积仍为 0 km²。 [西雅图](ballard_lock_operational_native_candidate/RESULT_ZH.md) · [Valencia](portia_valencia_public_raw_admission/RESULT_ZH.md)
