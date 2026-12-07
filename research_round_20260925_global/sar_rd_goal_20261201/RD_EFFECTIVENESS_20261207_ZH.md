@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+E642 同次固定物的原生与聚焦已补齐优先22处。测试的正负频率不足以稳定区分本组固定地物；该结果属于实际波形物理对照。 [五处实读扩展](adriatic_e642_fixed_support_extension/RESULT_ZH.md)
+
 实测 OpenSAR 同址聚焦特征能改部分难对的排名，但两地点留区没有超过同组同类错配中位，也未达到每景8对。全验证两景前5%部分AUC均低于原生读出。 [验证范围](opensar_teacher_hard_pair_audit/RESULT_ZH.md)
 
 Iffezheim 细化了两个母景的官方突发和实际包时，保存了可复算的公开入口和同期通航证据，正式区尚无船体占用标签。 [原生与时标](iffezheim_rhine_closed_reach_native/RESULT_ZH.md)

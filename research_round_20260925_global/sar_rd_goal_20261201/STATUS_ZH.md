@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+E642 既有固定设施对照从17补齐至22处。公布聚焦22/22亮于背景，原生预报与反号13/22、14/22，预报逐点仅9/22更亮。未加入正式误报，独立仍0 km²。 [实际补测](adriatic_e642_fixed_support_extension/RESULT_ZH.md)
+
 OpenSAR 同址聚焦教师严格留区实测16船／26非船，两景只有4与2个近分难对。710B净纠错4但同组错配中位也4，CD9E净增为零。没有达到选择性蒸馏启用条件，正式仍0 km²。 [双域实读](opensar_teacher_hard_pair_audit/RESULT_ZH.md)
 
 Iffezheim 两次已实读原始短窗现有公开复算程序和三个 ASF 突发几何及时间核查。79BF 实际首包比目录突发约晚 0.310 秒，原始窗未定址闸室。 [完整回执](iffezheim_rhine_closed_reach_native/RESULT_ZH.md)

@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+E642 补测复用精轨、既定块窗和固定范围限额；实读14块新波形及一个聚焦块，`verify.py` 闭合回执与历史17处。 [复算入口](adriatic_e642_fixed_support_extension/RESULT_ZH.md)
+
 OpenSAR 教师难对使用 `intake.py` 实际核双域，`study.py` 做母景留一及固定错配。两次完整复跑字节一致，`verify.py` 核对计数和预锁门。 [实现与结果](opensar_teacher_hard_pair_audit/RESULT_ZH.md)
 
 Iffezheim 双窗口通过 `python -B verify.py` 验算摘要，`repro.py` 从公开 Zarr 元数据与实际短窗重新生成聚合。 [复现入口](iffezheim_rhine_closed_reach_native/RESULT_ZH.md)
