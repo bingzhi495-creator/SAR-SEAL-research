@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+Oulu OR 申报几何中心实测 +9.85–9.93 dB，申报船轴比两个水侧错位控制有更多过门站点。但高分水点、岸线位置不确定及速度敏感性仍使船体未独立核验。 [同窗真回波](oulu_or102_hull_axis_rd_comparison/RESULT_ZH.md)
+
 Oulu 同轨邻片 6093 的 OR 水带最大 VV/VH 幅值均低于各自两个移位水区。中心亮团与岸角相连，实际 4E82 产品又未覆盖两处参考岸线，保留正式零评分。 [聚焦控制与产品沿革](oulu_focused_grd_boundary/RESULT_ZH.md)
 
 Oulu OR 在严格双侧报位天线处的预测频距得到 11.16–11.32 dB 同频背景反差。原岸侧固定点更亮，且速度小扰动影响判定，故未把响应直接入评。 [波形定位和频率对照](oulu_eb0c_ais_native_support/RESULT_ZH.md)
