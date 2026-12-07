@@ -320,6 +320,8 @@ Warnemünde 97AF 已公开实读双极化距频窗，前后港口画面可辨民
 
 独立评分证据实核了基尔岸机拼接时钟及 Hunte 河岸基 LiDAR 观测窗，并复算三次过境同报警数量的船舶匹配。 [独立真值审查](research_round_20260925_global/sar_rd_goal_20261201/kiel_daylight_optical_time_bound/RESULT_ZH.md) · [等量告警结果](research_round_20260925_global/sar_rd_goal_20261201/RD_MATCHED_ALERT_AUDIT_20261207_ZH.md)
 
+基尔港 A9F3 已核原始包时钟、局部主瓣和双极化真实 RD 的固定条件对照。 [真实回波结果](research_round_20260925_global/sar_rd_goal_20261201/kiel_a9f3_three_anchor_echo/RESULT_ZH.md) · [独立观测时标](research_round_20260925_global/sar_rd_goal_20261201/kiel_a9f3_mainlobe_timing/RESULT_ZH.md)
+
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
 
 挪威同频背景与分半相位实验已独立复跑。候选锁逐字节一致，八个分支评分一致，官方 AIS 响应长度相差 1 B。[复配实测与复核](./research_round_20260925_global/sar_rd_goal_20261201/norway_06685c_civil_fixed_filters/RESULT_ZH.md)
