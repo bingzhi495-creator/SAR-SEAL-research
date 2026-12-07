@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+新增两个独立同期证据。西雅图闸室作业实录给出一个有驳船的过闸区间，同次 IW2 突发落在区间内；Valencia 七个名义母时窗与 28 个民用标注声学窗重叠。西雅图对应源和 Valencia 最强同期母景的测试入口未取得匿名原始回波。正式评分面积仍为 0 km²。 [西雅图](ballard_lock_operational_native_candidate/RESULT_ZH.md) · [Valencia](portia_valencia_public_raw_admission/RESULT_ZH.md)
+
 纯 RD 136／427 历史点的 189 条明确非船中， 至少 188 条的参考有人工来源，至少 187 条在五个关联半径内保持非船。实测 VH 有 188 条。即便 237 条未关联全视为不同真船，历史计费查准上界 66.25%；已知非船和重复超过面积预算。正式仍未评分。 [身份分层与数据边界](west_rd_confirmed_nonship_evidence_bounds/RESULT_ZH.md)
 
 舟山、泰晤士和 Solent 的三个民用独立观测与现有 145 个公开 IW 原始母景无同时空候选。泰晤士匿名实读并核了 24 个标签文件、351 行，材料未给这批标签绝对 UTC 或完整核验水域。本轮正式面积仍为 0 km²。 [三源查询与实读](civil_lidar_rfinject_admission/RESULT_ZH.md)

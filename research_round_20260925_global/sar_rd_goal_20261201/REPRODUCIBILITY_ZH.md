@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+USACE 官方过闸实录、ASF 与 CDSE 同批目录及匿名范围访问，另读 Valencia 三个声学基准的窗口标签和镜像阳性对照。 [船闸实录](ballard_lock_operational_native_candidate/RESULT_ZH.md) · [声学标注同期](portia_valencia_public_raw_admission/RESULT_ZH.md)
+
 纯 RD 剩余非船身份来源和间接证据由七份现有普通聚合独立上下界核算，两次运行逐字节相同。 [源及核算](west_rd_confirmed_nonship_evidence_bounds/RESULT_ZH.md)
 
 三地民用独立观测的 145 景预筛，泰晤士两次 Range CRC 核验，另用 NASA CMR 正式四角复核 Solent 粗候选。 [来源、查询与回执](civil_lidar_rfinject_admission/RESULT_ZH.md)
