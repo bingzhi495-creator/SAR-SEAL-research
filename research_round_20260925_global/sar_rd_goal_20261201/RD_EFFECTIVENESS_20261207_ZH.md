@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+挪威 NBS 匿名精确范围实读并解码 0C85 的 32 个连续目标 IW1 VH 回波，产出 32×512 原生 RD，真实包头 UTC 与 SAFE 注记吻合。同期 IW2 作为独立波束负对照。与三条 AIS 插值参照的实际格点配准未建立，正式水面仍为 0 km²。 [首次同窗实测 RD](horten_moss_311802_native_transform/RESULT_ZH.md)
+
 原生 RD 同频物理撤回门在同时保全作者及 EA99 原船条件下，两个内部留区未少报明确非船。只用 EA99 保船时，均值在 7727 少 5 条且保原船，ABAE 漏 1 艘。西非固定高召点的朝向分区、交错及合并背景都未通过七月保船锁。 [IW3 船身份保全](opensar_iw3_identity_preserving_veto/RESULT_ZH.md) · [西非方向控制](west_sector_background_repeat/RESULT_ZH.md)
 
 西非阈带二级门先在七月锁阈，晚日实际复核 788 条候选，保住 136／165 艘，计费 631→628。真、平、反三种背景决定完全相同。舟山独立标注的 MarScenes3D 两个采集日经两官方原始目录检索无同期 IW，最近同地产品晚 87,881 秒。 [西非真实二级门](west_band_two_gate_replay/RESULT_ZH.md) · [舟山同期筛查](marscenes3d_native_clock_admission/RESULT_ZH.md)

@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+挪威 NBS 匿名精确范围实读并解码 0C85 的 32 个连续目标 IW1 VH 回波，产出 32×512 原生 RD，真实包头 UTC 与 SAFE 注记吻合。同期 IW2 作为独立波束负对照。与三条 AIS 插值参照的实际格点配准未建立，正式水面仍为 0 km²。 [首次同窗实测 RD](horten_moss_311802_native_transform/RESULT_ZH.md)
+
 Horten–Moss 五个渡轮航次实读唯一 AIS 轨迹，在完整雷达突发两侧有 6–11 秒相隔顶点。311802 的独立位置接口实网验证成功，原生距压转换待实测。 [位置实读](horten_moss_kystverket_position_join/RESULT_ZH.md) · [独立接口](horten_moss_iw311802_position_interface/RESULT_ZH.md)
 
 原生 RD 同频物理撤回门在同时保全作者及 EA99 原船条件下，两个内部留区未少报明确非船。只用 EA99 保船时，均值在 7727 少 5 条且保原船，ABAE 漏 1 艘。西非固定高召点的朝向分区、交错及合并背景都未通过七月保船锁。 [IW3 船身份保全](opensar_iw3_identity_preserving_veto/RESULT_ZH.md) · [西非方向控制](west_sector_background_repeat/RESULT_ZH.md)
