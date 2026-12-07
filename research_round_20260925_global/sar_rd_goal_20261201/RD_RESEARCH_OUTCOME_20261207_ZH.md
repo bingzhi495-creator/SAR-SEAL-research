@@ -1,5 +1,7 @@
 # 公开海事 SAR→原生 RD 的实测成效与验收差距
 
+基尔港 EB63 实读 VH 包头，确认 1,409 个接收脉冲，17:00:21.123070–21.943046 UTC。左、右画面整秒标签分别晚 0.056954 和 1.056954 秒，且实际曝光未校准。VV 与 VH 的注解首末一致、逐项最大差 15 µs，双路同脉冲尚待核实。4641 真实清单明确同源，三处地理锚均是双极化聚焦有效像元。正式独立水域仍为 0 km²。 [包头与原产品实测](kiel_eb63_physical_clock/RESULT_ZH.md)
+
 Warnemünde 97AF 的 357 个预登记水格真实盲扫已完成，覆盖 13.531170 km²，实读 347 对 VV/VH、12,418,300 B。逐格主窗使 VV 固定门在两个原点均增加 9 个候选，六对照余量中位变化接近零，候选身份未知。基尔港白天画面显示时间与另一过境名义重合，实际绝对曝光仍待校准。正式可评分仍为 0 km²。 [盲扫实测](warnemunde_97af_positioned_blind_scan/RESULT_ZH.md) · [基尔独立真值线索](kiel_july_daylight_camera_native_join/RESULT_ZH.md)
 
 Warnemünde 97AF 的两路岸机在相同近时帧实见载车民用渡船与近岸停泊船体，相机冬令时解释获实际季节回拨档证。真实原始扫描实读 32 对同脉冲 VV／VH，按 CET 无硬件偏差的后侧曝光晚于原始接收 7.219658 秒。仍缺同期绝对船位与完整覆盖。 [岸机双视角](warnemunde_97af_optical_truth/RESULT_ZH.md) · [真实距频](warnemunde_97af_native_echo/RESULT_ZH.md)
