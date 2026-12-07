@@ -1,6 +1,7 @@
 """Recheck fixed blind candidate aggregates before positive-only AIS matching."""
 
 from argparse import ArgumentParser
+from copy import deepcopy
 from datetime import datetime
 from hashlib import sha256
 import json
@@ -41,12 +42,21 @@ def match(candidate_rows, refs):
 
 def apply(blind_receipt, rows, scores):
     locked_bytes=(HERE/"results.json").read_bytes()
-    again=(json.dumps(blind_receipt,indent=2,sort_keys=True,allow_nan=False)+"\n").encode()
-    if locked_bytes!=again:
-        raise ValueError("Blind receipt did not reproduce. Positive-only positions have not been reopened.")
-    previous=METHOD["M"]["verified_receipts"]()[2]
-    edges=[datetime.fromisoformat(x) for x in
-           METHOD["M"]["verified_receipts"]()[0]["packet_clock"]["packet_group_bounds_utc"]]
+    expected = json.loads(locked_bytes)
+    comparison = deepcopy(blind_receipt)
+    cmr_changed = 0
+    # Verified CMR envelopes vary at the HTTP-response level; protect their parsed
+    # geometry, fixed URL, lengths and every scoring/packet field.
+    actual_cmr = comparison["geometry"]["data"]["cmr"]
+    expected_cmr = expected["geometry"]["data"]["cmr"]
+    for actual, fixed in zip(actual_cmr, expected_cmr, strict=True):
+        if actual["sha256"] != fixed["sha256"]:
+            cmr_changed += 1
+            actual["sha256"] = fixed["sha256"]
+    if comparison != expected:
+        raise ValueError("Blind science, geometry or scoring changed. AIS positions have not been reopened.")
+    beam, _, previous = METHOD["M"]["verified_receipts"]()
+    edges=[datetime.fromisoformat(x) for x in beam["packet_clock"]["packet_group_bounds_utc"]]
     clock=edges[0]+(edges[1]-edges[0])/2
     if len(rows)!=blind_receipt["unique_centres_actually_scored"] or previous["reference_count"]!=3:
         raise ValueError("Unexpected blind output or reference cohort from the locked receipt")
@@ -73,6 +83,7 @@ def apply(blind_receipt, rows, scores):
             "all_previous_ais_references":evidence["unique_references"],
             "references_in_blind_cell_footprints":len(refs),
             "association_clock_utc":clock.isoformat(),"reference_receipt":evidence,
+            "cmr_http_response_digest_changes_excluded_from_replay_comparison":cmr_changed,
             "aggregated_positive_only_matches":outputs,
             "full_independently_scored_maritime_area_km2":0,
             "protocol_sha256":sha256((HERE/"ASSOCIATION_PROTOCOL_ZH.md").read_bytes()).hexdigest()}

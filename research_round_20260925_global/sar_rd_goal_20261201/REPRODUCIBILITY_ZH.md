@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+311802 盲后回放保留全部盲科学和计数复现，并只对已核 CMR 动态全文摘要例外；一对一关联分别报 120、200、240 m。 [实测后证据](horten_311802_blind_water_rd/ASSOCIATION_RESULT_ZH.md)
+
 311802 预锁固定湿网后有界实读一个公开原始 ZIP Range，238 个包。同尾窗指纹、距压保护带和固定去重可复算。 [盲扫实现](horten_311802_blind_water_rd/RESULT_ZH.md)
 
 092712 主瓣和尾窗各精确读 32 个原生 VH 包，两次公共端点实测结果逐字节一致；对照窗不与另一已知参照的 33 列邻域相交。 [逐窗复现](horten_a8bd_092712_native_fixed_recheck/RESULT_ZH.md)
