@@ -1,5 +1,9 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+挪威渔业局公开 VMS 实读 3,741,753 行。2BCB 母窗前后各 180 秒有 6 艘，第 12 组有 1 艘但与实测 64 包相差约 2 分 11 秒、距 LoVe 站 47.48 km，精确时窗零记录。VMS 仅覆盖档案所收对象，正式评分面积仍为零。 [公开独立民船记录](norway_2bcb_vms_native_join/RESULT_ZH.md)
+
+2016 建成与 2020 灯扇调整通告给出 Hovden 805100 的相同坐标，实读三部历史文件；同突发内另有 14 个已投运陆上风机位置待作物理对照。 [固定物存在的历史公告](norway_2bcb_hovden_fixed_aids/RESULT_ZH.md)
+
 LoVe 官方站位较整分坐标差约 887 米。第 12 组实测定出站上方 64 脉冲窗口，六种条件的峰均低于同窗最高对照；2016 年建成 Hovden 航标同突发另测 64×183，同样未确认亮点身份。 [精确站位和固定航标](norway_2bcb_love_surface_geometry/RESULT_ZH.md)
 
 CSIRO 另两次 GPS／SLC 夹逼的聚焦实读中，1430 的中心峰相对等面积背景中位仅 +0.47 dB，2E66/D235 同次中心比最高对照高 4.89 dB。背景及亮点身份未核验，正式原生 RD 面积仍为零。 [独立定位的跨景聚焦对照](csiro_cross_take_focused_control/RESULT_ZH.md)

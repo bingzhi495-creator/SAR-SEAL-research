@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+挪威 VMS 全年 ZIP 内存复算、几何和时钟匿名聚合，以及 Hovden 航海通告三年代独立读数。 [实读与核验](norway_2bcb_vms_native_join/RESULT_ZH.md) · [固定控制来源](norway_2bcb_hovden_fixed_aids/RESULT_ZH.md)
+
 挪威站定位的两次公开真回波复读和海上历史航标，以及澳洲另两次独立 GPS 的聚焦控制。 [原生窗口与参数](norway_2bcb_love_surface_geometry/RESULT_ZH.md) · [聚焦像元及控制](csiro_cross_take_focused_control/RESULT_ZH.md)
 
 CSIRO 民用航次两种采样间隔、实际同窗、局部聚焦原像元及标准 RAW 请求回执。 [公开复算](csiro_public_ownship_iw_admission/RESULT_ZH.md)
