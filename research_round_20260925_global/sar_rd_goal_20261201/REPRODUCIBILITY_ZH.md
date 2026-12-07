@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+MET Norway 的三份对应母产品辅助索引、包头及重复切片回波由严格字节范围复算。另核 Earth Search 聚焦格和合法数据时钟。 [源读取](horten_moss_exact_native_focus_access/RESULT_ZH.md)
+
 NBS 精确 0C85 两段独立重读、逐包和批量 FDBAQ 对比、距离内积和独立 DFT 均通过。 [原生 RD](horten_moss_311802_native_transform/RESULT_ZH.md)
 
 OpenSAR 保船门及西非方向背景两次复算均逐字节一致，原模型、数据支持与身份配对照原实例核验。 [保船阈](opensar_iw3_identity_preserving_veto/RESULT_ZH.md) · [分区对照](west_sector_background_repeat/RESULT_ZH.md)

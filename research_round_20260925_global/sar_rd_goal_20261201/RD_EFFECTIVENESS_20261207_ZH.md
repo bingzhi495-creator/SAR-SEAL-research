@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+MET Norway NBS 公开字节范围另取得 A8BD 的正确 IW3 突发，并在 379E 重叠母景逐字节复现 0C85 IW1。两个独立过境共 917,840 B 去重原生回波，另有两期聚焦对照，其中 S1D GRD 不覆盖原生短窗实际起时。无全水域独立评分。 [精确原生包与聚焦对照](horten_moss_exact_native_focus_access/RESULT_ZH.md)
+
 挪威 NBS 匿名精确范围实读并解码 0C85 的 32 个连续目标 IW1 VH 回波，产出 32×512 原生 RD，真实包头 UTC 与 SAFE 注记吻合。同期 IW2 作为独立波束负对照。与三条 AIS 插值参照的实际格点配准未建立，正式水面仍为 0 km²。 [首次同窗实测 RD](horten_moss_311802_native_transform/RESULT_ZH.md)
 
 原生 RD 同频物理撤回门在同时保全作者及 EA99 原船条件下，两个内部留区未少报明确非船。只用 EA99 保船时，均值在 7727 少 5 条且保原船，ABAE 漏 1 艘。西非固定高召点的朝向分区、交错及合并背景都未通过七月保船锁。 [IW3 船身份保全](opensar_iw3_identity_preserving_veto/RESULT_ZH.md) · [西非方向控制](west_sector_background_repeat/RESULT_ZH.md)
