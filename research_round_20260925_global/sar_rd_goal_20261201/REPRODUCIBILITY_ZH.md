@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+234 个 USACE 闸点与 145 个原始母景配对、三次同期过闸与 NOAA 目标日访问，以及 Valencia 两个匿名科学瓦片实读。 [船闸复算](usace_gulf_florida_independent_lock_native_join/RESULT_ZH.md) · [聚焦幅度复算](portia_valencia_public_grd_tiles/RESULT_ZH.md)
+
 64 实际脉冲的双半窗峰漂移脚本、内圈错序与远轨及固定背景对照，七月冻结及晚日两次真波形复跑匹配。 [协议与核验](west_local_peak_drift_control/RESULT_ZH.md)
 
 Valencia 七景和 11 个局部突发的覆盖与公开访问核证；以独立合成反例重算两半谱峰、相位频心与近距背景漂移的歧义。 [突发核证及回执](portia_valencia_all_iw_sources/RESULT_ZH.md) · [合成复算](west_rd_reciprocal_peak_phase_evidence/synthetic_receipt.json)
