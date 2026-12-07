@@ -223,9 +223,11 @@ def counts(grid, comparator):
     return outputs
 
 
-def run(candidate_consumer=None, sample_consumer=None):
+def run(candidate_consumer=None, sample_consumer=None, grid_provider=None):
     B["verify_sign_and_periodicity"]()
-    geometry=runpy.run_path(str(ROOT/"horten_311802_blind_grid_geometry"/"geometry.py"))
+    if grid_provider is None:
+        geometry=runpy.run_path(str(ROOT/"horten_311802_blind_grid_geometry"/"geometry.py"))
+        grid_provider=geometry["apply_to_grid"]
     beam,product,baseline=M["verified_receipts"]()
     instrument=baseline["raw_native"]
     origins=baseline["origin_m"]
@@ -236,7 +238,7 @@ def run(candidate_consumer=None, sample_consumer=None):
     read_metadata=archive.transferred
     orbit,orbit_receipt=P["orbit"](P["ORBIT_NAMES"][0])
     rows=[]
-    aggregate=geometry["apply_to_grid"](lambda grid,ctx:rows.extend(grid))
+    aggregate=grid_provider(lambda grid,ctx:rows.extend(grid))
     geometric=len(rows)
     rows,columns=columns_for(rows,orbit,lookup[-2],tail,instrument,origins)
     measured_support=len(rows)
@@ -248,7 +250,7 @@ def run(candidate_consumer=None, sample_consumer=None):
     receipt_prelock=sha256(json.dumps(sorted((row.grid_id,row.start_pri) for row in rows)).encode()).hexdigest()
     result={"geometry":aggregate,"nominal_eligible_centres":geometric,"full_range_control_centres":measured_support,
             "unique_centres_actually_scored":len(rows),"wet_cell_grid_area_km2":sum(float(x.water_overlap_m2) for x in rows)/1e6,
-            "unclipped_full_wet_cell_area_km2":sum(bool(x.is_full_water_cell) for x in rows)*.04,
+            "unclipped_full_wet_cell_area_km2":sum(bool(x.is_full_water_cell) for x in rows)*(aggregate["grid_spacing_m"]**2/1e6),
             "proposal_without_budget_science_bytes":uncapped,"symmetric_half_span_pri":limit,
             "pre_science_cell_and_window_plan_sha256":receipt_prelock,"raw_archive_metadata_bytes":read_metadata,
             "bounds_read_guard_columns":MARGIN,"orbit_receipt":orbit_receipt}

@@ -77,14 +77,15 @@ def source_shapes():
     return scope, {"n50": [r for r, _ in sea], "cmr": [r for r, _ in views], "area_km2": area}
 
 
-def fixed_centers(scope):
-    xy_min = np.ceil(np.array(scope.bounds[:2]) / STEP).astype(int)
-    xy_max = np.floor(np.array(scope.bounds[2:]) / STEP).astype(int)
+def fixed_centers(scope, grid_step_m=STEP):
+    half = grid_step_m / 2
+    xy_min = np.ceil(np.array(scope.bounds[:2]) / grid_step_m).astype(int)
+    xy_max = np.floor(np.array(scope.bounds[2:]) / grid_step_m).astype(int)
     for y in range(xy_min[1], xy_max[1] + 1):
         for x in range(xy_min[0], xy_max[0] + 1):
-            east, north = x*STEP, y*STEP
+            east, north = x*grid_step_m, y*grid_step_m
             if scope.covers(Point(east, north)):
-                cell = box(east-HALF, north-HALF, east+HALF, north+HALF)
+                cell = box(east-half, north-half, east+half, north+half)
                 yield (east, north, scope.covers(cell), scope.intersection(cell).area)
 
 
@@ -142,7 +143,7 @@ def guarded_range(to_ecef, boxrow, support):
     return good
 
 
-def plan(scope, support):
+def plan(scope, support, grid_step_m=STEP, measured=None):
     choose = runpy.run_path(str(SELECTION))
     inverse = Transformer.from_crs("EPSG:25832", "EPSG:4326", always_xy=True)
     to_ecef = Transformer.from_crs("EPSG:4979", "EPSG:4978", always_xy=True)
@@ -151,17 +152,23 @@ def plan(scope, support):
               "qualified_complete_wet_cells": 0, "qualified_wet_m2": 0.}
     cells = []
     support.emitted = support.orbit(support.transmit)
-    for east,north,wholly,area in fixed_centers(scope):
+    for east,north,wholly,area in fixed_centers(scope, grid_step_m):
         totals["wet_centers"] += 1
         totals["complete_wet_cells"] += int(wholly)
         totals["wet_m2"] += area
         lon,lat = inverse.transform(east,north)
-        same = np.broadcast_to([lon,lat], (len(support.pulses),2))
-        beam = support.beam["common_axis_support"](support.kernel, same, support.clock, support.angle, support.lobe)
-        if choose["choose_center_window"](support.pulses, beam) is None:
+        if measured is None or (east,north) not in measured:
+            same = np.broadcast_to([lon,lat], (len(support.pulses),2))
+            beam = support.beam["common_axis_support"](support.kernel, same, support.clock, support.angle, support.lobe)
+            beam_available = choose["choose_center_window"](support.pulses, beam) is not None
+            mask = beam & guarded_range(to_ecef, (lon,lat), support) if beam_available else beam
+            if measured is not None:
+                measured[east,north] = beam_available,mask
+        else:
+            beam_available,mask = measured[east,north]
+        if not beam_available:
             continue
         totals["beam_centers"] += 1
-        mask = beam & guarded_range(to_ecef, (lon,lat), support)
         contiguous = choose["choose_center_window"](support.pulses, mask)
         if contiguous is None:
             continue
@@ -175,13 +182,19 @@ def plan(scope, support):
     return tuple(cells),totals,choose
 
 
-def apply_to_grid(consumer):
-    """Invoke consumer(rows, context) once with the complete geometry-only plan."""
+def prepare_sources():
     with ThreadPoolExecutor(2) as work:
         water = work.submit(source_shapes)
         telemetry = work.submit(orbit_support)
-        (scope, shapes),support = water.result(),telemetry.result()
-    cells,totals,choose = plan(scope,support)
+        return water.result(),telemetry.result()
+
+
+def grid_and_receipt(prepared, grid_step_m=STEP, protocol_path=None, measured=None):
+    if (not isinstance(grid_step_m, int) or isinstance(grid_step_m,bool)
+            or grid_step_m not in (100, STEP)):
+        raise ValueError("grid_step_m must be the registered integer 100 or 200")
+    (scope, shapes),support = prepared
+    cells,totals,choose = plan(scope,support,grid_step_m,measured)
     xyz = [[r.grid_id,r.start_pri,r.stop_pri,r.support_first_pri,r.support_last_pri] for r in cells]
     commitment = sha256(json.dumps(xyz,separators=(",",":")).encode("ascii")).hexdigest()
     common = choose["applied_counts"]([(r.start_pri,r.stop_pri) for r in cells])
@@ -199,19 +212,27 @@ def apply_to_grid(consumer):
                    exact_unique_pri=common["exact_unique_pri"], science_byte_cap=CAP,
                    orbit=support.orbit, processor_orbit=support.processor_orbit, chirp_len=support.cal["nominal_chirp_n"],
                    rf_hz=support.geo["frequency"])
-    consumer(cells, context)
     area = {name.removesuffix("_m2")+"_km2": value/1e6 for name,value in totals.items() if name.endswith("_m2")}
     totals = {k:v for k,v in totals.items() if not k.endswith("_m2")}
-    return dict(grid_counts=totals,area=dict(official_sea_km2=shapes["area_km2"],**area),
-                data=shapes,orbit_receipt=support.orbit_proof,annotation_receipt=support.geo["proof"],
-                first_echo_utc=context["first_echo_utc"],last_echo_utc=context["last_echo_utc"],
-                nominal_pri_count=len(support.pulses),pri_seconds=support.pri,
-                grid_crs="EPSG:25832",grid_spacing_m=STEP,
-                window_counts=common,physical_plan_sha256=commitment,range_origins_m=ranges,range_margin_m=MARGIN_M,
-                estimate_unique_selection_compressed_bytes=estimate,science_byte_cap=CAP,
-                estimated_unique_selection_under_cap=estimate <= CAP,
-                raw_science_bytes_read=0,focused_science_bytes_read=0,ais_bytes_read=0,
-                formal_scored_water_km2=0,protocol_sha256=sha256((HERE/"PROTOCOL_ZH.md").read_bytes()).hexdigest())
+    protocol = Path(protocol_path) if protocol_path is not None else HERE/"PROTOCOL_ZH.md"
+    receipt = dict(grid_counts=totals,area=dict(official_sea_km2=shapes["area_km2"],**area),
+                   data=shapes,orbit_receipt=support.orbit_proof,annotation_receipt=support.geo["proof"],
+                   first_echo_utc=context["first_echo_utc"],last_echo_utc=context["last_echo_utc"],
+                   nominal_pri_count=len(support.pulses),pri_seconds=support.pri,
+                   grid_crs="EPSG:25832",grid_spacing_m=grid_step_m,
+                   window_counts=common,physical_plan_sha256=commitment,range_origins_m=ranges,range_margin_m=MARGIN_M,
+                   estimate_unique_selection_compressed_bytes=estimate,science_byte_cap=CAP,
+                   estimated_unique_selection_under_cap=estimate <= CAP,
+                   raw_science_bytes_read=0,focused_science_bytes_read=0,ais_bytes_read=0,
+                   formal_scored_water_km2=0,protocol_sha256=sha256(protocol.read_bytes()).hexdigest())
+    return cells,context,receipt
+
+
+def apply_to_grid(consumer, *, grid_step_m=STEP, protocol_path=None):
+    """Invoke consumer(rows, context) once with the complete geometry-only plan."""
+    cells,context,receipt = grid_and_receipt(prepare_sources(),grid_step_m,protocol_path)
+    consumer(cells,context)
+    return receipt
 
 
 if __name__ == "__main__":
