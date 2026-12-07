@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+预先登记可学习的二维斜距–多普勒形态与两项等边际控制。固定八个拟合母景，两处地理留区。 [测量及等容量设计](opensar_joint_rd_shape/PROTOCOL_ZH.md)
+
 OpenSAR 实读同一对象的五个真实中心位置，132 个共同支持。四类分数均无两地同时保住原船且少误报的固定偏移。五窗最大提高局部召回也放出更多明确非船。 [真实中心敏感性](opensar_measured_center_sensitivity/RESULT_ZH.md)
 
 直布罗陀 LS-SSDD 原始 8D3A 的 CREODIAS 和 EODC 现行精确目录均实际可读。四个分极化匿名数据请求均需认证，原始回波 0 字节。既有 234 标注仍为名义足迹内。 [目录和访问边界](ls_ssdd_8d3a_modern_repositories/RESULT_ZH.md)
