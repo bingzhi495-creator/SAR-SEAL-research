@@ -1,5 +1,9 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+挪威 2BCB 七艘 VMS 有真实前后报位，但两边各在 180 秒内的为零。两艘推算落第 12 组，其约一小时端点间隔的同日插值经验只有 58.5% 在 200 米内，未做原生命中判定。 [真实端点与误差](norway_2bcb_vms_bracket_geometry/RESULT_ZH.md)
+
+CSIRO 新航次 BB9E 获得独立 5 秒 GPS 夹逼与同批 GRD 9,409 个有效像元。中心比等面积背景峰中位高 10.01 dB，仍低于最强背景 9.96 dB；匿名 RAW 0 字节，正式未评分。 [新增航次和原始访问](csiro_hobart_additional_ownship/RESULT_ZH.md)
+
 挪威渔业局公开 VMS 实读 3,741,753 行。2BCB 母窗前后各 180 秒有 6 艘，第 12 组有 1 艘但与实测 64 包相差约 2 分 11 秒、距 LoVe 站 47.48 km，精确时窗零记录。VMS 仅覆盖档案所收对象，正式评分面积仍为零。 [公开独立民船记录](norway_2bcb_vms_native_join/RESULT_ZH.md)
 
 2016 建成与 2020 灯扇调整通告给出 Hovden 805100 的相同坐标，实读三部历史文件；同突发内另有 14 个已投运陆上风机位置待作物理对照。 [固定物存在的历史公告](norway_2bcb_hovden_fixed_aids/RESULT_ZH.md)

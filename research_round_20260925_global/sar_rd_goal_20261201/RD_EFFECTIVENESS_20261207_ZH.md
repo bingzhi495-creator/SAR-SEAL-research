@@ -1,5 +1,9 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+挪威 2BCB 七艘 VMS 有真实前后报位，但两边各在 180 秒内的为零。两艘推算落第 12 组，其约一小时端点间隔的同日插值经验只有 58.5% 在 200 米内，未做原生命中判定。 [位移范围与目标身份](norway_2bcb_vms_bracket_geometry/RESULT_ZH.md)
+
+CSIRO 新航次 BB9E 获得独立 5 秒 GPS 夹逼与同批 GRD 9,409 个有效像元。中心比等面积背景峰中位高 10.01 dB，仍低于最强背景 9.96 dB；匿名 RAW 0 字节，正式未评分。 [独立高频 GPS](csiro_hobart_additional_ownship/RESULT_ZH.md)
+
 挪威渔业局公开 VMS 实读 3,741,753 行。2BCB 母窗前后各 180 秒有 6 艘，第 12 组有 1 艘但与实测 64 包相差约 2 分 11 秒、距 LoVe 站 47.48 km，精确时窗零记录。VMS 仅覆盖档案所收对象，正式评分面积仍为零。 [真实船位与窗口差](norway_2bcb_vms_native_join/RESULT_ZH.md)
 
 LoVe 官方站位较整分坐标差约 887 米。第 12 组实测定出站上方 64 脉冲窗口，六种条件的峰均低于同窗最高对照；2016 年建成 Hovden 航标同突发另测 64×183，同样未确认亮点身份。 [实际原生支撑](norway_2bcb_love_surface_geometry/RESULT_ZH.md)

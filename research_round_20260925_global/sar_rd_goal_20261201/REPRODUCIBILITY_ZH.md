@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+挪威 VMS 两次完整读取、夹逼模型与留中点误差；澳洲新独立船载导航和原像元对照。 [回执与复跑](norway_2bcb_vms_bracket_geometry/RESULT_ZH.md) · [像元查核](csiro_hobart_additional_ownship/RESULT_ZH.md)
+
 挪威 VMS 全年 ZIP 内存复算、几何和时钟匿名聚合，以及 Hovden 航海通告三年代独立读数。 [实读与核验](norway_2bcb_vms_native_join/RESULT_ZH.md) · [固定控制来源](norway_2bcb_hovden_fixed_aids/RESULT_ZH.md)
 
 挪威站定位的两次公开真回波复读和海上历史航标，以及澳洲另两次独立 GPS 的聚焦控制。 [原生窗口与参数](norway_2bcb_love_surface_geometry/RESULT_ZH.md) · [聚焦像元及控制](csiro_cross_take_focused_control/RESULT_ZH.md)
