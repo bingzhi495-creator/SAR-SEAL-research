@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+Oulu 同轨邻片 6093 的 OR 水带最大 VV/VH 幅值均低于各自两个移位水区。中心亮团与岸角相连，实际 4E82 产品又未覆盖两处参考岸线，保留正式零评分。 [聚焦控制与产品沿革](oulu_focused_grd_boundary/RESULT_ZH.md)
+
 Oulu OR 在严格双侧报位天线处的预测频距得到 11.16–11.32 dB 同频背景反差。原岸侧固定点更亮，且速度小扰动影响判定，故未把响应直接入评。 [波形定位和频率对照](oulu_eb0c_ais_native_support/RESULT_ZH.md)
 
 Oulu 港务、原生真实 64 脉冲测量及同期报位现已在两个局部窗关联到各自参照。OR 有严双侧报位，修正锚点 +13.05 dB，但对距离原点变化敏感；NS 的固定附近对照可强于锚点。独立完整评分仍待。 [同次局部实测](oulu_eb0c_berth_native_windows/RESULT_ZH.md) · [报位时钟](oulu_eb0c_ais_berth_reference/RESULT_ZH.md)

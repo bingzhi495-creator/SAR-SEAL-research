@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+Oulu 聚焦产品的实际同轨邻片双极化对照已补正式报告及离线核验。 [两片绑定与局部控制](oulu_focused_grd_boundary/RESULT_ZH.md)
+
 Oulu 4E82/6093 生产清单、双极化控制点覆盖和岸侧对照的实际 GeoTIFF 读取可复算。 [源码](oulu_focused_grd_boundary/study.py) · [真实读数](oulu_focused_grd_boundary/receipt.json)
 
 Oulu OR 的 AIS 静态尺寸及天线偏置，精细岸线几何和同日上午两个 SCL 实测瓦片可复算。 [数据与程序](oulu_eb0c_or102_hull_geometry/RESULT_ZH.md)
