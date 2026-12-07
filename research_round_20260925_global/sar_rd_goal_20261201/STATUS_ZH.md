@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+已登记原生距压实测的中心偏差压力测试，同一裁片的 ±4 脉冲、±2 斜距列无填补偏移。仅对已有冻结小头诊断，不加入正式面积。 [协议](opensar_measured_center_sensitivity/PROTOCOL_ZH.md)
+
 Valencia 1F23 精确足迹内五处官方航摄档 2025 均无框。五处 2024 同址及两处 2025 年异地均实读阳性记录。目录局部结果未形成同期船位或已核验海水面。 [航摄档核验](valencia_1f23_cnig_airframe_admission/RESULT_ZH.md)
 
 IW3 召回边界五臂完成 3 种子、同批同预算实训。ABAE 全条带事后三误报档改善，7727 退步；预锁点无双方位同时保船减误报。两次相同输入独立复现，正式可评分面积 0。 [完整结果](opensar_recall_margin_loss/RESULT_ZH.md)
