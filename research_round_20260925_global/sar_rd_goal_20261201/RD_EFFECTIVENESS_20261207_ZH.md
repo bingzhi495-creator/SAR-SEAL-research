@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+Iffezheim 公布过境候选完成两个独立母景短窗真实波形实读。历史航段限制、测量实际支持及闸室无船真值尚需分别核对。 [限行与实读](iffezheim_rhine_closed_reach_native/ECHO_INTAKE_ZH.md)
+
 同容量邻列功率相似性、保端点错距和原边错频对比，真实邻接未能同时减明确非船和保船，亦未稳定提高近亮度对象排序。 [同窗阈值与排序](opensar_range_adjacency/RESULT_ZH.md)
 
 民用航拍参照补充核查 DFO 和 MEDOBS，获取实际观测表和年度层目录，未取得同次原生观测及完整船舶分母。 [航拍核验](civil_aerial_boat_census_admission/RESULT_ZH.md)

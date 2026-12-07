@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+莱茵 Iffezheim 对应两次公开母景各实读32×512局部 RD。79BF 目录时刻落在公开高水位停航期间。读数未定址到船闸，航运限制未核成无船真值，正式面积0 km²。 [实读](iffezheim_rhine_closed_reach_native/ECHO_INTAKE_ZH.md)
+
 OpenSAR 原生邻列同频读出完整实测220张，2228少9–10次明确非船误判且少检2–5艘；1D44同误判少检0–3艘。保持原检测门，正式整景仍为0 km²。 [实测报告](opensar_range_adjacency/RESULT_ZH.md)
 
 已实读加拿大 DFO 与法国 MEDOBS 民用航拍资源。DFO 可定位53,050行与145可读母景无地理交集；MEDOBS缺逐次时刻，同年范围也未接到。正式新增面积0 km²。 [航拍证据](civil_aerial_boat_census_admission/RESULT_ZH.md)

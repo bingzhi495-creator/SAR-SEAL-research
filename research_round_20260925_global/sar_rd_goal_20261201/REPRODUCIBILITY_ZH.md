@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+Iffezheim 双短窗回执保留各公开 Zarr 头、测量块及 FFT 数值检查，原波形未发布。 [来源及聚合](iffezheim_rhine_closed_reach_native/ECHO_INTAKE_ZH.md)
+
 斜距邻列读出两阶段先校准后读取；220张及旧前缀逐项复现，`verify.py` 审核扩展秩与回放匹配。 [协议、代码和回执](opensar_range_adjacency/RESULT_ZH.md)
 
 DFO 和 MEDOBS 海上观察来源用 `screen.py` 实读表和目录，离线复算范围、列解码和时间缺额，保留匿名聚合。 [复算](civil_aerial_boat_census_admission/RESULT_ZH.md)
