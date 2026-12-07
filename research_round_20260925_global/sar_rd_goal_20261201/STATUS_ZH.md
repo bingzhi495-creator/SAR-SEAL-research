@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+Iffezheim 同期独立参照已核公开视频目录及DLR原水掩膜，731格的闸区外框有704格无数据，未取得占用证据。目标原生读数的两侧参照敏感性亦已补记。 [同期档案](iffezheim_independent_witness/RESULT_ZH.md)
+
 Iffezheim 两过境现在各实读32×512闸室名义斜距窗，停航日79BF错频较亮，东西室名义列高度重叠。新增正式面积仍0 km²。 [实际闸旁窗口](iffezheim_targeted_native_windows/RESULT_ZH.md)
 
 Iffezheim 精轨及两处闸室门点的实际投影均排除上轮已读短窗覆盖船闸。40DA与79BF最近斜距6.416与14.522 km，无闸室原生占用或正式面积。 [几何闭合](iffezheim_lock_geolocation/RANGE_CHECK_ZH.md)

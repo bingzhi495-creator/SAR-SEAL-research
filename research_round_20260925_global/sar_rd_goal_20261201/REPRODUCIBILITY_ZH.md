@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+Iffezheim 公共见证核查实读 MP4 头及洪水掩膜压缩成员，`check.py` 可复核 CRC、缺测和公开日期。 [固定证据](iffezheim_independent_witness/RESULT_ZH.md)
+
 Iffezheim 定距窗实际读取1,764,338 B含元数据，两个独立进程回执字节一致，`verify.py`核固定窗、块与等面积频距对照。 [真实样本度量](iffezheim_targeted_native_windows/RESULT_ZH.md)
 
 Iffezheim 闸室范围用 `geometry.py` 从两份官方精轨、公开门点、原包头和已验证距离块复算。 [截图之外的坐标依据](iffezheim_lock_geolocation/RANGE_CHECK_ZH.md)
