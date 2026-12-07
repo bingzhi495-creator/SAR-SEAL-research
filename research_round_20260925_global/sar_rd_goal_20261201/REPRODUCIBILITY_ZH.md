@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+194F 的 PDU 主窗同频合取 10 个候选与漏掉已知船的 VH 固定门完全重合，据冻结汇总确认同频合取也漏掉该船。另一斜距原点和单 VV 等分支待逐候选复演。 [固定门已知范围](horten_194f_vv_vh_positive_check/PENDING_ZH.md)
+
 A8BD 第三过境实读并解码 64 对同脉冲 VV／VH，新增 VV 1,029,244 B。意大利作者协调海试的 11 个 Sentinel-1 窗有 10 个存在 RAW 目录候选，两处双极化当地时钟已实读。波士顿 MIT 与克罗地亚实地资料均无可核同刻船舶普查，新增正式评分 0 km²。 [A8BD](horten_a8bd_092712_vv_vh_pair/RESULT_ZH.md) · [意大利](ueikap_controlled_campaign_rd_admission/RESULT_ZH.md) · [MIT](boston_philos_reference_admission/RESULT_ZH.md) · [克罗地亚](cres_losinj_soundscape_native_join/RESULT_ZH.md)
 
 194F 第二次过境复核 64 对同脉冲 VV／VH，并固定盲扫共同支撑 739 格。主窗固定 8 dB 下，VH 10 条，VV 26 或 22 条，同时通过为 10 或 8 条，两个折叠错频更少。未使用该轮的船舶标签，新增正式面积 0 km²。 [第二过境实测](horten_194f_vv_vh_synchronous/RESULT_ZH.md)
