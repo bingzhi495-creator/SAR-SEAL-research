@@ -198,6 +198,42 @@ def absolute_orbit(geo, origin):
     return curve, line, proof
 
 
+def make_look_and_yaw(orbit, delay, geometry):
+    """Build the common LOS and geometry-DC yaw model for the agreed WGS84 heights."""
+    transform = Transformer.from_crs("EPSG:4979", "EPSG:4978", always_xy=True)
+    wave = C / geometry["frequency"]
+
+    def look_and_yaw(ll, clock):
+        local_tx = clock - delay
+        local_sat = orbit(local_tx)
+        local_velocity = orbit(local_tx, 1)
+        speed = np.linalg.norm(local_velocity, axis=1)
+        unit = local_velocity / speed[:, None]
+        for height in WATER_HEIGHTS:
+            world = np.column_stack(transform.transform(ll[:, 0], ll[:, 1], np.full(len(ll), height)))
+            toward = world - local_sat
+            outgoing = np.linalg.norm(toward, axis=1)
+            two_way = 2 * outgoing / C
+            for _ in range(4):
+                receive = world - orbit(local_tx + two_way)
+                two_way = (outgoing + np.linalg.norm(receive, axis=1)) / C
+            look = np.rad2deg(np.arcsin(np.einsum("ij,ij->i", toward, unit) / outgoing))
+            dc = np.polynomial.polynomial.polyval(two_way - geometry["t0"], geometry["dc"])
+            yaw = np.rad2deg(np.arcsin(-dc * wave / (2 * speed)))
+            if not np.isfinite(look).all() or not np.isfinite(yaw).all():
+                raise ValueError("Nonfinite orbit/geometry support on requested pulses.")
+            yield look, yaw
+
+    return look_and_yaw
+
+
+def common_axis_support(look_and_yaw, coordinates, clocks, steering, lobe):
+    """Intersect the fixed three heights and all three axis hypotheses."""
+    low, high = lobe
+    offsets = (look - steering - yaw for look, yaw in look_and_yaw(coordinates, clocks))
+    return np.logical_and.reduce([(off >= low + OFFSET) & (off <= high - OFFSET) for off in offsets])
+
+
 def geometry_counts(pack, beam, geo, resolver):
     obs = pack["receive"]
     origin = obs[0].replace(minute=0,second=0,microsecond=0)
@@ -230,33 +266,11 @@ def geometry_counts(pack, beam, geo, resolver):
     constraints = np.array([tsec(resolver["START"]), tsec(resolver["END"])])
     selected = (nominal >= constraints[0]) & (nominal <= constraints[1])
     nominal = nominal[selected]
-    transform = Transformer.from_crs("EPSG:4979", "EPSG:4978", always_xy=True)
     sat = orbit(tx)
-    wave = C/geo["frequency"]
     production_sat = production(tx)
     finite = np.isfinite(production_sat).all(axis=1)
     drift = float(np.linalg.norm(sat[finite] - production_sat[finite],axis=1).max()) if finite.any() else None
-
-    def look_and_yaw(ll, clock):
-        local_tx = clock-delay
-        local_sat = orbit(local_tx)
-        local_velocity = orbit(local_tx,1)
-        local_speed = np.linalg.norm(local_velocity,axis=1)
-        local_unit = local_velocity/local_speed[:,None]
-        for height in WATER_HEIGHTS:
-            world = np.column_stack(transform.transform(ll[:,0], ll[:,1], np.full(len(ll),height)))
-            toward = world-local_sat
-            outgoing = np.linalg.norm(toward,axis=1)
-            two_way = 2*outgoing/C
-            for _ in range(4):
-                toward_receive = world - orbit(local_tx+two_way)
-                two_way = (outgoing+np.linalg.norm(toward_receive,axis=1))/C
-            look = np.rad2deg(np.arcsin(np.einsum("ij,ij->i",toward,local_unit)/outgoing))
-            dc = np.polynomial.polynomial.polyval(two_way-geo["t0"],geo["dc"])
-            yaw = np.rad2deg(np.arcsin(-dc*wave/(2*local_speed)))
-            if not np.isfinite(look).all() or not np.isfinite(yaw).all():
-                raise ValueError("Nonfinite orbit/geometry support on requested pulse days.")
-            yield look,yaw
+    look_and_yaw = make_look_and_yaw(orbit, delay, geo)
 
     def consume(at):
         ll = np.array([at(t) for t in obs])
@@ -277,9 +291,8 @@ def geometry_counts(pack, beam, geo, resolver):
             counts[key]["all"] += int(masks.all())
             counts[key]["at_least_16_pulses"] += int(masks.sum() >= 16)
         long_ll = np.array([at(origin+timedelta(seconds=float(x))) for x in nominal])
-        offsets = [look - slope*(nominal-midpoint) - yaw for look,yaw in look_and_yaw(long_ll,nominal)]
-        for level,(low,high) in beam["ranges"].items():
-            cut = np.logical_and.reduce([(x >= low+OFFSET) & (x <= high-OFFSET) for x in offsets])
+        for level, lobe in beam["ranges"].items():
+            cut = common_axis_support(look_and_yaw, long_ll, nominal, slope*(nominal-midpoint), lobe)
             if cut.any():
                 times = nominal[cut]
                 extended[level].append([times[0]-pts[0],times[-1]-pts[0],(times[-1]-times[0])*1000,
