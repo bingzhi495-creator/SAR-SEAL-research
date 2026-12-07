@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+Valencia 1F23 精确足迹内五处官方航摄档 2025 均无框。五处 2024 同址及两处 2025 年异地均实读阳性记录。目录局部结果未形成同期船位或已核验海水面。 [航摄档核验](valencia_1f23_cnig_airframe_admission/RESULT_ZH.md)
+
 IW3 召回边界五臂完成 3 种子、同批同预算实训。ABAE 全条带事后三误报档改善，7727 退步；预锁点无双方位同时保船减误报。两次相同输入独立复现，正式可评分面积 0。 [完整结果](opensar_recall_margin_loss/RESULT_ZH.md)
 
 由已发布两地点标准化 5% 部分 AUC 复算保守零误报上界。7727 IW3 七个分数全为零船，ABAE IW3 两中心的最宽上界为 3、2 艘。 [推导和匿名上界](opensar_iw3_pauc_ceiling/RESULT_ZH.md)

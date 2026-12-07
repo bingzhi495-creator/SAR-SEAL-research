@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+Valencia CNIG 13 次官方有界目录响应，含相同时地条件的阳性控制和实际覆盖准入。 [复现](valencia_1f23_cnig_airframe_admission/RESULT_ZH.md)
+
 IW3 召回边界五臂两轮真实训练、验证锁、内部回放逐字节相同，核查 64 个分组×模型汇总。 [核验](opensar_recall_margin_loss/verification.json)
 
 IW3 零误报阈值上界由已发布 pAUC 离线逆算，以十进制容差检查同分排序及真实固定点。 [实现与验证](opensar_iw3_pauc_ceiling/RESULT_ZH.md)
