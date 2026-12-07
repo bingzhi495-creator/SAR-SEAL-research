@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+公开 Planet 和 Copernicus EMS 档案实读，由独立回算核对 3,625 次光学与原始母景时钟比较。 [回执](rfinject_planet_ems_optical_clock_join/receipt.json)
+
 西非二级阈带按实际支撑、逐同分断点和一对一计费完整复算两次。挪威新 DAT、实际渡轮和 ESA 计划均实读。 [二级诊断](west_bounded_second_pass_workload/RESULT_ZH.md) · [渡口匹配](oksfjord_entur_prospective_iw/RESULT_ZH.md)
 
 复现三种子 CNN 和完整 4681 有界来源后，分别核对三景的同频、全频和同频高分位归一及角色增删。 [实测及读数](opensar_repeat_peak_gain_transport/RESULT_ZH.md)
