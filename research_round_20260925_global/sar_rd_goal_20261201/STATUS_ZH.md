@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+福建 14 个手工光学产品扩大到官方全球所有 Sentinel-1 RAW，9 个真实曝光时刻前后各 180 秒有 51 个近时产品对，全部空间不交。公开 Figshare 只有月度矩阵，新增正式海面 0。 [官方目录核验](fujian_manual_global_raw_clock/RESULT_ZH.md)
+
 芬兰休闲船光学旧版五个 GeoPackage 实读。15 个旧物理采集瓦片已全部在此前核验的新版，新增同期原生海域为 0。 [版本核查](finnish_recreational_optical_version_check/RESULT_ZH.md)
 
 四臂训练采样已按三个原种子序列复核。新增 128 个对象均有呈现，四个单例母景占新增负例槽的 42.6%–44.4%。首次历史归档未齐，已增大传输时限并从固定阈值复算，试验口径不变。 [实际曝光](opensar_cyclic_doppler/EXPOSURE_AUDIT_ZH.md)
