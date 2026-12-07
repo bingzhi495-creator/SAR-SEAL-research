@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+OpenSAR 六个受控小头完成训练，两个作者验证母景已独立锁阈。全部分支均未在两验证母景同时达到对象查准 90% 与召回 80%。测试流式复验进行中。Marconi 两个过境与17分钟录制名义重合，但确切帧未获。 [验证协议](opensar_spectral_tail_holdout/PROTOCOL_ZH.md) · [岸机补证](marconi_coastcam_s1_native_join/RECORDING_FOLLOWUP_ZH.md)
+
 44A7 新核四个夜间公共雷达档，未获得同时间与同海域的独立影像。101 条实扫报警有 6 艘 AIS 匹配，95 条未裁决。603.963 km² 图材只有 178.236 km² 与同 RAW 母片，正式评分仍为 0。 [夜间准入及账本](baltic_44a7_night_reference_frontier/RESULT_ZH.md)
 
 OpenSAR 1D44／2228 共 220／220 张地理合格裁片已流式解码。冻结平均谱在 2228 名义中心把 114 船／406 明确非船误判改为 125／364，另一个中心为 115／398 改为 127／361。1D44 未复现该收益。给定框分母 75／32 与 149／548，正式独立评分仍为 0 km²。 [冻结模型实测](opensar_2228_targeted_intake/FROZEN_RESULT_ZH.md)

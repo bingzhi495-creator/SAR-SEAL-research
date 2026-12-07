@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+同预算全量配对、难负例与随机同量小头在两个作者验证母景锁定0%、5%、10%误判。当前所有臂均无两景同步达对象查准90%、召回80%的阈值。Marconi 同期录制只公开派生图件，未增加正式评分。 [预先固定](opensar_spectral_tail_holdout/PROTOCOL_ZH.md) · [Marconi续核](marconi_coastcam_s1_native_join/RECORDING_FOLLOWUP_ZH.md)
+
 44A7 的 604.5625 km² 历史实扫范围按固定密度最多 0 条误报，现有 95 条待判。夜间独立雷达新核未补到同期图像，同 RAW 的可盲审聚焦图材为 178.236 km²。 [补源与工程缺额](baltic_44a7_night_reference_frontier/RESULT_ZH.md)
 
 在 OpenSAR 两个留区母景，复算原锁并对 224 船和 580 明确非船的真实 128×33 双中心窗做固定阈回放。2228 平均三段谱的对象查准 25.56%／26.02%、召回 83.89%／85.23%，并较亮度多检 11–12 个、少误判 37–42 个明确非船。1D44 同一平均谱未改善，正式整景未评分。 [两母景固定阈回执](opensar_2228_targeted_intake/FROZEN_RESULT_ZH.md)

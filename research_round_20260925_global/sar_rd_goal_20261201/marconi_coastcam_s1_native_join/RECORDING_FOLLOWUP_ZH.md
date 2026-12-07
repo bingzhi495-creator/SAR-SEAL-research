@@ -1,0 +1,5 @@
+# Marconi 两次 2021 过境落在有派生图件的录制期内
+
+完整重读 USGS 公开 UTC 表后确认，2021‑03‑30 和 2021‑04‑11 的 22:30:00 UTC，两台 CACO‑02 相机各自都登记了首帧、时间平均、亮值、暗值和方差 5 类产品，共 20 条。USGS 说明相机每段按 2 Hz 录制 17 分钟，时间平均图由该段全部帧计算。两次 RAW 的目录时段 22:34:58–22:35:30 和 22:34:58–22:35:31 均落在两个观测段的名义时窗内，以 22:30 开始计为第 298–331 秒。公开索引的 81,250 行全部属于上述五类 JPEG，目标两日的 22:35 单帧和原视频均不在该索引内。未根据平均图给任何船位。 [USGS 影像说明](https://cmgds.marine.usgs.gov/catalog/whcmsc/SB_data_release/DR_P17OF3UP/CACO02_imagery_metadata.faq.html) · [官方影像索引](https://www.sciencebase.gov/catalog/item/67a4c1c8d34e63325c2b7a01)
+
+本次实测正式 IDS DOI 返回 `302` 到 USGS CMGDS，主站的目标发布页和备用域名未在 10 秒内响应。USGS 官网页面公布的同桶 CACO‑05 对照返回 `206`，获得真实 JPEG 起始的 128 B。对两日 CACO‑02 的已知首帧名及推测录制文件名，按年积日和月日两种布局各探测，共 8 条均返回 AWS XML `403 AccessDenied`。两级列目录查询也返回 `403`。403 无法区分对象受限或键名未命中。正式发布的产品范围排除了逐帧视频交付，本次没有证据说明 USGS 内部存档是否仍保存录制。新增逐船位置与正式评分面积均为 0。 [IDS 发布 DOI](https://doi.org/10.5066/P13UW5LB) · [USGS 公布对照入口](https://www.usgs.gov/media/webcams/marconi-beach-video-camera-2-dark-image) · [边界回执](recording_followup.json)

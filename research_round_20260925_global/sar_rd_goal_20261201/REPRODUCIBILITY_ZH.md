@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+OpenSAR 难负例方案按10训练母景拟合、2作者验证母景锁阈，第103、300次更新均保留，`study.py` 先校准第二次加载同锁才读目标归档。Marconi 附公开对象访问边界。 [协议](opensar_spectral_tail_holdout/PROTOCOL_ZH.md) · [岸机回执说明](marconi_coastcam_s1_native_join/RECORDING_FOLLOWUP_ZH.md)
+
 44A7 夜间商用及公档目录查询和正式分母的面积算术保留实际公开查询回执和 `probe.py`。复核工具不读取影像科学像元。 [公开查询与账本](baltic_44a7_night_reference_frontier/RESULT_ZH.md)
 
 OpenSAR 三谱测试使用 `frozen_study.py`，复算十母景训练的三个 SHA 和折外阈后流式实读 2,069,889,024 B，解码全部 220 张合格裁片。256 KiB 与 1 GiB 既有指纹匹配，`verify.py` 独立核对聚合配对及锁值。 [物理输入与回执](opensar_2228_targeted_intake/FROZEN_RESULT_ZH.md)
