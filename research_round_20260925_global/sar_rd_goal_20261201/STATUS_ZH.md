@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+公开 SAR→同链 RD 共享距离带、历史检测实效、同预算训练以及工程验收差距已有简明账本。爱尔兰 D3C7 的独立 RNLI 记录最近差 7 小时 8 分，新增可评分水面 0 km²。 [成效总账](RD_RESEARCH_OUTCOME_20261207_ZH.md) · [公开时钟核对](ireland_d3c7_rnli_incident_clock/RESULT_ZH.md)
+
 OpenSAR 三个原生读出已在两个开发验证母景复算并锁定子波束偏移对照。IW3 在验证无明确非船，依预登记保持零校正。留区真实回放及排序上界待核验。 [协议](opensar_swath_false_budget/PROTOCOL_ZH.md) · [阈值](opensar_swath_false_budget/calibration.json)
 
 Iffezheim 同源正式生产时延40DA/79BF约+95.52m。相同实读短窗复验，40DA合并背景的名义频优势消失，两景均低于等量错频，实际照射及占用未判，正式0 km²。 [生产证据](iffezheim_exact_production/RESULT_ZH.md) · [真实重算](iffezheim_production_range_recheck/RESULT_ZH.md)

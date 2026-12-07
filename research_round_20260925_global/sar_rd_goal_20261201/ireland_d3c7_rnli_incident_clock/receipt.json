@@ -1,0 +1,93 @@
+{
+  "scene_read": {
+    "url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?concept_id=G3157867652-ASF&page_size=1",
+    "bytes": 4270,
+    "status": 200,
+    "sha256": "bf2ca04a0352b6727478a695c9a8d52a5383fde3aeacb5df5474ac3b5acc5fd8"
+  },
+  "nominal_bounds_wsen": [
+    -11.5182,
+    52.5436,
+    -7.2216,
+    54.7923
+  ],
+  "nominal_radar_utc": [
+    "2024-07-13T18:23:26.092000+00:00",
+    "2024-07-13T18:23:58.491000+00:00"
+  ],
+  "source": {
+    "name": "RNLI Return of Sevice (2021-2025)",
+    "date_reference": {
+      "timeZone": "UTC",
+      "timeZoneIANA": "Etc/UTC",
+      "respectsDaylightSaving": false
+    },
+    "fields": {
+      "VisibilityAtIncident": "VisibilityAtIncident",
+      "ArrivedOnScene": "ArrivedOnScene",
+      "DateTimeOfLaunch": "Date Time of Launch"
+    },
+    "read": {
+      "url": "https://services1.arcgis.com/evM5NkxAYjTi6XPw/arcgis/rest/services/RNLI_Return_of_Service/FeatureServer/0?f=json",
+      "bytes": 12633,
+      "status": 200,
+      "sha256": "563a4259449755b799e2b8528135872bba2382111cfa86d30291827f43ccb12c"
+    }
+  },
+  "all_rnli_same_day_launches": {
+    "count": 36,
+    "source": {
+      "url": "https://services1.arcgis.com/evM5NkxAYjTi6XPw/arcgis/rest/services/RNLI_Return_of_Service/FeatureServer/0/query?f=json&where=DateTimeOfLaunch+%3E%3D+TIMESTAMP+%272024-07-13+00%3A00%3A00%27+AND+DateTimeOfLaunch+%3C+TIMESTAMP+%272024-07-14+00%3A00%3A00%27&returnCountOnly=true",
+      "bytes": 14,
+      "status": 200,
+      "sha256": "088025565c5a7c6aee32b1aaac0fd53b0e8ad89292c691168b8dd48525902861"
+    }
+  },
+  "mother_bbox_same_day_incidents": {
+    "rows": [
+      {
+        "in_exact_raw_nominal_polygon": true,
+        "launch_utc": "2024-07-13T09:08:00+00:00",
+        "from_nearest_nominal_radar_endpoint_s": 33326.092,
+        "incident_visibility": "GOOD",
+        "incident_category": "PEOPLE",
+        "arrived_on_scene": "Yes"
+      },
+      {
+        "in_exact_raw_nominal_polygon": true,
+        "launch_utc": "2024-07-13T11:15:00+00:00",
+        "from_nearest_nominal_radar_endpoint_s": 25706.092,
+        "incident_visibility": "GOOD",
+        "incident_category": "LEISURE",
+        "arrived_on_scene": "Yes"
+      },
+      {
+        "in_exact_raw_nominal_polygon": false,
+        "launch_utc": "2024-07-13T22:18:00+00:00",
+        "from_nearest_nominal_radar_endpoint_s": 14041.509,
+        "incident_visibility": "POOR",
+        "incident_category": "LEISURE",
+        "arrived_on_scene": "Yes"
+      }
+    ],
+    "source": {
+      "url": "https://services1.arcgis.com/evM5NkxAYjTi6XPw/arcgis/rest/services/RNLI_Return_of_Service/FeatureServer/0/query?f=json&where=DateTimeOfLaunch+%3E%3D+TIMESTAMP+%272024-07-13+00%3A00%3A00%27+AND+DateTimeOfLaunch+%3C+TIMESTAMP+%272024-07-14+00%3A00%3A00%27&geometry=-11.5182%2C52.5436%2C-7.2216%2C54.7923&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&outFields=DateTimeOfLaunch%2CDateOfLaunch%2CTimeOfLaunch%2CArrivedOnScene%2CCasualtyCategory%2CVisibilityAtIncident&returnGeometry=true&resultRecordCount=50",
+      "bytes": 1809,
+      "status": 200,
+      "sha256": "47bd28c98279c812d5fadef04ee68fdafa0d38bf8b42d8faf7f40b8471eecdeb"
+    }
+  },
+  "mother_bbox_search_margin_launches": {
+    "count": 0,
+    "source": {
+      "url": "https://services1.arcgis.com/evM5NkxAYjTi6XPw/arcgis/rest/services/RNLI_Return_of_Service/FeatureServer/0/query?f=json&where=DateTimeOfLaunch+%3E%3D+TIMESTAMP+%272024-07-13+18%3A20%3A26%27+AND+DateTimeOfLaunch+%3C+TIMESTAMP+%272024-07-13+18%3A26%3A59%27&geometry=-11.5182%2C52.5436%2C-7.2216%2C54.7923&geometryType=esriGeometryEnvelope&inSR=4326&returnCountOnly=true",
+      "bytes": 11,
+      "status": 200,
+      "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+    }
+  },
+  "goals": {
+    "same_pass_verified_vessels": 0,
+    "full_water_independent_truth_km2": 0
+  }
+}

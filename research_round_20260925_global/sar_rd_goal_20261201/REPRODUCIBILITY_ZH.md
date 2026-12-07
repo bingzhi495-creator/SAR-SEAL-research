@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+RNLI 独立参照用 `probe.py receipt.json --verify` 核验 UTC 对照，输出匿名计数。 [爱尔兰查询与局限](ireland_d3c7_rnli_incident_clock/RESULT_ZH.md)
+
 OpenSAR 子波束校准对照先运行 `study.py PROJECT DATA calibration.json --calibrate-only`，留区实读用 `study.py PROJECT DATA receipt.json --lock calibration.json`。 [预登记](opensar_swath_false_budget/PROTOCOL_ZH.md)
 
 Iffezheim 已从两件同母生产清单和有效仪器值复算生产距离修正；`study.py` 检查同一波形哈希、原始读数和相同目标换位，两次新回执字节一致。 [生产校验](iffezheim_exact_production/RESULT_ZH.md) · [重算](iffezheim_production_range_recheck/RESULT_ZH.md)

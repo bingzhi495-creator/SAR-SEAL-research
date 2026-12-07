@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+公开 SAR→同链 RD 共享距离带、历史检测实效、同预算训练以及工程验收差距已有简明账本。爱尔兰 D3C7 的独立 RNLI 记录最近差 7 小时 8 分，新增可评分水面 0 km²。 [成效总账](RD_RESEARCH_OUTCOME_20261207_ZH.md) · [公开时钟核对](ireland_d3c7_rnli_incident_clock/RESULT_ZH.md)
+
 OpenSAR 三个原生读出已在两个开发验证母景复算并锁定子波束偏移对照。IW3 在验证无明确非船，依预登记保持零校正。留区真实回放及排序上界待核验。 [协议](opensar_swath_false_budget/PROTOCOL_ZH.md) · [阈值](opensar_swath_false_budget/calibration.json)
 
 Iffezheim 同一窗口引入生产原点改正，真实重算名义频带为5.57与5.60 dB，均低于同窗两个错频对照。此前40DA的名义频带优势对校准敏感。 [生产修正的验证范围](iffezheim_production_range_recheck/RESULT_ZH.md)
