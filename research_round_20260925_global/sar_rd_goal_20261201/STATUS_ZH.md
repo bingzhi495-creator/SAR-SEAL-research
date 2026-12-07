@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+Warnemünde 97AF 的两路岸机在相同近时帧实见载车民用渡船与近岸停泊船体，相机冬令时解释获实际季节回拨档证。真实原始扫描实读 32 对同脉冲 VV／VH，按 CET 无硬件偏差的后侧曝光晚于原始接收 7.219658 秒。仍缺同期绝对船位与完整覆盖。 [岸机双视角](warnemunde_97af_optical_truth/RESULT_ZH.md) · [真实距频](warnemunde_97af_native_echo/RESULT_ZH.md)
+
 97AF 真实接收时钟与同次相邻 IW1 暂定斜距常数下，固定中间窗在三个民用地理锚点均无稳健 −3 dB 脉冲，各点全扫频单独约有 57 个连续脉冲。之后以实际距压字段复核。 [收窗与主瓣边界](warnemunde_97af_311771_focused_geometry/NATIVE_GATE_ZH.md)
 
 97AF 原生 IW1 实读 58 个包头，核出 1,409 个连续物理脉冲，接收时长 0.819977 秒。固定 32 PRI 两路的原始注解时钟已锁，完整载荷读取仍在复核。 [包头时间和范围](warnemunde_97af_native_echo/PREFLIGHT_ZH.md)

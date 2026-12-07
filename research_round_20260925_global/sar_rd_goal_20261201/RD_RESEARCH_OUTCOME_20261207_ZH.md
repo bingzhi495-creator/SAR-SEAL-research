@@ -1,5 +1,7 @@
 # 公开海事 SAR→原生 RD 的实测成效与验收差距
 
+Warnemünde 97AF 的两路岸机在相同近时帧实见载车民用渡船与近岸停泊船体，相机冬令时解释获实际季节回拨档证。真实原始扫描实读 32 对同脉冲 VV／VH，按 CET 无硬件偏差的后侧曝光晚于原始接收 7.219658 秒。仍缺同期绝对船位与完整覆盖。 [岸机双视角](warnemunde_97af_optical_truth/RESULT_ZH.md) · [真实距频](warnemunde_97af_native_echo/RESULT_ZH.md)
+
 单 VV 在三个开发过境固定门均找到更多已知船，0→3、0→1、1→2，也增加固定门候选。同等候选量只有 0C85 两预算下稳定多于 VH，194F 和 A8BD 的共同域前 10 条持平。 [三过境主窗实测对照](native_rd_three_pass_polarisation/RESULT_ZH.md)
 
 第三次过境 A8BD 在 750 格真实盲扫中，主窗固定 8 dB 的 VV 在两原点均找到 2／2 艘，VH 与同频合取为 1／2。共同域各取前 10 条时三者均为 1／2；稳健主瓣按 VH 固定候选量时 VV 保全两船。正式独立评分仍为 0 km²。 [A8BD 双极化盲扫](horten_a8bd_092712_dualpol_blind/RESULT_ZH.md)
