@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+同频谱峰与半 PRF 对照实际使用相同 VH 读数。合成对照、七月锁、晚日记录和两次重跑的逐字节结果随报告可查。 [原生波形回放](west_native_flank_spectral_specificity/RESULT_ZH.md) · [复跑校验](west_native_flank_spectral_specificity/verification.json)
+
 USACE 官方过闸实录、ASF 与 CDSE 同批目录及匿名范围访问，另读 Valencia 三个声学基准的窗口标签和镜像阳性对照。 [船闸实录](ballard_lock_operational_native_candidate/RESULT_ZH.md) · [声学标注同期](portia_valencia_public_raw_admission/RESULT_ZH.md)
 
 纯 RD 剩余非船身份来源和间接证据由七份现有普通聚合独立上下界核算，两次运行逐字节相同。 [源及核算](west_rd_confirmed_nonship_evidence_bounds/RESULT_ZH.md)
