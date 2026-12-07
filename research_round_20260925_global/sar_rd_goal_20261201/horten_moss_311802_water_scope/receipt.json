@@ -1,0 +1,221 @@
+{
+  "raw_parent_directory_ids": [
+    "S1D_IW_RAW__0SDV_20261206T165319_20261206T165351_005787_00B231_379E.SAFE",
+    "S1D_IW_RAW__0SDV_20261206T165344_20261206T165416_005787_00B231_0C85.SAFE"
+  ],
+  "official_burst_utc": [
+    "2026-12-06T16:53:46.466957+00:00",
+    "2026-12-06T16:53:49.552347+00:00"
+  ],
+  "sources": {
+    "kartverket_n50_shore": [
+      {
+        "source": "https://nedlasting.geonorge.no/geonorge/Basisdata/N50Kartdata/GML/Basisdata_3103_Moss_25832_N50Kartdata_GML.zip",
+        "http": 200,
+        "bytes": 2002153,
+        "sha256": "5e8a2ed852fa5635ffb2b7aecbffc8c982f1afc7674f5fbff43a4a04d4a0ca7e",
+        "content_type": "application/zip",
+        "member": "Basisdata_3103_Moss_25832_N50Arealdekke_GML.gml",
+        "member_bytes": 6518297,
+        "member_sha256": "b7ff9f2b8ed3de20a4fa68df5c51e0540907cfc06f984ca281691b5d5fb80108",
+        "marine_features": 34,
+        "polygon_patches": 34
+      },
+      {
+        "source": "https://nedlasting.geonorge.no/geonorge/Basisdata/N50Kartdata/GML/Basisdata_3901_Horten_25832_N50Kartdata_GML.zip",
+        "http": 200,
+        "bytes": 1086592,
+        "sha256": "e285775b2a09750aa7d49023791ec1e9144a23f3720f6703f2d20dcba7487248",
+        "content_type": "application/zip",
+        "member": "Basisdata_3901_Horten_25832_N50Arealdekke_GML.gml",
+        "member_bytes": 3549058,
+        "member_sha256": "04ffcea501ba77048201c14b8939a794ca659864d40c9554be5d28122e900898",
+        "marine_features": 22,
+        "polygon_patches": 22
+      }
+    ],
+    "kartverket_fkb_water_fill_controls": {
+      "Moss": {
+        "source": "https://wms.geonorge.no/skwms1/wms.fkb?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=vann_omrade&STYLES=&CRS=EPSG%3A25832&BBOX=593350.74%2C6588655.2%2C594350.74%2C6589655.2&WIDTH=1000&HEIGHT=1000&FORMAT=image%2Fpng&TRANSPARENT=TRUE",
+        "http": 200,
+        "bytes": 27325,
+        "sha256": "8d9290f61b55868e7f56beca8cf90c8edb295104268bb6252a6e74b1c04076d8",
+        "content_type": "image/png",
+        "raster_width": 1000,
+        "raster_height": 1000,
+        "full_water_fill_pixels": 334607,
+        "map_plane_m2_per_pixel": 1
+      },
+      "Horten": {
+        "source": "https://wms.geonorge.no/skwms1/wms.fkb?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=vann_omrade&STYLES=&CRS=EPSG%3A25832&BBOX=583963.66%2C6586398.7%2C584963.66%2C6587398.7&WIDTH=1000&HEIGHT=1000&FORMAT=image%2Fpng&TRANSPARENT=TRUE",
+        "http": 200,
+        "bytes": 23238,
+        "sha256": "583ac249e0842ecc68762d3221edffb501d3cdf87a5389e4285992e1fd7f47c9",
+        "content_type": "image/png",
+        "raster_width": 1000,
+        "raster_height": 1000,
+        "full_water_fill_pixels": 359093,
+        "map_plane_m2_per_pixel": 1
+      }
+    },
+    "kystverket_fairway": {
+      "source": "https://wfs.geonorge.no/skwms1/wfs.farled?SERVICE=WFS&REQUEST=GetFeature&VERSION=2.0.0&typeNames=app%3AHovedledOgBiledAreal&bbox=59.405%2C10.480%2C59.440%2C10.667%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4258&count=40",
+      "http": 200,
+      "bytes": 692260,
+      "sha256": "55a3918081b35313e9c4cd364d92c7ee66fcd0b29df3ca006cd3f56ec8daa74c",
+      "content_type": "text/xml; subtype=gml/3.2.1;charset=UTF-8",
+      "reported_number_returned": "0",
+      "decoded_features": 2,
+      "decoded_polygons": 2
+    },
+    "official_ais": {
+      "source": "https://kystdatahuset.kystverket.no/ws/api/ais/positions/within-bbox-time",
+      "http": 200,
+      "bytes": 268788,
+      "sha256": "ca6fe56cd2cb939f45a8e475e5bbf60f1be025036ce41d9fa856c7cebcddbf13",
+      "content_type": "application/json",
+      "provider_documents_ais_track_vertices": true,
+      "parameters": {
+        "bbox": "10.480,59.405,10.667,59.440",
+        "start": "202612061630",
+        "end": "202612061719",
+        "minSpeed": -1.0
+      },
+      "position_rows_received": 3070,
+      "distinct_anonymous_keys_in_box": 19
+    },
+    "official_cmr": [
+      {
+        "source": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?concept_id=G4442601200-ASF",
+        "http": 200,
+        "bytes": 4322,
+        "sha256": "8e841e73da12ad92a320217c0f888459c7891cf863b3274e7da4b41bef8a2388",
+        "content_type": "application/vnd.nasa.cmr.umm_results+json;version=1.6.7; charset=utf-8"
+      },
+      {
+        "source": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?concept_id=G4442601345-ASF",
+        "http": 200,
+        "bytes": 4322,
+        "sha256": "2a67a8b95628857a2b0dd8621db167b348acf6a85a7204270c95c0d131ca28fc",
+        "content_type": "application/vnd.nasa.cmr.umm_results+json;version=1.6.7; charset=utf-8"
+      }
+    ]
+  },
+  "inputs": {
+    "study_public_bbox": "10.480,59.405,10.667,59.440",
+    "crs_area_meters": "EPSG:25832 (GRS80 scalar series)",
+    "shore_exclusion_m": 25,
+    "full_burst_bracket_max_gap_s": 20
+  },
+  "scopes": {
+    "bbox": {
+      "area_km2": 41.367307,
+      "track_counts": {
+        "verified_ferry_service": {
+          "direct": 0,
+          "short_full_window_bracket": 3
+        },
+        "other_public_AIS_key": {
+          "direct": 2,
+          "short_full_window_bracket": 6
+        },
+        "other_short_bracket_gap_s_min_max": [
+          6.0,
+          20.0
+        ]
+      }
+    },
+    "dual_pol": {
+      "area_km2": 30.865449,
+      "track_counts": {
+        "verified_ferry_service": {
+          "direct": 0,
+          "short_full_window_bracket": 3
+        },
+        "other_public_AIS_key": {
+          "direct": 1,
+          "short_full_window_bracket": 1
+        },
+        "other_short_bracket_gap_s_min_max": [
+          10.0,
+          10.0
+        ]
+      }
+    },
+    "N50_water": {
+      "area_km2": 21.503885,
+      "track_counts": {
+        "verified_ferry_service": {
+          "direct": 0,
+          "short_full_window_bracket": 3
+        },
+        "other_public_AIS_key": {
+          "direct": 1,
+          "short_full_window_bracket": 1
+        },
+        "other_short_bracket_gap_s_min_max": [
+          10.0,
+          10.0
+        ]
+      }
+    },
+    "N50_25m_interior": {
+      "area_km2": 20.954975,
+      "track_counts": {
+        "verified_ferry_service": {
+          "direct": 0,
+          "short_full_window_bracket": 3
+        },
+        "other_public_AIS_key": {
+          "direct": 0,
+          "short_full_window_bracket": 0
+        },
+        "other_short_bracket_gap_s_min_max": null
+      }
+    },
+    "N50_fairway": {
+      "area_km2": 14.674354,
+      "track_counts": {
+        "verified_ferry_service": {
+          "direct": 0,
+          "short_full_window_bracket": 3
+        },
+        "other_public_AIS_key": {
+          "direct": 0,
+          "short_full_window_bracket": 0
+        },
+        "other_short_bracket_gap_s_min_max": null
+      }
+    },
+    "N50_not_fairway": {
+      "area_km2": 6.829531,
+      "track_counts": {
+        "verified_ferry_service": {
+          "direct": 0,
+          "short_full_window_bracket": 0
+        },
+        "other_public_AIS_key": {
+          "direct": 1,
+          "short_full_window_bracket": 1
+        },
+        "other_short_bracket_gap_s_min_max": [
+          10.0,
+          10.0
+        ]
+      }
+    }
+  },
+  "fkb_quay_patch_membership_aggregate": {
+    "Moss": {
+      "other_direct_keys_in_water_fill": 1,
+      "other_bracket_keys_with_three_points_in_water_fill": 0
+    },
+    "Horten": {
+      "other_direct_keys_in_water_fill": 0,
+      "other_bracket_keys_with_three_points_in_water_fill": 1
+    }
+  },
+  "other_keys_in_entire_query": 16,
+  "new_independently_scoreable_water_km2": 0,
+  "no_broadcast_reference_area_km2": 0
+}

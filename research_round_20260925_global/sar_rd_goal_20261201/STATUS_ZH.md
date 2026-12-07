@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+Horten–Moss 311802 名义共极化海面 21.504 km²，三渡轮外另有两条独立同期公开 AIS 证据，都在航道外，并由官方 FKB 水面填色复核。名义研究海面没有完整可观测船舶普查。 [边界和同期轨迹](horten_moss_311802_water_scope/RESULT_ZH.md)
+
 MET Norway NBS 公开字节范围另取得 A8BD 的正确 IW3 突发，并在 379E 重叠母景逐字节复现 0C85 IW1。两个独立过境共 917,840 B 去重原生回波，另有两期聚焦对照，其中 S1D GRD 不覆盖原生短窗实际起时。无全水域独立评分。 [精确原生包与聚焦对照](horten_moss_exact_native_focus_access/RESULT_ZH.md)
 
 挪威 NBS 匿名精确范围实读并解码 0C85 的 32 个连续目标 IW1 VH 回波，产出 32×512 原生 RD，真实包头 UTC 与 SAFE 注记吻合。同期 IW2 作为独立波束负对照。与三条 AIS 插值参照的实际格点配准未建立，正式水面仍为 0 km²。 [首次同窗实测 RD](horten_moss_311802_native_transform/RESULT_ZH.md)

@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+311802 两极化足迹、N50 海面、航道及 1 m 渲染各有实读原入口，保存公开汇总。 [复算](horten_moss_311802_water_scope/RESULT_ZH.md)
+
 MET Norway 的三份对应母产品辅助索引、包头及重复切片回波由严格字节范围复算。另核 Earth Search 聚焦格和合法数据时钟。 [源读取](horten_moss_exact_native_focus_access/RESULT_ZH.md)
 
 NBS 精确 0C85 两段独立重读、逐包和批量 FDBAQ 对比、距离内积和独立 DFT 均通过。 [原生 RD](horten_moss_311802_native_transform/RESULT_ZH.md)
