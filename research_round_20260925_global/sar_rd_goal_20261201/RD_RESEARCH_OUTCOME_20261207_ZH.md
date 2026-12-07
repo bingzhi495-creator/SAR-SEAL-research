@@ -1,5 +1,7 @@
 # 公开海事 SAR→原生 RD 的实测成效与验收差距
 
+作者 TEST 4681 的冻结复验中，中央重复峰及两个邻组竞争未改变原 CNN，仍为 3／11 船，两个中心误判 2／16、1／16。西非两个历史开发日的 NASA 和 Copernicus 六类目录及配准照片无近时可裁决范围。 [4681 原锁复验](opensar_4681_crossfit_range_replay/RESULT_ZH.md) · [西非独立时钟](west_independent_swath_clock/RESULT_ZH.md)
+
 西非最低计费的历史混合点保留 132 艘、25 条明确非船、148 条未关联及 1 条重复，计费查准 43.14%。复算显示，直接叠加原位浅水删行门后最多保住 94 艘；即使无损去掉全部 25 条已知非船，仍有 149 条计费告警待处理。 [误报分层与保船容量](west_mixed_final_nuisance_bounds/RESULT_ZH.md)
 
 OpenSAR 的跨半窗联合位置在 7727 的事后 3 非船预算检出 8／15 艘，两中心一致。作者验证将原位支路停用。等边际跨半窗与 CNN 联合在 ABAE 检出 13 艘、明确非船 9 个，原 CNN 为 9、8 艘，各误判 9 个。武汉与青岛岸基资料未和已核可读母景同期同位。 [跨半窗实验](opensar_crosshalf_joint_support/RESULT_ZH.md) · [岸机实读](wuhan_qingdao_shore_sensor_pair_admission/RESULT_ZH.md)

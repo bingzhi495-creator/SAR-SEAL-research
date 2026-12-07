@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+作者 TEST 4681 从完整既有匿名前缀严格复现样本和三种子旧参数，不重新锁阈。独立西非轨道目录带整日同覆盖阳性对照。 [原生读取](opensar_4681_crossfit_range_replay/RESULT_ZH.md) · [非雷达目录](west_independent_swath_clock/RESULT_ZH.md)
+
 跨半窗斜距竞争两次从三种子原 CNN 拟合至固定点和标签辅助对照均逐字节一致。 [结果与复算](opensar_crossfit_range_competition/RESULT_ZH.md)
 
 官方 H2API 站点与光学历史权限、WCMC 两种 CDN 响应和秒级文件名均以普通网络响应核验。 [实读复查](kystverket_camera_iw_archive/RESULT_ZH.md)

@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+作者 TEST 4681 的冻结复验中，中央重复峰及两个邻组竞争未改变原 CNN，仍为 3／11 船，两个中心误判 2／16、1／16。西非两个历史开发日的 NASA 和 Copernicus 六类目录及配准照片无近时可裁决范围。 [4681 原锁复验](opensar_4681_crossfit_range_replay/RESULT_ZH.md) · [西非独立时钟](west_independent_swath_clock/RESULT_ZH.md)
+
 挪威 Entur 秒级民渡近期实录正对照成立，四个已有原生母景日的历史接口均空。4681 相邻斜距重复峰锁点及新版复验尚待运行。 [渡轮实际档案](oksfjord_entur_realtime_reference/RESULT_ZH.md) · [4681 协议](opensar_4681_crossfit_range_replay/PROTOCOL_ZH.md)
 
 两内部留区的相邻斜距竞争门未减少原 CNN 冻结点误报。中央重复峰与 CNN 并用，在相同明确非船数下补检 2–3 艘。ABAE 同频控制在留区标签辅助下可达 19／23 船、3／4 个明确非船，另一母景未复现。 [相邻斜距读出](opensar_crossfit_range_competition/RESULT_ZH.md)
