@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+97AF 真实接收时钟与同次相邻 IW1 暂定斜距常数下，固定中间窗在三个民用地理锚点均无稳健 −3 dB 脉冲，各点全扫频单独约有 57 个连续脉冲。之后以实际距压字段复核。 [收窗与主瓣边界](warnemunde_97af_311771_focused_geometry/NATIVE_GATE_ZH.md)
+
 97AF 原生 IW1 实读 58 个包头，核出 1,409 个连续物理脉冲，接收时长 0.819977 秒。固定 32 PRI 两路的原始注解时钟已锁，完整载荷读取仍在复核。 [包头时间和范围](warnemunde_97af_native_echo/PREFLIGHT_ZH.md)
 
 Warnemünde 97AF 与实际读取的 5A1C 聚焦 SAFE 注解严格同源，确认 IW1 双极化秒钟。官方 ATKIS 港池和海水面共同名义覆盖 19.286798 km²，正式评分待同期完整可见性。 [同源与公用水面地理](warnemunde_97af_311771_focused_geometry/RESULT_ZH.md)
