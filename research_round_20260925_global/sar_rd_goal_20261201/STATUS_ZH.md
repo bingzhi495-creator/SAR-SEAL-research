@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+Valencia 七景的对应原始回波均未能匿名实读。缩到覆盖水听器的官方局部突发后，三景与 4 个不同的民用声学窗重叠。波兰 VTS 当前公开港务目录不能补全 44A7 的同期独立全船参照。正式面积仍为 0 km²。 [Valencia 匿名与时钟核查](portia_valencia_all_iw_sources/RESULT_ZH.md) · [北欧与物理读数](west_rd_reciprocal_peak_phase_evidence/RESULT_ZH.md)
+
 Ballard 同一过闸运行参照下，Sentinel-1C 同次聚焦 VV、VH 各解码 625 个闸站邻窗像元。NOAA 2026 日目录实读 181 天仅到六月末，目标日公开对象 404；当地已查摄像无同期核验帧。未取得同次原始回波，正式面积仍为 0 km²。 [聚焦瓦片](ballard_lock_coincident_grd_tiles/RESULT_ZH.md) · [AIS 和摄像核对](ballard_lock_independent_visibility/RESULT_ZH.md)
 
 原生 RD 同频重叠减邻域的附加筛查未通过七月保船减非船门，晚日保持 136 艘、427 条计费和 189 条明确非船。相同晚日删量的半 PRF 对照在 0.10 档保住原船并去掉更多明确非船。该诊断未参与选点，正式整景仍未评分。 [真实回波对照](west_native_flank_spectral_specificity/RESULT_ZH.md)
