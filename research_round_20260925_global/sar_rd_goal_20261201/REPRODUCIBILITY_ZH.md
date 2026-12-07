@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+JRC 两幅整景以公开出版资料逐项核身份范围，复算母景名称、时钟和几何，三个匹配原始产品分别实测三个匿名访问路径。 [数据来源](jrc_sumo_full_scene_exact_parent_admission/RESULT_ZH.md)
+
 作者 TEST 4681 从完整既有匿名前缀严格复现样本和三种子旧参数，不重新锁阈。独立西非轨道目录带整日同覆盖阳性对照。 [原生读取](opensar_4681_crossfit_range_replay/RESULT_ZH.md) · [非雷达目录](west_independent_swath_clock/RESULT_ZH.md)
 
 跨半窗斜距竞争两次从三种子原 CNN 拟合至固定点和标签辅助对照均逐字节一致。 [结果与复算](opensar_crossfit_range_competition/RESULT_ZH.md)

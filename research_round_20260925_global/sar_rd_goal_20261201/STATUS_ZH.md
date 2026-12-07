@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+JRC SUMO 的 965A 聚焦整景确认三份同批原始产品，CEA9 完整覆盖 24.999 秒目录时段，名义几何覆盖 90.17%。九次匿名范围请求均未获波形。作者同期插值 AIS 报位 32、关联 25，仍有 51 个疑似身份与非 AIS 查全缺口。 [整景与公开来源核验](jrc_sumo_full_scene_exact_parent_admission/RESULT_ZH.md)
+
 作者 TEST 4681 的冻结复验中，中央重复峰及两个邻组竞争未改变原 CNN，仍为 3／11 船，两个中心误判 2／16、1／16。西非两个历史开发日的 NASA 和 Copernicus 六类目录及配准照片无近时可裁决范围。 [4681 原锁复验](opensar_4681_crossfit_range_replay/RESULT_ZH.md) · [西非独立时钟](west_independent_swath_clock/RESULT_ZH.md)
 
 挪威 Entur 秒级民渡近期实录正对照成立，四个已有原生母景日的历史接口均空。4681 相邻斜距重复峰锁点及新版复验尚待运行。 [渡轮实际档案](oksfjord_entur_realtime_reference/RESULT_ZH.md) · [4681 协议](opensar_4681_crossfit_range_replay/PROTOCOL_ZH.md)
