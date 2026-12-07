@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+44A7 夜间商用及公档目录查询和正式分母的面积算术保留实际公开查询回执和 `probe.py`。复核工具不读取影像科学像元。 [公开查询与账本](baltic_44a7_night_reference_frontier/RESULT_ZH.md)
+
 OpenSAR 三谱测试使用 `frozen_study.py`，复算十母景训练的三个 SHA 和折外阈后流式实读 2,069,889,024 B，解码全部 220 张合格裁片。256 KiB 与 1 GiB 既有指纹匹配，`verify.py` 独立核对聚合配对及锁值。 [物理输入与回执](opensar_2228_targeted_intake/FROZEN_RESULT_ZH.md)
 
 OpenSAR 1D44 同一固定 64×33 功率读出用 `study.py` 实读 1,050,148,864 B，`geojoin.py` 逐片复核原源、原框和地理隔离。三谱固定读出已登记为下一次复算。 [实测回执及依赖](opensar_2228_targeted_intake/RESULT_ZH.md)
