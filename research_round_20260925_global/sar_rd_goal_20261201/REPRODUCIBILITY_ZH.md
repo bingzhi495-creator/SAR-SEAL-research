@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+Oulu OR 的 AIS 静态尺寸及天线偏置，精细岸线几何和同日上午两个 SCL 实测瓦片可复算。 [数据与程序](oulu_eb0c_or102_hull_geometry/RESULT_ZH.md)
+
 OR/102 实读三个原对象并逐项核对 SHA-256、真实双时钟地理与相同波形的同频、错频控制。 [窗口和复验](oulu_eb0c_ais_native_support/RESULT_ZH.md)
 
 Oulu 2015 港图与 2020 市政正射的六个岸角配准与留一误差已复算，保留历史岸段、方向和科学读窗先验。 [位置核验](oulu_eb0c_berth_georeference/RESULT_ZH.md)

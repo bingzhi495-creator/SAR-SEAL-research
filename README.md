@@ -140,6 +140,8 @@ Oulu 港务图与市政历史正射配准已核验两个泊位参考岸段。 [�
 
 OR/102 同期 AIS 天线在真实原生 RD 内有可复算的局部回波，岸侧固定点更亮，船体归属仍未独立核验。 [同窗对照](research_round_20260925_global/sar_rd_goal_20261201/oulu_eb0c_ais_native_support/RESULT_ZH.md)
 
+OR/102 查得公开申报的船体尺度及 AIS 天线偏置，另时光学仍不能核验目标身份。 [尺度与光学对照](research_round_20260925_global/sar_rd_goal_20261201/oulu_eb0c_or102_hull_geometry/RESULT_ZH.md)
+
 [SAR→RD 实测成效与工程差距](research_round_20260925_global/sar_rd_goal_20261201/RD_EFFECTIVENESS_20261207_ZH.md)　同次斜距共享表征有实证，西非纯 RD 历史回放召回 82.42%、计费查准 24.16%。北欧扩充候选可覆盖更多 AIS 参考，固定报警量的关联仍少。独立整景尚未评分。
 
 **[聚焦 SAR 到实测 RD：模型、数据和验收结果](research_round_20260925_global/sar_rd_goal_20261201/SAR_TO_RD_MODEL_ZH.md)** · [运行聚焦训练分类器](research_round_20260925_global/sar_rd_goal_20261201/native_rd_predict/README_ZH.md)　用公开聚焦海面作弱背景训练，三个较晚日期的未登记海窗报船由 170/174 降为 9/174，同时已知有船图命中由 160/190 降至 126/190。对齐到相同 80% 裁片召回，未登记海面报船从 169 降为 82。将新模型接回盲搜索，预先锁定的高召回点检出 136/165 艘、额外报警 653 次，面积预算 3 次。[训练和种子差异](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_training/RESULT_ZH.md) · [补零与有效范围](research_round_20260925_global/sar_rd_goal_20261201/native_rd_empty_support/RESULT_ZH.md) · [真实搜索及乱配](research_round_20260925_global/sar_rd_goal_20261201/weak_background_chart_rerank/RESULT_ZH.md)。
