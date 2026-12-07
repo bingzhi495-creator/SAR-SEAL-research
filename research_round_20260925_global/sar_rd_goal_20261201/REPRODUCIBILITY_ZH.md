@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+Klaipėda 四个原生 64 脉冲局部窗共实读 20 个科学对象。匿名回执、两种时钟、对象重用、直接距离相关及慢时 DFT 已核验。 [复算入口](klaipeda_5996_iw1_berth_echo/RESULT_ZH.md)
+
 十月真实 60 m 子点按同距估计分支重投影，含等长度居中及 ±1 PRF 对照和合成回归。重复真实投影、封存、关联后，锁与匿名结果逐字节相等。 [实读与运行入口](october_subcell_window_gate/RESULT_ZH.md)
 
 Klaipėda 公开港务查询、两种时区解释的同泊位到离夹逼、NASA CMR 双极化足迹及格但斯克天气均可复算。 [方法及回执](baltic_klaipeda_actual_port_clock/RESULT_ZH.md)
