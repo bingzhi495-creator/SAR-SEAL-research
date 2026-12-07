@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+实训验证更改 IW3 对象抽样权重可挽回部分漏船。对象等权比母景等权在两个内部居地和两中心均多检船，但误报也上升，弱船排序收益未稳定。正式面积 0。 [实测、种子与边界](opensar_iw3_exposure_weighting/RESULT_ZH.md)
+
 已登记相同训练预算的 IW3 新负例抽样对照，保留八景及两个内部地理留区，检验单例过采样的影响。状态为设计已锁。 [权重补充试验](opensar_iw3_exposure_weighting/PROTOCOL_ZH.md)
 
 福建 14 个手工光学产品扩大到官方全球所有 Sentinel-1 RAW，9 个真实曝光时刻前后各 180 秒有 51 个近时产品对，全部空间不交。公开 Figshare 只有月度矩阵，新增正式海面 0。 [官方目录核验](fujian_manual_global_raw_clock/RESULT_ZH.md)

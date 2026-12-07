@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+IW3 对象及母景加权四臂完成预锁开发阈值和 56 个测试汇总核查。 [预算和结果核对](opensar_iw3_exposure_weighting/verification.json)
+
 IW3 新非船的母景等权、平方根加权和对象等权对照已预先登记。 [验证与训练条件](opensar_iw3_exposure_weighting/PROTOCOL_ZH.md)
 
 福建光学对齐官方 Sentinel-1 RAW 三批查询共 51 对真实近时足迹，保留匿名计数、时钟差和可复算接口。 [实际核验](fujian_manual_global_raw_clock/RESULT_ZH.md)
