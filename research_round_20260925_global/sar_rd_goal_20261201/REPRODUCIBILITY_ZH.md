@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+两处先于采集的航海固定物，按海面实际支持和同一次 VH 实测波形复核。重建锁表与历史逐角色记录均逐字节复现。 [协议及源码](west_chart_asof_current_gate/RESULT_ZH.md)
+
 特隆赫姆相机压缩档前缀的帧解码、时间戳与现有真回波母景目录配对。 [采集时钟核查](trondheim_mut_native_clock_admission/RESULT_ZH.md)
 
 美国新增三个同期闸区聚焦产品的八段公开字节解码和 25×25 窗跨块核验。 [科学瓦片与计数](usace_gulf_florida_grd_lock_tiles/RESULT_ZH.md)

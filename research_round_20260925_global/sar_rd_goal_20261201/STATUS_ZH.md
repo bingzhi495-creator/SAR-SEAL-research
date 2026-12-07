@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+2019 年两处航海固定点在纯 RD 136／427 父名单上实测。七月没有合格配对，冻结保持 136／427。八月回顾可撤回 1 条明确非船而保原船，错频对照无撤回，真实波形与位置规则撤回同一条。正式整景仍未评分。 [航海与同次回波](west_chart_asof_current_gate/RESULT_ZH.md)
+
 特隆赫姆公开港口资料通过匿名 Range 实际解包两个带精确 UTC 的相机帧。相机采集日与现有 145 个可读原始母景均无同日重合；对应官方目录三景均在两次相机采集之间。正式面积仍为 0 km²。 [同步与实读边界](trondheim_mut_native_clock_admission/RESULT_ZH.md)
 
 三个同期美国船闸位置各解码 Sentinel-1D GRD VV／VH 两个 25×25 窗，合计 3,750 个有效非零像元。包含真实跨瓦片窗口，原始回波访问边界不变。该数据支持聚焦局部复核，正式原生 RD 面积仍为 0 km²。 [闸区聚焦像元](usace_gulf_florida_grd_lock_tiles/RESULT_ZH.md)
