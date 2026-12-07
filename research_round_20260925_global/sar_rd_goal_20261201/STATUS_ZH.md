@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+基尔 A9F3 NikolaiKam 单机 25 张相邻实帧复查，9,076 px 固定水带未辨明船体。按 :18／:27 两帧夹住局部地面回波，所需曝光误差上界 <4.298727 s；6 点地图水带仅条件侵蚀，地理对应和实际船型可查性仍待验，正式可评分 0 km²。 [25 帧复查](kiel_a9f3_optical_water_sequence/RESULT_ZH.md) · [夹持条件](kiel_a9f3_truth_bracketing/RESULT_ZH.md)
+
 基尔官方 DOP20 与单机图分别确认民用渡轮码头间的局部开水候选，正射圈选 0.011397 km²；相机水面像区与正射尚无可复核的透视地理变换。远岸红色候选未定为民用船，所以正式可评分面积仍为 0 km²。 [候选水域与光学空间边界](kiel_a9f3_optical_geometry/RESULT_ZH.md)
 
 实际解码 A9F3 原生 60 对 VV/VH、2,220,184 B。在三个预登记港池锚，换共主瓣后两个斜距原点的 VV 固定门均由 1→2，错频对照均为零。候选身份未知，尚无正式独立可评分水域。 [真实回波对照](kiel_a9f3_three_anchor_echo/RESULT_ZH.md)
