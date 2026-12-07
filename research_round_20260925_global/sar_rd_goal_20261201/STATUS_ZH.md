@@ -1,5 +1,7 @@
 # 公开海事 SAR → 同链 RD 检测的工程进度
 
+CAB1 第 19 组跨相邻存储块再实读一个 64×47、通过方位有效照射的波形窗。至此三个行政地点均有经核验的照射窗。法国和 NOAA 公共档案的独立曝光船位仍为零，正式面积 0 km²。 [跨块实读](manche_cab1_secmar_cross_chunk_support/RESULT_ZH.md) · [独立位置证据](manche_cab1_independent_exposure/RESULT_ZH.md)
+
 CAB1 三个事件地点均未通过旧首 32 脉冲方位波束条件。第 22 组后来有两个独立 64 脉冲窗通过 −6 dB 和角度裕量，实际回波 1,309,663 B，各为 64×47。曝光船位仍缺，正式面积 0 km²。 [有效照射与真回波](manche_cab1_secmar_beam_support/RESULT_ZH.md)
 
 CAB1 三处静态事件位置已补读与原中心窗无交集的斜距列。新增 1,628,354 字节公开复波形、三个 32×64 原生 RD 窗，直接相关与 DFT 核验。独立船位仍缺，正式面积 0 km²。 [三个事件斜距实读](manche_cab1_secmar_event_columns/RESULT_ZH.md)

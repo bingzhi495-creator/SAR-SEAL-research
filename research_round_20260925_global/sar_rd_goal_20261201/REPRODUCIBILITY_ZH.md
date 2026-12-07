@@ -1,5 +1,7 @@
 # 两条 SAR–RD 路线的复现入口
 
+CAB1 两个读出都可复现，跨块后实际 64×47，另有当日 NOAA 报告、三个 SECMAR 记录字段和公开事故文档的独立位置核验。 [合并索引](manche_cab1_secmar_cross_chunk_support/RESULT_ZH.md) · [外部核查](manche_cab1_independent_exposure/RESULT_ZH.md)
+
 CAB1 公开方向图、精轨、全组包头及第 22 组小范围 Zarr 复现波束核验，独立重读 JSON 一致。 [复现入口](manche_cab1_secmar_beam_support/RESULT_ZH.md)
 
 CAB1 使用预定三处距离格的 五 个独立公共回波对象及直接计算，实际重跑逐字节相同。 [协议及实测](manche_cab1_secmar_event_columns/RESULT_ZH.md)

@@ -1,5 +1,7 @@
 # SAR 到同链原生 RD 船舶检测的实测成效
 
+CAB1 补齐第 19 组真实跨块照射后，三个行政地点都具备固定 64 个连续脉冲。新读 NOAA 与民事档案尚未确认同刻船体或正式评分面积。 [实读及身份边界](manche_cab1_secmar_cross_chunk_support/RESULT_ZH.md)
+
 CAB1 筛掉三个旧首段波束外位置，并在第 22 组两处静态事件地点实读共同照射原生窗。正式船舶评分待曝光位置和完整搜索分母。 [真实采样范围](manche_cab1_secmar_beam_support/RESULT_ZH.md)
 
 CAB1 三处行政事件地点在同一真实过境有补读的预测斜距窗。已获取复波形并复算原生 RD；事件登记无法确认曝光船体，未形成正式评分。 [三个实测窗口](manche_cab1_secmar_event_columns/RESULT_ZH.md)
