@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-21",
+  "auditor": "gpt-5.6-luna-xhigh",
+  "project": "RF-DETR Seg Nano GeoField frozen-head study",
+  "scope": "main HRSID DEV705, Instance-RSDD reserve transfer, frozen-head evaluation, paired analysis, and 5202 NORA; shore analysis audited separately",
+  "overall_verdict": "warn",
+  "integrity_status": "warn",
+  "checks": {
+    "gt_provenance": {
+      "status": "pass",
+      "eval_type": "real_gt",
+      "details": "metrics.py pins and hashes HRSID DEV705 COCO GT; rsdd.py pins the selected Instance-RSDD train annotation rows. FIT and DEV image IDs are checked disjoint for the main training split. NORA DEV readout does not consume DEV labels. RSDD is real-GT train-split reserve transfer, not a held-out test."
+    },
+    "score_normalization": {
+      "status": "pass",
+      "details": "COCOeval scores, percentage conversion, continuous IoU, and source-group bootstrap are explicit; no denominator is derived from a model's own predictions. check_coco.py/coco_parity.json reports zero error over 21 streams across pycocotools 2.0.7 and 2.0.11."
+    },
+    "result_existence": {
+      "status": "pass",
+      "details": "collect.py verifies stream hashes, export receipts, paired-report hashes, NORA bundle/prediction hashes, and final result keys. Protocol base AP/AP75 exactly match the completed base metrics and replay hashes."
+    },
+    "dead_code": {
+      "status": "pass",
+      "details": "All metric, paired, timing, training, and NORA functions are connected to an executed pipeline; no dead metric function was found."
+    },
+    "scope": {
+      "status": "warn",
+      "details": "Two detector checkpoints and one 735-update budget are evaluated on historically used DEV705; NORA has three repeated heads for only 5202; RSDD is a 74-image/13-group train-split reserve. Paired intervals are conditional and no AP/training uncertainty interval is supplied."
+    },
+    "eval_type": {
+      "status": "pass",
+      "value": "real_gt",
+      "details": "HRSID and RSDD scores use dataset-provided COCO annotations. NORA is FIT-GT supervised and DEV-GT scored. No synthetic-proxy evaluation is used in the audited main outputs."
+    }
+  },
+  "claims": [
+    {"id": "C1", "impact": "supported_with_scope", "details": "HRSID DEV705 COCO and fixed-pair results are supported for the stated code, split, and budget."},
+    {"id": "C2", "impact": "unsupported_without_qualifier", "details": "Local AP change is +0.0587 for 5202 but -0.0407 for 5203; it is not a general winner and last is stronger in AP on both seeds."},
+    {"id": "C3", "impact": "supported_with_narrow_scope", "details": "5202 base NORA head-seed mean gain is about +0.79 AP; this is not an independent detector-seed result."},
+    {"id": "C4", "impact": "not_supported", "details": "Local/NORA complementarity is not supported: final-vs-base-NORA AP is about +0.00025 for frozen heads and -0.05564 for refit heads."},
+    {"id": "C5", "impact": "needs_qualifier", "details": "RSDD is real-GT frozen transfer on a train-split reserve of 74 images and 13 groups, not an official held-out test."},
+    {"id": "C6", "impact": "outside_main_audit", "details": "Nearshore results are maintained by the separate shore audit and are not inferred from high-background-variation strata."}
+  ],
+  "action_items": [
+    "Qualify all results as fixed-budget, historically used DEV705 comparisons.",
+    "Keep 5202 and 5203 separate and retain image, uniform, last, and local3 controls.",
+    "Label RSDD as train-split reserve transfer and NORA head seeds as within-detector repeats.",
+    "Preserve the COCO cross-version parity receipt with reported metrics."
+  ]
+}
