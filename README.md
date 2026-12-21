@@ -1,5 +1,9 @@
 # SEAL：公共 SAR 船舶实例分割研究
 
+## RF-DETR 末层接入 GeoField（2026-12-21）
+
+[接入位置与实验证据](docs/rfdetr_geofield_20261221/RFDETR_旧算子接入方案.md) · [可选适配器](docs/rfdetr_geofield_20261221/rf_geofield.py) · [分割头检查](docs/rfdetr_geofield_20261221/check_head.py) · [合成结果](docs/rfdetr_geofield_20261221/synthetic_checks.json)。只在分割头最后一个空间块之后接入已有形状算子，保留原空间投影与 NORA 的后续位置。独立分割头的 CPU 合成接口、梯度与旁路测试已通过。未接触训练权重，真实数据精度与运行成本待测。
+
 ## NORA 算法与实验详解（2026-12-21）
 
 [同行讲义 PDF](docs/nora_explained_20261221/NORA_算法与实验详解.pdf) · [含公式和原始代码索引的文本](docs/nora_explained_20261221/NORA_算法与实验详解.md) · [可运行的核心代码](docs/nora_explained_20261221/nora_core.py) · [讲义排版源文件](docs/nora_explained_20261221/render_guide.py)。从逐船位移与搭档特征两条探索记录讲起，推导残差占据率、等面积修改与限距重配。第 15 页区分 NORA 掩膜修正、已有插值和早期 GeoField、GeoKernel、PSConv 等设计。教学代码已通过合成检查，未新增真实训练或评测，未修改审阅稿。

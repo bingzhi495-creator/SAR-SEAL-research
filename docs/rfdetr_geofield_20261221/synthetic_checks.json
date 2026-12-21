@@ -1,0 +1,74 @@
+{
+  "source": "RF-DETR 1.12.0 upstream 639eac4555ceb89ef399ccda3fde716bbcfe34cb, segmentation.py L1-435 isolated, excluding unused tensor helpers import; no detector",
+  "torch": "2.2.2+cpu",
+  "device": "CPU FP32",
+  "scope": "synthetic tensors; mask head only; no checkpoints, AP or ONNX file",
+  "input_seed": 37,
+  "adapter_seed": 5202,
+  "kernel": 5,
+  "modes": {
+    "local": {
+      "stored_parameters": 27058,
+      "trainable_parameters": 22306,
+      "gate_grad_first": 31.351757049560547,
+      "basis_grad_norm_second": 0.02068375237286091,
+      "max_change_last_after_gate_step": 0.2594451904296875,
+      "export_forward_max_abs_error": 0.000019073486328125
+    },
+    "image": {
+      "stored_parameters": 27058,
+      "trainable_parameters": 22306,
+      "gate_grad_first": 31.35157585144043,
+      "basis_grad_norm_second": 0.01988803781569004,
+      "max_change_last_after_gate_step": 0.2594795227050781,
+      "export_forward_max_abs_error": 0.0000152587890625
+    },
+    "uniform": {
+      "stored_parameters": 27058,
+      "trainable_parameters": 21969,
+      "gate_grad_first": 31.354354858398438,
+      "max_change_last_after_gate_step": 0.2597026824951172,
+      "export_forward_max_abs_error": 0.0000171661376953125
+    }
+  },
+  "eval_logits": [
+    1,
+    164,
+    144,
+    144
+  ],
+  "zero_gate_max_abs_error_576": 0,
+  "train_sparse": {
+    "spatial_features": [
+      1,
+      256,
+      144,
+      144
+    ],
+    "query_features": [
+      1,
+      2132,
+      256
+    ],
+    "bias": [
+      1
+    ]
+  },
+  "small_input_hw": [
+    64,
+    80
+  ],
+  "passed": [
+    "distinct local/image outputs",
+    "initial identity",
+    "sparse factors",
+    "first gate gradient",
+    "post-gate gradients",
+    "encoder bypass",
+    "auxiliary layers unchanged",
+    "only final mask changed",
+    "strict reload",
+    "export forward",
+    "double insertion rejected"
+  ]
+}
