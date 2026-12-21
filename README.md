@@ -1,5 +1,9 @@
 # SEAL：公共 SAR 船舶实例分割研究
 
+## NORA 算法与实验详解（2026-12-21）
+
+[同行讲义 PDF](docs/nora_explained_20261221/NORA_算法与实验详解.pdf) · [含公式和原始代码索引的文本](docs/nora_explained_20261221/NORA_算法与实验详解.md) · [可运行的核心代码](docs/nora_explained_20261221/nora_core.py) · [讲义排版源文件](docs/nora_explained_20261221/render_guide.py)。从逐船位移与搭档特征两条探索记录讲起，推导残差占据率、等面积修改与限距重配。第 15 页区分 NORA 掩膜修正、已有插值和早期 GeoField、GeoKernel、PSConv 等设计。教学代码已通过合成检查，未新增真实训练或评测，未修改审阅稿。
+
 ## SAR 舰船边界误差与 NORA 论文整合（2026-12-21）
 
 [中文摘要、证据与实验方案](docs/experiment_atlas_20261221/SAR_论文融合方案.md) · [对齐与等量编辑图](docs/experiment_atlas_20261221/SAR_对齐与边界证据.png) · [绘图脚本](docs/experiment_atlas_20261221/render_alignment_evidence.py)。共同监督 RF-DETR 5202 在 HRSID DEV705 上的旧采样、中心对齐、对齐后自然计数精修依次为 51.434、56.072、56.865 AP。等量独立选点相对距离配对 +0.906 AP。旧采样接同一冻结点头尚缺，未判定交互。本次重绘历史汇总，未新增模型实验或改动审阅稿。
