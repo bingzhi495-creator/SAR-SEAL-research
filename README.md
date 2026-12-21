@@ -2,7 +2,7 @@
 
 ## RF-DETR 末层接入 GeoField（2026-12-21）
 
-[接入位置与实验证据](docs/rfdetr_geofield_20261221/RFDETR_旧算子接入方案.md) · [可选适配器](docs/rfdetr_geofield_20261221/rf_geofield.py) · [分割头检查](docs/rfdetr_geofield_20261221/check_head.py) · [合成结果](docs/rfdetr_geofield_20261221/synthetic_checks.json)。只在分割头最后一个空间块之后接入已有形状算子，保留原空间投影与 NORA 的后续位置。独立分割头的 CPU 合成接口、梯度与旁路测试已通过。未接触训练权重，真实数据精度与运行成本待测。
+[接入位置与实验证据](docs/rfdetr_geofield_20261221/RFDETR_旧算子接入方案.md) · [可选适配器](docs/rfdetr_geofield_20261221/rf_geofield.py) · [分割头检查](docs/rfdetr_geofield_20261221/check_head.py) · [合成结果](docs/rfdetr_geofield_20261221/synthetic_checks.json)。[真实数据实验](docs/rfdetr_geofield_20261221/real/README.md) · [指标汇总](docs/rfdetr_geofield_20261221/real/results.json)。在共同监督 5202、5203 上各做一轮冻结读出训练，DEV705 上 local 相对原模型的掩膜 AP 分别变化 +0.059、−0.041 点，单独微调原末块分别为 +0.389、+0.309 点。5202 的三个冻结 NORA 点头加上 local 后，平均 AP 与原流程相差 +0.00025 点。已做 Instance-RSDD 74 图迁移，结论限于该预算和已有评估集。
 
 ## NORA 算法与实验详解（2026-12-21）
 
