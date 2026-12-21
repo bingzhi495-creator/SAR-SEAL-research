@@ -1,5 +1,9 @@
 # SEAL：公共 SAR 船舶实例分割研究
 
+## SAR 舰船边界误差与 NORA 论文整合（2026-12-21）
+
+[中文摘要、证据与实验方案](docs/experiment_atlas_20261221/SAR_论文融合方案.md) · [对齐与等量编辑图](docs/experiment_atlas_20261221/SAR_对齐与边界证据.png) · [绘图脚本](docs/experiment_atlas_20261221/render_alignment_evidence.py)。共同监督 RF-DETR 5202 在 HRSID DEV705 上的旧采样、中心对齐、对齐后自然计数精修依次为 51.434、56.072、56.865 AP。等量独立选点相对距离配对 +0.906 AP。旧采样接同一冻结点头尚缺，未判定交互。本次重绘历史汇总，未新增模型实验或改动审阅稿。
+
 ## 两个工作区的 SAR 实验总账（2026-12-21）
 
 [分项目总结与比较边界](docs/experiment_atlas_20261221/SAR_项目与贡献总结.md) · [65 项贡献、对照与反例](docs/experiment_atlas_20261221/SAR_贡献分类.csv) · [重点对照工作簿](docs/experiment_atlas_20261221/SAR_重点对照.xlsx)。整理 16 个专题，补齐学位工作、跨盘复测、U57 终评、采样对齐、NORA 和成像前 RD 的历史证据。未新增训练。不同标注、选点、预算及子集分别解释。
