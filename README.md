@@ -1,5 +1,9 @@
 # SEAL：公共 SAR 船舶实例分割研究
 
+## NORA 中文审阅稿（2026-12-21）
+
+[中文正文](research_round_20260925_global/paper_boundary_refinement_20261120/zh_review_20261221/NORA_ZH.pdf) · [配套实验记录](research_round_20260925_global/paper_boundary_refinement_20261120/zh_review_20261221/NORA_ZH_Evidence.pdf) · [源稿、实测依据与图件](research_round_20260925_global/paper_boundary_refinement_20261120/zh_review_20261221/README.md)。中文正文 15 页、7 图、7 表，分别检验占据率评分、增删位置与固定总数分配。配套记录 2 页，保留组内正负实例、跨数据集迁移、不同更新规则和评分状态。原英文正文、补充材料及复现记录继续保留。Umbra U12 与 U24 独立评分待完成。
+
 
 ## NORA 作者审阅稿（2026-11-27）
 

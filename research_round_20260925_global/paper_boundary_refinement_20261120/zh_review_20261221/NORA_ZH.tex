@@ -1,0 +1,442 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[left=23mm,right=23mm,top=22mm,bottom=22mm,headheight=15pt,headsep=7.5mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor}
+\usepackage[unicode,hidelinks,bookmarksnumbered=true]{hyperref}
+\definecolor{ink}{HTML}{242A29}
+\definecolor{leaf}{HTML}{235D50}
+\definecolor{coffee}{HTML}{684B37}
+\definecolor{graytext}{HTML}{525E5C}
+\ctexset{section={format={\raggedright\zihao{4}\bfseries\color{leaf}},beforeskip=12pt,afterskip=5pt},
+subsection={format={\raggedright\zihao{-4}\bfseries\color{ink}},beforeskip=9pt,afterskip=4pt}}
+\makeatletter
+\def\ps@review{\def\@oddhead{\vbox{\hbox to\textwidth{\small\color{leaf}\textbf{NORA}\quad\color{graytext}\headtitle\hfil\runningtitle}\vskip4pt{\color{leaf}\hrule height .35pt}}}
+\let\@evenhead\@oddhead\def\@oddfoot{\hfil\small\color{graytext}\thepage\hfil}\let\@evenfoot\@oddfoot}
+\pagestyle{review}
+\newcommand{\captionof}[2]{\def\@captype{#1}\caption{#2}}
+\long\def\@makecaption#1#2{\vskip 4pt\begingroup\small\noindent\textcolor{leaf}{\textbf{#1}}\quad #2\par\endgroup\vskip 2pt}
+\makeatother
+\setlength{\parskip}{2.2pt}
+\setlength{\parindent}{2em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\fnote}[1]{\par\vspace{2pt}{\raggedright\footnotesize\color{graytext}#1\par}}
+\newcommand{\fig}[4]{\par\vspace{5pt}\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=#2\linewidth]{figures/#1.pdf}\par
+\captionof{figure}{#3}\label{#4}\end{minipage}\par\vspace{3pt}}
+\newenvironment{data}[2]{\par\vspace{5pt}\noindent\begin{minipage}{\linewidth}
+\small\centering\renewcommand{\arraystretch}{1.16}\setlength{\tabcolsep}{5pt}
+\captionof{table}{#1}\label{#2}\par\vspace{1pt}}{\end{minipage}\par\vspace{4pt}}
+\newcommand{\best}[1]{\textcolor{leaf}{\textbf{#1}}}
+\newcommand{\lead}[1]{\noindent\textbf{\color{coffee}#1}\quad}
+\newcommand{\pg}{\clearpage}
+\newcommand{\IoU}{\mathrm{IoU}}
+\newcommand{\bce}{\mathrm{BCE}}
+\newcommand{\AP}{\mathrm{AP}}
+\newcommand{\srcpaper}{https://github.com/bingzhi495-creator/SAR-SEAL-research/blob/6f61c6c4b52223131f80ae7b039dbed924933ac0/research_round_20260925_global/paper_boundary_refinement_20261120}
+\newcommand{\arttitle}[1]{\begin{center}{\zihao{3}\bfseries\color{ink}#1\par}\end{center}\vspace{2pt}}
+\raggedbottom
+\color{ink}
+
+\newcommand{\headtitle}{SAR 船舶实例分割}
+\newcommand{\runningtitle}{原生网格上的船舶掩膜细化}
+\hypersetup{pdftitle={NORA：面向 SAR 船舶实例分割的原生网格占据率排序与分配方法}}
+\begin{document}
+\arttitle{NORA：面向 SAR 船舶实例分割的\\[3pt]原生网格占据率排序与分配方法}
+
+\begingroup
+\small
+\lead{摘\quad 要}在合成孔径雷达（SAR）图像中，细长船舶的预测轮廓偏移会使一侧船体被划入背景，另一侧背景被划入船体。两处面积相等时，可以通过等量增删校正掩膜位置。两处面积不等时，还需调整前景总面积。针对这两类偏差，本文提出原生网格占据率排序与分配方法（Native-Grid Occupancy Ranking and Allocation，NORA）。首先，残差占据率预测头融合解码器响应、掩膜几何和局部灰度特征，估计标注船体在每个边界像素内的面积占比。在保持掩膜面积时，NORA 对掩膜内外的候选像素独立排序，允许同时校正相距较远的两段边界。在需要调整面积时，NORA 通过双输出预测头估计两套标注下的交并比（IoU）增益，在固定的修改总数内分配新增与移除的像素数。在 HRSID 开发集 DEV705 上，冻结 D-FINE 检测器，采用独立排序并按预测增益确定交换次数，掩膜平均精度（AP）由 48.16 提高至 50.72，$\mathrm{AP}_{75}$ 和小目标 AP 分别提高 6.25 和 2.84 个百分点。在 Instance-RSDD 高分三号子集上，固定增删数量后，独立排序在两种 RF-DETR 配置下的连续交并比均高于距离优先配对。在同一组 183 幅 SSDD 开发图像上，分别采用 PSeg-SSDD 和 SPSD 标注进行评价。三次独立拟合的结果表明，与等量增删相比，自适应分配使两套标注下的掩膜 AP 平均提高 2.30 和 1.75 个百分点。上述结果表明，在给定船舶检测结果的条件下，像素位置的选择和增删比例的调整均能改善掩膜与标注船体的重合程度。
+
+\medskip
+\lead{关键词}合成孔径雷达，船舶实例分割，掩膜细化，像素占据率，边界定位
+\par\endgroup
+
+\section{引言}\label{sec:intro}
+在港区 SAR 图像中，一艘靠泊船舶的上层建筑和相邻码头都可能产生较强的散射回波\cite{moreira2013,gao2024,gldet}。对检测器而言，船体上的若干强散射点有助于确定目标位置。对实例分割而言，还需要沿着船舷区分船体和紧邻的背景。当船宽仅占数个像素时，轮廓横移一个像素就会改变相当一部分船体的覆盖范围。
+
+以一艘宽度为四个像素的矩形船舶为例。若预测掩膜沿船宽方向平移一个像素，其面积与标注面积相同，交集宽度为三个像素，并集宽度为五个像素，交并比（IoU）为 $3/5$。此时，沿一侧船舷补回前景、在另一侧移除等量背景，即可校正位置。若掩膜同时偏窄，恢复船体宽度还需要增加前景总面积。
+
+实际船舶的轮廓通常斜穿像素网格。同样是补入一个前景像素，若标注船体覆盖该像素的九成，交集就增加 0.9 个像素面积。若只覆盖一成，交集仅增加 0.1 个像素面积。两次操作改变的掩膜面积相同，对轮廓重合度的作用却不同。这一差异说明，除了判断像素属于哪一类，还值得估计它有多大比例落在标注船体内。
+
+位置选择还取决于新增和移除的像素如何配对。沿船宽方向偏移时，最值得补入的像素和最值得移除的像素可能分处两侧船舷。若要求每次交换都发生在相邻像素之间，这两个位置便难以直接配成一对。若允许两侧分别选择位置，就可以在保持掩膜面积的同时，重新分配前景在两侧船舷的覆盖范围。
+
+对于偏窄的掩膜，同样四次像素修改既可用于两增两删，也可用于三增一删。前者保持面积，后者将前景面积扩大两个像素。如何估计每个像素的船体覆盖比例、怎样选择增删位置、如何在给定修改总数下分配增删数量，构成本文研究的三个问题。
+
+\pg
+\subsection{从边界观测到掩膜更新}
+本文以检测器给出的单船掩膜为起点，在原始图像网格上完成细化。为此，本文提出原生网格占据率排序与分配方法（NORA），以像素的船体占据率为依据，在等量交换与固定修改总数两种条件下研究掩膜的更新方式。本文的主要工作包括以下三个方面。
+
+\lead{边界占据率估计}将标注多边形在像素内的覆盖比例作为监督信号，通过残差预测校正检测器的前景响应，使各候选像素能够按照预期贡献的船体面积进行比较。
+
+\lead{增删位置独立排序}将新增与移除位置的选择分解为两个排序问题。在候选集合、占据率分数和增删数量一致的条件下，引入距离优先配对和有界重配对，分别检验配对关系与配对距离对掩膜重合度的影响。
+
+\lead{固定总数下的自适应分配}利用同一船舶的两套栅格标注，分别估计候选像素的前景概率。通过比较不同增删比例下的预测 IoU 增益，选择兼顾两套标注的掩膜面积和边界位置。
+
+\section{相关工作}\label{sec:related}
+\subsection{SAR 船舶的轮廓表征}
+HRSID 和 SSDD 提供的实例轮廓使船舶识别从检测框定位延伸至像素级评价\cite{hrsid,ssdd}。Boundary IoU 进一步将评价区域限定在轮廓附近，用于刻画边界带的吻合程度\cite{boundaryiou}。针对船体的方向性，SRNet 在旋转框内预测掩膜，DRSNet 通过双尺度交叉注意力整合旋转感兴趣区域内的特征\cite{rsdd,drsnet}。针对 SAR 回波的空间分布，Gao 等通过动态关键点关联船舶及其散射响应，GLDet 将全局语义与局部梯度结合用于船舶检测\cite{gao2024,gldet}。近期研究进一步探索了语义与边界表征对齐、几何感知的多尺度融合以及差分特征与图推理\cite{aranet,dacf,dsr}。
+
+上述研究从图像特征与预测区域入手刻画船体。对已获得的实例掩膜，细化时还需衡量轮廓所穿过的每个像素对重叠面积的贡献。即使两个像素的中心都位于标注轮廓外，船体在两个像素内所占的面积也可能相差很大。NORA 直接以覆盖比例监督边界像素的评分。
+
+\subsection{边界像素的选择}
+Atkinson 通过空间吸引力交换子像素标签，在保持类别比例的条件下调整地物位置\cite{atkinson}。此后，PointRend 在逐级细化过程中查询不确定点，SegFix 将内部标签传递到边界，Boundary Patch Refinement 则利用局部图像和掩膜块预测边界修正量\cite{pointrend,segfix,bpr}。这些方法从不同途径选择需要更新的位置。本文进一步考察新增和移除位置之间的空间联系，通过逐步放宽配对约束，测量相同数量的修改分布到不同船舷时产生的影响。
+
+\pg
+\subsection{掩膜面积与增删数量}
+RankSEG 根据后验概率排序和目标重叠度选择前景像素数，SegRefiner 将掩膜细化建模为离散去噪过程\cite{rankseg,segrefiner}。RankSEG-RMA 进一步利用倒数矩近似计算重叠度，Phoenix 则学习具有语义信息的整幅掩膜修正\cite{rankrma,phoenix}。对已有掩膜，同样的最终面积可以由多种编辑方式得到。例如，新增三个像素、移除一个像素，与仅新增两个像素，都会使前景面积增加两个像素，但前者还可调整已有的前景位置。NORA 固定修改总数与评分目标，比较等量增删和自适应分配，考察增删比例改变后所选位置与掩膜面积对分割精度的共同影响。
+
+\section{方法}\label{sec:method}
+\subsection{总体框架}
+给定一幅 SAR 图像，冻结的 RF-DETR 或 D-FINE-seg 输出各船舶的检测框 $B$、二值掩膜 $M$、类别、置信度 $s$ 及解码器响应\cite{rfdetr,dfine}。NORA 在检测框内沿掩膜边界选取候选像素，结合图像灰度与实例几何特征计算分数。掩膜外的候选像素构成新增集合 $S_+$，掩膜内的候选像素构成移除集合 $S_-$。选择其中的子集 $A\subseteq S_+$ 和 $D\subseteq S_-$ 后，输出掩膜为
+\begin{equation}\label{eq:write}
+ M'=(M\setminus D)\cup A,\qquad |M'|-|M|=|A|-|D|.
+\end{equation}
+
+\fig{overview}{1}{NORA 的单船掩膜细化流程。输入为 2021 年 3 月 25 日 Sentinel-1A 拍摄的长赐号 VV 影像。显示亮度按 $[-8,10]$ dB 截断后以 $2\times2$ 块平均，得到 $32\times28$ 个显示单元。Contains modified Copernicus Sentinel data (2021), terrain-corrected by Catalyst via Microsoft Planetary Computer (\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}). 检测器提供的实例编号、检测框、类别和置信度随掩膜一同保留。标量分支以多边形覆盖比例为监督，双输出分支以同一船舶的两套栅格标签为监督。网络连接与输出掩膜为机制示意。}{fig:overview}
+
+图~\ref{fig:overview} 中的两条分支分别对应两种约束。等量增删时，标量残差占据率预测头（Residual Occupancy Head，ROH）给出各像素的面积占比估计，排序决定修改位置。固定修改总数时，单独训练的双输出 ROH 估计两套标注下的前景概率，由预测重叠度共同确定修改位置和增删比例。两条分支分别从原始检测掩膜出发。
+
+\pg
+\subsection{原生网格上的边界占据率}\label{sec:occupancy}
+令图像网格为 $\Omega$，宽度为 $W$，像素 $i=(x,y)$ 对应的单位方格为 $C_i=[x,x+1)\times[y,y+1)$。掩膜 $M$ 表示全部前景方格的并集。对面积满足 $32\leq |M|<1024$ 的实例，采用 $3\times3$ 方形结构元，分别对掩膜膨胀和腐蚀两次。记膨胀与腐蚀为 $\delta$ 和 $\varepsilon$，网格外取背景，检测框内的两侧边界带为
+\begin{equation}\label{eq:bands}
+\mathcal B_+=(\delta^2(M)\setminus M)\cap B\cap\Omega,\qquad
+\mathcal B_-=(M\setminus\varepsilon^2(M))\cap B\cap\Omega .
+\end{equation}
+设 $p_i$ 为解码器在像素中心的前景响应。两侧分别按照 $(|p_i-0.5|,yW+x)$ 升序排列，优先选取接近判别阈值的位置，同分时按行序选取。每侧取前 $n=\min(32,|\mathcal B_+|,|\mathcal B_-|)$ 个像素。像素的增删方向由 $M$ 的二值标签确定。其余实例直接保留原掩膜。
+
+\lead{监督信号}设标注船体多边形为 $G$。当船舷穿过方格时，前景覆盖比例为
+\begin{equation}\label{eq:occupancy}
+ q_i=\frac{|C_i\cap G|}{|C_i|}.
+\end{equation}
+由于 $|C_i|=1$，新增该像素对交集的贡献即为 $q_i$ 个像素面积，移除时则从交集中扣除同样的面积。图~\ref{fig:readout} 展示了面积监督与中心响应之间的几何关系。
+
+\fig{readout}{1}{边界像素的面积占比和解码器响应。左侧将 Instance-RSDD 的船体多边形覆盖率按 $8\times8$ 网格平均，按四分之一间隔显示。 中间示意格有一半位于标注多边形内，即 $q_i=0.50$。右侧在同一方格中心对相邻四个采样值作双线性插值。D-FINE 插值前景概率，RF-DETR 先插值对数几率再计算概率。}{fig:readout}
+
+\lead{特征表示}每个候选像素的特征向量 $v_i$ 包含四组共 14 个分量。第一组描述响应 $p_i$、掩膜标签、所在边界环和至异类像素的距离。第二组为像素在检测框中的归一化横纵坐标。第三组给出掩膜面积的对数 $\log_2|M|$、框内前景占比 $|M|/|B\cap\Omega|$ 和检测置信度 $s$。第四组包含中心灰度、$3\times3$ 和 $5\times5$ 邻域的平均灰度以及水平、垂直中心差分。这些灰度量取自发布图像的解码结果。
+
+这四组特征从两个尺度描述同一个位置。边界环、相邻灰度和中心差分描述船舷附近的局部变化，框内相对位置、掩膜面积和前景占比则给出该像素所属船舶的整体几何信息。第~\ref{sec:ablation} 节在相同候选位置上比较不同预测头的排序结果。
+
+\pg
+\subsection{残差占据率预测头}
+同一解码器响应所对应的船体覆盖程度随边界位置、局部形状与灰度分布而变化。ROH 以检测器的预测为起点，在对数几率空间学习局部修正量。按训练来源组等权统计均值和标准差，将 $v_i$ 标准化为 $z_i$。输入由同一位置的两份 $z_i$ 拼接而成，便于与接收两个位置特征的预测头保持相同输入维度。令 $p_i^\epsilon=\operatorname{clip}(p_i,10^{-4},1-10^{-4})$，标量输出为
+\begin{equation}\label{eq:head}
+ \widehat q_i=\sigma\!\left(\operatorname{logit}(p_i^\epsilon)+f_\theta([z_i,z_i])\right).
+\end{equation}
+其中 $\sigma$ 为 Sigmoid 函数。$f_\theta$ 包括两个宽度为 24 的隐藏层，各接一个 ReLU 激活函数。末层权重与偏置初始化为零，使初始占据率等于截断后的解码器响应。
+
+\fig{roh}{1}{残差占据率预测头。四组输入各含 4、2、3、5 个分量，标准化后复制并拼接为 28 维向量。矩阵维度按输出维数乘输入维数标注。标量头含 1,321 个参数，双输出头含 1,346 个参数。两者分别训练，使用各自的监督标签。}{fig:roh}
+
+标量头使用与标注实例匹配的检测结果训练。对每批 $m$ 对候选新增和移除像素 $(a_j,d_j)$，用多边形覆盖比例作为连续标签，对两侧的二元交叉熵取平均，
+\begin{equation}\label{eq:loss}
+\begin{aligned}
+\mathcal L_{\mathrm{occ}}&=\frac1{2m}\sum_{j=1}^{m}
+ [\ell(q_{a_j},\widehat q_{a_j})+\ell(q_{d_j},\widehat q_{d_j})],\\
+\ell(q,u)&=-q\log u-(1-q)\log(1-u).
+\end{aligned}
+\end{equation}
+
+双输出头沿用相同的特征定义，将最后一层改为两个输出。训练时，分别读取 PSeg-SSDD 多边形按 COCO 规则栅格化后的标签，以及 SPSD 全景标注中配对船舶的实例标签。两个输出各自学习相应的二值前景概率，记为 $\widehat q_{i1}$ 和 $\widehat q_{i2}$。两路输出分别使用逐像素二元交叉熵训练，每个候选实例的权重相同。推理时由图像和检测器输出计算这两项概率。
+
+\pg
+\subsection{等量增删条件下的位置选择}\label{sec:placement}
+若从掩膜外新增一个像素 $a$，同时从掩膜内移除一个像素 $d$，则预测交集增量为 $\widehat q_a-\widehat q_d$。由此可将同一组像素分数用于三种位置选择规则，分别考察配对对象与配对距离的作用。
+
+\lead{距离优先配对（$F$）}在 $S_+$ 与 $S_-$ 之间求解一一匹配，使全部像素对的欧氏距离平方和最小。按预测交集增量从大到小选择正增益像素对，至多保留 $K=\min(8,\lfloor |M|/10\rfloor,n)$ 对。记实际保留的对数为 $k$，作为等次数对照中每侧的修改数。若 $k=0$，三种等次数规则均直接保留原掩膜。
+
+\lead{有界重配对（$L$）}取 $F$ 保留的最长配对距离为上限 $\rho$。在每个像素最多使用一次且配对距离至多为 $\rho$ 的约束下，重新选择 $k$ 对像素，使预测交集增量之和最大。需要联合求解时采用单位容量最小费用流。
+
+\lead{独立排序（$I$）}将新增与移除分开排序，分别选取占据率最高的 $k$ 个外侧像素和最低的 $k$ 个内侧像素。因两组变量分别出现在以下目标的两个求和项中，按上述次序选取即可得到该目标的最优解。
+\begin{equation}\label{eq:independent}
+ \max_{\substack{A\subseteq S_+,\,D\subseteq S_-\\ |A|=|D|=k}}
+  \left(\sum_{i\in A}\widehat q_i-\sum_{i\in D}\widehat q_i\right).
+\end{equation}
+
+\fig{placement}{1}{相同分数与增删数量下的三种位置选择。上排为两增两删的示例，$\rho=\sqrt{2}$，三种规则的预测交集增量依次为 0.89、0.99 和 1.44 个像素面积。下排为 Instance-RSDD 预留集中的同一 D-FINE 实例，各增删四个像素，连续 IoU 依次为 51.52、51.73 和 51.92。下排按 $8\times8$ 网格显示标注或掩膜的平均覆盖率。}{fig:placement}
+
+评价整体细化效果时，独立排序还可自行确定交换次数。将两侧排序后的像素按名次一一对应，依次选取预测占据率差为正的像素对，最多选取 $K$ 对。同分时沿用配对列表的原始顺序。两种计数方式都保持单船掩膜面积，等次数版本用于检验位置选择，自定次数版本用于评价从原始掩膜到细化结果的整体变化。
+
+\pg
+\subsection{固定修改总数下的增删分配}\label{sec:split}
+当船舶的一侧轮廓已经贴合标注、另一侧仍缺少一条前景时，增加前景面积可以补回船体。设总修改数为 $2k_s$，若新增 $a$ 个像素，便需移除 $2k_s-a$ 个像素。由式~\eqref{eq:write} 可知，前景面积随之改变 $2(a-k_s)$ 个像素。等量增删对应 $a=k_s$。
+
+\lead{统一修改总数}采用空间吸引力规则\cite{atkinson}给出 $k_s$。记第 $\tau$ 次交换后的前景为 $M_\tau$，原生网格上两点间的欧氏距离为 $\rho_{ij}$。定义
+\begin{equation}\label{eq:attract}
+ h_\tau(i)=\sum_{j\in M_\tau}\exp(-\rho_{ij}/5)\,\mathbf 1\{0<\rho_{ij}\le5\}.
+\end{equation}
+每次在可用的外侧和内侧像素中分别选择吸引力最大和最小的位置。交换后更新前景，已使用的像素退出候选。两者之差至多为 $10^{-12}$ 或达到 $K$ 次交换时停止。由此得到动态吸引法的交换次数 $k_s$。用初始吸引力 $h_0$ 按相同次数交换，得到各方案共用的基准掩膜 $S$。
+
+\lead{估计两套标注下的重叠度}记 $E=S_+\cup S_-$，参考标注编号为 $r\in\{1,2\}$。在 $E$ 内使用双输出头给出的前景概率，在 $E$ 外沿用原始掩膜标签。标注面积、初始交集和交集变化的估计分别为
+\begin{equation}\label{eq:area}
+\begin{aligned}
+\widehat T_r&=|M\setminus E|+\sum_{i\in E}\widehat q_{ir},&
+\widehat J_{r0}&=|M\setminus E|+\sum_{i\in E\cap M}\widehat q_{ir},\\
+g_r&=\sum_{i\in A}\widehat q_{ir}-\sum_{i\in D}\widehat q_{ir}.&&
+\end{aligned}
+\end{equation}
+令 $P=|M|$，依据 RankIoU-RMA 的比值近似\cite{rankrma}，候选掩膜 $V=(M\setminus D)\cup A$ 的预测 IoU 为
+\begin{equation}\label{eq:iou}
+ \widehat f_r(V)=
+ \frac{\widehat J_{r0}+g_r}
+ {P+|A|-|D|+\widehat T_r-\widehat J_{r0}-g_r}.
+\end{equation}
+
+\lead{选择增删比例}遍历可行的新增数量 $a$。对 $\lambda=0,0.1,\ldots,1$，用混合分数 $\lambda\widehat q_{i1}+(1-\lambda)\widehat q_{i2}$ 分别生成新增降序表与移除升序表。从两组列表中分别截取长度为 $a$ 和 $2k_s-a$ 的前缀并交叉组合。数量相符时还纳入基准掩膜对应的选点。记所得候选掩膜集合为 $\mathcal V$，选择
+\begin{equation}\label{eq:maxmin}
+ M^\star\in\arg\max_{V\in\mathcal V}\;\min_{r=1,2}
+       [\widehat f_r(V)-\widehat f_r(S)] .
+\end{equation}
+式~\eqref{eq:maxmin} 以两套标注下较小的预测增益评价每个候选方案。若得分相同，优先保留基准掩膜，其次选取增删数量较接近的方案。等量增删对照使用相同的预测头和目标函数，将新增数量限定为 $k_s$。
+
+以图~\ref{fig:allocation} 的四次修改为例。两增两删时，掩膜面积固定为 15 个像素，分配结果取决于两侧选中的位置。三增一删时，掩膜可额外覆盖两个像素面积。两种方案使用相同的四次修改，式~\eqref{eq:maxmin} 根据两套标注下的预测重叠度确定哪一种更适合当前实例。
+
+\pg
+\fig{allocation}{0.96}{固定修改总数时的面积变化。上排以含 15 个前景像素的掩膜为例，两种方案均修改四个像素。新增三个、移除一个后，面积变为 17 个像素。下排汇总首个双输出 ROH 在 183 幅 SSDD 开发图像上的全部修改，两种分配方案均修改 115,384 个像素。}{fig:allocation}
+
+\section{实验设计}\label{sec:experiments}
+\subsection{数据划分与实验任务}
+本文选取 HRSID、Instance-RSDD 和 SSDD 上的三组实验，分别考察原始掩膜的整体细化效果、跨检测器的位置选择以及不同标注下的面积调整。表~\ref{tab:data} 列出各组图像和标注的统计单位。
+
+\begin{data}{主要实验的图像、船舶标注及比较对象}{tab:data}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrll@{}}
+\toprule
+数据划分 & 图像数 & 标注数 & 主要比较 & 统计分组\\
+\midrule
+HRSID DEV705 & 705 & 1,782 & 原始与细化掩膜 & 文件名前缀\\
+Instance-RSDD 高分三号 & 583 & 631 & 冻结模型的像素排序 & 采集组\\
+Instance-RSDD 预留集 & 74 & 81 & 配对距离与轮廓定位 & 传感器与日期\\
+SSDD 开发集 & 183 & 411 / 410 & 固定总数的增删分配 & 解码图像组\\
+\bottomrule
+\end{tabular*}
+\fnote{SSDD 的标注数依次对应 PSeg-SSDD 与 SPSD，二者使用同一批图像。Instance-RSDD 的两个划分分别按传感器和母场景选取，结果按各自的样本集合统计。}
+\end{data}
+
+HRSID 官方训练集包含 3,642 幅图像，其中 2,937 幅用于 D-FINE 检测器训练，另 705 幅构成开发集 DEV705。标量 ROH 使用训练部分的 109 幅图像（FIT109）拟合，开发阶段按文件名前缀进行五折交叉拟合，训练与标准化均使用相应折的拟合组。对外部数据进行评价时，用完整 FIT109 重新拟合并冻结预测头及标准化参数。预留集按母场景划分，另取其中传感器与日期组合分离的 42 幅图像进行分组复核。
+
+在 SSDD 上，PSeg-SSDD 与 SPSD 为同一组船舶提供两套参考掩膜\cite{ssdd,slgsea}。双输出 ROH 使用 447 幅图像上的 848 个匹配检测进行训练，覆盖 439 个解码图像组。训练组与 183 幅开发图像所属的组相互分离。
+
+\pg
+\subsection{模型训练与评价指标}
+D-FINE-seg-S 采用训练 24 轮的模型，输入尺寸为 640 像素。RF-DETR 使用 576 像素验证变换，配置 A 和 B 共享训练图像与初始权重。同一项对照复用检测器的一次推理结果，保留每幅图像中各候选实例原有的类别、置信度与排序。
+
+标量 ROH 采用 AdamW 优化器，学习率为 0.002，权重衰减为 0.01，共更新 200 步。每步按来源组均匀抽样，共选取 64 对像素。双输出 ROH 采用 AdamW 更新 1,000 步，每步先抽取图像组、再抽取图像，共选取 64 个候选实例。重复拟合改变预测头初值和训练抽样，评价使用相同图像。
+
+\lead{实例分割精度}采用 COCO 评价规则，在 $0.50$ 至 $0.95$ 间以 $0.05$ 为步长设置掩膜 IoU 阈值，按置信度重新匹配并计算平均精度（AP）。$\mathrm{AP}_{75}$ 与 $\mathrm{AP}_{90}$ 对应指定阈值，$\mathrm{AP}_{\mathrm S}$ 衡量小目标分割精度。$\mathrm{AR}_{100}$ 表示每幅图像至多保留 100 个预测时的平均召回率。
+
+\lead{掩膜与标注的重叠度}在 HRSID 和 Instance-RSDD 上，固定原始掩膜在栅格 IoU 阈值 0.50 下的有效匹配，将前景像素视为单位方格，计算其并集与标注多边形的连续 IoU。边界 IoU 取轮廓内侧的窄带计算\cite{boundaryiou}。在 SSDD 上，逐图对全部标注船舶求栅格 IoU 均值，原始漏检计零，同一解码组内各图等权。
+
+几何指标先在组内计算配对差，再按组等权平均，按组重采样得到配对 95\% 置信区间。74 幅预留图像按母场景等权，按传感器与日期组合重采样。指标取值为 0 至 100，增量以百分点表示。
+
+\section{实验结果与分析}\label{sec:results}
+\subsection{原始检测掩膜的细化效果}
+在 HRSID DEV705 上，冻结 D-FINE 检测器后，采用 ROH 独立排序并由正预测增益确定交换次数，掩膜 AP 从 48.160 提高至 50.715（表~\ref{tab:main}）。其中 $\mathrm{AP}_{75}$ 提高 6.253 个百分点，小目标 AP 提高 2.838 个百分点。对原始检测匹配的 1,447 艘船，连续 IoU 提高 1.419 个百分点，配对 95\% 置信区间为 $[1.265,1.587]$。
+
+\begin{data}{HRSID DEV705 上同一 D-FINE E24 检测结果的掩膜细化表现}{tab:main}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+掩膜生成方式 & AP & $\mathrm{AP}_{75}$ & $\mathrm{AP}_{90}$ & $\mathrm{AP}_{\mathrm S}$ & $\mathrm{AR}_{100}$ & 连续 IoU\\
+\midrule
+原始 D-FINE & 48.160 & 51.507 & 0.145 & 47.196 & 54.018 & 75.798\\
+距离优先配对 $F$ & 48.916 & 53.453 & 0.146 & 48.017 & 54.792 & 76.258\\
+独立排序 $I$，沿用 $F$ 的次数 & 49.726 & 55.285 & 0.200 & 48.923 & 55.617 & 76.787\\
+原解码器排序，沿用 $I$ 的自定次数 & 47.951 & 50.616 & 0.126 & 46.927 & 53.765 & 75.652\\
+\textbf{NORA 独立排序，自定次数} & \best{50.715} & \best{57.760} & \best{0.223} & \best{50.034} & \best{56.695} & \best{77.217}\\
+\bottomrule
+\end{tabular*}
+\fnote{COCO 指标基于全部 70,500 个候选实例。第二、三行均执行 83,059 次交换，末两行均执行 194,052 次交换。每次交换包含一次新增和一次移除。}
+\end{data}
+
+表~\ref{tab:main} 中，原始掩膜与自定次数的 NORA 对应相同的检测框、分数和单船面积。原有三个连续 IoU 达到 0.90 的匹配均保留，另有 12 个匹配在细化后达到这一阈值。为进一步区分评分与位置选择的作用，下面将交换次数固定，分别改变候选像素的分数和配对规则。
+
+\pg
+\subsection{占据率评分与独立排序各自的作用}
+表~\ref{tab:main} 的末两行将交换次数固定为 194,052 次。直接使用解码器响应进行排序时，掩膜 AP 为 47.951。将排序分数换为 ROH 预测的占据率后，AP 达到 50.715，连续 IoU 由 75.652 提高至 77.217。这里两种策略在同一批检测结果上修改相同数量的像素，差异反映了排序分数对像素选择的影响。
+
+进一步采用动态空间吸引法的交换次数作为共同条件。在 DEV705 上，使用完整 FIT109 拟合的冻结 ROH 与两种吸引法作对照。三种规则均对 37,811 个候选实例执行 262,802 次交换。动态吸引、静态吸引与 ROH 排序的掩膜 AP 依次为 48.299、48.396 和 50.727。与动态吸引相比，ROH 排序使 $\mathrm{AP}_{75}$ 提高 5.353 个百分点，连续 IoU 提高 1.150 个百分点，配对 95\% 置信区间为 $[0.927,1.397]$。
+
+\lead{同一评分下的位置选择}固定 ROH 分数，将新增与移除的像素数均设为距离优先配对确定的 $k$。此时，独立排序与配对方法对每艘船的修改总量和最终掩膜面积相同。表~\ref{tab:placement} 中，HRSID 三种检测器配置的 AP 提高 0.811 至 0.906 个百分点，连续 IoU 的配对区间均位于零以上。
+
+\begin{data}{相同增删数量下独立排序相对距离优先配对的增量（$I-F$）}{tab:placement}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrl@{}}
+\toprule
+评价图像 & 检测器 & 匹配数 & $\Delta$AP & $\Delta$IoU & IoU 的 95\% 区间\\
+\midrule
+HRSID DEV705 & D-FINE E24 & 1,447 & +0.811 & +0.529 & [0.455, 0.597]\\
+ & RF-DETR A & 1,461 & +0.906 & +0.639 & [0.548, 0.743]\\
+ & RF-DETR B & 1,465 & +0.838 & +0.583 & [0.488, 0.678]\\
+\midrule
+高分三号 & RF-DETR A & 425 & +0.483 & +0.259 & [0.194, 0.322]\\
+ & RF-DETR B & 425 & +0.299 & +0.196 & [0.136, 0.253]\\
+\midrule
+预留集 & RF-DETR A & 47 & +0.436 & +0.318 & [0.217, 0.436]\\
+ & RF-DETR B & 48 & +0.306 & +0.267 & [0.161, 0.374]\\
+\bottomrule
+\end{tabular*}
+\fnote{高分三号与预留集均来自 Instance-RSDD。匹配数和配对区间用于连续 IoU。AP 按各自完整候选集计算。高分三号 A、B 分别汇总两次、三次 ROH 拟合，预留集 A、B 分别使用首次拟合和三次拟合均值。所有增量均按舍入前数值计算。}
+\end{data}
+
+\lead{配对关系与空间距离}在预留集上先允许候选像素在原距离上限内重新配对，再解除该上限。前一步使 RF-DETR A 和 D-FINE 的单像素边界 IoU 分别提高 0.735 和 0.639 个百分点。后一步对应的整船掩膜 AP 分别提高 0.479 和 0.344 个百分点。表~\ref{tab:bound} 给出解除距离上限后各组整船掩膜的变化。
+
+\begin{data}{相同交换次数下独立排序相对有界重配对的整船指标增量（$I-L$）}{tab:bound}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrl@{}}
+\toprule
+评价图像 & 检测器 & 匹配数 & $\Delta$AP & $\Delta$IoU & IoU 的 95\% 区间\\
+\midrule
+HRSID DEV705 & RF-DETR A & 1,461 & +0.431 & +0.357 & [0.296, 0.429]\\
+高分三号 & RF-DETR A & 425 & +0.229 & +0.145 & [0.087, 0.204]\\
+预留集 & RF-DETR A & 47 & +0.479 & +0.116 & [0.008, 0.242]\\
+ & D-FINE & 44 & +0.344 & +0.133 & [0.018, 0.251]\\
+\bottomrule
+\end{tabular*}
+\fnote{IoU 按整船掩膜与标注多边形的连续面积计算。两步位置对照的边界带指标详见配套实验记录表 2。}
+\end{data}
+
+\pg
+\subsection{增删位置对船体覆盖的影响}
+对于同一艘船，固定标注多边形 $G$，记原始预测面积为 $P$，标注面积为 $T$，交集面积为 $J$，并集面积为 $U=P+T-J$。一次细化引起的面积变化 $d$ 和交集变化 $g$ 为
+\begin{equation}\label{eq:gain}
+ d=|A|-|D|,\qquad
+ g=\sum_{i\in A}q_i-\sum_{i\in D}q_i .
+\end{equation}
+将新交集 $J+g$ 和新并集 $U+d-g$ 代入 IoU 定义，得到
+\begin{equation}\label{eq:identity}
+ \Delta\IoU=\frac{J+g}{U+d-g}-\frac{J}{U}
+ =\frac{(P+T)g-Jd}{U(U+d-g)}.
+\end{equation}
+等量增删时，$d=0$，IoU 随实际交集增量严格递增。因此，可以分别测量新增位置补回了多少标注面积，以及移除位置保留了多少原有船体。
+
+\fig{qualitative}{0.99}{两种等量增删条件下的改善实例。每行共用原始检测和标注。右栏按原生像素面积分解整船交集变化，移除项为正表示保留了更多标注船体。（a）取预留集内接近正增益中位数的实例。（b）取高分三号两个接近正增益中位数的既有实例中交集增量较大者。按 $8\times8$ 网格平均覆盖率，虚线表示 50\% 标注覆盖率，高分三号掩膜按四分之一间隔显示。局部图选取分歧像素覆盖标注面积最大的 $4\times4$ 窗口，分别显示前景差的格内均值与交集差的格内总和。 连续 IoU 及增量按原生几何和舍入前数值计算。}{fig:qualitative}
+
+\lead{保留已覆盖的船体}图~\ref{fig:qualitative}（a）中，两种规则均新增和移除四个像素。独立排序在移除环节多保留了 0.711 个像素面积的船体，结合新增位置的变化，净交集增加 0.593 个像素面积，连续 IoU 由 51.73 提高到 51.92。该组 44 个原始匹配中有 25 个获得改善。
+
+\lead{新增与移除的共同贡献}图~\ref{fig:qualitative}（b）中，ROH 与动态吸引各执行八次交换。ROH 选取的新增位置多覆盖 2.467 个像素面积，移除位置多保留 1.245 个像素面积，合计增加 3.712 个像素面积，连续 IoU 从 71.86 提高到 72.56。该组 425 个原始匹配中有 268 个获得改善。
+
+\pg
+\subsection{双标注下的掩膜面积调整}
+对于 SSDD 开发集的 183 幅图像，等量增删和自适应分配共享原始 D-FINE 掩膜、双输出 ROH、候选位置与优化目标。图~\ref{fig:allocation} 中，两种方法均修改 115,384 个像素。首次拟合时，等量方案各新增和移除 57,692 个像素，自适应方案新增 67,777 个、移除 47,607 个，前景面积净增加 20,170 个像素。
+
+\begin{data}{自适应分配相对等量增删的增益。每次拟合均在同一组图像上评价}{tab:allocation}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{PSeg-SSDD} & \multicolumn{2}{c}{SPSD}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+双输出 ROH & $\Delta$AP & $\Delta$栅格 IoU & $\Delta$AP & $\Delta$栅格 IoU\\
+\midrule
+第一次拟合 & 2.461 & 0.993 & 1.782 & 0.580\\
+第二次拟合 & 2.465 & 1.037 & 1.615 & 0.584\\
+第三次拟合 & 1.971 & 0.882 & 1.856 & 0.555\\
+\midrule
+三次平均 & \best{2.299} & \best{0.971} & \best{1.751} & \best{0.573}\\
+\bottomrule
+\end{tabular*}
+\fnote{先在图像组内对三次拟合取平均，再进行配对重采样。两套参考下栅格 IoU 增量的 95\% 区间依次为 $[0.740,1.207]$ 和 $[0.319,0.840]$。}
+\end{data}
+
+表~\ref{tab:allocation} 中，三次拟合均在两套标注下提高了 AP 和栅格 IoU。为分解这一变化，令下标 0 和 1 分别代表等量与自适应分配，$J_j$、$P_j$ 和 $U_j$ 表示对应的交集、预测和并集面积。以 $\bar P=(P_0+P_1)/2$ 和 $\bar J=(J_0+J_1)/2$ 表示两种方案的均值，可将式~\eqref{eq:identity} 写成对称形式，
+\begin{equation}\label{eq:splitcontrib}
+ \Delta\IoU =
+ \frac{(\bar P+T)(J_1-J_0)}{U_0 U_1}
+ -\frac{\bar J(P_1-P_0)}{U_0 U_1}.
+\end{equation}
+
+\fig{effect}{0.97}{首次拟合时固定修改总数的分配效应。（a）自适应分配相对等量增删的栅格 IoU 和 AP 变化，误差线为按相同解码图像分组的配对 95\% 区间。（b）式~\eqref{eq:splitcontrib} 中的交集项与面积项。点估计均以百分点表示。}{fig:effect}
+
+首次拟合时，两套标注下均分配到修改次数的匹配实例共有 206 个，其中 182 个实例与两套标注的交集面积同时增加。图~\ref{fig:effect} 显示，交集增加在两套标注下分别贡献 2.243 和 2.041 个 IoU 点。计入前景面积变化后，净增益分别为 0.993 和 0.580 个点。掩膜面积的平均绝对误差分别减少 4.705 和 1.520 个像素面积。
+
+\pg
+\section{消融实验与对照分析}\label{sec:ablation}
+\subsection{新增位置与移除位置的互补性}
+以距离优先配对为基准，分别将新增位置、移除位置或两者替换为独立排序的选择结果。每艘船的候选集合、ROH 分数和两侧的增删数量均固定。表~\ref{tab:sides} 中，四组实验均在同时替换两侧位置时取得最高 AP。
+
+\begin{data}{独立排序作用于不同位置时的掩膜 AP}{tab:sides}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Instance-RSDD 评价范围 & 距离配对 & 仅替换新增位置 & 仅替换移除位置 & 同时替换\\
+\midrule
+高分三号，首次拟合 & 61.036 & 61.331 & 61.286 & \best{61.518}\\
+高分三号，第二次拟合 & 60.984 & 61.207 & 61.302 & \best{61.468}\\
+预留集，74 幅 & 58.278 & 58.545 & 58.426 & \best{58.714}\\
+传感器与日期分离子集，42 幅 & 61.283 & 61.769 & 61.698 & \best{62.123}\\
+\bottomrule
+\end{tabular*}
+\fnote{高分三号两次拟合使用相同的检测器和评价图像。42 幅图像为 74 幅预留图像的子集。}
+\end{data}
+
+在高分三号数据上，同时调整两侧位置相对仅调整新增位置平均提高 0.175 个连续 IoU 点，配对 95\% 区间为 $[0.130,0.222]$。相对仅调整移除位置，连续 IoU 提高 0.085 个点，区间为 $[0.049,0.120]$。这与式~\eqref{eq:gain} 的两项分解一致，选准新增位置可以补回船体，选准移除位置可以保留已有交集。
+
+\subsection{相同候选区域内的点级评分}
+在相同 RF-DETR 特征上适配 PointRend\cite{pointrend}，分别采用每侧至多 32 个候选像素和完整的内外两圈作为可选区域。每一对方法在相同区域内执行相同次数的交换。在高分三号的 425 个固定匹配上，ROH 对应的连续 IoU 分别比 PointRend 排序提高 0.250 和 0.223 个点（表~\ref{tab:point}）。
+
+\begin{data}{高分三号上两种点级评分的对照。各方法均执行 268,347 次交换}{tab:point}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+候选区域 & 排序依据 & AP & $\mathrm{AP}_{75}$ & $\mathrm{AP}_{90}$ & 连续 IoU\\
+\midrule
+每侧至多 32 个 & PointRend & 61.309 & 72.646 & 3.017 & 79.647\\
+ & ROH & \best{61.620} & 73.259 & 3.162 & \best{79.897}\\
+\midrule
+完整两圈 & PointRend & 61.241 & 72.525 & 3.015 & 79.648\\
+ & ROH & \best{61.631} & 73.280 & 3.041 & \best{79.871}\\
+\bottomrule
+\end{tabular*}
+\fnote{按采集组等权计算连续 IoU。ROH 相对 PointRend 的增量区间分别为 $[0.163,0.338]$ 和 $[0.123,0.330]$。}
+\end{data}
+
+进一步保留 PointRend 对整个感兴趣区域的预测结果和每个实例的增删数量，仅在采样位置采用 ROH 排序。三次拟合中，组合方法均提高了掩膜 AP。高分三号上的平均 AP 从 61.831 提高至 61.975，预留集上从 57.534 提高至 58.196。
+
+\pg
+\subsection{预测头规模与局部更新开销}
+将含 1,321 个参数的标量 ROH 与含 139,265 个参数的点预测头进行比较。两者使用冻结 RF-DETR 提供的同一组特征，各训练 200 步。在 DEV705 上，固定每艘船的交换次数并采用独立排序，三次拟合的平均 AP 分别为 56.865 和 56.860。相应的连续 IoU 分别为 79.537 和 79.530。该对照给出了紧凑预测头在相同输入和训练步数下的表现。
+
+在候选像素、初始配对、占据率分数与交换次数均已缓存的条件下，使用 Intel Core i7-13700KF 单线程重复执行六次局部更新。距离优先配对、有界重配对与独立排序平均每幅图像分别耗时 26.1、138.6 和 27.4 毫秒。上述局部耗时包括掩膜写入和游程编码。
+
+\section{讨论}\label{sec:discussion}
+\subsection{为什么位置选择会改变整船重叠度}
+回到引言中宽四个像素的矩形船舶。若船长为 $l$ 个像素，横移一格后的交集和并集面积分别为 $3l$ 和 $5l$。在缺失一侧补回一个完全属于船体的像素，同时在另一侧移除一个完全位于背景的像素，IoU 随即变为 $(3l+1)/(5l-1)$。这次交换的两个位置分居船体两侧，但共同增加了一个像素面积的交集。
+
+对于实际船舶，倾斜的船舷和弯曲的船端经常只覆盖方格的一部分。式~\eqref{eq:occupancy} 将上述整数面积推广为连续面积，式~\eqref{eq:independent} 则利用预测值选择交换位置。图~\ref{fig:qualitative} 和表~\ref{tab:sides} 从单船与整组图像两个层面展示了新增与移除位置的互补作用。连续 IoU 追踪原有匹配船舶的重叠面积，AP 则度量更新后的掩膜在多个阈值下的匹配情况。
+
+\subsection{何时需要改变掩膜面积}
+等量交换适合研究前景在不同位置之间的重新分布。当掩膜偏窄时，新增位置可以同时改变交集和并集面积。由式~\eqref{eq:identity} 可得，若 $d>0$，则 $g/d>J/(P+T)$ 时 IoU 提高。该条件将面积扩张所需的交集收益与原始重叠程度联系起来。双输出 ROH 为两套参考分别估计这一变化，式~\eqref{eq:maxmin} 据此选择增删比例。SSDD 同图双标注实验度量了这种选择在两种轮廓定义下的作用。
+
+\section{结论}
+本文提出 NORA，在原生图像网格上以边界像素的船体覆盖程度指导实例掩膜细化。在 HRSID 开发集上，固定 D-FINE 的检测框和置信度排序，按占据率独立选择像素并由预测增益确定交换次数后，掩膜 AP 提高 2.555 个百分点。在相同交换次数下，独立排序相对距离优先配对在 HRSID 三种检测器配置上的 AP 增益为 0.811 至 0.906 个百分点。Instance-RSDD 的分侧消融进一步表明，新增位置与移除位置的选择具有互补作用。在 SSDD 的 183 幅开发图像上，固定修改总数并自适应分配增删数量后，三次拟合的掩膜 AP 相对等量增删在 PSeg-SSDD 和 SPSD 标注下平均提高 2.299 和 1.751 个百分点。
+
+\pg
+\section*{数据与代码可用性}
+\addcontentsline{toc}{section}{数据与代码可用性}
+\noindent HRSID、Instance-RSDD 和 SSDD 的数据入口、模型配置与匹配协议见\href{\srcpaper/design/NORA_REPRODUCIBILITY.md}{\textcolor{leaf}{项目复现索引}}。逐组对照、其他评价划分和扩展实验见配套实验记录及\href{\srcpaper/boundary_refinement_supplement.pdf}{\textcolor{leaf}{补充材料}}。\par
+\begingroup
+\linespread{1.01}\fontsize{8.6pt}{10.1pt}\selectfont
+\setlength{\parskip}{0pt}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\setlength{\parsep}{0pt}
+\bibitem{moreira2013} A. Moreira, P. Prats-Iraola, M. Younis, G. Krieger, I. Hajnsek, and K. P. Papathanassiou, ``A tutorial on synthetic aperture radar,'' \emph{IEEE Geosci. Remote Sens. Mag.}, vol. 1, no. 1, pp. 6--43, 2013. \href{https://doi.org/10.1109/MGRS.2013.2248301}{10.1109/MGRS.2013.2248301}.
+\bibitem{gao2024} F. Gao, X. Han, J. Wang, J. Sun, A. Hussain, and H. Zhou, ``SAR ship instance segmentation with dynamic key points information enhancement,'' \emph{IEEE J. Sel. Topics Appl. Earth Observ. Remote Sens.}, vol. 17, pp. 11365--11385, 2024. \href{https://doi.org/10.1109/JSTARS.2024.3383779}{10.1109/JSTARS.2024.3383779}.
+\bibitem{gldet} H. Chang, X. Fu, P. Lang, K. Guo, J. Dong, and S. Chang, ``GLDet: Real-time SAR ship detector based on global semantic information enhancement and local gradient information mining,'' \emph{IEEE Trans. Geosci. Remote Sens.}, vol. 63, Art. no. 5209020, 2025. \href{https://doi.org/10.1109/TGRS.2025.3559551}{10.1109/TGRS.2025.3559551}.
+\bibitem{hrsid} S. Wei, X. Zeng, Q. Qu, M. Wang, H. Su, and J. Shi, ``HRSID: A high-resolution SAR images dataset for ship detection and instance segmentation,'' \emph{IEEE Access}, vol. 8, pp. 120234--120254, \href{https://doi.org/10.1109/ACCESS.2020.3005861}{2020}.
+\bibitem{ssdd} T. Zhang \emph{et al.}, ``SAR Ship Detection Dataset (SSDD): Official release and comprehensive data analysis,'' \emph{Remote Sens.}, vol. 13, no. 18, Art. no. 3690, 2021. \href{https://doi.org/10.3390/rs13183690}{10.3390/rs13183690}.
+\bibitem{boundaryiou} B. Cheng, R. Girshick, P. Doll{\'a}r, A. C. Berg, and A. Kirillov, ``Boundary IoU: Improving object-centric image segmentation evaluation,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2021. \href{https://arxiv.org/abs/2103.16562}{arXiv:2103.16562}.
+\bibitem{rsdd} X. Yang, Q. Zhang, Q. Dong, Z. Han, X. Luo, and D. Wei, ``Ship instance segmentation based on rotated bounding boxes for SAR images,'' \emph{Remote Sens.}, vol. 15, no. 5, Art. no. 1324, \href{https://doi.org/10.3390/rs15051324}{2023}.
+\bibitem{drsnet} Q. Zhang and Z. Han, ``DRSNet: Rotated-ROI ship segmentation for SAR images based on dual-scale cross attention,'' \emph{IEEE Geosci. Remote Sens. Lett.}, vol. 21, pp. 1--5, 2024. \href{https://doi.org/10.1109/LGRS.2024.3420251}{10.1109/LGRS.2024.3420251}.
+\bibitem{aranet} S. Chang, P. Lang, H. Chang, C. Zhao, J. Yang, J. Dong, and X. Fu, ``ARANet: A unified representation alignment framework for SAR ship instance segmentation,'' \emph{IEEE J. Sel. Topics Appl. Earth Observ. Remote Sens.}, vol. 19, pp. 28679--28694, 2026. \href{https://doi.org/10.1109/JSTARS.2026.3720719}{10.1109/JSTARS.2026.3720719}.
+\bibitem{dacf} S. Yang, X. Zhang, W. An, Z. Li, and N. Chen, ``DACF-Net: A dynamic attention and context fusion network with geometry-aware multi-scale refinement for SAR ship instance segmentation,'' \emph{Int. J. Digit. Earth}, vol. 19, no. 2, Art. no. 2696657, 2026. \href{https://doi.org/10.1080/17538947.2026.2696657}{10.1080/17538947.2026.2696657}.
+\bibitem{dsr} S.-W. He, W. Xiong, and L.-B. Yao, ``SAR ship instance segmentation method in complex scenes jointly driven by differential physical fields and structured graph reasoning,'' \emph{Acta Electronica Sinica}, pp. 1--11, 2026. \href{https://doi.org/10.12263/DZXB.20260699}{10.12263/DZXB.20260699}.
+\bibitem{atkinson} P. M. Atkinson, ``Sub-pixel target mapping from soft-classified, remotely sensed imagery,'' \emph{Photogramm. Eng. Remote Sens.}, vol. 71, no. 7, pp. 839--846, 2005. \href{https://doi.org/10.14358/PERS.71.7.839}{10.14358/PERS.71.7.839}.
+\bibitem{pointrend} A. Kirillov, Y. Wu, K. He, and R. Girshick, ``PointRend: Image segmentation as rendering,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2020, pp. 9799--9808.
+\bibitem{segfix} Y. Yuan, J. Xie, X. Chen, and J. Wang, ``SegFix: Model-agnostic boundary refinement for segmentation,'' in \emph{Proc. Eur. Conf. Comput. Vis. (ECCV)}, 2020, pp. 489--506.
+\bibitem{bpr} C. Tang, H. Chen, X. Li, J. Li, Z. Zhang, and X. Hu, ``Look closer to segment better: Boundary patch refinement for instance segmentation,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2021, pp. 13926--13935.
+\bibitem{rankseg} B. Dai and C. Li, ``RankSEG: A consistent ranking-based framework for segmentation,'' \emph{J. Mach. Learn. Res.}, vol. 24, no. 224, pp. 1--50, \href{https://www.jmlr.org/papers/v24/22-0712.html}{2023}.
+\bibitem{segrefiner} M. Wang, H. Ding, J. H. Liew, J. Liu, Y. Zhao, and Y. Wei, ``SegRefiner: Towards model-agnostic segmentation refinement with discrete diffusion process,'' in \emph{Adv. Neural Inf. Process. Syst.}, vol. 36, 2023. \href{https://proceedings.neurips.cc/paper_files/paper/2023/hash/fc0cc55dca3d791c4a0bb2d8ddeefe4f-Abstract-Conference.html}{Proceedings}.
+\bibitem{rankrma} Z. Wang and B. Dai, ``RankSEG-RMA: An efficient segmentation algorithm via reciprocal moment approximation,'' in \emph{Adv. Neural Inf. Process. Syst.}, vol. 38, 2025. \href{https://doi.org/10.52202/085713-5452}{10.52202/085713-5452}.
+\bibitem{phoenix} B. Kim and S. J. Hwang, ``Learning from adversity: Semantic-aware mask refinement through adversarial perturbation,'' in \emph{Proc. Eur. Conf. Comput. Vis. (ECCV)}, 2026, pp. 75--92. \href{https://doi.org/10.1007/978-3-032-37520-9_5}{10.1007/978-3-032-37520-9\_5}.
+\bibitem{rfdetr} I. Robinson, P. Robicheaux, M. Popov, D. Ramanan, and N. Peri, ``RF-DETR: Neural architecture search for real-time detection transformers,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2026.
+\bibitem{dfine} A. Saakyan and D. Solntsev, ``D-FINE-seg: Object detection and instance segmentation framework with multi-backend deployment,'' \href{https://arxiv.org/abs/2602.23043}{arXiv:2602.23043}, 2026.
+\bibitem{slgsea} R. Deng, T. Zhang, G. Gao, L. Zhang, S. Wei, and X. Zhang, ``SLGSea: Spatialized language guidance with scattering-aware query construction for ship--sea--land panoptic segmentation in SAR imagery,'' project repository and dataset release. \href{https://github.com/deng1218/SLGSea}{Code and data}.
+\end{thebibliography}
+\endgroup
+\end{document}

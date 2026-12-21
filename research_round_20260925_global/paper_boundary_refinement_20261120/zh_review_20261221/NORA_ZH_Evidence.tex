@@ -1,0 +1,141 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[left=23mm,right=23mm,top=22mm,bottom=22mm,headheight=15pt,headsep=7.5mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor}
+\usepackage[unicode,hidelinks,bookmarksnumbered=true]{hyperref}
+\definecolor{ink}{HTML}{242A29}
+\definecolor{leaf}{HTML}{235D50}
+\definecolor{coffee}{HTML}{684B37}
+\definecolor{graytext}{HTML}{525E5C}
+\ctexset{section={format={\raggedright\zihao{4}\bfseries\color{leaf}},beforeskip=12pt,afterskip=5pt},
+subsection={format={\raggedright\zihao{-4}\bfseries\color{ink}},beforeskip=9pt,afterskip=4pt}}
+\makeatletter
+\def\ps@review{\def\@oddhead{\vbox{\hbox to\textwidth{\small\color{leaf}\textbf{NORA}\quad\color{graytext}\headtitle\hfil\runningtitle}\vskip4pt{\color{leaf}\hrule height .35pt}}}
+\let\@evenhead\@oddhead\def\@oddfoot{\hfil\small\color{graytext}\thepage\hfil}\let\@evenfoot\@oddfoot}
+\pagestyle{review}
+\newcommand{\captionof}[2]{\def\@captype{#1}\caption{#2}}
+\long\def\@makecaption#1#2{\vskip 4pt\begingroup\small\noindent\textcolor{leaf}{\textbf{#1}}\quad #2\par\endgroup\vskip 2pt}
+\makeatother
+\setlength{\parskip}{2.2pt}
+\setlength{\parindent}{2em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\fnote}[1]{\par\vspace{2pt}{\raggedright\footnotesize\color{graytext}#1\par}}
+\newcommand{\fig}[4]{\par\vspace{5pt}\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=#2\linewidth]{figures/#1.pdf}\par
+\captionof{figure}{#3}\label{#4}\end{minipage}\par\vspace{3pt}}
+\newenvironment{data}[2]{\par\vspace{5pt}\noindent\begin{minipage}{\linewidth}
+\small\centering\renewcommand{\arraystretch}{1.16}\setlength{\tabcolsep}{5pt}
+\captionof{table}{#1}\label{#2}\par\vspace{1pt}}{\end{minipage}\par\vspace{4pt}}
+\newcommand{\best}[1]{\textcolor{leaf}{\textbf{#1}}}
+\newcommand{\lead}[1]{\noindent\textbf{\color{coffee}#1}\quad}
+\newcommand{\pg}{\clearpage}
+\newcommand{\IoU}{\mathrm{IoU}}
+\newcommand{\bce}{\mathrm{BCE}}
+\newcommand{\AP}{\mathrm{AP}}
+\newcommand{\srcpaper}{https://github.com/bingzhi495-creator/SAR-SEAL-research/blob/6f61c6c4b52223131f80ae7b039dbed924933ac0/research_round_20260925_global/paper_boundary_refinement_20261120}
+\newcommand{\arttitle}[1]{\begin{center}{\zihao{3}\bfseries\color{ink}#1\par}\end{center}\vspace{2pt}}
+\raggedbottom
+\color{ink}
+
+\newcommand{\headtitle}{中文审阅稿配套数据}
+\newcommand{\runningtitle}{扩展实验与复现索引}
+\hypersetup{pdftitle={NORA 中文审阅稿配套实验记录}}
+\begin{document}
+\small
+\setlength{\parskip}{1.8pt}
+\arttitle{NORA 主要结果与扩展对照}
+\noindent 本记录对应中文稿的整体细化、等次数位置比较和固定总数分配三组实验。AP 在完整检测序列上计算。固定匹配 IoU 对同一艘船比较修改前后的掩膜，配对区间按相应分组重采样。各增量以百分点表示。
+
+\section{整体细化和等次数对照}
+\begin{data}{HRSID DEV705 上 D-FINE E24 的三种对照}{tab:scope}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+比较对象 & 参照方法 & 交换次数 & $\Delta$AP & $\Delta$连续 IoU\\
+\midrule
+独立排序，自定次数 & 原始掩膜 & 194,052 & +2.555 & +1.419\\
+独立排序，配对次数 & 距离优先配对 & 83,059 & +0.811 & +0.529\\
+ROH 排序，吸引法次数 & 动态空间吸引 & 262,802 & +2.428 & +1.150\\
+\bottomrule
+\end{tabular*}
+\fnote{第一行是原始检测与细化结果的差值。第二、三行各自在相同交换次数下比较。各行增量使用各自的参照方法。}
+\end{data}
+
+HRSID 官方测试划分包含 1,962 幅图像，曾用于模型选择，其中两幅与拟合图像一致。历史复评中，RF-DETR A 在三次标量头拟合下，自定交换次数相对原始掩膜平均提高 1.021 个 AP 点。同次数独立排序相对距离优先配对平均提高 1.216 个 AP 点。DEV705 用于开发，两个划分的用途分别记录。
+
+\section{局部边界与整船掩膜}
+等次数位置实验的预设判断条件为 AP 提高至少 0.30 个百分点，连续 IoU 的配对 95\% 区间高于零，且至少 20 个有效匹配的掩膜发生变化，覆盖至少八个分组。74 幅预留图像上的两组 $I-L$ 对照均满足上述条件。
+\begin{data}{预留集上的两步位置对照。各行复用同一检测器的 74 幅图像}{tab:bound}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrl@{}}
+\toprule
+改变的约束 & 检测器 & $\Delta$AP & $\Delta$单像素边界 IoU & 边界 IoU 95\% 区间\\
+\midrule
+重选配对 $L-F$ & RF-DETR A & $-0.043$ & +0.735 & [0.298, 1.217]\\
+ & D-FINE & +0.253 & +0.639 & [0.271, 1.052]\\
+解除距离上限 $I-L$ & RF-DETR A & +0.479 & $-0.034$ & [$-0.380$, 0.287]\\
+ & D-FINE & +0.344 & +0.256 & [$-0.176$, 0.697]\\
+\bottomrule
+\end{tabular*}
+\fnote{边界 IoU 固定原始匹配，按母场景等权，区间按传感器与采集日期组合重采样。}
+\end{data}
+
+在 74 幅预留图像上，$I-L$ 对应的连续 IoU 增量分别为 0.116 和 0.133 个点，区间为 $[0.008,0.242]$ 与 $[0.018,0.251]$。在相同的原始匹配上，单像素边界带的两个区间均包含零。在 583 幅高分三号图像上，RF-DETR A 和 B 的 $I-F$ 单像素边界 IoU 增量为 0.466 和 0.177 个点，区间为 $[0.223,0.702]$ 与 $[-0.025,0.376]$。
+
+\section{定性图的样本范围}
+\begin{data}{中文稿图 6 对应的全组匹配及正负实例}{tab:cases}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrl@{}}
+\toprule
+对照 & 匹配数 & 提高 & 降低 & 持平 & 组内实例的 IoU 变化\\
+\midrule
+预留集，独立排序与有界重配对 & 44 & 25 & 11 & 8 & $+0.18$，$-0.15$\\
+高分三号，ROH 与动态吸引 & 425 & 268 & 154 & 3 & $+0.69$，$+0.70$，$-0.57$，$-0.55$\\
+\bottomrule
+\end{tabular*}
+\fnote{预留集的两例分别为每侧 4、8 个像素。高分三号四例均为每侧 8 个像素，按原始案例编号排序。两组各选一个改善实例进入中文稿。}
+\end{data}
+
+\pg
+\section{同图标注和冻结迁移}
+双输出头在 SSDD 开发图像上比较不同增删比例。向 SAR-SSP 迁移时同时冻结 D-FINE 检测器与双输出头。两项实验都以固定像素修改总数下的等量增删为基准，SSDD 按全部标注计算，SAR-SSP 按原始匹配计算栅格 IoU。
+
+\begin{data}{自适应分配相对等量增删的变化}{tab:transfer}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrl@{}}
+\toprule
+评价条件 & 图像数 & $\Delta$AP & $\Delta$栅格 IoU & IoU 的 95\% 区间\\
+\midrule
+PSeg-SSDD，开发集 & 183 & +2.299 & +0.971 & [0.740, 1.207]\\
+SPSD，开发集 & 183 & +1.751 & +0.573 & [0.319, 0.840]\\
+SAR-SSP，冻结迁移 & 232 & $-0.139$ & $-0.212$ & [$-0.547$, 0.104]\\
+\bottomrule
+\end{tabular*}
+\end{data}
+
+SAR-SSP 上有 20 个母场景中的 48 个原始匹配发生变化。以标注面积为分母，漏分面积减少 0.653 个百分点，多分面积增加 1.378 个百分点。固定次数的位置对照中，冻结 RF-DETR 的原始、距离配对和独立排序 AP 分别为 21.392、21.390 和 21.386。原始匹配共 92 个，其中 52 个掩膜发生变化，21 个栅格 IoU 提高、15 个降低、16 个持平。
+
+在 PSeg-SSDD 官方划分的 232 幅图像上，另一个标量头位置实验中，独立排序与距离配对的同次数 AP 差为 $+0.081$。同一批图像按 SPSD 标注评价，差值为 $-0.007$。按解码内容排除与历史拟合图像相同的十幅图像后，PSeg 同次数对照为 $+0.100$ 个 AP 点。在原 232 幅图像上按动态吸引法的次数比较，ROH 相对动态吸引的 AP 和连续 IoU 变化为 $-0.026$ 和 $-0.270$ 个点。
+
+\section{不同更新条件下的参照结果}
+\begin{data}{高分三号与预留集上的完整更新和受控更新}{tab:alt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrl@{}}
+\toprule
+图像集合 & 模型或更新方式 & AP & 比较条件\\
+\midrule
+高分三号 & PointRend 整区域回填 & 61.831 & 按其原始预测回填\\
+ & ROH 完整双环排序 & 61.631 & 两圈边界内更新\\
+ & PointRend 回填配合 ROH & 61.975 & 局部重新选择位置\\
+\midrule
+预留集 & 原始 RF-DETR & 58.277 & 检测器直接输出\\
+ & 局部 ROH & 58.827 & 边界候选内排序\\
+ & SegRefiner-LR & 56.574 & 原始门限、六步去噪\\
+ & ROH 匹配次数 & 58.668 & 与下行共享候选和增删数\\
+ & Phoenix 匹配次数 & 58.976 & 关闭其 1\% 门限\\
+\bottomrule
+\end{tabular*}
+\fnote{更新区域、门限或次数随策略变化时，分数反映完整更新结果。相同位置集合和次数下的 PointRend 评分对照见中文稿第 6 节。}
+\end{data}
+
+\section{来源及独立评分状态}
+\noindent 主要数据可追溯至\href{\srcpaper/boundary_refinement_concise.pdf}{\textcolor{leaf}{英文正文表 II 至 VII}}与\href{\srcpaper/boundary_refinement_supplement.pdf}{\textcolor{leaf}{完整补充材料 S3 至 S7}}。训练划分、模型配置、推理记录和复现代码见\href{\srcpaper/design/NORA_REPRODUCIBILITY.md}{\textcolor{leaf}{复现索引}}。依现行交接记录，Umbra U12 与 U24 的独立盲判评分仍待完成。
+\end{document}

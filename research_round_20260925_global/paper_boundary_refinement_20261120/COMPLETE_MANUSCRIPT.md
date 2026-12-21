@@ -1,5 +1,9 @@
 # NORA 精简正文、补充材料与重绘图件
 
+## NORA 中文审阅稿（2026-12-21）
+
+[中文正文](zh_review_20261221/NORA_ZH.pdf) · [配套实验记录](zh_review_20261221/NORA_ZH_Evidence.pdf) · [源稿、实测依据与图件](zh_review_20261221/README.md)。中文正文 15 页、7 图、7 表，分别检验占据率评分、增删位置与固定总数分配。配套记录 2 页，保留组内正负实例、跨数据集迁移、不同更新规则和评分状态。原英文正文、补充材料及复现记录继续保留。Umbra U12 与 U24 独立评分待完成。
+
 ## 实测方法图与案例修订（2026-11-27）
 
 [正文 PDF](boundary_refinement_concise.pdf)（14 页、10 图、7 表） · [补材 PDF](boundary_refinement_supplement.pdf)（28 页，公开版 20 图、作者版 21 图，15 表） · [逐图与证据记录](design/NORA_OBSERVED_FIGURES_20261127.md)。[方法图与可编辑层](figures/observed_methods_20261127/README.md) · [定性图、选例与聚合记录](figures/observed_cases_20261127/README.md)。
