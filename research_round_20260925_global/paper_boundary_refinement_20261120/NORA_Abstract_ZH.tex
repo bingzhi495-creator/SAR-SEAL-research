@@ -1,0 +1,13 @@
+\documentclass[UTF8,a4paper,12pt]{ctexart}
+\usepackage[left=25mm,right=25mm,top=30mm,bottom=30mm]{geometry}
+\usepackage{amsmath}
+\pagestyle{empty}
+\setlength{\parindent}{2em}
+\linespread{1.35}
+\begin{document}
+\begin{center}
+{\zihao{3}\bfseries NORA：面向 SAR 船舶实例分割的\\[3pt]原生网格占据率排序与分配方法\par}
+\end{center}
+\vspace{1.2em}
+\noindent\textbf{摘要}\quad 在合成孔径雷达（SAR）图像中，强散射点的分布与船体轮廓并不总是一致。即使检测器准确定位了细长船舶，预测掩膜仍可能在一侧漏掉部分船体，在另一侧将背景误分为船体。将新增与移除的像素就近配对，难以同时修正船体两侧的边界偏移，而等量增删又无法消除掩膜的面积偏差。为此，本文提出一种基于原生网格占据率排序与增删分配的船舶实例掩膜细化方法（NORA）。该方法通过残差占据率预测头融合检测器响应、掩膜几何特征和局部灰度信息，估计船体在每个边界像素内的面积占比。为校正边界偏移，NORA 对掩膜内外的候选像素独立排序，优先补入占据率高的背景像素并移除占据率低的前景像素。为校正面积偏差，NORA 利用两套标注训练双输出预测头，在修改像素总数固定时，根据预测的交并比增益调整增删比例。实验表明，与增删数量相同的距离优先配对策略相比，独立排序使 HRSID 开发集（DEV705）和 Instance-RSDD 高分三号子集上的掩膜平均精度（AP）分别提高 0.81～0.91 和 0.30～0.48 个百分点。在 SSDD 开发集的 183 幅图像上，采用 PSeg-SSDD 和 SPSD 两套标注分别评估时，自适应分配较等量增删的掩膜 AP 平均提高 2.30 和 1.75 个百分点。直接迁移至 SAR-SSP 时，该策略减少了船体漏分，但将更多背景误分为船体，掩膜 AP 下降 0.14 个百分点。
+\end{document}
