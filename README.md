@@ -1,5 +1,11 @@
 # SEAL：公共 SAR 船舶实例分割研究
 
+## HRSID JPG 公开权重与自训轮廓对照（2026-12-22）
+
+[测试结果和公开代码对手](docs/rfdetr_prompt_20261222/README.md) · [离线交互表](docs/rfdetr_prompt_20261222/index.html) · [两种子验证](docs/rfdetr_prompt_20261222/DEV.md) · [执行核验](docs/rfdetr_prompt_20261222/refine-logs/EXPERIMENT_AUDIT.md) · [复算](docs/rfdetr_prompt_20261222/REPLAY.md)
+
+官方 JPG 历史测试 1,962 图上，本机 RSI4EO 部分公开权重参照为 68.293 mask AP，预先锁定的增强版为 68.140，均低于作者发布检查点的 68.51 和原系统的 68.68。方向备选在增强配方内增加 0.078 点，验证集上的融合收益未在测试复现。两种子的等参数对照没有显示空间对比输入的额外优势。旧 RF-DETR 和新系统的训练划分存在交叉，分开记录。
+
 ## RF-DETR 原图边界修正、视角配准与官方划分复评（2026-12-22）
 
 [结论与外部比较](docs/rfdetr_native_20261222/README.md) · [离线交互表](docs/rfdetr_native_20261222/index.html) · [官方分数](docs/rfdetr_native_20261222/results/official.json) · [核验记录](docs/rfdetr_native_20261222/refine-logs/EXPERIMENT_AUDIT.md) · [方法](docs/rfdetr_native_20261222/METHOD.md) · [开发集追试](docs/rfdetr_native_20261222/FOLLOWUP.md)
