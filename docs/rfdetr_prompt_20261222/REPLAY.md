@@ -55,7 +55,7 @@ $report = "$work/${split}_score.json"
 ## 探索、等参数对照和敏感性
 
 - 验证检测对照使用 `--recipe r`、`--recipe hybrid`、`--recipe rr`，为每一组使用新文件夹。hybrid 在 r 的基础上另跑 `--models dinov2_detector_full sat_detector_fixed --views 1024_0 1024_2`。对应各轮 results 文件中的 results 键是参数名。文件名以 joint 结尾的轮次使用 joint.py，其余探索轮次用 decode.py。图像覆盖与评估器不变。部分代码路径要求全部五份概率缓存。
-- [repeat.py](repeat.py) 仅用已结束的 val_rr 和训练缓存。每组在新进程中以 `--root $root --work $work --kind point --seed 5281 --out "$work/fit_point_5281.json"` 运行，另跑 spatial 5282、point 5282。spatial 5281 用主模型。以 `$work/replicas/point_5281/val` 等作 joint.py 的输入，固定 `--names ref weak_q no_native weak_one polygon one`，验证评分以 no_native 为基线。
+- [repeat.py](repeat.py) 仅用已结束的 val_rr 和训练缓存。每组在新进程中以 `--root $root --work $work --kind point --seed 5281 --out "$work/fit_point_5281.json"` 运行，另跑 spatial 5282、point 5282。spatial 5281 用主模型。以 `$work/replicas/point_5281/val` 等作 joint.py 的输入。若存在未写完训练报告的首次目录，首次重试进入该目录下的 `retry`，本次 point_5281 的有效输入为 `$work/replicas/point_5281/retry/val`。固定 `--names ref weak_q no_native weak_one polygon one`，验证评分以 no_native 为基线。
 - [profile_val.py](profile_val.py) 仅分析验证集每个真值实例的最高候选 IoU。参数为 `--gt`、`--directory`、`--report`、`--out`，对应验证标注、逐图预测目录、验证分数、新报告路径。
 - [sensitivity.py](sensitivity.py) 用 select 子命令和 `--root --work --published --private --out` 在评分前准备私有去重名单和汇总。score 子命令用 `--gt --directory --report --selection --private --out`，分别是官方标注、冻结预测目录、全量分数、筛选摘要、私有名单、新报告路径。只用于额外敏感性分析。
 

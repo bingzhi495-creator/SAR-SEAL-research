@@ -32,9 +32,12 @@ def run(a):
             return torch.cat((c,gray,y,prompt.square(),gray*prompt,self.horizontal(z),self.vertical(z)),dim=1)
     if a.kind=='point':h.LocalContrast=Pointwise
     h.SEED=a.seed
-    original=h.fit_cache
-    h.fit_cache=lambda ignored:original(a.work)
+    # Preserve an incomplete first execution and rerun from seed in a new directory.
+    if parent.exists() and not (parent/'native1'/'train.json').exists():
+        parent=parent/'retry'
     parent.mkdir(parents=True)
+    shutil.copytree(cache.parent,parent/'fit')
+    assert digest(parent/'fit'/'cache.json')==primary['cache_sha256']
     h.train(parent)
     train=read(parent/'native1'/'train.json')
     assert train['parameters']==primary['parameters'] and train['seed']==a.seed
