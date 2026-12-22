@@ -1,0 +1,253 @@
+{
+  "scope": "Small-sample diagnostic only. Two shared prefixes do not establish generalization.",
+  "caveat": "RF uses PNG chips, FIT2937 and eight detector passes. VAL uses JPG chips. Training data and inference budgets are not matched. No architecture or SOTA claim.",
+  "metric": "COCO segm",
+  "units": "percent",
+  "max_dets": [
+    1,
+    10,
+    100
+  ],
+  "gt_sha256": "b475bd3842b1a26f8f41a90d54406b633a0a8dce0afb2feb5b5a7ea3d77030b0",
+  "scoring_sha256": "d7aa395bfd3a80d44d6dbb2791b14aac6c5cdc20f3efc794784ed583d030afbe",
+  "evaluator_sha256": "07879df0977218a9a9fb45796000094ddc518ef70b19ca746412ed77486904b9",
+  "pycocotools": "2.0.7",
+  "reference": "rf_sd_focus",
+  "inputs": {
+    "rf_sd_focus": {
+      "sha256": "dda643bd3d0a8bf5aa0aa7510cb83263283e92d97eda9e0f987617e3f5d62ae4",
+      "images": 705,
+      "detections": 70500,
+      "empty_images": 0,
+      "unsorted_images": 0,
+      "source": "DEV705 PNG"
+    },
+    "ref": {
+      "sha256": "23b47e6641bee70e85a13fab75ed5a56f634ee2f3a05c089592d1b56eb3ac995",
+      "images": 552,
+      "detections": 9894,
+      "empty_images": 0,
+      "unsorted_images": 0,
+      "source": "VAL552 JPG"
+    },
+    "one": {
+      "sha256": "2393485393d534bfcb3f91d3c332dd5c22cc2ca7da83d3e8848c016f5dbfb195",
+      "images": 552,
+      "detections": 5738,
+      "empty_images": 0,
+      "unsorted_images": 0,
+      "source": "VAL552 JPG"
+    },
+    "weak_q": {
+      "sha256": "0108b6460295abcc5fe39fb0a14500e876cc7671310e4a059248e97a90bc4a70",
+      "images": 552,
+      "detections": 15741,
+      "empty_images": 0,
+      "unsorted_images": 0,
+      "source": "VAL552 JPG"
+    }
+  },
+  "groups": {
+    "P0104": {
+      "images": 16,
+      "annotations": 49,
+      "sorted_names_sha256": "9aa1cb8917276d1a4630ec92fbe2ef3d26dc39296187f82030c37fb52d023676",
+      "results": {
+        "rf_sd_focus": {
+          "detections": 1600,
+          "metrics": {
+            "AP": 52.247488807356824,
+            "AP50": 84.52004487742384,
+            "AP75": 60.52549144934377,
+            "AP90": 2.981380227574996
+          },
+          "delta_vs_rf": {
+            "AP": 0.0,
+            "AP50": 0.0,
+            "AP75": 0.0,
+            "AP90": 0.0
+          }
+        },
+        "ref": {
+          "detections": 493,
+          "metrics": {
+            "AP": 56.19962800772268,
+            "AP50": 84.71234236592755,
+            "AP75": 70.9583891198789,
+            "AP90": 4.837483054578027
+          },
+          "delta_vs_rf": {
+            "AP": 3.952139200365856,
+            "AP50": 0.1922974885037121,
+            "AP75": 10.432897670535134,
+            "AP90": 1.8561028270030313
+          }
+        },
+        "one": {
+          "detections": 296,
+          "metrics": {
+            "AP": 55.48650413110856,
+            "AP50": 84.37766101046806,
+            "AP75": 68.74410166287423,
+            "AP90": 4.502798105897546
+          },
+          "delta_vs_rf": {
+            "AP": 3.2390153237517367,
+            "AP50": -0.14238386695578242,
+            "AP75": 8.21861021353046,
+            "AP90": 1.5214178783225503
+          }
+        },
+        "weak_q": {
+          "detections": 729,
+          "metrics": {
+            "AP": 56.82004054688198,
+            "AP50": 83.79718858704955,
+            "AP75": 70.08339727040558,
+            "AP90": 2.7226739711979064
+          },
+          "delta_vs_rf": {
+            "AP": 4.572551739525153,
+            "AP50": -0.7228562903742954,
+            "AP75": 9.557905821061816,
+            "AP90": -0.25870625637708944
+          }
+        }
+      }
+    },
+    "P0134": {
+      "images": 13,
+      "annotations": 76,
+      "sorted_names_sha256": "4d04f4964e6b70ca21c56495c6d08c805f6be1376b9ed6910f77fa6b216008a0",
+      "results": {
+        "rf_sd_focus": {
+          "detections": 1300,
+          "metrics": {
+            "AP": 51.43358607581827,
+            "AP50": 92.39036630198791,
+            "AP75": 53.431780986247176,
+            "AP90": 2.6477223993585794
+          },
+          "delta_vs_rf": {
+            "AP": 0.0,
+            "AP50": 0.0,
+            "AP75": 0.0,
+            "AP90": 0.0
+          }
+        },
+        "ref": {
+          "detections": 439,
+          "metrics": {
+            "AP": 66.59190726964259,
+            "AP50": 96.61643633037019,
+            "AP75": 83.72925742588562,
+            "AP90": 2.0991496239020995
+          },
+          "delta_vs_rf": {
+            "AP": 15.158321193824321,
+            "AP50": 4.226070028382281,
+            "AP75": 30.297476439638444,
+            "AP90": -0.54857277545648
+          }
+        },
+        "one": {
+          "detections": 207,
+          "metrics": {
+            "AP": 66.11275234056593,
+            "AP50": 97.27496807736662,
+            "AP75": 83.30102853639696,
+            "AP90": 1.4621628483014621
+          },
+          "delta_vs_rf": {
+            "AP": 14.679166264747664,
+            "AP50": 4.884601775378712,
+            "AP75": 29.86924755014978,
+            "AP90": -1.1855595510571173
+          }
+        },
+        "weak_q": {
+          "detections": 712,
+          "metrics": {
+            "AP": 67.67658744082173,
+            "AP50": 97.11650368517539,
+            "AP75": 84.93777222605081,
+            "AP90": 5.106251942815698
+          },
+          "delta_vs_rf": {
+            "AP": 16.243001365003465,
+            "AP50": 4.726137383187478,
+            "AP75": 31.505991239803635,
+            "AP90": 2.4585295434571184
+          }
+        }
+      }
+    },
+    "combined": {
+      "images": 29,
+      "annotations": 125,
+      "sorted_names_sha256": "7f2f3fcbba5039aeeaa004274a9508ce96a8eaa8f5daf87d1827036fbba64057",
+      "results": {
+        "rf_sd_focus": {
+          "detections": 2900,
+          "metrics": {
+            "AP": 51.85153188247862,
+            "AP50": 89.56577437640114,
+            "AP75": 56.90406504887997,
+            "AP90": 1.887351474142523
+          },
+          "delta_vs_rf": {
+            "AP": 0.0,
+            "AP50": 0.0,
+            "AP75": 0.0,
+            "AP90": 0.0
+          }
+        },
+        "ref": {
+          "detections": 932,
+          "metrics": {
+            "AP": 62.727747614375595,
+            "AP50": 92.45546874159324,
+            "AP75": 79.10154437859106,
+            "AP90": 2.599276671298196
+          },
+          "delta_vs_rf": {
+            "AP": 10.876215731896977,
+            "AP50": 2.889694365192099,
+            "AP75": 22.197479329711086,
+            "AP90": 0.7119251971556728
+          }
+        },
+        "one": {
+          "detections": 503,
+          "metrics": {
+            "AP": 62.06819559720225,
+            "AP50": 92.49276817788218,
+            "AP75": 77.6080852347928,
+            "AP90": 2.099638535282099
+          },
+          "delta_vs_rf": {
+            "AP": 10.21666371472363,
+            "AP50": 2.9269938014810464,
+            "AP75": 20.704020185912825,
+            "AP90": 0.21228706113957618
+          }
+        },
+        "weak_q": {
+          "detections": 1441,
+          "metrics": {
+            "AP": 63.592128758005174,
+            "AP50": 92.4357118302939,
+            "AP75": 79.53799632537468,
+            "AP90": 3.8152054426687
+          },
+          "delta_vs_rf": {
+            "AP": 11.740596875526556,
+            "AP50": 2.86993745389276,
+            "AP75": 22.633931276494707,
+            "AP90": 1.927853968526177
+          }
+        }
+      }
+    }
+  }
+}
