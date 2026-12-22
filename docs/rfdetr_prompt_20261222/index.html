@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HRSID 舰船实例分割 · 配对实验</title>
+<style>
+:root{--ink:#102b40;--light:#5a6d7b;--rule:#dde6e9;--teal:#00745e;--rust:#ae4620;--mint:#e4f6ef}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f6;color:var(--ink);font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1190px;margin:auto;padding:22px}
+header,.bar,.line,.tools,.switch{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.bar,.line{justify-content:space-between}
+h1,h2,p{margin:0}h1{font-size:23px;letter-spacing:-.04em}h2{font-size:17px}
+.tag{letter-spacing:.12em;font-size:11px;font-weight:750;color:var(--teal)}
+button,input,select{font:inherit;color:inherit;background:white;border:1px solid #bccbd1;border-radius:7px;padding:6px 11px}
+button,select{cursor:pointer}button:hover:enabled{background:var(--mint)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #27a88a;outline-offset:2px}
+.switch{padding:3px;background:#e0e8eb;border-radius:10px;gap:2px}
+.switch button{background:transparent;border:0;font-weight:600}
+.switch [aria-pressed=true],.switch [aria-pressed=true]:hover:enabled{background:var(--ink);color:white}
+button:disabled{opacity:.5;cursor:default}
+section,aside{margin-top:14px;background:white;border-radius:15px;border:1px solid var(--rule);padding:16px 20px}
+.hero{background:#123149;color:white;border:none;padding:19px 22px}
+.hero .line{color:#c0d7e3;font-size:13px}
+.hero strong{color:#96edd1}
+.kpis{display:grid;grid-template-columns:1fr 1fr 1.6fr 1.5fr;margin:16px 0;gap:14px}
+.kpis div+div{border-left:1px solid #456075;padding-left:20px}
+.kpis small{display:block;font-size:13px;color:#cedee6}
+.kpis b{display:block;font-size:clamp(22px,2.6vw,34px);line-height:1.38;letter-spacing:-.03em}
+.kpis div:first-child b{color:#9af2d2}
+.hero p{border-top:1px solid #456075;padding-top:10px;font-size:13px;color:#e0edf4}
+aside{background:#fff9ed;border-color:#ecdcb8;font-size:13px}a{color:#0a5a77;text-underline-offset:3px}
+.note{font-size:12.5px;color:var(--light);margin:6px 0}.table{overflow-x:auto;margin:8px 0}
+table{width:100%;white-space:nowrap;border-collapse:collapse;font-size:13px;text-align:right}
+td,th{padding:8px 10px;border-bottom:1px solid var(--rule)}
+thead th{font-size:12px;color:var(--light);font-weight:550;background:#f6f9fa}
+tbody th,.left{text-align:left}
+tbody tr:hover{background:#f1f7f8}
+.focus{background:var(--mint)}.base{background:#eff4f7}
+code{font:600 13px ui-monospace,Consolas,monospace}
+.pos{color:var(--teal)}.neg{color:var(--rust)}.neutral{color:var(--light)}
+.plot{min-width:165px;width:30%}
+.track{position:relative;height:18px;background:linear-gradient(to right,transparent calc(50% - .5px),#96a8b1 calc(50% - .5px),#96a8b1 calc(50% + .5px),transparent calc(50% + .5px))}
+.track i,.track b{position:absolute;top:7px;height:4px;border-radius:8px;background:currentColor}
+.track b{height:10px;width:10px;top:4px;transform:translateX(-50%);box-shadow:0 0 0 1px #fff}
+.axis{display:flex;justify-content:space-between}
+.tools{gap:7px;font-size:13px}input{width:185px}
+#more{font-size:12px;padding:4px 9px}
+#counts{font-size:13px;color:var(--light)}
+footer{font-size:12px;color:var(--light);margin:14px 3px}
+@media(max-width:770px){
+main{padding:12px}section,aside,.hero{padding:14px}
+.kpis{grid-template-columns:1fr 1fr}.kpis div:nth-child(3){border:0;padding-left:0}
+h1{font-size:20px}.switch button{padding:6px 8px}td,th{padding:7px}
+.table th:first-child{position:sticky;left:0;background:#f6f9fa;z-index:1}
+.table .focus th:first-child{background:var(--mint)}
+}
+@media print{main{max-width:none;padding:0}.table{overflow:visible}td,th{font-size:10px;padding:4px}tr{break-inside:avoid}body{print-color-adjust:exact}}
+</style>
+<main>
+<header>
+<div><div class="tag">HRSID &nbsp; / &nbsp; COCO SEGM</div><h1>舰船实例分割 · 配对实验</h1></div>
+<div class="switch" aria-label="评估划分">
+<button id="val">锁定验证集</button><button id="test">历史官方测试集</button>
+</div>
+</header>
+<section class="hero" aria-live="polite">
+<div class="line"><strong id="context"></strong><span id="size"></span></div>
+<div class="kpis">
+<div><small id="primary"></small><b id="main"></b><small>预先选定的主方案</small></div>
+<div><small id="reference"></small><b id="ref"></b><small>本地参照配方</small></div>
+<div><small>主方案 − 参照 · 点</small><b id="delta"></b><small id="ci"></small></div>
+<div><small>输出候选 · 主方案 / 参照</small><b id="candidates"></b><small id="ratio"></small></div>
+</div>
+<p>主方案同时改变掩膜融合、重评分和备用候选数量。总增益无法单独归给自研分支。用下表的移除分支、每簇单掩膜和原候选策略三组对照分别检查。</p>
+</section>
+<aside id="external" hidden>
+<strong>作者报告的历史测试集掩膜 AP</strong> &nbsp;
+<a href="https://huggingface.co/UTokyo-Yokoya-Lab/RSI4EO" target="_blank" rel="noopener">RSI4EO</a>
+论文 68.68，公开版本 68.51 &nbsp; · &nbsp;
+<a href="https://github.com/Evarray/LFG-Net#performance-on-hrsid" target="_blank" rel="noopener">LFG-Net*</a> 63.9
+<p>本地 ref 只复用了部分公开组件。数据使用、初始化和训练推理预算尚未统一，数值高低不能证明同条件胜出或达到 SOTA。历史测试集也不能充当新的盲测。</p>
+</aside>
+<section>
+<div class="bar">
+<h2>配对差值 <span class="note">　前者 − 后者，单位为点</span></h2>
+<label class="tools">全页指标 <select id="metric"></select></label>
+</div>
+<p class="note" id="legend"></p>
+<div class="table" tabindex="0" aria-label="配对差值，可横向滚动">
+<table>
+<thead><tr><th class="left">检验内容</th><th class="left">方案 / 对照</th><th>差值</th>
+<th class="plot"><div class="axis"><span id="min"></span><span>0</span><span id="max"></span></div></th>
+<th>95% 区间</th><th>候选数变化</th></tr></thead>
+<tbody id="paired"></tbody>
+</table>
+</div>
+<div class="line"><button id="more" aria-controls="paired"></button><span class="note" id="bootstrap"></span></div>
+</section>
+<section>
+<div class="bar">
+<h2>方案明细　<span id="counts" aria-live="polite"></span></h2>
+<div class="tools">
+<input type="search" id="query" aria-label="按方案名或说明搜索" placeholder="搜索方案名或说明">
+<select id="filter" aria-label="按相对参照变化筛选">
+<option value="all">全部方案</option><option value="key">核心对照</option>
+<option value="up">高于 ref</option><option value="down">低于 ref</option>
+</select>
+<select id="sort" aria-label="排序">
+<option value="default">主方案优先</option><option value="high">指标从高到低</option><option value="low">指标从低到高</option><option value="count">候选从少到多</option>
+</select><button id="reset">重置</button>
+</div>
+</div>
+<div class="table" tabindex="0" aria-label="全部方案，可横向滚动">
+<table><thead><tr><th class="left">方案</th><th id="value"></th><th>相对 ref</th><th>输出候选</th><th>候选 / 图</th><th class="left">配方摘要</th></tr></thead>
+<tbody id="rows"></tbody></table>
+</div>
+<p class="note">指标以百分数显示。差值使用未舍入的数值计算。筛选和排序仅影响方案明细，主方案始终为 weak_q。</p>
+</section>
+<footer id="foot"></footer>
+<noscript>请启用浏览器 JavaScript，所有实验数据均已嵌入此页。</noscript>
+</main>
+<script type="application/json" id="payload">{"data":{"val":{"arms":{"alt_none":{"metrics":{"AP":64.47669999613552,"AP50":90.43418763129878,"AP75":77.79050533479491,"AP90":14.920593520232359,"AP95":1.0026796834702527,"APs":66.1260527997606,"APm":56.35254102981858,"APl":50.598158436547,"AR100":69.23640167364017},"count":5736},"alt_ref":{"metrics":{"AP":64.91602206216906,"AP50":90.64635170484901,"AP75":78.39914944636105,"AP90":15.64915004822473,"AP95":1.0026796834702527,"APs":66.47863423448594,"APm":57.067986022739916,"APl":51.59375503877865,"AR100":72.2071129707113},"count":9897},"b_original":{"metrics":{"AP":64.9783396789972,"AP50":90.51835022390092,"AP75":78.67924734343434,"AP90":15.943765517641772,"AP95":1.0078335893957577,"APs":66.56218966590717,"APm":57.049867966697306,"APl":51.54502454714157,"AR100":72.30125523012552},"count":9897},"b_single":{"metrics":{"AP":64.52813152686737,"AP50":90.60227055998621,"AP75":77.80384448207388,"AP90":14.9156825181564,"AP95":1.0020711865624286,"APs":66.19206665334613,"APm":56.37832720068629,"APl":50.42480992575912,"AR100":69.2939330543933},"count":5736},"dino":{"metrics":{"AP":63.32067197798443,"AP50":90.79643374220919,"AP75":76.78684703576705,"AP90":12.484396468367462,"AP95":0.99009900990099,"APs":65.03179265837558,"APm":55.16703912659793,"APl":52.10424428718575,"AR100":68.06485355648536},"count":5693},"direct":{"metrics":{"AP":63.10537022040528,"AP50":90.62378346499328,"AP75":77.26125497261683,"AP90":9.082114506147352,"AP95":0.03158156255790641,"APs":64.73927628120958,"APm":55.46976806097771,"APl":49.784993776961585,"AR100":68.77615062761507},"count":5738},"f_b":{"metrics":{"AP":65.01417227857556,"AP50":90.45427215423189,"AP75":78.6270388589435,"AP90":16.265191494048807,"AP95":1.0078335893957577,"APs":66.6445967631164,"APm":57.01085758116102,"APl":51.50558911065281,"AR100":73.25836820083681},"count":15669},"local":{"metrics":{"AP":56.4964463883946,"AP50":90.34178686353252,"AP75":64.1375812639157,"AP90":2.985930989298326,"AP95":0.0011979419357543743,"APs":57.37797753843365,"APm":52.82579319523417,"APl":50.42480992575912,"AR100":61.41736401673641},"count":5872},"no_inverse":{"metrics":{"AP":64.8363915265286,"AP50":90.671731796788,"AP75":78.56991935102069,"AP90":14.739489609546641,"AP95":1.00521573769165,"APs":66.43130129143427,"APm":56.97394937898971,"APl":51.517411197497985,"AR100":73.0910041841004},"count":15753},"no_native":{"metrics":{"AP":64.86576911788484,"AP50":90.68526411251779,"AP75":78.77059472925679,"AP90":15.1865926344105,"AP95":1.0076461334474052,"APs":66.37892196804273,"APm":57.27412178762704,"APl":51.517411197497985,"AR100":73.01778242677824},"count":15733},"one":{"metrics":{"AP":64.15024309614577,"AP50":90.58775200728843,"AP75":77.93802324136469,"AP90":13.09211649200617,"AP95":0.9980134704117892,"APs":65.82875641163173,"APm":56.028602946778584,"APl":50.42480992575912,"AR100":68.94874476987447},"count":5738},"polygon":{"metrics":{"AP":61.63059059169353,"AP50":90.2986533737471,"AP75":73.06498810657536,"AP90":9.879701891801385,"AP95":0.99009900990099,"APs":63.218858963001026,"APm":53.6446504061278,"APl":50.42480992575912,"AR100":66.44351464435145},"count":5823},"r50":{"metrics":{"AP":63.722491710544396,"AP50":90.62480859848974,"AP75":76.48178136586668,"AP90":12.512335398918953,"AP95":1.0037596441107817,"APs":65.41537726848492,"APm":55.81890349828886,"APl":49.48262549043307,"AR100":68.57740585774059},"count":5783},"ref":{"metrics":{"AP":64.5580337684461,"AP50":90.2972901209993,"AP75":78.57732132211267,"AP90":14.213259061006081,"AP95":0.9980134704117892,"APs":66.18755645696376,"APm":56.74898827025516,"APl":51.54502454714157,"AR100":72.05020920502092},"count":9894},"score_only":{"metrics":{"AP":64.66691537151598,"AP50":90.65575086245002,"AP75":78.71211266032559,"AP90":14.168533023882638,"AP95":1.002791448977289,"APs":66.23524323322526,"APm":56.86418567141749,"APl":51.517411197497985,"AR100":73.00732217573221},"count":15745},"trio":{"metrics":{"AP":64.17893320485975,"AP50":90.56336405711997,"AP75":77.86175246570915,"AP90":12.963914047387725,"AP95":1.0020711865624286,"APs":65.81441786861456,"APm":56.06031518988065,"APl":50.91468244242255,"AR100":68.94351464435145},"count":5731},"unaligned":{"metrics":{"AP":58.690228520660234,"AP50":90.49395545662584,"AP75":68.56137616883163,"AP90":5.217100719442536,"AP95":0.030003000300030006,"APs":59.60140639884194,"APm":54.83424717614922,"APl":50.91468244242255,"AR100":63.86506276150627},"count":5753},"weak_one":{"metrics":{"AP":64.51127320327382,"AP50":90.47626115317289,"AP75":77.85184892091648,"AP90":14.843270485157795,"AP95":1.0024443840892814,"APs":66.14944239915383,"APm":56.405454379328866,"APl":50.52181459526632,"AR100":69.24686192468619},"count":5736},"weak_q":{"metrics":{"AP":65.02559587990321,"AP50":90.68878447284095,"AP75":78.5892331215993,"AP90":15.806415671973792,"AP95":1.0074518265233305,"APs":66.59832637844774,"APm":57.15112672762134,"APl":51.517411197497985,"AR100":73.15899581589959},"count":15741},"weak_ref":{"metrics":{"AP":64.94936745581154,"AP50":90.68878447284095,"AP75":78.46158104296563,"AP90":15.56577274770513,"AP95":1.0024443840892814,"APs":66.50106808730504,"APm":57.11745744317772,"APl":51.517411197497985,"AR100":72.21757322175732},"count":9979}},"pairs":[{"a":"weak_q","b":"ref","label":"主方案总体变化","paired":{"AP":{"delta":0.4675621114571413,"lo":0.18723765244658458,"hi":0.6238477652085379},"AP50":{"delta":0.3914943518416436,"lo":-0.05420951507096134,"hi":0.4893346066992642},"AP75":{"delta":0.011911799486668428,"lo":-0.8047818635265817,"hi":0.6827370110276475}}},{"a":"weak_q","b":"no_native","label":"自研掩膜分支","paired":{"AP":{"delta":0.1598267620183691,"lo":0.008283391536603629,"hi":0.28587333736257853},"AP50":{"delta":0.0035203603231650504,"lo":-0.11905185990639992,"hi":0.2017981857054089},"AP75":{"delta":-0.18136160765746467,"lo":-0.8209331126986388,"hi":0.4378765223507539}}},{"a":"weak_one","b":"one","label":"每簇单掩膜","paired":{"AP":{"delta":0.3610301071280446,"lo":0.1106522821453492,"hi":0.5638554847631286},"AP50":{"delta":-0.11149085411551596,"lo":-0.47248136323872175,"hi":0.22987162420209964},"AP75":{"delta":-0.08617432044820816,"lo":-0.8529744265437621,"hi":0.7316052722065802}}},{"a":"weak_ref","b":"ref","label":"沿用原候选策略","paired":{"AP":{"delta":0.39133368736546004,"lo":0.11141365339662208,"hi":0.5529132683407041},"AP50":{"delta":0.3914943518416436,"lo":-0.05420951507096134,"hi":0.4891628664264228},"AP75":{"delta":-0.11574027914701901,"lo":-0.833568332502329,"hi":0.6529115860981395}}},{"a":"weak_q","b":"weak_ref","label":"额外候选","paired":{"AP":{"delta":0.07622842409168129,"lo":0.0315619200735874,"hi":0.11942386014366377},"AP50":{"delta":0.0,"lo":-0.029672570119566543,"hi":0.11744428347138113},"AP75":{"delta":0.12765207863368744,"lo":-0.04938509834354079,"hi":0.16087551418816232}}},{"a":"weak_q","b":"no_inverse","label":"逆向轮廓分支","paired":{"AP":{"delta":0.18920435337460617,"lo":-0.02904120641735339,"hi":0.38819338920795476},"AP50":{"delta":0.01705267605294125,"lo":-0.13473112836836804,"hi":0.3042924578190625},"AP75":{"delta":0.019313770578605727,"lo":-0.509346377876156,"hi":0.5269421267877062}}},{"a":"weak_q","b":"score_only","label":"混合掩膜","paired":{"AP":{"delta":0.35868050838722354,"lo":0.1421932997919985,"hi":0.5519206381316614},"AP50":{"delta":0.033033610390916124,"lo":-0.10072028366454155,"hi":0.3247758309318719},"AP75":{"delta":-0.12287953872626645,"lo":-0.7195881968183517,"hi":0.5786845479792332}}},{"a":"weak_q","b":"f_b","label":"重评分","paired":{"AP":{"delta":0.011423601327663846,"lo":-0.11517597250314857,"hi":0.09146192053362653},"AP50":{"delta":0.23451231860904898,"lo":-0.09850320514860762,"hi":0.4420664843443226},"AP75":{"delta":-0.03780573734417203,"lo":-0.24401159433174727,"hi":0.1520201646580353}}},{"a":"b_single","b":"one","label":"原评分下每簇单掩膜","paired":{"AP":{"delta":0.3778884307215975,"lo":0.13798095300941834,"hi":0.5802441486525577},"AP50":{"delta":0.014518552697794007,"lo":-0.09169361880850424,"hi":0.44614659913132787},"AP75":{"delta":-0.1341787592908048,"lo":-0.8893441203720013,"hi":0.6551081947598695}}},{"a":"b_original","b":"ref","label":"原评分与原候选策略","paired":{"AP":{"delta":0.42030591055113575,"lo":0.15769497639570956,"hi":0.562832925030052},"AP50":{"delta":0.2210601029016317,"lo":-0.11188786225722928,"hi":0.3661003778610886},"AP75":{"delta":0.10192602132168815,"lo":-0.6887686391126693,"hi":0.6564111273089862}}},{"a":"one","b":"direct","label":"质量与确定性评分","paired":{"AP":{"delta":1.044872875740495,"lo":0.7381293918870053,"hi":1.4380096349106923},"AP50":{"delta":-0.03603145770485128,"lo":-0.18048520825993286,"hi":0.2743551269775736},"AP75":{"delta":0.676768268747864,"lo":0.24951475007573018,"hi":1.3618397871583403}}},{"a":"one","b":"trio","label":"像素修正","paired":{"AP":{"delta":-0.028690108713959717,"lo":-0.1442559318952254,"hi":0.17394128492426722},"AP50":{"delta":0.024387950168474504,"lo":-0.2571123995418237,"hi":0.353492245999872},"AP75":{"delta":0.0762707756555443,"lo":-0.30346737094835985,"hi":0.5469486987849691}}},{"a":"trio","b":"unaligned","label":"掩膜对齐","paired":{"AP":{"delta":5.488704684199504,"lo":4.03914713879127,"hi":6.7221824119239635},"AP50":{"delta":0.06940860049409991,"lo":-0.33095306085106735,"hi":0.7081707792497799},"AP75":{"delta":9.300376296877516,"lo":5.138575447614966,"hi":13.296655767315935}}}],"images":552,"annotations":1912,"groups":20,"draws":1000},"test":{"arms":{"alt_none":{"metrics":{"AP":67.61158004418107,"AP50":93.27325402460843,"AP75":82.11368798949812,"AP90":16.75051211137399,"AP95":1.044800612657951,"APs":67.51042042379996,"APm":69.95971959370043,"APl":49.826910446305384,"AR100":72.16818642350556},"count":16588},"alt_ref":{"metrics":{"AP":68.0541815626227,"AP50":93.49922410294472,"AP75":82.73358889587155,"AP90":17.50224413612411,"AP95":1.052644210194497,"APs":67.90729492159124,"APm":70.49976558413192,"APl":50.38864926935922,"AR100":75.00675447483958},"count":30172},"b_original":{"metrics":{"AP":68.13363633252203,"AP50":93.22958978315339,"AP75":82.81820673421267,"AP90":17.858723889585963,"AP95":1.0560321492779583,"APs":68.02489381890895,"APm":70.62618706899718,"APl":49.120048643113506,"AR100":75.06416751097602},"count":30171},"b_single":{"metrics":{"AP":67.66948168963461,"AP50":93.40673105130433,"AP75":82.17135668619038,"AP90":16.744809398771093,"AP95":1.0450028366977178,"APs":67.55923751102361,"APm":70.056738255723,"APl":48.42194923551753,"AR100":72.15130023640661},"count":16588},"dino":{"metrics":{"AP":67.59126348551916,"AP50":93.42272229864086,"AP75":81.80290046000546,"AP90":16.801313217556572,"AP95":0.5663651599253563,"APs":67.50565855833845,"APm":70.01394917107612,"APl":47.794494024811314,"AR100":72.1175278622087},"count":16400},"direct":{"metrics":{"AP":67.08201237106145,"AP50":93.58605764137013,"AP75":81.7561485987481,"AP90":12.957417651525983,"AP95":1.0154675789687313,"APs":66.96572759398194,"APm":69.84807764974626,"APl":44.389172766481764,"AR100":72.25599459642012},"count":16576},"f_b":{"metrics":{"AP":68.21650733524925,"AP50":93.22958978315339,"AP75":82.7658284021045,"AP90":18.19090862317607,"AP95":1.0632846287617441,"APs":68.10377467737018,"APm":70.70143666009903,"APl":49.12483353585188,"AR100":76.28335021952044},"count":49986},"local":{"metrics":{"AP":58.22826075254447,"AP50":92.9411996880493,"AP75":68.39274817197737,"AP90":2.9763294012603345,"AP95":0.09000900090009002,"APs":57.71978987798453,"APm":64.32750256439068,"APl":48.421646813992034,"AR100":62.95508274231678},"count":16991},"no_inverse":{"metrics":{"AP":68.19918218598286,"AP50":93.54392230485114,"AP75":82.789133026842,"AP90":17.450726298443715,"AP95":1.066220210377854,"APs":68.05839569447033,"APm":70.61274353217185,"APl":50.27816519607129,"AR100":76.1533265788585},"count":50212},"no_native":{"metrics":{"AP":68.263405373494,"AP50":93.49390615735832,"AP75":82.79197355764818,"AP90":17.974979185355842,"AP95":1.0917086354371326,"APs":68.12090069375937,"APm":70.73602240945178,"APl":50.27601070367085,"AR100":76.19891928402566},"count":50193},"one":{"metrics":{"AP":67.81731204945076,"AP50":93.38652238981551,"AP75":82.32337898328504,"AP90":16.455163413416614,"AP95":1.0582301293392378,"APs":67.67200168783212,"APm":70.21018987768541,"APl":48.42194923551753,"AR100":72.28470111448834},"count":16575},"polygon":{"metrics":{"AP":63.48329377499694,"AP50":93.09035086810754,"AP75":76.71970416654133,"AP90":9.883036746745208,"AP95":0.19163206643244968,"APs":63.43320540720986,"APm":65.5103060762014,"APl":48.421646813992034,"AR100":68.05133400878081},"count":16873},"r50":{"metrics":{"AP":66.4630551050966,"AP50":93.32609086446759,"AP75":80.39529110509326,"AP90":14.00239168201957,"AP95":0.22002200220022,"APs":66.41396996780709,"APm":68.95192701577436,"APl":45.0291188603627,"AR100":71.12124282337048},"count":16763},"ref":{"metrics":{"AP":68.29291305670178,"AP50":93.51665158546157,"AP75":82.94362132104234,"AP90":17.453745636153865,"AP95":1.0697382941837785,"APs":68.12617758340042,"APm":70.7995766858188,"APl":49.120270975468735,"AR100":75.01857480580884},"count":30176},"score_only":{"metrics":{"AP":68.25502910907957,"AP50":93.42299619251018,"AP75":82.84888848728264,"AP90":17.588482545136518,"AP95":1.0762748850134776,"APs":68.10401576567901,"APm":70.75738900867707,"APl":50.27803433598762,"AR100":76.16176967240797},"count":50200},"trio":{"metrics":{"AP":67.86450872486441,"AP50":93.78721744618342,"AP75":82.25434084276459,"AP90":16.522428480830378,"AP95":1.0582301293392378,"APs":67.70689064268306,"APm":70.1710957132414,"APl":48.34958206699093,"AR100":72.29483282674772},"count":16595},"unaligned":{"metrics":{"AP":60.74361662597055,"AP50":93.143126152559,"AP75":72.72938685138458,"AP90":5.340188029976201,"AP95":0.1414427157001414,"APs":60.00225682321395,"APm":68.27118713678003,"APl":48.16265146766821,"AR100":65.51334008780817},"count":16677},"weak_one":{"metrics":{"AP":67.62194507715168,"AP50":93.28363258131603,"AP75":82.11952184795355,"AP90":16.786940060035988,"AP95":1.0513525997630189,"APs":67.51162770304265,"APm":69.98763570594532,"APl":49.71850033176853,"AR100":72.1580547112462},"count":16587},"weak_q":{"metrics":{"AP":68.14005571723844,"AP50":93.50730128533401,"AP75":82.70251401435816,"AP90":17.907460142191223,"AP95":1.0657135812610645,"APs":68.01397777374207,"APm":70.59208883211994,"APl":50.277553977577064,"AR100":76.1870989530564},"count":50188},"weak_ref":{"metrics":{"AP":68.06206745760991,"AP50":93.50730128533401,"AP75":82.73246546374973,"AP90":17.53395505085437,"AP95":1.0591231244299626,"APs":67.90525054709258,"APm":70.52464001419362,"APl":50.281506273304025,"AR100":75.00168861870989},"count":30346}},"pairs":[{"a":"weak_q","b":"ref","label":"主方案总体变化","paired":{"AP":{"delta":-0.15285733946330993,"lo":-0.27510875645290617,"hi":0.05733199954032563},"AP50":{"delta":-0.009350300127564992,"lo":-0.08116351380136244,"hi":0.2661529216474626},"AP75":{"delta":-0.24110730668419933,"lo":-0.5843851291581668,"hi":0.17423402494810092}}},{"a":"weak_q","b":"no_native","label":"自研掩膜分支","paired":{"AP":{"delta":-0.12334965625554162,"lo":-0.23714940543238647,"hi":-0.0007439501567653201},"AP50":{"delta":0.013395127975698529,"lo":-0.06755742138937819,"hi":0.18405771510921085},"AP75":{"delta":-0.08945954329004735,"lo":-0.3770919316045568,"hi":0.20998571024339324}}},{"a":"weak_one","b":"one","label":"每簇单掩膜","paired":{"AP":{"delta":-0.19536697229906963,"lo":-0.3873046266637076,"hi":-0.01884308572727207},"AP50":{"delta":-0.10288980849948359,"lo":-0.18411381673402794,"hi":0.2545255863556981},"AP75":{"delta":-0.2038571353314751,"lo":-0.770028126146087,"hi":0.25743669415725245}}},{"a":"weak_ref","b":"ref","label":"沿用原候选策略","paired":{"AP":{"delta":-0.23084559909185032,"lo":-0.37096012187026195,"hi":-0.03280390512510395},"AP50":{"delta":-0.009350300127564992,"lo":-0.08116351380136244,"hi":0.27302493536613603},"AP75":{"delta":-0.21115585729259578,"lo":-0.6600982511046759,"hi":0.0854229370516261}}},{"a":"weak_q","b":"weak_ref","label":"额外候选","paired":{"AP":{"delta":0.07798825962854039,"lo":0.06406424664476021,"hi":0.12440992449040422},"AP50":{"delta":0.0,"lo":-0.04595566223354197,"hi":0.0},"AP75":{"delta":-0.029951449391603546,"lo":-0.038399932701432604,"hi":0.1526287894316713}}},{"a":"weak_q","b":"no_inverse","label":"逆向轮廓分支","paired":{"AP":{"delta":-0.05912646874442373,"lo":-0.18838610108213985,"hi":0.0977041976923601},"AP50":{"delta":-0.036621019517113496,"lo":-0.1834211842447381,"hi":0.13996301380325307},"AP75":{"delta":-0.08661901248383685,"lo":-0.41893632672576364,"hi":0.22349049362603982}}},{"a":"weak_q","b":"score_only","label":"混合掩膜","paired":{"AP":{"delta":-0.11497339184113287,"lo":-0.27759084925087263,"hi":0.05124962660397435},"AP50":{"delta":0.08430509282382559,"lo":-0.06563705669485209,"hi":0.2607975080559629},"AP75":{"delta":-0.14637447292450645,"lo":-0.5124361628793785,"hi":0.1984099599260586}}},{"a":"weak_q","b":"f_b","label":"重评分","paired":{"AP":{"delta":-0.07645161801077904,"lo":-0.1639748927181845,"hi":-0.01975238765215687},"AP50":{"delta":0.27771150218062246,"lo":-0.07184985164384158,"hi":0.3045826177489534},"AP75":{"delta":-0.06331438774635956,"lo":-0.29231817315723774,"hi":0.011826506785672205}}},{"a":"b_single","b":"one","label":"原评分下每簇单掩膜","paired":{"AP":{"delta":-0.14783035981614034,"lo":-0.3298237863007255,"hi":0.037490309497892935},"AP50":{"delta":0.020208661488823054,"lo":-0.06735343589511657,"hi":0.11461623656847905},"AP75":{"delta":-0.15202229709464632,"lo":-0.7178036765527714,"hi":0.36709466343867825}}},{"a":"b_original","b":"ref","label":"原评分与原候选策略","paired":{"AP":{"delta":-0.15927672417974748,"lo":-0.2792237907923944,"hi":0.04849343292890428},"AP50":{"delta":-0.28706180230818745,"lo":-0.21049731673902414,"hi":0.18582768103012287},"AP75":{"delta":-0.12541458682966322,"lo":-0.5235982422357679,"hi":0.2294157199766959}}},{"a":"one","b":"direct","label":"质量与确定性评分","paired":{"AP":{"delta":0.7352996783893104,"lo":0.547264945637789,"hi":0.9438006956532835},"AP50":{"delta":-0.1995352515546358,"lo":-0.33564181132567905,"hi":0.16193476674323318},"AP75":{"delta":0.5672303845369271,"lo":0.1818503920679575,"hi":0.9728000180777051}}},{"a":"one","b":"trio","label":"像素修正","paired":{"AP":{"delta":-0.047196675413673006,"lo":-0.10965424840088538,"hi":0.08892202995268368},"AP50":{"delta":-0.40069505636790836,"lo":-0.4510344336064893,"hi":0.021457689070039254},"AP75":{"delta":0.06903814052044766,"lo":-0.15809383356315398,"hi":0.5584196043654227}}},{"a":"trio","b":"unaligned","label":"掩膜对齐","paired":{"AP":{"delta":7.120892098893897,"lo":6.058000089616387,"hi":7.880722782138391},"AP50":{"delta":0.6440912936244132,"lo":0.1468525589841004,"hi":0.8741452514742797},"AP75":{"delta":9.52495399138003,"lo":5.925511275363183,"hi":12.644182650709995}}}],"images":1962,"annotations":5922,"groups":136,"draws":1000}},"names":{"weak_q":"主方案 · 混合掩膜、重评分与额外候选","ref":"本地参照 · 原候选策略","no_native":"移除自研掩膜分支","no_inverse":"移除逆向轮廓分支","weak_one":"混合与重评分 · 每簇单掩膜","one":"本地参照 · 每簇单掩膜","weak_ref":"混合与重评分 · 原候选策略","score_only":"仅重评分与额外候选","alt_none":"质量指数 0.5 · 每簇单掩膜","alt_ref":"质量指数 0.5 · 原候选策略","f_b":"原评分、混合掩膜与额外候选","b_single":"原评分与混合掩膜 · 每簇单掩膜","b_original":"原评分与混合掩膜 · 原候选策略","direct":"不使用质量和确定性评分","trio":"三个提示掩膜分支","unaligned":"三个提示分支 · 未对齐","r50":"R50 提示掩膜","dino":"DINO 提示掩膜","polygon":"自研头 · 整数轮廓","local":"自研头 · 局部网格"},"metrics":["AP","AP50","AP75","AP90","AP95","APs","APm","APl","AR100"]}</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const {data,names,metrics} = JSON.parse($('payload').textContent);
+const fmt = n => n.toFixed(3);
+const num = n => n.toLocaleString('en-US');
+const signed = (n,format=fmt) => (n>0?'+':n<0?'−':'')+format(Math.abs(n));
+const interval = v => '['+signed(v.lo)+', '+signed(v.hi)+']';
+const keyArms = ['weak_q','ref','no_native','weak_one','one','weak_ref'];
+let split = data.test?'test':'val', expanded = false;
+$('metric').innerHTML = metrics.map(k=>'<option>'+k+'</option>').join('');
+$('test').disabled = !data.test;
+if (!data.test) $('test').textContent = '历史官方测试集 · 未载入';
+
+function renderPairs(report,k){
+  const hasCI = metrics.slice(0,3).includes(k);
+  const pairs = expanded ? report.pairs : report.pairs.slice(0,5);
+  const arms = report.arms;
+  const points = pairs.map(p=>p.paired[k] || {delta:arms[p.a].metrics[k]-arms[p.b].metrics[k]});
+  const scale = Math.max(0.001, ...points.flatMap(v=>[v.delta,v.lo||0,v.hi||0].map(Math.abs)));
+  const limit = Math.ceil(scale*110)/100;
+  const x = n => 50+50*n/limit;
+  $('min').textContent = '−'+limit.toFixed(2);
+  $('max').textContent = '+'+limit.toFixed(2);
+  $('legend').textContent = hasCI ? '圆点为观测差值，横线为配对 95% 区间。绿色区间在零以上，橙色在零以下，灰色包含零。' :
+    '仅展示观测差值。原始报告只提供 AP、AP50 和 AP75 的配对区间。';
+  $('paired').innerHTML = pairs.map((p,i)=>{
+    const v = points[i], c = !hasCI?'neutral':v.lo>0?'pos':v.hi<0?'neg':'neutral';
+    const line = hasCI?'<i style="left:'+x(v.lo)+'%;width:'+(x(v.hi)-x(v.lo))+'%"></i>':'';
+    return '<tr class="'+(i===0?'focus':'')+'"><th scope="row">'+p.label+'</th><td class="left"><code>'+p.a+
+      '</code> / <code>'+p.b+'</code></td><td class="'+c+'"><b>'+signed(v.delta)+'</b></td><td>'+
+      '<div aria-hidden="true" class="track '+c+'">'+line+'<b style="left:'+x(v.delta)+'%"></b></div></td>'+
+      '<td>'+(hasCI?interval(v):'—')+'</td><td>'+signed(arms[p.a].count-arms[p.b].count,num)+'</td></tr>';
+  }).join('');
+  $('more').textContent = expanded?'收起至 5 组':'展开全部 '+report.pairs.length+' 组';
+  $('more').setAttribute('aria-expanded',String(expanded));
+  $('bootstrap').textContent = hasCI ? '固定预测，按 '+report.groups+' 个场景前缀配对重采样 '+num(report.draws)+' 次。百分位区间不含重训变异。':'';
+}
+
+function renderRows(){
+  const {arms,images} = data[split], k = $('metric').value;
+  const q = $('query').value.toLowerCase().trim(), f = $('filter').value;
+  const score = id => arms[id].metrics[k], diff = id => score(id)-score('ref');
+  const ids = Object.keys(names).filter(id=>{
+    if (!(id+' '+names[id]).toLowerCase().includes(q)) return false;
+    return f==='all'||(f==='key'&&keyArms.includes(id))||(f==='up'&&diff(id)>0)||(f==='down'&&diff(id)<0);
+  });
+  const order = $('sort').value;
+  if(order==='count') ids.sort((a,b)=>arms[a].count-arms[b].count);
+  if(order==='high'||order==='low') ids.sort((a,b)=>(score(a)-score(b))*(order==='high'?-1:1));
+  $('counts').textContent = ids.length+' / '+Object.keys(names).length;
+  $('value').textContent = k+' (%)';
+  $('rows').innerHTML = ids.map(id=>{
+    const className = id==='weak_q'?'focus':id==='ref'?'base':'';
+    return '<tr class="'+className+'"><th scope="row"><code>'+id+'</code></th><td><b>'+fmt(score(id))+
+      '</b></td><td class="'+(diff(id)>0?'pos':diff(id)<0?'neg':'neutral')+'">'+signed(diff(id))+'</td><td>'+
+      num(arms[id].count)+'</td><td>'+(arms[id].count/images).toFixed(2)+'</td><td class="left">'+names[id]+'</td></tr>';
+  }).join('') || '<tr><td colspan="6" class="left">没有匹配的方案，可重置筛选。</td></tr>';
+}
+
+function render(){
+  const report = data[split], k = $('metric').value;
+  const a = report.arms.weak_q, b = report.arms.ref, ci = report.pairs[0].paired[k];
+  for(const id of ['val','test']) $(id).setAttribute('aria-pressed',String(split===id));
+  $('context').textContent = (split==='val'?'锁定验证集':'历史官方测试集')+'　/　'+k;
+  $('size').textContent = num(report.images)+' 张影像　·　'+num(report.annotations)+' 个实例　·　'+report.groups+' 个场景前缀';
+  $('primary').textContent = 'weak_q · '+k+' (%)';
+  $('reference').textContent = 'ref · '+k+' (%)';
+  $('main').textContent = fmt(a.metrics[k]);
+  $('ref').textContent = fmt(b.metrics[k]);
+  $('delta').textContent = signed(a.metrics[k]-b.metrics[k]);
+  $('ci').textContent = ci?'95% '+interval(ci):'未提供配对区间';
+  $('candidates').textContent = num(a.count)+' / '+num(b.count);
+  $('ratio').textContent = '候选变化 '+signed(a.count-b.count,num)+(b.count?'（'+signed(100*(a.count/b.count-1),v=>v.toFixed(1))+'%）':'');
+  $('external').hidden = split!=='test'||k!=='AP';
+  $('foot').textContent = 'COCO segm · maxDets 1 / 10 / 100　·　'+(split==='test'?'official.json + pairs_test.json':'lock_val.json + pairs_val.json')+
+    '　·　'+(split==='test'?'历史划分，仅作回顾性评估。':'验证集用于内部比较，不与外部测试成绩排名。');
+  renderPairs(report,k);
+  renderRows();
+}
+for(const id of ['val','test']) $(id).onclick = ()=>{split=id;render();};
+$('metric').onchange = render;
+$('more').onclick = ()=>{expanded=!expanded;renderPairs(data[split],$('metric').value);};
+$('query').oninput = $('filter').onchange = $('sort').onchange = renderRows;
+$('reset').onclick = ()=>{$('query').value='';$('filter').value='all';$('sort').value='default';renderRows();};
+render();
+</script>
+</html>
