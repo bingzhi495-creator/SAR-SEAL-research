@@ -1,5 +1,11 @@
 # SEAL：公共 SAR 船舶实例分割研究
 
+## RF-DETR 原图边界修正、视角配准与官方划分复评（2026-12-22）
+
+[结论与外部比较](docs/rfdetr_native_20261222/README.md) · [离线交互表](docs/rfdetr_native_20261222/index.html) · [官方分数](docs/rfdetr_native_20261222/results/official.json) · [核验记录](docs/rfdetr_native_20261222/refine-logs/EXPERIMENT_AUDIT.md) · [方法](docs/rfdetr_native_20261222/METHOD.md) · [开发集追试](docs/rfdetr_native_20261222/FOLLOWUP.md)
+
+HRSID PNG 官方历史划分 1,962 图、5,922 个原始标注。冻结上轮联合模型，加入 80×80 局部边界头后，单次检测的双基座均值从 55.667 提至 57.244 mask AP，局部八方向为 57.426。锁定的双基座四视角融合在 DEV705 为 63.130，官方历史复评为 60.374，较同一官方划分上的联合模型均值高 4.706 点。AP95 有回落。开发集含对照共 149 项去重结果。该划分历史上已使用，外部条件不统一，未达到已核实的高位公开参照。
+
 ## RF-DETR 全主路径解冻、DINO 接入与 LIE 边界读出（2026-12-22）
 
 [实验结论](docs/rfdetr_dino_20261222/README.md) · [离线总表](docs/rfdetr_dino_20261222/index.html) · [位置与配方](docs/rfdetr_dino_20261222/DETAIL.md) · [核验记录](docs/rfdetr_dino_20261222/refine-logs/EXPERIMENT_AUDIT.md) · [推理入口](docs/rfdetr_dino_20261222/predict.py)
