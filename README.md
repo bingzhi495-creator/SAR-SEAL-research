@@ -1,5 +1,11 @@
 # SEAL：公共 SAR 船舶实例分割研究
 
+## RF-DETR 主网络融合与验证（2026-12-22）
+
+[主报告与前向代价](docs/rfdetr_main_20261222/README.md) · [离线交互结果](docs/rfdetr_main_20261222/index.html) · [分割与质量头](docs/rfdetr_main_20261222/HEADS.md) · [核验记录](docs/rfdetr_main_20261222/refine-logs/EXPERIMENT_AUDIT.md) · [复现入口](docs/rfdetr_main_20261222/REPLAY.md)
+
+HRSID DEV705 上，LIE 高分辨率读出和查询质量头将两份单模型的平均掩膜 AP 从 55.993 提到 57.787。第二层普通卷积偏移达到 57.815，额外增益的配对区间跨零。复用上轮单视角 NORA 候选再评分为 57.914，四次前向精修融合为 59.753，较先前 59.633 增加 0.120。已核对 92 份分支参数、422 条开发集评分和 100 条外部子集评分。开发集参与选型，未用官方 TEST。
+
 ## RF-DETR 旧算子、采样与检测头对照（2026-12-22）
 
 [实验结论](docs/rfdetr_ops_20261222/README.md) · [逐项评分](docs/rfdetr_ops_20261222/scores.csv) · [离线交互表](docs/rfdetr_ops_20261222/results.html) · [旧算子来源](docs/rfdetr_ops_20261222/OPERATORS.md) · [UNet++ 源码核查](docs/rfdetr_ops_20261222/SOURCE_MAP.md) · [原融合方案复现](docs/rfdetr_ops_20261222/REPLAY.md) · [UNet++ 实测](docs/rfdetr_ops_20261222/SOURCE_TRIALS.md) · [追加评分](docs/rfdetr_ops_20261222/source_scores.csv)
