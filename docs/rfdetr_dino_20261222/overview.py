@@ -13,6 +13,7 @@ STAGES = {
     "readout": "冻结读出",
     "tuned": "读出调节",
     "controls": "匹配对照",
+    "long": "完整 FIT 对照",
     "finish": "最终复验",
 }
 ROSTER = ("5202", "5203")
@@ -86,6 +87,12 @@ def ensemble(path):
     if not path.is_file():
         return ""
     data = read(path)["cases"]
+    extra=path.with_name("ensemble_long.json")
+    if extra.is_file():
+        for key,item in read(extra)["cases"].items():
+            if key in data and item["sha256"]!=data[key]["sha256"]:
+                raise ValueError("融合重算摘要不一致")
+            data.setdefault(key,item)
     ref = data["prior"]["metrics"]["AP"]
     ranked = sorted(data, key=lambda name: -data[name]["metrics"]["AP"])
     top = ranked[0]
@@ -113,7 +120,7 @@ def report():
     groups = {}
     for key in STAGES:
         folder = ROOT / key
-        if key in ("controls", "finish") and not (folder / "summary.json").exists():
+        if key in ("controls", "long", "finish") and not (folder / "summary.json").exists():
             continue
         groups[key] = load(folder)
     ref = next(r for r in groups["tuned"] if r["name"] == "best")

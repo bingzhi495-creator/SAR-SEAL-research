@@ -41,8 +41,9 @@ def run(a):
                 assert tr['detector_size']==624 and tr['sensor']=='grid' and tr['seed']==int(s)
                 assert info['sha256']==data['sha256']
             else:
-                assert info['seed']==int(s) and info['input']==624 and info['alpha']==.65
-                assert info['arms'][data['arm']]['sha256']==data['sha256']
+                arm=info['arms'][data['arm']]
+                assert info['seed']==int(s) and info['input']==624 and info.get('alpha',arm.get('alpha'))==.65
+                assert arm['sha256']==data['sha256']
         for key,v in meta['arms'].items():
             name=tag+'/'+key if key!='prior' else 'prior'
             digest=v['sha256']
