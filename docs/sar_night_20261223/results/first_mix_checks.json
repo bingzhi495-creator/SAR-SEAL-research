@@ -1,0 +1,471 @@
+{
+  "split": "val",
+  "images": 552,
+  "annotations": 1912,
+  "groups": 20,
+  "metric": "COCO segm",
+  "max_dets": [
+    1,
+    10,
+    100
+  ],
+  "units": "percent, differences in AP points",
+  "draws": 1000,
+  "seed": 20261222,
+  "weights_sha256": "1652f01fda67528ef3623fc364ca39421f95801ffa73b6c74f92ca8e42c72ba9",
+  "board_sha256": "74fb307d52e95d533625c1b758ef10a11f4d0d48ec0c7964eae40d4a46dd9e60",
+  "gt_sha256": "b475bd3842b1a26f8f41a90d54406b633a0a8dce0afb2feb5b5a7ea3d77030b0",
+  "sorted_names_sha256": "30d98fd52872d87b113b6a9ce663132bc7ed67b9fd0b7656754578da3570d42d",
+  "scorer_sha256": "07879df0977218a9a9fb45796000094ddc518ef70b19ca746412ed77486904b9",
+  "independent_sha256": "11f3b17195996e8f8643d2bff4359d2236930f99dd27a2b22fecbf7d5e40f797",
+  "check_sha256": "8a7b6217c2e4b21074c7f5eb07d368a825401f75bf789f785008cd63e5c91950",
+  "primary": "main_quality",
+  "selection": "Highest main_quality AP within each family including reference. Ties prefer reference then run name.",
+  "interpretation": "Paired 95% percentile intervals over scene prefixes for fixed predictions, arm minus control. Validation-selected. No adjustment for search or retraining variability. Alternative readouts are exploratory and cannot replace the primary.",
+  "families": {
+    "own": {
+      "primary": "main_quality",
+      "selected": "mix1_pair",
+      "reference": "ref",
+      "ranking": [
+        {
+          "name": "mix1_pair",
+          "AP": 63.47536960558075
+        },
+        {
+          "name": "mix1_full",
+          "AP": 63.346103113594154
+        },
+        {
+          "name": "mix1_best_single",
+          "AP": 63.324368033775535
+        },
+        {
+          "name": "d_detail_8201",
+          "AP": 62.489153316518134
+        },
+        {
+          "name": "mix1_det_pair",
+          "AP": 62.414289122754475
+        },
+        {
+          "name": "d_base_8201",
+          "AP": 62.3682266491785
+        },
+        {
+          "name": "mix1_head_pair",
+          "AP": 62.256617959894264
+        },
+        {
+          "name": "m_iso_8111",
+          "AP": 62.201356947769234
+        },
+        {
+          "name": "m_axis_8111",
+          "AP": 62.191532508666945
+        },
+        {
+          "name": "long",
+          "AP": 61.987947440530846
+        },
+        {
+          "name": "b_edge_8301",
+          "AP": 61.54343468942653
+        },
+        {
+          "name": "b_base_8301",
+          "AP": 61.475240292230495
+        },
+        {
+          "name": "ref",
+          "AP": 61.4099948410165
+        }
+      ],
+      "status": "verified",
+      "above_reference": true,
+      "vs_reference": {
+        "arm": "mix1_pair/main_quality",
+        "control": "ref/main_quality",
+        "paired": {
+          "AP": {
+            "delta": 2.065374764564261,
+            "lo": 1.2326581151976228,
+            "hi": 2.993472117544697
+          },
+          "AP50": {
+            "delta": 1.2021691542853006,
+            "lo": 0.3171790959679214,
+            "hi": 2.3876401536088485
+          },
+          "AP75": {
+            "delta": 1.7006311997013341,
+            "lo": 0.2140275376076108,
+            "hi": 3.2963586201239203
+          }
+        },
+        "same_proposal_receipt": false
+      },
+      "exploratory_same_boxes": {
+        "readouts_considered": 6,
+        "best_alternative": "main_certainty",
+        "vs_primary": {
+          "arm": "mix1_pair/main_certainty",
+          "control": "mix1_pair/main_quality",
+          "paired": {
+            "AP": {
+              "delta": -0.07280239886301132,
+              "lo": -0.21675079322272223,
+              "hi": 0.03650981974454728
+            },
+            "AP50": {
+              "delta": -0.06742402735510211,
+              "lo": -0.3964598969707055,
+              "hi": 0.15337697936796663
+            },
+            "AP75": {
+              "delta": -0.007593128183785325,
+              "lo": -0.22742665272128876,
+              "hi": 0.08808514233674777
+            }
+          },
+          "same_proposal_receipt": true
+        }
+      }
+    },
+    "extended": {
+      "primary": "main_quality",
+      "selected": "mix1_rf_pair",
+      "reference": "rfref",
+      "ranking": [
+        {
+          "name": "mix1_rf_pair",
+          "AP": 64.03149116102648
+        },
+        {
+          "name": "mix1_rf_single",
+          "AP": 63.68067833188628
+        },
+        {
+          "name": "mix1_rf_head",
+          "AP": 63.25247442101352
+        },
+        {
+          "name": "rfref",
+          "AP": 62.35417038087579
+        }
+      ],
+      "status": "verified",
+      "above_reference": true,
+      "vs_reference": {
+        "arm": "mix1_rf_pair/main_quality",
+        "control": "rfref/main_quality",
+        "paired": {
+          "AP": {
+            "delta": 1.677320780150687,
+            "lo": 0.8660787204097957,
+            "hi": 2.509934336544022
+          },
+          "AP50": {
+            "delta": 0.8157039238732722,
+            "lo": 0.03210816366436618,
+            "hi": 1.6068704923643107
+          },
+          "AP75": {
+            "delta": 1.9999472078437037,
+            "lo": 0.4986695072460319,
+            "hi": 3.6771445898797435
+          }
+        },
+        "same_proposal_receipt": false
+      },
+      "vs_original_readout": {
+        "arm": "mix1_rf_pair/main_quality",
+        "control": "rfref/main_certainty",
+        "paired": {
+          "AP": {
+            "delta": 1.6364520985630122,
+            "lo": 0.9238707789669132,
+            "hi": 2.3985113117812826
+          },
+          "AP50": {
+            "delta": 0.6593929514674528,
+            "lo": 0.014508575350394902,
+            "hi": 1.2793947449010599
+          },
+          "AP75": {
+            "delta": 1.980709941766122,
+            "lo": 0.5487959845666068,
+            "hi": 3.5759100120783627
+          }
+        },
+        "same_proposal_receipt": false
+      },
+      "exploratory_same_boxes": {
+        "readouts_considered": 6,
+        "best_alternative": "main_certainty",
+        "vs_primary": {
+          "arm": "mix1_rf_pair/main_certainty",
+          "control": "mix1_rf_pair/main_quality",
+          "paired": {
+            "AP": {
+              "delta": -0.03180596085657328,
+              "lo": -0.12311706143414333,
+              "hi": 0.059339232701301724
+            },
+            "AP50": {
+              "delta": 0.12347059389095705,
+              "lo": -0.027796179382695376,
+              "hi": 0.2727966236413657
+            },
+            "AP75": {
+              "delta": -0.15313000162620938,
+              "lo": -0.21035862870657523,
+              "hi": 0.025360280179285502
+            }
+          },
+          "same_proposal_receipt": true
+        }
+      }
+    }
+  },
+  "checked": {
+    "mix1_pair/main_quality": {
+      "metrics": {
+        "AP": 63.47536960558075,
+        "AP50": 88.05413555355159,
+        "AP75": 76.34687076695859,
+        "APs": 65.59869122550317,
+        "APm": 55.30630205580046,
+        "APl": 15.996815066121995,
+        "AR100": 71.255230125523,
+        "AP90": 14.92613056445949,
+        "AP95": 0.2519278610699153
+      },
+      "sha256": "1ccaf1245f27d0b90345b1a08c70634aac966dbfabd17966c6895aca2337c175",
+      "detections": 17007,
+      "empty_images": 0,
+      "unsorted_images": 0,
+      "proposal_sha256": "f762d23a55e6e0aa9aec6c771f30edd75069ea1b7edc0693b9954809d2edcb78",
+      "receipt_sha256": "901cd957ea88fa7a8c67c08e89eaa065f5cddb7d8762b5a127c4fb6421ff6b70",
+      "scores_sha256": "9c9a903be63c9e57d5a667e0a067f38b92e98c23bd45bdb2d593def159457091",
+      "independent": {
+        "metrics": {
+          "AP": 63.47536960558075,
+          "AP50": 88.05413555355159,
+          "AP75": 76.34687076695859,
+          "AP90": 14.92613056445949,
+          "AP95": 0.2519278610699153
+        },
+        "coco_sha256": "b6d42e1078bb49ee011c6a8fd413e0509c4a4d1e2f56abe58117a9c2b0e4404e",
+        "exact_detections_and_order": true,
+        "python": "3.8.17",
+        "numpy": "1.23.5",
+        "pycocotools": "2.0.7"
+      }
+    },
+    "ref/main_quality": {
+      "metrics": {
+        "AP": 61.4099948410165,
+        "AP50": 86.85196639926626,
+        "AP75": 74.64623956725728,
+        "APs": 63.369225963094976,
+        "APm": 53.65190253092253,
+        "APl": 13.27788778877888,
+        "AR100": 69.28347280334728,
+        "AP90": 12.9818688030871,
+        "AP95": 0.11231275400003092
+      },
+      "sha256": "1cd353e1b2c2e55bf71df71f0868e02380d7e16155165a78b958bbd5cd132c6f",
+      "detections": 17197,
+      "empty_images": 0,
+      "unsorted_images": 0,
+      "proposal_sha256": "5234aa711d4b41a89635243f0997c937f9a2590ef5063d0e9315ed3812089d0d",
+      "receipt_sha256": "910f99695c3ded57f5552f7dfe2a4f84696f94948484351e77e2794678758e34",
+      "scores_sha256": "6a9fa8f256048e6d62347c39c2e6209ed7e1c246324c5cb23a74985ec5db7f89",
+      "independent": {
+        "metrics": {
+          "AP": 61.4099948410165,
+          "AP50": 86.85196639926626,
+          "AP75": 74.64623956725728,
+          "AP90": 12.9818688030871,
+          "AP95": 0.11231275400003092
+        },
+        "coco_sha256": "e2b7fc57f3e1020217211be2eff96f3da06d3de4d3dec667759b2aca27ef150b",
+        "exact_detections_and_order": true,
+        "python": "3.8.17",
+        "numpy": "1.23.5",
+        "pycocotools": "2.0.7"
+      }
+    },
+    "mix1_pair/main_certainty": {
+      "metrics": {
+        "AP": 63.40256720671778,
+        "AP50": 87.98671152619647,
+        "AP75": 76.33927763877483,
+        "APs": 65.57015897768534,
+        "APm": 54.95476195100343,
+        "APl": 15.72014701470147,
+        "AR100": 71.255230125523,
+        "AP90": 14.709305202049606,
+        "AP95": 0.11560765531846093
+      },
+      "sha256": "00d76fd2419f3a1f71386f65a3d0f9e037e1bca14c3ca266a302bcc7f4d0e62c",
+      "detections": 17007,
+      "empty_images": 0,
+      "unsorted_images": 0,
+      "proposal_sha256": "f762d23a55e6e0aa9aec6c771f30edd75069ea1b7edc0693b9954809d2edcb78",
+      "receipt_sha256": "901cd957ea88fa7a8c67c08e89eaa065f5cddb7d8762b5a127c4fb6421ff6b70",
+      "scores_sha256": "9c9a903be63c9e57d5a667e0a067f38b92e98c23bd45bdb2d593def159457091",
+      "independent": {
+        "metrics": {
+          "AP": 63.40256720671778,
+          "AP50": 87.98671152619647,
+          "AP75": 76.33927763877483,
+          "AP90": 14.709305202049606,
+          "AP95": 0.11560765531846093
+        },
+        "coco_sha256": "e9f5e3b17e6dfa35b99f1609a01d60cefe4bd4d9325e9d2dcce4d374a3109810",
+        "exact_detections_and_order": true,
+        "python": "3.8.17",
+        "numpy": "1.23.5",
+        "pycocotools": "2.0.7"
+      }
+    },
+    "mix1_rf_pair/main_quality": {
+      "metrics": {
+        "AP": 64.03149116102648,
+        "AP50": 89.2151863357037,
+        "AP75": 77.08687347076157,
+        "APs": 65.6670115230729,
+        "APm": 56.36911926476381,
+        "APl": 50.389939920767326,
+        "AR100": 71.85146443514645,
+        "AP90": 14.194481479539867,
+        "AP95": 0.25195637803243215
+      },
+      "sha256": "3a7914a28097410935a2b2c90e75020383a5df1ea761186036f8b731a62331e0",
+      "detections": 17789,
+      "empty_images": 0,
+      "unsorted_images": 0,
+      "proposal_sha256": "869b16ca108007efc99bc22b2116c61ee7b9e40e3f949d9c9f213ca2536e9323",
+      "receipt_sha256": "79b045df3ce962e4b918de7a6f1224307ce62125e1028e1563090efc3f555db5",
+      "scores_sha256": "7c1f11c823208d8d1125a7393682a37f82a4865f60eac137272b2ee218437b51",
+      "independent": {
+        "metrics": {
+          "AP": 64.03149116102648,
+          "AP50": 89.2151863357037,
+          "AP75": 77.08687347076157,
+          "AP90": 14.194481479539867,
+          "AP95": 0.25195637803243215
+        },
+        "coco_sha256": "e813f090efb128d46a86db41877ff66f444554d297380dc71c28545fc36e628f",
+        "exact_detections_and_order": true,
+        "python": "3.8.17",
+        "numpy": "1.23.5",
+        "pycocotools": "2.0.7"
+      }
+    },
+    "rfref/main_quality": {
+      "metrics": {
+        "AP": 62.35417038087579,
+        "AP50": 88.39948241183043,
+        "AP75": 75.08692626291787,
+        "APs": 63.876070164208784,
+        "APm": 54.69923877345462,
+        "APl": 52.45613241932337,
+        "AR100": 70.94142259414227,
+        "AP90": 13.240186820431981,
+        "AP95": 0.1414427157001414
+      },
+      "sha256": "a51472e9ce5ff7ab78e90a9f92ec7486c18afee5bcc27c0ae6a661387494fb10",
+      "detections": 18256,
+      "empty_images": 0,
+      "unsorted_images": 0,
+      "proposal_sha256": "75343fa20ecfaee9680e99c67c42ff8823205fd13a3772331f8df97eca48761e",
+      "receipt_sha256": "71af3fea894c40dae2491651680d54f2ee48c27e07eff1f396a0408ced8ac0da",
+      "scores_sha256": "af8bbc2dd5c5a4bbed956db3de875a664c740aefefa333008d197a0c395686ac",
+      "independent": {
+        "metrics": {
+          "AP": 62.35417038087579,
+          "AP50": 88.39948241183043,
+          "AP75": 75.08692626291787,
+          "AP90": 13.240186820431981,
+          "AP95": 0.1414427157001414
+        },
+        "coco_sha256": "5adf4d80e01695f6db29afa152fd147ee91f76b308c0f45d8cfaab2dcc8c663d",
+        "exact_detections_and_order": true,
+        "python": "3.8.17",
+        "numpy": "1.23.5",
+        "pycocotools": "2.0.7"
+      }
+    },
+    "rfref/main_certainty": {
+      "metrics": {
+        "AP": 62.395039062463475,
+        "AP50": 88.55579338423624,
+        "AP75": 75.10616352899545,
+        "APs": 63.89127779034344,
+        "APm": 54.718863008680266,
+        "APl": 52.091005892807296,
+        "AR100": 70.97280334728033,
+        "AP90": 12.990100391260686,
+        "AP95": 0.1414427157001414
+      },
+      "sha256": "c554e4f3a09440729f38b8d707cca24022fcc2891308fd4d920c6eba22fe8cb2",
+      "detections": 18256,
+      "empty_images": 0,
+      "unsorted_images": 0,
+      "proposal_sha256": "75343fa20ecfaee9680e99c67c42ff8823205fd13a3772331f8df97eca48761e",
+      "receipt_sha256": "71af3fea894c40dae2491651680d54f2ee48c27e07eff1f396a0408ced8ac0da",
+      "scores_sha256": "af8bbc2dd5c5a4bbed956db3de875a664c740aefefa333008d197a0c395686ac",
+      "independent": {
+        "metrics": {
+          "AP": 62.395039062463475,
+          "AP50": 88.55579338423624,
+          "AP75": 75.10616352899545,
+          "AP90": 12.990100391260686,
+          "AP95": 0.1414427157001414
+        },
+        "coco_sha256": "b910afd27d472d449a03c85961549d02846f0596101ae119ad9f4f6b5838dba6",
+        "exact_detections_and_order": true,
+        "python": "3.8.17",
+        "numpy": "1.23.5",
+        "pycocotools": "2.0.7"
+      }
+    },
+    "mix1_rf_pair/main_certainty": {
+      "metrics": {
+        "AP": 63.999685200169885,
+        "AP50": 89.33865692959469,
+        "AP75": 76.93374346913535,
+        "APs": 65.639856915558,
+        "APm": 56.29482182108566,
+        "APl": 50.525451089920345,
+        "AR100": 71.86715481171548,
+        "AP90": 13.9481811983037,
+        "AP95": 0.1458967693529294
+      },
+      "sha256": "59e0bb41ec8dedb3cddd2f39189c3676ad6175bda3b622945ee9c78c340e604e",
+      "detections": 17789,
+      "empty_images": 0,
+      "unsorted_images": 0,
+      "proposal_sha256": "869b16ca108007efc99bc22b2116c61ee7b9e40e3f949d9c9f213ca2536e9323",
+      "receipt_sha256": "79b045df3ce962e4b918de7a6f1224307ce62125e1028e1563090efc3f555db5",
+      "scores_sha256": "7c1f11c823208d8d1125a7393682a37f82a4865f60eac137272b2ee218437b51",
+      "independent": {
+        "metrics": {
+          "AP": 63.999685200169885,
+          "AP50": 89.33865692959469,
+          "AP75": 76.93374346913535,
+          "AP90": 13.9481811983037,
+          "AP95": 0.1458967693529294
+        },
+        "coco_sha256": "a4e6c767184ad81f0df27e4972286a294fcb75cd1506e7e4a69ca56fb20c2672",
+        "exact_detections_and_order": true,
+        "python": "3.8.17",
+        "numpy": "1.23.5",
+        "pycocotools": "2.0.7"
+      }
+    }
+  }
+}
