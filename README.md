@@ -1,5 +1,11 @@
 # SEAL：公共 SAR 船舶实例分割研究
 
+## RF-DETR 全主路径解冻、DINO 接入与 LIE 边界读出（2026-12-22）
+
+[实验结论](docs/rfdetr_dino_20261222/README.md) · [离线总表](docs/rfdetr_dino_20261222/index.html) · [位置与配方](docs/rfdetr_dino_20261222/DETAIL.md) · [核验记录](docs/rfdetr_dino_20261222/refine-logs/EXPERIMENT_AUDIT.md) · [推理入口](docs/rfdetr_dino_20261222/predict.py)
+
+HRSID DEV705 上，624 输入、LIE 细节读出、查询质量头与联合微调将单次前向的双基座平均掩膜 AP 从 57.815 提至 58.854。完整一遍 FIT 后，在相同读出下，第 9 块有无新分支仅差 0.0008 点。历史四次前向候选结合两份 624 预测重排达到 60.073，原候选和掩膜不变。36 次有效训练，四份单模型逐图复验通过。AP90 和外部子集未同步提升。开发集用于选型，未使用官方 TEST。
+
 ## RF-DETR 主网络融合与验证（2026-12-22）
 
 [主报告与前向代价](docs/rfdetr_main_20261222/README.md) · [离线交互结果](docs/rfdetr_main_20261222/index.html) · [分割与质量头](docs/rfdetr_main_20261222/HEADS.md) · [核验记录](docs/rfdetr_main_20261222/refine-logs/EXPERIMENT_AUDIT.md) · [复现入口](docs/rfdetr_main_20261222/REPLAY.md)
