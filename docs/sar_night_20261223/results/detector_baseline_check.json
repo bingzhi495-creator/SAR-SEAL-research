@@ -1,0 +1,325 @@
+{
+  "split": "val",
+  "images": 552,
+  "annotations": 1912,
+  "groups": 20,
+  "metric": "COCO segm",
+  "max_dets": [
+    1,
+    10,
+    100
+  ],
+  "units": "percent, differences in AP points",
+  "draws": 1000,
+  "seed": 20261222,
+  "weights_sha256": "1652f01fda67528ef3623fc364ca39421f95801ffa73b6c74f92ca8e42c72ba9",
+  "board_sha256": "bd41521f0f1831ed817935860c620e8259205aac582a96e299eaecbfa39044fe",
+  "gt_sha256": "b475bd3842b1a26f8f41a90d54406b633a0a8dce0afb2feb5b5a7ea3d77030b0",
+  "sorted_names_sha256": "30d98fd52872d87b113b6a9ce663132bc7ed67b9fd0b7656754578da3570d42d",
+  "scorer_sha256": "07879df0977218a9a9fb45796000094ddc518ef70b19ca746412ed77486904b9",
+  "independent_sha256": "11f3b17195996e8f8643d2bff4359d2236930f99dd27a2b22fecbf7d5e40f797",
+  "check_sha256": "8a7b6217c2e4b21074c7f5eb07d368a825401f75bf789f785008cd63e5c91950",
+  "primary": "main_quality",
+  "selection": "Highest main_quality AP within each family including reference. Ties prefer reference then run name.",
+  "interpretation": "Paired 95% percentile intervals over scene prefixes for fixed predictions, arm minus control. Validation-selected. No adjustment for search or retraining variability. Alternative readouts are exploratory and cannot replace the primary.",
+  "families": {
+    "own": {
+      "primary": "main_quality",
+      "selected": "d_base_8201",
+      "reference": "ref",
+      "ranking": [
+        {
+          "name": "d_base_8201",
+          "AP": 62.3682266491785
+        },
+        {
+          "name": "long",
+          "AP": 61.987947440530846
+        },
+        {
+          "name": "ref",
+          "AP": 61.4099948410165
+        }
+      ],
+      "status": "verified",
+      "above_reference": true,
+      "vs_reference": {
+        "arm": "d_base_8201/main_quality",
+        "control": "ref/main_quality",
+        "paired": {
+          "AP": {
+            "delta": 0.9582318081619974,
+            "lo": 0.20777863061133603,
+            "hi": 1.697876000718413
+          },
+          "AP50": {
+            "delta": 1.4984239740650196,
+            "lo": 0.36248995918176874,
+            "hi": 2.5874434051474946
+          },
+          "AP75": {
+            "delta": 0.5310299381807937,
+            "lo": -0.5524619114159737,
+            "hi": 1.7144374859094944
+          }
+        },
+        "same_proposal_receipt": false
+      },
+      "exploratory_same_boxes": {
+        "readouts_considered": 6,
+        "best_alternative": "main_certainty",
+        "vs_primary": {
+          "arm": "d_base_8201/main_certainty",
+          "control": "d_base_8201/main_quality",
+          "paired": {
+            "AP": {
+              "delta": -0.027903793050818138,
+              "lo": -0.1947074914862899,
+              "hi": 0.10645147658641442
+            },
+            "AP50": {
+              "delta": -0.139873185842319,
+              "lo": -0.4506642860625032,
+              "hi": 0.16153051413143116
+            },
+            "AP75": {
+              "delta": 0.06704741217727417,
+              "lo": -0.1903499974735162,
+              "hi": 0.19178837056270337
+            }
+          },
+          "same_proposal_receipt": true
+        }
+      }
+    },
+    "extended": {
+      "primary": "main_quality",
+      "selected": "rfref",
+      "reference": "rfref",
+      "ranking": [
+        {
+          "name": "rfref",
+          "AP": 62.35417038087579
+        }
+      ],
+      "status": "verified",
+      "above_reference": false,
+      "vs_reference": {
+        "arm": "rfref/main_quality",
+        "control": "rfref/main_quality",
+        "paired": {
+          "AP": {
+            "delta": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "AP50": {
+            "delta": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "AP75": {
+            "delta": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          }
+        },
+        "same_proposal_receipt": true
+      },
+      "vs_original_readout": {
+        "arm": "rfref/main_quality",
+        "control": "rfref/main_certainty",
+        "paired": {
+          "AP": {
+            "delta": -0.04086868158767487,
+            "lo": -0.15590825475368764,
+            "hi": 0.11953074653918332
+          },
+          "AP50": {
+            "delta": -0.15631097240581937,
+            "lo": -0.38496621941009723,
+            "hi": 0.06377751432091891
+          },
+          "AP75": {
+            "delta": -0.019237266077581694,
+            "lo": -0.13336305606220938,
+            "hi": 0.1563484196751645
+          }
+        },
+        "same_proposal_receipt": true
+      }
+    }
+  },
+  "checked": {
+    "d_base_8201/main_quality": {
+      "metrics": {
+        "AP": 62.3682266491785,
+        "AP50": 88.35039037333131,
+        "AP75": 75.17726950543808,
+        "APs": 64.43171257654532,
+        "APm": 54.347200991955205,
+        "APl": 16.701637471439447,
+        "AR100": 70.36610878661088,
+        "AP90": 13.399330804156987,
+        "AP95": 0.10291305083202146
+      },
+      "sha256": "4ee5eed4dbaad2c8502a5c3fac8eaf4c971d59e7e0cf1067772eb02b8d5b3137",
+      "detections": 16976,
+      "empty_images": 0,
+      "unsorted_images": 0,
+      "proposal_sha256": "209ba1f85746d4455d8bfece295b6f9385fb7f4d50c3eadf27c7b963a45484eb",
+      "receipt_sha256": "1862e25d5b133b19ba3fff5644e5a4119f0500c2ed35405207844cb4790aa02d",
+      "scores_sha256": "0558ee70b2e8b6e4adda3317d9b1bd4dbf10e043e1de2faf96f8a341a19b3dc7",
+      "independent": {
+        "metrics": {
+          "AP": 62.3682266491785,
+          "AP50": 88.35039037333131,
+          "AP75": 75.17726950543808,
+          "AP90": 13.399330804156987,
+          "AP95": 0.10291305083202146
+        },
+        "coco_sha256": "73b98cff1597681197b41a72c5510575357bb7bca0fc0b7c3e73f6c4b92f2f0f",
+        "exact_detections_and_order": true,
+        "python": "3.8.17",
+        "numpy": "1.23.5",
+        "pycocotools": "2.0.7"
+      }
+    },
+    "ref/main_quality": {
+      "metrics": {
+        "AP": 61.4099948410165,
+        "AP50": 86.85196639926626,
+        "AP75": 74.64623956725728,
+        "APs": 63.369225963094976,
+        "APm": 53.65190253092253,
+        "APl": 13.27788778877888,
+        "AR100": 69.28347280334728,
+        "AP90": 12.9818688030871,
+        "AP95": 0.11231275400003092
+      },
+      "sha256": "1cd353e1b2c2e55bf71df71f0868e02380d7e16155165a78b958bbd5cd132c6f",
+      "detections": 17197,
+      "empty_images": 0,
+      "unsorted_images": 0,
+      "proposal_sha256": "5234aa711d4b41a89635243f0997c937f9a2590ef5063d0e9315ed3812089d0d",
+      "receipt_sha256": "910f99695c3ded57f5552f7dfe2a4f84696f94948484351e77e2794678758e34",
+      "scores_sha256": "6a9fa8f256048e6d62347c39c2e6209ed7e1c246324c5cb23a74985ec5db7f89",
+      "independent": {
+        "metrics": {
+          "AP": 61.4099948410165,
+          "AP50": 86.85196639926626,
+          "AP75": 74.64623956725728,
+          "AP90": 12.9818688030871,
+          "AP95": 0.11231275400003092
+        },
+        "coco_sha256": "e2b7fc57f3e1020217211be2eff96f3da06d3de4d3dec667759b2aca27ef150b",
+        "exact_detections_and_order": true,
+        "python": "3.8.17",
+        "numpy": "1.23.5",
+        "pycocotools": "2.0.7"
+      }
+    },
+    "d_base_8201/main_certainty": {
+      "metrics": {
+        "AP": 62.340322856127685,
+        "AP50": 88.21051718748897,
+        "AP75": 75.24431691761532,
+        "APs": 64.39366477071648,
+        "APm": 54.10115305279708,
+        "APl": 14.809942306447837,
+        "AR100": 70.32949790794979,
+        "AP90": 13.135401832010157,
+        "AP95": 0.052387577244852594
+      },
+      "sha256": "dd317ca0e91ad3beffba7860d13476141f6090cfabbe90dcfc9342142df7c281",
+      "detections": 16976,
+      "empty_images": 0,
+      "unsorted_images": 0,
+      "proposal_sha256": "209ba1f85746d4455d8bfece295b6f9385fb7f4d50c3eadf27c7b963a45484eb",
+      "receipt_sha256": "1862e25d5b133b19ba3fff5644e5a4119f0500c2ed35405207844cb4790aa02d",
+      "scores_sha256": "0558ee70b2e8b6e4adda3317d9b1bd4dbf10e043e1de2faf96f8a341a19b3dc7",
+      "independent": {
+        "metrics": {
+          "AP": 62.340322856127685,
+          "AP50": 88.21051718748897,
+          "AP75": 75.24431691761532,
+          "AP90": 13.135401832010157,
+          "AP95": 0.052387577244852594
+        },
+        "coco_sha256": "18ccddecc54411e2f25edaf1400a125204c5b2d3801e2391bed8977522c98483",
+        "exact_detections_and_order": true,
+        "python": "3.8.17",
+        "numpy": "1.23.5",
+        "pycocotools": "2.0.7"
+      }
+    },
+    "rfref/main_quality": {
+      "metrics": {
+        "AP": 62.35417038087579,
+        "AP50": 88.39948241183043,
+        "AP75": 75.08692626291787,
+        "APs": 63.876070164208784,
+        "APm": 54.69923877345462,
+        "APl": 52.45613241932337,
+        "AR100": 70.94142259414227,
+        "AP90": 13.240186820431981,
+        "AP95": 0.1414427157001414
+      },
+      "sha256": "a51472e9ce5ff7ab78e90a9f92ec7486c18afee5bcc27c0ae6a661387494fb10",
+      "detections": 18256,
+      "empty_images": 0,
+      "unsorted_images": 0,
+      "proposal_sha256": "75343fa20ecfaee9680e99c67c42ff8823205fd13a3772331f8df97eca48761e",
+      "receipt_sha256": "71af3fea894c40dae2491651680d54f2ee48c27e07eff1f396a0408ced8ac0da",
+      "scores_sha256": "af8bbc2dd5c5a4bbed956db3de875a664c740aefefa333008d197a0c395686ac",
+      "independent": {
+        "metrics": {
+          "AP": 62.35417038087579,
+          "AP50": 88.39948241183043,
+          "AP75": 75.08692626291787,
+          "AP90": 13.240186820431981,
+          "AP95": 0.1414427157001414
+        },
+        "coco_sha256": "5adf4d80e01695f6db29afa152fd147ee91f76b308c0f45d8cfaab2dcc8c663d",
+        "exact_detections_and_order": true,
+        "python": "3.8.17",
+        "numpy": "1.23.5",
+        "pycocotools": "2.0.7"
+      }
+    },
+    "rfref/main_certainty": {
+      "metrics": {
+        "AP": 62.395039062463475,
+        "AP50": 88.55579338423624,
+        "AP75": 75.10616352899545,
+        "APs": 63.89127779034344,
+        "APm": 54.718863008680266,
+        "APl": 52.091005892807296,
+        "AR100": 70.97280334728033,
+        "AP90": 12.990100391260686,
+        "AP95": 0.1414427157001414
+      },
+      "sha256": "c554e4f3a09440729f38b8d707cca24022fcc2891308fd4d920c6eba22fe8cb2",
+      "detections": 18256,
+      "empty_images": 0,
+      "unsorted_images": 0,
+      "proposal_sha256": "75343fa20ecfaee9680e99c67c42ff8823205fd13a3772331f8df97eca48761e",
+      "receipt_sha256": "71af3fea894c40dae2491651680d54f2ee48c27e07eff1f396a0408ced8ac0da",
+      "scores_sha256": "af8bbc2dd5c5a4bbed956db3de875a664c740aefefa333008d197a0c395686ac",
+      "independent": {
+        "metrics": {
+          "AP": 62.395039062463475,
+          "AP50": 88.55579338423624,
+          "AP75": 75.10616352899545,
+          "AP90": 12.990100391260686,
+          "AP95": 0.1414427157001414
+        },
+        "coco_sha256": "b910afd27d472d449a03c85961549d02846f0596101ae119ad9f4f6b5838dba6",
+        "exact_detections_and_order": true,
+        "python": "3.8.17",
+        "numpy": "1.23.5",
+        "pycocotools": "2.0.7"
+      }
+    }
+  }
+}

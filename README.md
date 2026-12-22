@@ -2,9 +2,9 @@
 
 ## HRSID 舰船分割夜间实验（2026-12-23）
 
-[初始结果与结构](docs/sar_night_20261223/README.md) · [公开方法核查](docs/sar_night_20261223/RELATED.md) · [验证计划](docs/sar_night_20261223/refine-logs/EXPERIMENT_PLAN.md) · [首批独立复算](docs/sar_night_20261223/results/initial_checks.json)
+[检测长训练对照](docs/sar_night_20261223/DETECTOR_BASELINE.md) · [初始结果与结构](docs/sar_night_20261223/README.md) · [公开方法核查](docs/sar_night_20261223/RELATED.md) · [验证计划](docs/sar_night_20261223/refine-logs/EXPERIMENT_PLAN.md) · [首批独立复算](docs/sar_night_20261223/results/initial_checks.json)
 
-第一组同框验证完成，双栅格从 4,800 步换到 9,600 步并更换种子，552 图 mask AP 从 61.410 提至 61.988。后续比较定位反馈、边界细化、方向连续性和跨层语义。仅用于验证集选型，不作官方测试排名。
+第一组同框验证完成，双栅格从 4,800 步换到 9,600 步并更换种子，552 图 mask AP 从 61.410 提至 61.988。固定原分割头并更换到 10,500 步的新种子检测器后为 62.368。两项是独立对照。后续比较定位反馈、边界细化、方向连续性和跨层语义。仅用于验证集选型，不作官方测试排名。
 
 ## HRSID JPG 自研检测与双栅格舰船分割（2026-12-23）
 
