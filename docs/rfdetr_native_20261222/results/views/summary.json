@@ -1,0 +1,5315 @@
+{
+  "split": "DEV705",
+  "images": 705,
+  "annotations": 1782,
+  "groups": 28,
+  "draws": 1000,
+  "seed": 20261222,
+  "weights": "96ad779a0441aeb1aa1de12224ee7ec44a4c8a7bc143d928133222cdbb14acb1",
+  "sources": {
+    "agree": {
+      "split": "dev",
+      "original": "cb227aff0378353511172c81de2f0409ce30a2c1a3faa204cf76b41a3e37ba7e",
+      "baseline": "cd38a44ff099e8ed7460a1a7e9477058c1be166b92b093629d3430e75ca8cd65",
+      "inputs": {
+        "5202": {
+          "case": "sar624",
+          "arm": "dev",
+          "sha256": "6c028439e562058d070b312d83f59260b21a6ecbcc10a66caacc74d8c03b2b9e"
+        },
+        "5203": {
+          "case": "sar624",
+          "arm": "dev",
+          "sha256": "cd3aec40f43262647f9286a5f96da0bda8b5716ce637a875fcfd2eb0629cd400"
+        }
+      },
+      "arms": {
+        "base": {
+          "rule": "Byte-identical multi_sar/unique50.",
+          "detections": 70500,
+          "changed": 0,
+          "added": 0,
+          "deleted": 0,
+          "sha256": "cd38a44ff099e8ed7460a1a7e9477058c1be166b92b093629d3430e75ca8cd65"
+        },
+        "vote1": {
+          "rule": "Two agreeing donors override the reference in its one-pixel boundary.",
+          "detections": 70500,
+          "changed": 14662,
+          "added": 347106,
+          "deleted": 414937,
+          "sha256": "9908663e27a32f3b0a03188a8729fa9a82896bfffe1285aa8d2912156f5238d8"
+        },
+        "strict1": {
+          "rule": "Vote1 with both scores >= .25, both match IoUs >= .65 and mutual IoU >= .70.",
+          "detections": 70500,
+          "changed": 1520,
+          "added": 26461,
+          "deleted": 26521,
+          "sha256": "b993a296872339064300817e485621bab69cb2b211c6b8017576f859dc8b0c88"
+        },
+        "blend25": {
+          "rule": "Consensus only. Mix 25% mean donor signed distance with 75% reference.",
+          "detections": 70500,
+          "changed": 8206,
+          "added": 101711,
+          "deleted": 114919,
+          "sha256": "865dbda93c4f212e1c31c51cbe58f2360670216290d0d3afeda6c7dacdbb74fc"
+        },
+        "blend40": {
+          "rule": "Consensus only. Mix 40% mean donor signed distance with 60% reference.",
+          "detections": 70500,
+          "changed": 13348,
+          "added": 205813,
+          "deleted": 265019,
+          "sha256": "bcd6adddca25334d68c70fee7aaa60c0d54cae07a49ef3d4848ac88aeba5d497"
+        },
+        "swap4": {
+          "rule": "Consensus only. Exchange equal counts, at most min(4, area//10) pairs.",
+          "detections": 70500,
+          "changed": 11926,
+          "added": 40118,
+          "deleted": 40118,
+          "sha256": "f6b07fc52291492c50a2c9350333af16b8e22ae72553b664fd6caf595b0dc03c"
+        }
+      },
+      "images": 705,
+      "matched_both": 14693,
+      "moved": 53305
+    },
+    "few": {
+      "inputs": {
+        "5202_id": {
+          "arm": "shuffle",
+          "sha256": "c97cb24858fe628dc58bc8e1176b6f22c402c5f23c7cf92584ec0a4bb5d89ae1"
+        },
+        "5203_id": {
+          "arm": "shuffle",
+          "sha256": "f11fca249e7302940b2d3d99bd37a8b32f8be241d56c0f92c5dc1c7b634f537f"
+        },
+        "5202_h": {
+          "arm": "shuffle",
+          "sha256": "36d9eeb2de4955b269b0be4798dc74f65bc49e59e1fbcc466c74de4ec729d09d"
+        },
+        "5203_h": {
+          "arm": "shuffle",
+          "sha256": "027824dbba164e265e167b338d84478b0fbe383f65b0bae243bdf81a0b542994"
+        }
+      },
+      "arms": {
+        "two_top": {
+          "sha256": "a5c5cf446f23113eb2f2fde079da3f5ea2ddb9ebcbd2ac1723fd8b175fffb78f",
+          "detections": 69352,
+          "passes": 2
+        },
+        "two_vote": {
+          "sha256": "a5c5cf446f23113eb2f2fde079da3f5ea2ddb9ebcbd2ac1723fd8b175fffb78f",
+          "detections": 69352,
+          "passes": 2
+        },
+        "two_cover": {
+          "sha256": "d3fc7273a8dc18d8a89e05b09d83bf1a16d638de50d034409e07fe49d51c07ab",
+          "detections": 69352,
+          "passes": 2
+        },
+        "two_trim": {
+          "sha256": "b4374203bca56f576dba478ee9c99c646e81a2f14a6e9dabeb7fdfcd3ff716ac",
+          "detections": 69352,
+          "passes": 2
+        },
+        "two_distance": {
+          "sha256": "381dd57e81c8bea0e1d42cfc0b4a95b88a76fbb64cb9ab8a5281dbca016ebdc9",
+          "detections": 69352,
+          "passes": 2
+        },
+        "two_plain": {
+          "sha256": "94827909f88febc79e524cd5f7cec4c9595f6ca693d813df3f5c48a22a38640c",
+          "detections": 69352,
+          "passes": 2
+        },
+        "four_top": {
+          "sha256": "7cd29aed7c1922365e7ea003fc41b93be0ce599b84fe2fda878773ea501e02fe",
+          "detections": 70492,
+          "passes": 4
+        },
+        "four_vote": {
+          "sha256": "d42001311f970830fb5193d837b387c32dc6e87089dd9c3641be6ccff6effada",
+          "detections": 70492,
+          "passes": 4
+        },
+        "four_cover": {
+          "sha256": "6642b74f72a080d5b75bd552206a5ea983931d5221ee73b4d61f94dc688f3caa",
+          "detections": 70492,
+          "passes": 4
+        },
+        "four_trim": {
+          "sha256": "01c2a83c19e77e4f5963ce11257f2600a4eaaf51d115c11c1fb305fbc6712da4",
+          "detections": 70492,
+          "passes": 4
+        },
+        "four_distance": {
+          "sha256": "f206e7b8bef4f6c063f60624f0e066266aca08902fccd95a8bf2ee4902847fee",
+          "detections": 70492,
+          "passes": 4
+        },
+        "four_plain": {
+          "sha256": "ade9109f94c5ce0ec37172af205e95bef58cfbaca5da2a6659c9dfd2eeb4fb6f",
+          "detections": 70492,
+          "passes": 4
+        }
+      },
+      "split": "dev",
+      "images": 705,
+      "source": "views"
+    },
+    "many": {
+      "inputs": {
+        "5202_id": {
+          "arm": "shuffle",
+          "sha256": "c97cb24858fe628dc58bc8e1176b6f22c402c5f23c7cf92584ec0a4bb5d89ae1"
+        },
+        "5203_id": {
+          "arm": "shuffle",
+          "sha256": "f11fca249e7302940b2d3d99bd37a8b32f8be241d56c0f92c5dc1c7b634f537f"
+        },
+        "5202_h": {
+          "arm": "shuffle",
+          "sha256": "36d9eeb2de4955b269b0be4798dc74f65bc49e59e1fbcc466c74de4ec729d09d"
+        },
+        "5203_h": {
+          "arm": "shuffle",
+          "sha256": "027824dbba164e265e167b338d84478b0fbe383f65b0bae243bdf81a0b542994"
+        },
+        "5202_v": {
+          "arm": "shuffle",
+          "sha256": "06226f8d0d5fdb19df22ff1f96cd9153f66b7862cd21cb880dcf5f8634ccdadd"
+        },
+        "5203_v": {
+          "arm": "shuffle",
+          "sha256": "93c5e77b8e45ef68a670c0fa3acd4f69b9b5aceff836d8b39fcc601bedb49b6b"
+        },
+        "5202_r": {
+          "arm": "shuffle",
+          "sha256": "7c43f58ff24f3c810ed3e665035562b91deb85ca7fd66e7463affcdd9240baba"
+        },
+        "5203_r": {
+          "arm": "shuffle",
+          "sha256": "5dc78a2f1efe74a0cb34e480ba00805ad885ddab30b8a95f31485af684894edf"
+        }
+      },
+      "arms": {
+        "six_top": {
+          "sha256": "f409dfd8ee5fa7c7c767ec92bcc11b1f44c5789718dbfd787f1e866b8d230c34",
+          "detections": 70500,
+          "passes": 6
+        },
+        "six_vote": {
+          "sha256": "86d3a554092ba6c36ca92f92dd1603133b4d01541ed524556928bddde302093b",
+          "detections": 70500,
+          "passes": 6
+        },
+        "six_cover": {
+          "sha256": "5ce180ea8793032d72cc03d7d5466431980bd0fe7ca7746876fa6e6d2a3bad64",
+          "detections": 70500,
+          "passes": 6
+        },
+        "six_trim": {
+          "sha256": "8f8ba4992ebba8e487fa158db28db86541fc60957bbaa3262353180b89d0438b",
+          "detections": 70500,
+          "passes": 6
+        },
+        "six_distance": {
+          "sha256": "d006a880e439add9eed8a16c7a88ebbc17271b2c22f756afc51a2818ef45b5e2",
+          "detections": 70500,
+          "passes": 6
+        },
+        "six_plain": {
+          "sha256": "550018f89cfd38b31000da5f6e6304bfe6cb1c54c1c80377c3481900616e6882",
+          "detections": 70500,
+          "passes": 6
+        },
+        "eight_top": {
+          "sha256": "89e2d857b34ad4def2852471b5e356c3f28095fc80945c84d07119983ff1c1e2",
+          "detections": 70500,
+          "passes": 8
+        },
+        "eight_vote": {
+          "sha256": "50eb113055d2c464b95d7f8573e61cf1867e552364133e8709a41e158765ac7b",
+          "detections": 70500,
+          "passes": 8
+        },
+        "eight_cover": {
+          "sha256": "9c17aed6e3f7012644f71ee274b0a1096fde6d9b81e4a7e80de523bcddf52b2e",
+          "detections": 70500,
+          "passes": 8
+        },
+        "eight_trim": {
+          "sha256": "389d20763d7403568091319e1894ffa06733cf57206ec54a09e00e9cf1293f27",
+          "detections": 70500,
+          "passes": 8
+        },
+        "eight_distance": {
+          "sha256": "aadaae3b930b3052ffcd3208c6e11ca5aad65a9482b37edfb33f2742132f7956",
+          "detections": 70500,
+          "passes": 8
+        },
+        "eight_plain": {
+          "sha256": "1dcd7ffda00fe5776dc911b8fa9a825aa7267aa3fd396f8b63cf963d61e86017",
+          "detections": 70500,
+          "passes": 8
+        }
+      },
+      "split": "dev",
+      "images": 705,
+      "source": "views"
+    },
+    "control": {
+      "inputs": {
+        "5202_id": {
+          "arm": "stock",
+          "sha256": "87c8afb4f2f65c69073f6ea097b71943f0407280eb220937b03b3af54486a869"
+        },
+        "5203_id": {
+          "arm": "stock",
+          "sha256": "e31a0d3b084e7369fb1122f10a8515ef8d1263c7cab104c3b9e3b731c25c7458"
+        },
+        "5202_h": {
+          "arm": "stock",
+          "sha256": "a217b3c8579bc7a4461e37178a157e3fc12d068f83e8102cb77a70f7c8a84c89"
+        },
+        "5203_h": {
+          "arm": "stock",
+          "sha256": "2a3f117b134ade920e946d76d42787a830ae2f1c85e7837d9a867e67ad505166"
+        },
+        "5202_v": {
+          "arm": "stock",
+          "sha256": "74f25c0fadebec0fbe6a57715fa9eed5a23fe6d21a9d72574022760dce0fb444"
+        },
+        "5203_v": {
+          "arm": "stock",
+          "sha256": "c3ba79e2f83fe2430545c89d118d14b99958b62c97fed870aac036bae41532d7"
+        },
+        "5202_r": {
+          "arm": "stock",
+          "sha256": "f8ad55507b87ffb1ccd7443776662f47b164ad05adf1ee2723005489d0b311af"
+        },
+        "5203_r": {
+          "arm": "stock",
+          "sha256": "1e9b536cdbb4c3f4e785a3a6a9cce947bfbab2d6ac12378a38a1d2153274a758"
+        }
+      },
+      "arms": {
+        "four_vote": {
+          "sha256": "2f3719f40e1b55295fec89b715fd146b1bebb361053d135f90ad093ace4e58ea",
+          "detections": 70492,
+          "passes": 4
+        },
+        "four_distance": {
+          "sha256": "a88cf9743c8dc0a9975001ba1cbf1bbff5c9bf8116c88a8f10fadb0a8d8a28c0",
+          "detections": 70492,
+          "passes": 4
+        },
+        "eight_vote": {
+          "sha256": "1183f761aae7707a3161b4f031681b9a36ead51c190092d33c3c78c204c27d90",
+          "detections": 70500,
+          "passes": 8
+        },
+        "eight_distance": {
+          "sha256": "a1c93b3d80ff4c96d3d067d7fde432e470a6b7f3768cf39b870c0b6e7d434550",
+          "detections": 70500,
+          "passes": 8
+        }
+      },
+      "split": "dev",
+      "images": 705,
+      "source": "views"
+    },
+    "aug": {
+      "inputs": {
+        "5202_id": {
+          "arm": "shuffle_dihedral",
+          "sha256": "3cd8c3f91d8d24e87bbc48dc5adf36fb5ae2d618148fa8614e83b00d93750239"
+        },
+        "5203_id": {
+          "arm": "shuffle_dihedral",
+          "sha256": "3e330cc8c815c3d1d525f20cc74827bc73116db7edba89972c3da0a7b23bc25e"
+        },
+        "5202_h": {
+          "arm": "shuffle_dihedral",
+          "sha256": "f85879a739a87aa29d4e4a110253a0db40f93f45010d053f2237b41b5e916f54"
+        },
+        "5203_h": {
+          "arm": "shuffle_dihedral",
+          "sha256": "88db6955327ea972a7db04480d600bac5db2258f11f27602a1a358e80696e163"
+        },
+        "5202_v": {
+          "arm": "shuffle_dihedral",
+          "sha256": "af64c04429c8834b3ba0365429b93d8be4625bdf16a69a1fa15052f92bede354"
+        },
+        "5203_v": {
+          "arm": "shuffle_dihedral",
+          "sha256": "7baaacf066bbb745543a46150b41dfe04919c0435919f8822539b54f9102b651"
+        },
+        "5202_r": {
+          "arm": "shuffle_dihedral",
+          "sha256": "a79ed0b36938e902d7e77a158def2b88c1f85909492a2c1a84c3d9635f25c02e"
+        },
+        "5203_r": {
+          "arm": "shuffle_dihedral",
+          "sha256": "9b9f8835f5037a586fde443759f73b9a774096ee2ff9f47bde3bdd04b135b5ec"
+        }
+      },
+      "arms": {
+        "four_vote": {
+          "sha256": "f6c48e80e9c96ac2aec54bf481b9794cb389ec33df20befb53737375fa24c14c",
+          "detections": 70492,
+          "passes": 4
+        },
+        "four_distance": {
+          "sha256": "a034f230d7f17bba30af7d75c1801da04b305c205c132ee9eefc5c46e6bdd9d0",
+          "detections": 70492,
+          "passes": 4
+        },
+        "eight_vote": {
+          "sha256": "259a6089fbb4bfa4eb2235274b0f9b5dbf7be75e9e32a532d5537133b8bf2d1a",
+          "detections": 70500,
+          "passes": 8
+        },
+        "eight_distance": {
+          "sha256": "a80df9f3c1e900d203cc530afcf35fff61d4f7428d0d09eed1fb7b39faf93f29",
+          "detections": 70500,
+          "passes": 8
+        }
+      },
+      "split": "dev",
+      "images": 705,
+      "source": "views"
+    },
+    "wide": {
+      "inputs": {
+        "5202_id": {
+          "arm": "shuffle_wider",
+          "sha256": "67815c70af4a75150b07ba0c9ef1a0409e581f057c11da4d850960681cbd6eee"
+        },
+        "5203_id": {
+          "arm": "shuffle_wider",
+          "sha256": "7c9f6dc146553997cb8c7fa9d402a61c1f24f258cc36f7ac859bafe41b57e85e"
+        },
+        "5202_h": {
+          "arm": "shuffle_wider",
+          "sha256": "2dc43d8e725a90cce4f7276e0519f4095535eba81bee18b8ccd62b634ecea12e"
+        },
+        "5203_h": {
+          "arm": "shuffle_wider",
+          "sha256": "cf21739c31865a88fc7042099a7b29cc0af30d23883f3942d0fefd19170127dc"
+        },
+        "5202_v": {
+          "arm": "shuffle_wider",
+          "sha256": "06cda3b48e723b3bd12e5fd14e6a1175af1b8145c819834480dd0a9dd59ee4d5"
+        },
+        "5203_v": {
+          "arm": "shuffle_wider",
+          "sha256": "06c18145ffc75d958ac3651a299ed516710613e802481d298252c1bb6c8dfae8"
+        },
+        "5202_r": {
+          "arm": "shuffle_wider",
+          "sha256": "db47e8beb2fb35dbe2901d02b9557d49097cf906d5b0ab16c48ccee6e274192e"
+        },
+        "5203_r": {
+          "arm": "shuffle_wider",
+          "sha256": "8bb92860b4d9097ae2cfd9f88d838431bcfc34c4c714f09c0360a30e1648e4a6"
+        }
+      },
+      "arms": {
+        "four_top": {
+          "sha256": "a726e2074bc9bc7fc7bd273bcc45e500f04d5bca2485edc2d7776ba5756e5b0c",
+          "detections": 70492,
+          "passes": 4
+        },
+        "four_vote": {
+          "sha256": "c4c2f500fbde07eb97e9bb043b199f813e6861d2d224887e3a0ffa3a7b9879f7",
+          "detections": 70492,
+          "passes": 4
+        },
+        "four_cover": {
+          "sha256": "08d491ebab965c2a34d8e9f8cb7bbbe8221ba2706b33e43fa71cf2b697d31632",
+          "detections": 70492,
+          "passes": 4
+        },
+        "four_trim": {
+          "sha256": "765db49ecc467eeae7bc7a205186831ccfcdecca1acf84219ea558678fe0c273",
+          "detections": 70492,
+          "passes": 4
+        },
+        "four_distance": {
+          "sha256": "d0866e3de831a18104189f3526d522bffcaaae2e74ba8c483bb6ac16d8d4fcc8",
+          "detections": 70492,
+          "passes": 4
+        },
+        "four_plain": {
+          "sha256": "86e41a736df1d8c7ec20b2baf58b208ce39040a5d035c2aa6e9a47bb3a7ada35",
+          "detections": 70492,
+          "passes": 4
+        },
+        "eight_top": {
+          "sha256": "aa2f9d6a1e85bd96a054b6b4529dc35fbd0b78625f9e5cfb17db59226fd061df",
+          "detections": 70500,
+          "passes": 8
+        },
+        "eight_vote": {
+          "sha256": "dcf300785d212f4ac819033864268c5113bfc1bcbc428454bb08cf6c2d317607",
+          "detections": 70500,
+          "passes": 8
+        },
+        "eight_cover": {
+          "sha256": "c92cc205c92cc331eacb9ca946a7d36d0980abfebc2963079876ac08fa2eb0b1",
+          "detections": 70500,
+          "passes": 8
+        },
+        "eight_trim": {
+          "sha256": "c49c53fa245935c3212bb39144c3190fdb5b249b12bd7d6f2e964cb8507990d0",
+          "detections": 70500,
+          "passes": 8
+        },
+        "eight_distance": {
+          "sha256": "0ed01a46151d90c9eb79e281e5048c4efc0c636a544f656bcfb8f7bdc5fa027c",
+          "detections": 70500,
+          "passes": 8
+        },
+        "eight_plain": {
+          "sha256": "a98dc6ae90ce114266db05294e9315d65096ca81e29ab5a9bc0e9a4856169b52",
+          "detections": 70500,
+          "passes": 8
+        }
+      },
+      "split": "dev",
+      "images": 705,
+      "source": "views"
+    },
+    "triple": {
+      "inputs": {
+        "5202_id": {
+          "arm": "shuffle_dihedral",
+          "sha256": "3cd8c3f91d8d24e87bbc48dc5adf36fb5ae2d618148fa8614e83b00d93750239"
+        },
+        "5203_id": {
+          "arm": "shuffle_dihedral",
+          "sha256": "3e330cc8c815c3d1d525f20cc74827bc73116db7edba89972c3da0a7b23bc25e"
+        },
+        "5202_h": {
+          "arm": "shuffle_dihedral",
+          "sha256": "f85879a739a87aa29d4e4a110253a0db40f93f45010d053f2237b41b5e916f54"
+        },
+        "5203_h": {
+          "arm": "shuffle_dihedral",
+          "sha256": "88db6955327ea972a7db04480d600bac5db2258f11f27602a1a358e80696e163"
+        },
+        "5202_v": {
+          "arm": "shuffle_dihedral",
+          "sha256": "af64c04429c8834b3ba0365429b93d8be4625bdf16a69a1fa15052f92bede354"
+        },
+        "5203_v": {
+          "arm": "shuffle_dihedral",
+          "sha256": "7baaacf066bbb745543a46150b41dfe04919c0435919f8822539b54f9102b651"
+        }
+      },
+      "arms": {
+        "six_top": {
+          "sha256": "820d8d111db01ca406579449b5c1276f1d28d88a5c10e763015e1072a6bea792",
+          "detections": 70500,
+          "passes": 6
+        },
+        "six_vote": {
+          "sha256": "242b9864713de6cbea1c128300a0716f3cc322b1b27a4f96c8da105a7e54c85f",
+          "detections": 70500,
+          "passes": 6
+        },
+        "six_cover": {
+          "sha256": "1493d76fed7d62de98302ea5078b61f0a8ce58700e086384d6a77febe799965d",
+          "detections": 70500,
+          "passes": 6
+        },
+        "six_trim": {
+          "sha256": "487ea801227780ffe3487595e4da56561da2273f6f1bb246c789e49975eecab3",
+          "detections": 70500,
+          "passes": 6
+        },
+        "six_distance": {
+          "sha256": "e07bb12be9d425b129819802f54be8fbac25e0c5ca7254b50523e767e8a60517",
+          "detections": 70500,
+          "passes": 6
+        },
+        "six_plain": {
+          "sha256": "11816a29a9c48199a115134d96c83fc48fb9719aa56958fa78790570a17bee52",
+          "detections": 70500,
+          "passes": 6
+        }
+      },
+      "split": "dev",
+      "images": 705,
+      "source": "views"
+    }
+  },
+  "results": {
+    "agree_base": {
+      "sha256": "cd38a44ff099e8ed7460a1a7e9477058c1be166b92b093629d3430e75ca8cd65",
+      "detections": 70500,
+      "metrics": {
+        "AP": 60.072976852378034,
+        "AP50": 91.22399661891764,
+        "AP75": 71.92415347074072,
+        "APs": 59.52554778596411,
+        "APm": 65.63205211374101,
+        "APl": 45.14548939946272,
+        "AR100": 66.80695847362513,
+        "AP90": 6.679185586178886
+      },
+      "max_abs_difference": 2.842170943040401e-14,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "AP50": {
+            "delta": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "AP75": {
+            "delta": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -1.0378352637543244,
+            "lo": -1.306009585162773,
+            "hi": -0.6902048548487785
+          },
+          "AP50": {
+            "delta": -0.2077192023161274,
+            "lo": -0.6096923861233584,
+            "hi": 0.1762017588750588
+          },
+          "AP75": {
+            "delta": -1.0056892219321298,
+            "lo": -1.9155377918782421,
+            "hi": -0.10040916297906764
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -1.384623505810012,
+            "lo": -2.272686039128989,
+            "hi": -0.31085700540626837
+          },
+          "AP50": {
+            "delta": -1.2499247659300892,
+            "lo": -1.9179696926665186,
+            "hi": -0.4044218852192799
+          },
+          "AP75": {
+            "delta": -2.945815359274391,
+            "lo": -4.699337900423011,
+            "hi": -0.7625499239102845
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": -0.3612197284642207,
+            "lo": -1.2250470780573657,
+            "hi": 0.5964759282969293
+          },
+          "AP50": {
+            "delta": -0.7839752785494483,
+            "lo": -1.4526616055215453,
+            "hi": -0.09200111467138918
+          },
+          "AP75": {
+            "delta": -0.7189847319976082,
+            "lo": -2.3225656458213964,
+            "hi": 0.8584667197467805
+          }
+        }
+      }
+    },
+    "agree_blend25": {
+      "sha256": "865dbda93c4f212e1c31c51cbe58f2360670216290d0d3afeda6c7dacdbb74fc",
+      "detections": 70500,
+      "metrics": {
+        "AP": 60.174251063559495,
+        "AP50": 91.22560116326324,
+        "AP75": 72.1936102599288,
+        "APs": 59.5787270228344,
+        "APm": 66.00746568734421,
+        "APl": 45.583958383972316,
+        "AR100": 66.88552188552188,
+        "AP90": 6.684394905106436
+      },
+      "max_abs_difference": 1.4210854715202004e-14,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 0.10127421118146174,
+            "lo": 0.010920853604197056,
+            "hi": 0.1938455649469059
+          },
+          "AP50": {
+            "delta": 0.001604544345582326,
+            "lo": -0.18294311431455945,
+            "hi": 0.22733766680148293
+          },
+          "AP75": {
+            "delta": 0.2694567891880979,
+            "lo": -0.013466539548587873,
+            "hi": 0.6088412570681555
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -0.9365610525728627,
+            "lo": -1.2243161949964287,
+            "hi": -0.6024439901255702
+          },
+          "AP50": {
+            "delta": -0.20611465797054507,
+            "lo": -0.59323058963312,
+            "hi": 0.18111182217584731
+          },
+          "AP75": {
+            "delta": -0.7362324327440319,
+            "lo": -1.54038459805123,
+            "hi": 0.05056135708067534
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -1.2833492946285503,
+            "lo": -2.1546810656365922,
+            "hi": -0.203989411789884
+          },
+          "AP50": {
+            "delta": -1.2483202215845068,
+            "lo": -1.845116559221177,
+            "hi": -0.40597649413317405
+          },
+          "AP75": {
+            "delta": -2.6763585700862933,
+            "lo": -4.402449200989404,
+            "hi": -0.6379179099745844
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": -0.25994551728275894,
+            "lo": -1.1327387972235532,
+            "hi": 0.6751938969566235
+          },
+          "AP50": {
+            "delta": -0.7823707342038659,
+            "lo": -1.3733500749106429,
+            "hi": -0.16133826426730527
+          },
+          "AP75": {
+            "delta": -0.44952794280951025,
+            "lo": -1.985834725324624,
+            "hi": 1.0208122648371067
+          }
+        }
+      }
+    },
+    "agree_blend40": {
+      "sha256": "bcd6adddca25334d68c70fee7aaa60c0d54cae07a49ef3d4848ac88aeba5d497",
+      "detections": 70500,
+      "metrics": {
+        "AP": 60.45264424945111,
+        "AP50": 91.29240717273316,
+        "AP75": 72.80871211081437,
+        "APs": 59.88979196604929,
+        "APm": 66.12839674587462,
+        "APl": 45.79774214841032,
+        "AR100": 67.26711560044893,
+        "AP90": 6.610813739024087
+      },
+      "max_abs_difference": 1.4210854715202004e-14,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 0.37966739707309216,
+            "lo": 0.2320818862098566,
+            "hi": 0.5294582466866694
+          },
+          "AP50": {
+            "delta": 0.06841055381548244,
+            "lo": -0.19000943595080313,
+            "hi": 0.4579602784167798
+          },
+          "AP75": {
+            "delta": 0.8845586400736494,
+            "lo": 0.46200244944725916,
+            "hi": 1.3680092528090948
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -0.6581678666812323,
+            "lo": -0.9309795724120292,
+            "hi": -0.3298096561542285
+          },
+          "AP50": {
+            "delta": -0.13930864850064495,
+            "lo": -0.3913918762173033,
+            "hi": 0.14180329291614943
+          },
+          "AP75": {
+            "delta": -0.12113058185848047,
+            "lo": -0.9781670514532685,
+            "hi": 0.7940778842200963
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -1.0049561087369199,
+            "lo": -1.8263942876905692,
+            "hi": 0.03709978181424668
+          },
+          "AP50": {
+            "delta": -1.1815142121146067,
+            "lo": -1.6455112312129418,
+            "hi": -0.39813368931785437
+          },
+          "AP75": {
+            "delta": -2.061256719200742,
+            "lo": -3.7163498924531413,
+            "hi": -0.08391908440207682
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.01844766860887148,
+            "lo": -0.7811062273793767,
+            "hi": 0.9086637840630906
+          },
+          "AP50": {
+            "delta": -0.7155647247339658,
+            "lo": -1.1876843921755142,
+            "hi": -0.12943530503118503
+          },
+          "AP75": {
+            "delta": 0.16557390807604122,
+            "lo": -1.2499780427737472,
+            "hi": 1.6662965370960239
+          }
+        }
+      }
+    },
+    "agree_strict1": {
+      "sha256": "b993a296872339064300817e485621bab69cb2b211c6b8017576f859dc8b0c88",
+      "detections": 70500,
+      "metrics": {
+        "AP": 60.92624446321197,
+        "AP50": 91.20343652141234,
+        "AP75": 72.92525223006045,
+        "APs": 60.33290405907863,
+        "APm": 66.31151283171693,
+        "APl": 45.473597840558924,
+        "AR100": 67.46913580246914,
+        "AP90": 6.785486772244026
+      },
+      "max_abs_difference": 1.4210854715202004e-14,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 0.853267610833953,
+            "lo": 0.5263028838686381,
+            "hi": 1.127969971610899
+          },
+          "AP50": {
+            "delta": -0.020560097505310182,
+            "lo": -0.22214264423629473,
+            "hi": 0.12488507099889075
+          },
+          "AP75": {
+            "delta": 1.0010987593197314,
+            "lo": 0.3081584801502551,
+            "hi": 1.7509381791671783
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -0.18456765292037147,
+            "lo": -0.29718415736202547,
+            "hi": -0.04614292565908107
+          },
+          "AP50": {
+            "delta": -0.22827929982143758,
+            "lo": -0.5706005049025968,
+            "hi": 0.08082991190168262
+          },
+          "AP75": {
+            "delta": -0.004590462612398483,
+            "lo": -0.5076616577192226,
+            "hi": 0.5486156563403379
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.5313558949760591,
+            "lo": -1.3921202438288893,
+            "hi": 0.4904084629865819
+          },
+          "AP50": {
+            "delta": -1.2704848634353993,
+            "lo": -1.8463521626755408,
+            "hi": -0.5327021599194083
+          },
+          "AP75": {
+            "delta": -1.9447165999546598,
+            "lo": -3.448560067286018,
+            "hi": 0.04124387790162203
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.4920478823697323,
+            "lo": -0.2960925953490003,
+            "hi": 1.4316710690824956
+          },
+          "AP50": {
+            "delta": -0.8045353760547584,
+            "lo": -1.4212852114019783,
+            "hi": -0.19634472264834363
+          },
+          "AP75": {
+            "delta": 0.2821140273221232,
+            "lo": -1.094399337447874,
+            "hi": 1.8434729173587683
+          }
+        }
+      }
+    },
+    "agree_swap4": {
+      "sha256": "f6b07fc52291492c50a2c9350333af16b8e22ae72553b664fd6caf595b0dc03c",
+      "detections": 70500,
+      "metrics": {
+        "AP": 60.48923625427588,
+        "AP50": 91.33235116572034,
+        "AP75": 72.49375597433333,
+        "APs": 60.00566669056173,
+        "APm": 65.72424401010197,
+        "APl": 45.14548939946272,
+        "AR100": 67.24466891133558,
+        "AP90": 6.849780457780934
+      },
+      "max_abs_difference": 1.4210854715202004e-14,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 0.41625940189786803,
+            "lo": 0.2510064579300629,
+            "hi": 0.5612137206885325
+          },
+          "AP50": {
+            "delta": 0.10835454680268697,
+            "lo": 0.0052596189718173035,
+            "hi": 0.29858505719707473
+          },
+          "AP75": {
+            "delta": 0.5696025035926056,
+            "lo": -0.008979501038036018,
+            "hi": 1.1369087405128073
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -0.6215758618564564,
+            "lo": -0.9036800294115324,
+            "hi": -0.2784631982265776
+          },
+          "AP50": {
+            "delta": -0.09936465551344043,
+            "lo": -0.469836629790473,
+            "hi": 0.27809286492515495
+          },
+          "AP75": {
+            "delta": -0.4360867183395243,
+            "lo": -1.3385473519561983,
+            "hi": 0.5165718426748813
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.968364103912144,
+            "lo": -1.8004889792231258,
+            "hi": 0.047077454300060835
+          },
+          "AP50": {
+            "delta": -1.1415702191274022,
+            "lo": -1.7965284549891885,
+            "hi": -0.3244827017332345
+          },
+          "AP75": {
+            "delta": -2.3762128556817856,
+            "lo": -4.032470565945946,
+            "hi": -0.36130159876316625
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.05503967343364735,
+            "lo": -0.7689850635905151,
+            "hi": 0.9177345227582544
+          },
+          "AP50": {
+            "delta": -0.6756207317467613,
+            "lo": -1.3762242882412266,
+            "hi": -0.020932043847518542
+          },
+          "AP75": {
+            "delta": -0.1493822284050026,
+            "lo": -1.7871664001136414,
+            "hi": 1.4253574940280331
+          }
+        }
+      }
+    },
+    "agree_vote1": {
+      "sha256": "9908663e27a32f3b0a03188a8729fa9a82896bfffe1285aa8d2912156f5238d8",
+      "detections": 70500,
+      "metrics": {
+        "AP": 61.11081211613235,
+        "AP50": 91.4317158212338,
+        "AP75": 72.92984269267285,
+        "APs": 60.528369001596914,
+        "APm": 66.35799615214518,
+        "APl": 45.8228154759441,
+        "AR100": 67.8114478114478,
+        "AP90": 6.783578020690875
+      },
+      "max_abs_difference": 7.105427357601002e-15,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 1.0378352637543244,
+            "lo": 0.6902048548487784,
+            "hi": 1.3060095851627729
+          },
+          "AP50": {
+            "delta": 0.2077192023161274,
+            "lo": -0.1762017588750588,
+            "hi": 0.6096923861233583
+          },
+          "AP75": {
+            "delta": 1.0056892219321298,
+            "lo": 0.10040916297906755,
+            "hi": 1.915537791878242
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "AP50": {
+            "delta": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "AP75": {
+            "delta": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.3467882420556876,
+            "lo": -1.203995936423055,
+            "hi": 0.6449154214288922
+          },
+          "AP50": {
+            "delta": -1.0422055636139618,
+            "lo": -1.4737777822602567,
+            "hi": -0.3522793229486713
+          },
+          "AP75": {
+            "delta": -1.9401261373422614,
+            "lo": -3.7300487088529755,
+            "hi": 0.25435971684790637
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.6766155352901038,
+            "lo": -0.1638559806506457,
+            "hi": 1.59240452600535
+          },
+          "AP50": {
+            "delta": -0.5762560762333209,
+            "lo": -1.0989476557272095,
+            "hi": -0.011806301935924114
+          },
+          "AP75": {
+            "delta": 0.2867044899345217,
+            "lo": -1.2069165212993034,
+            "hi": 2.035615267836265
+          }
+        }
+      }
+    },
+    "few_four_cover": {
+      "sha256": "6642b74f72a080d5b75bd552206a5ea983931d5221ee73b4d61f94dc688f3caa",
+      "detections": 70492,
+      "metrics": {
+        "AP": 61.26077704329261,
+        "AP50": 92.21148950126491,
+        "AP75": 74.32784967144322,
+        "APs": 60.8408024408453,
+        "APm": 65.1554849252549,
+        "APl": 53.03097225502699,
+        "AR100": 69.07968574635241,
+        "AP90": 4.917072011486246
+      },
+      "max_abs_difference": 7.105427357601002e-15,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 1.1878001909145866,
+            "lo": 0.13171200691667606,
+            "hi": 2.150174028513945
+          },
+          "AP50": {
+            "delta": 0.9874928823472402,
+            "lo": 0.3139013057023707,
+            "hi": 1.5470814457636777
+          },
+          "AP75": {
+            "delta": 2.4036962007024982,
+            "lo": 0.39911401425075044,
+            "hi": 4.446822699025631
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": 0.1499649271602621,
+            "lo": -0.8370868230534858,
+            "hi": 1.1374910944246484
+          },
+          "AP50": {
+            "delta": 0.7797736800311128,
+            "lo": 0.20723678740929402,
+            "hi": 1.1527827454221349
+          },
+          "AP75": {
+            "delta": 1.3980069787703684,
+            "lo": -0.8849904945454498,
+            "hi": 3.5294222533026014
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.19682331489542548,
+            "lo": -0.7552043887004268,
+            "hi": 0.46498779322178574
+          },
+          "AP50": {
+            "delta": -0.26243188358284897,
+            "lo": -0.6047876090008077,
+            "hi": 0.15588803717755895
+          },
+          "AP75": {
+            "delta": -0.542119158571893,
+            "lo": -1.60575341329475,
+            "hi": 0.5682852348114021
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.8265804624503659,
+            "lo": 0.48532668244983146,
+            "hi": 1.1915156365132198
+          },
+          "AP50": {
+            "delta": 0.20351760379779193,
+            "lo": -0.1893822820785477,
+            "hi": 0.4804404242315652
+          },
+          "AP75": {
+            "delta": 1.68471146870489,
+            "lo": 0.3464037483056764,
+            "hi": 2.915995301440383
+          }
+        }
+      }
+    },
+    "few_four_distance": {
+      "sha256": "f206e7b8bef4f6c063f60624f0e066266aca08902fccd95a8bf2ee4902847fee",
+      "detections": 70492,
+      "metrics": {
+        "AP": 61.45760035818802,
+        "AP50": 92.47392138484776,
+        "AP75": 74.8699688300151,
+        "APs": 60.93980689919633,
+        "APm": 65.71080076782802,
+        "APl": 46.38498634894406,
+        "AR100": 69.0347923681257,
+        "AP90": 4.907563628744903
+      },
+      "max_abs_difference": 1.4210854715202004e-14,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 1.384623505810012,
+            "lo": 0.31085700540626837,
+            "hi": 2.2726860391289887
+          },
+          "AP50": {
+            "delta": 1.2499247659300892,
+            "lo": 0.4044218852192799,
+            "hi": 1.9179696926665186
+          },
+          "AP75": {
+            "delta": 2.945815359274391,
+            "lo": 0.7625499239102844,
+            "hi": 4.699337900423011
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": 0.3467882420556876,
+            "lo": -0.6449154214288922,
+            "hi": 1.2039959364230548
+          },
+          "AP50": {
+            "delta": 1.0422055636139618,
+            "lo": 0.35227932294867126,
+            "hi": 1.4737777822602567
+          },
+          "AP75": {
+            "delta": 1.9401261373422614,
+            "lo": -0.25435971684790637,
+            "hi": 3.7300487088529755
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "AP50": {
+            "delta": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "AP75": {
+            "delta": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 1.0234037773457914,
+            "lo": 0.5773761401850892,
+            "hi": 1.4023546652973402
+          },
+          "AP50": {
+            "delta": 0.4659494873806409,
+            "lo": -0.01014358303156406,
+            "hi": 0.8012341985867634
+          },
+          "AP75": {
+            "delta": 2.226830627276783,
+            "lo": 0.8704758993459006,
+            "hi": 3.345804320975843
+          }
+        }
+      }
+    },
+    "few_four_plain": {
+      "sha256": "ade9109f94c5ce0ec37172af205e95bef58cfbaca5da2a6659c9dfd2eeb4fb6f",
+      "detections": 70492,
+      "metrics": {
+        "AP": 61.08998670976795,
+        "AP50": 92.34435440218547,
+        "AP75": 74.16187699067174,
+        "APs": 60.72308639049248,
+        "APm": 65.40527157492183,
+        "APl": 47.14845929563676,
+        "AR100": 69.07407407407406,
+        "AP90": 4.754524354475176
+      },
+      "max_abs_difference": 1.4210854715202004e-14,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 1.0170098573899367,
+            "lo": -0.04624558599767796,
+            "hi": 1.8726572312617886
+          },
+          "AP50": {
+            "delta": 1.1203577832678064,
+            "lo": 0.4275309171738801,
+            "hi": 1.7741336852909024
+          },
+          "AP75": {
+            "delta": 2.2377235199310377,
+            "lo": 0.12250434398550461,
+            "hi": 3.943783920309839
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -0.02082540636438779,
+            "lo": -1.0734623697293098,
+            "hi": 0.8660250681357474
+          },
+          "AP50": {
+            "delta": 0.912638580951679,
+            "lo": 0.377084238758021,
+            "hi": 1.3108546688221359
+          },
+          "AP75": {
+            "delta": 1.2320342979989078,
+            "lo": -0.8511891361244351,
+            "hi": 3.0006152184058696
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.3676136484200754,
+            "lo": -0.5861631234320546,
+            "hi": -0.138844074731019
+          },
+          "AP50": {
+            "delta": -0.12956698266228273,
+            "lo": -0.3533557065650488,
+            "hi": 0.1984766435100876
+          },
+          "AP75": {
+            "delta": -0.7080918393433535,
+            "lo": -1.2392540985570046,
+            "hi": -0.17453464149838568
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.655790128925716,
+            "lo": 0.22555114531068982,
+            "hi": 1.03767311265595
+          },
+          "AP50": {
+            "delta": 0.3363825047183582,
+            "lo": 0.0014236171538296856,
+            "hi": 0.6231340444481855
+          },
+          "AP75": {
+            "delta": 1.5187387879334295,
+            "lo": 0.22930496694171829,
+            "hi": 2.6061560108316537
+          }
+        }
+      }
+    },
+    "few_four_top": {
+      "sha256": "7cd29aed7c1922365e7ea003fc41b93be0ce599b84fe2fda878773ea501e02fe",
+      "detections": 70492,
+      "metrics": {
+        "AP": 59.92254395201708,
+        "AP50": 92.12139674900492,
+        "AP75": 72.7525988400175,
+        "APs": 59.431457740027724,
+        "APm": 64.60720116775839,
+        "APl": 43.498679592159796,
+        "AR100": 68.83838383838383,
+        "AP90": 4.464589934110082
+      },
+      "max_abs_difference": 2.842170943040401e-14,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": -0.15043290036095414,
+            "lo": -1.1937385897652126,
+            "hi": 0.7612812209008905
+          },
+          "AP50": {
+            "delta": 0.8974001300872487,
+            "lo": 0.08695260283085808,
+            "hi": 1.5300742030864145
+          },
+          "AP75": {
+            "delta": 0.8284453692767499,
+            "lo": -1.4636195288417997,
+            "hi": 3.0474955985934757
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -1.1882681641152786,
+            "lo": -2.183869666810449,
+            "hi": -0.3137231205684794
+          },
+          "AP50": {
+            "delta": 0.6896809277711213,
+            "lo": 0.055534034960727396,
+            "hi": 1.1360305019931476
+          },
+          "AP75": {
+            "delta": -0.1772438526553799,
+            "lo": -2.373440049614285,
+            "hi": 2.01243445594496
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -1.5350564061709662,
+            "lo": -1.8296015893313473,
+            "hi": -1.119907548636361
+          },
+          "AP50": {
+            "delta": -0.35252463584284044,
+            "lo": -0.7563233734543029,
+            "hi": 0.0774056952412792
+          },
+          "AP75": {
+            "delta": -2.1173699899976413,
+            "lo": -3.224253025258222,
+            "hi": -0.8474674815225327
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": -0.5116526288251748,
+            "lo": -0.8682298290495328,
+            "hi": -0.09945439047671845
+          },
+          "AP50": {
+            "delta": 0.11342485153780046,
+            "lo": -0.40876385890619354,
+            "hi": 0.5261786411289296
+          },
+          "AP75": {
+            "delta": 0.10946063727914179,
+            "lo": -1.4196307064895055,
+            "hi": 1.7030282760979039
+          }
+        }
+      }
+    },
+    "few_four_trim": {
+      "sha256": "01c2a83c19e77e4f5963ce11257f2600a4eaaf51d115c11c1fb305fbc6712da4",
+      "detections": 70492,
+      "metrics": {
+        "AP": 60.94657666648161,
+        "AP50": 92.28026089372153,
+        "AP75": 74.44505712641572,
+        "APs": 60.488042211250935,
+        "APm": 64.80850605357588,
+        "APl": 44.10397759593889,
+        "AR100": 68.989898989899,
+        "AP90": 4.704060414476399
+      },
+      "max_abs_difference": 0.0,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 0.8735998141035921,
+            "lo": -0.33886356472652024,
+            "hi": 1.9658492845832556
+          },
+          "AP50": {
+            "delta": 1.0562642748038655,
+            "lo": 0.28340617131600787,
+            "hi": 1.8609898497050223
+          },
+          "AP75": {
+            "delta": 2.5209036556749993,
+            "lo": 0.5196000917588969,
+            "hi": 4.392899506466644
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -0.16423544965073233,
+            "lo": -1.244458054605512,
+            "hi": 0.8617092906255567
+          },
+          "AP50": {
+            "delta": 0.8485450724877381,
+            "lo": 0.22876059508279062,
+            "hi": 1.4544656783235876
+          },
+          "AP75": {
+            "delta": 1.5152144337428695,
+            "lo": -0.11936936736354148,
+            "hi": 3.078357392415276
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.5110236917064199,
+            "lo": -1.1889209569173094,
+            "hi": 0.1532323834477993
+          },
+          "AP50": {
+            "delta": -0.19366049112622363,
+            "lo": -0.41106775513779503,
+            "hi": 0.09502314209319239
+          },
+          "AP75": {
+            "delta": -0.4249117035993919,
+            "lo": -2.0101979450697445,
+            "hi": 1.3230991006093082
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.5123800856393714,
+            "lo": -0.4873472248425248,
+            "hi": 1.3909513650522924
+          },
+          "AP50": {
+            "delta": 0.27228899625441727,
+            "lo": -0.15882727974917757,
+            "hi": 0.7127389388519454
+          },
+          "AP75": {
+            "delta": 1.8019189236773911,
+            "lo": -0.0720369386973594,
+            "hi": 3.625355531273973
+          }
+        }
+      }
+    },
+    "few_four_vote": {
+      "sha256": "d42001311f970830fb5193d837b387c32dc6e87089dd9c3641be6ccff6effada",
+      "detections": 70492,
+      "metrics": {
+        "AP": 61.1573008607125,
+        "AP50": 92.32081478839014,
+        "AP75": 74.20335391514003,
+        "APs": 60.71279724718366,
+        "APm": 65.43590841975939,
+        "APl": 46.766677708850324,
+        "AR100": 69.0347923681257,
+        "AP90": 4.834108802734949
+      },
+      "max_abs_difference": 2.842170943040401e-14,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 1.084324008334491,
+            "lo": 0.01232479128778704,
+            "hi": 1.9775830587327037
+          },
+          "AP50": {
+            "delta": 1.0968181694724706,
+            "lo": 0.3636850884539623,
+            "hi": 1.7112144580324726
+          },
+          "AP75": {
+            "delta": 2.2792004443992795,
+            "lo": 0.19993032793526638,
+            "hi": 3.9987006949624067
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": 0.0464887445801665,
+            "lo": -0.97887290241974,
+            "hi": 0.9275372040366988
+          },
+          "AP50": {
+            "delta": 0.8890989671563432,
+            "lo": 0.3087797844313325,
+            "hi": 1.246985912017821
+          },
+          "AP75": {
+            "delta": 1.2735112224671497,
+            "lo": -0.724871735961621,
+            "hi": 3.0420417412372895
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.3002994974755211,
+            "lo": -0.5122465178856842,
+            "hi": -0.07510884576148097
+          },
+          "AP50": {
+            "delta": -0.1531065964576186,
+            "lo": -0.4023438968771309,
+            "hi": 0.12035709940924934
+          },
+          "AP75": {
+            "delta": -0.6666149148751117,
+            "lo": -1.170601121490678,
+            "hi": -0.12747734352158996
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.7231042798702703,
+            "lo": 0.3106460996207415,
+            "hi": 1.1077450114493301
+          },
+          "AP50": {
+            "delta": 0.3128428909230223,
+            "lo": -0.07109712746930086,
+            "hi": 0.5775949919854565
+          },
+          "AP75": {
+            "delta": 1.5602157124016713,
+            "lo": 0.2845415889180529,
+            "hi": 2.69885086656419
+          }
+        }
+      }
+    },
+    "few_two_cover": {
+      "sha256": "d3fc7273a8dc18d8a89e05b09d83bf1a16d638de50d034409e07fe49d51c07ab",
+      "detections": 69352,
+      "metrics": {
+        "AP": 60.95395630478758,
+        "AP50": 91.51701092455224,
+        "AP75": 73.05678315647235,
+        "APs": 60.724642069215896,
+        "APm": 63.7518522497766,
+        "APl": 44.4406664060916,
+        "AR100": 68.48484848484848,
+        "AP90": 6.696262145991787
+      },
+      "max_abs_difference": 0.0,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 0.8809794524095622,
+            "lo": -0.13597082550218892,
+            "hi": 1.8206771717277848
+          },
+          "AP50": {
+            "delta": 0.2930143056345713,
+            "lo": -0.5997100729596536,
+            "hi": 1.0703002609141157
+          },
+          "AP75": {
+            "delta": 1.1326296857316294,
+            "lo": -1.0626182947034502,
+            "hi": 3.343612278811023
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -0.15685581134476223,
+            "lo": -1.1724892268653615,
+            "hi": 0.7931036247996612
+          },
+          "AP50": {
+            "delta": 0.08529510331844392,
+            "lo": -0.6989006272369845,
+            "hi": 0.6536539690535857
+          },
+          "AP75": {
+            "delta": 0.12694046379949953,
+            "lo": -1.9162925641341637,
+            "hi": 2.52842617903421
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.5036440534004498,
+            "lo": -1.5303392675856966,
+            "hi": 0.5969701110750899
+          },
+          "AP50": {
+            "delta": -0.9569104602955179,
+            "lo": -1.6360050893608133,
+            "hi": -0.2557460953605246
+          },
+          "AP75": {
+            "delta": -1.8131856735427618,
+            "lo": -3.610627719387752,
+            "hi": 0.19006307818235926
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.5197597239453415,
+            "lo": -0.3551214286076517,
+            "hi": 1.4213765362930808
+          },
+          "AP50": {
+            "delta": -0.49096097291487695,
+            "lo": -1.231246151260749,
+            "hi": 0.11083187149644119
+          },
+          "AP75": {
+            "delta": 0.4136449537340212,
+            "lo": -1.4843050139844955,
+            "hi": 2.3930902478982716
+          }
+        }
+      }
+    },
+    "few_two_distance": {
+      "sha256": "381dd57e81c8bea0e1d42cfc0b4a95b88a76fbb64cb9ab8a5281dbca016ebdc9",
+      "detections": 69352,
+      "metrics": {
+        "AP": 61.357332505848184,
+        "AP50": 91.5443392255764,
+        "AP75": 73.71433245643547,
+        "APs": 61.07555279721926,
+        "APm": 64.70406570282732,
+        "APl": 42.256352749164144,
+        "AR100": 68.63636363636364,
+        "AP90": 6.67651292931563
+      },
+      "max_abs_difference": 7.105427357601002e-15,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 1.2843556534701719,
+            "lo": 0.5623687302101631,
+            "hi": 1.9456211388195492
+          },
+          "AP50": {
+            "delta": 0.32034260665872694,
+            "lo": -0.4880016999804987,
+            "hi": 1.0738593017278728
+          },
+          "AP75": {
+            "delta": 1.7901789856947516,
+            "lo": 0.41610910778835974,
+            "hi": 3.0624448380623663
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": 0.24652038971584744,
+            "lo": -0.37790273102762517,
+            "hi": 0.8569028590874044
+          },
+          "AP50": {
+            "delta": 0.11262340434259954,
+            "lo": -0.4662310395475778,
+            "hi": 0.5939932367950322
+          },
+          "AP75": {
+            "delta": 0.7844897637626218,
+            "lo": -0.28447475664365884,
+            "hi": 2.104731883643522
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.10026785233984015,
+            "lo": -0.6664857201466298,
+            "hi": 0.6618576047495218
+          },
+          "AP50": {
+            "delta": -0.9295821592713622,
+            "lo": -1.5286550761939903,
+            "hi": -0.2864536541507449
+          },
+          "AP75": {
+            "delta": -1.1556363735796396,
+            "lo": -2.3625793725778483,
+            "hi": 0.41383466053133156
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.9231359250059512,
+            "lo": 0.2730321962548816,
+            "hi": 1.666089463469531
+          },
+          "AP50": {
+            "delta": -0.4636326718907213,
+            "lo": -1.0811700521293552,
+            "hi": 0.07008480452005905
+          },
+          "AP75": {
+            "delta": 1.0711942536971435,
+            "lo": -0.19780503807583044,
+            "hi": 2.4302385868219694
+          }
+        }
+      }
+    },
+    "few_two_plain": {
+      "sha256": "94827909f88febc79e524cd5f7cec4c9595f6ca693d813df3f5c48a22a38640c",
+      "detections": 69352,
+      "metrics": {
+        "AP": 60.99810189051523,
+        "AP50": 91.53143928973523,
+        "AP75": 73.11553347261737,
+        "APs": 60.81173128611974,
+        "APm": 63.71956320533428,
+        "APl": 42.265303362891196,
+        "AR100": 68.6026936026936,
+        "AP90": 6.306450697657076
+      },
+      "max_abs_difference": 7.105427357601002e-15,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 0.9251250381372174,
+            "lo": 0.13118364763869955,
+            "hi": 1.6439827876244248
+          },
+          "AP50": {
+            "delta": 0.30744267081756504,
+            "lo": -0.6516933077924524,
+            "hi": 1.0785552554233233
+          },
+          "AP75": {
+            "delta": 1.1913800018766523,
+            "lo": -0.17114050406766024,
+            "hi": 2.7907330560110863
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -0.11271022561710708,
+            "lo": -0.7925730873467656,
+            "hi": 0.5701069250883021
+          },
+          "AP50": {
+            "delta": 0.09972346850143765,
+            "lo": -0.6706116311338726,
+            "hi": 0.6402157710060546
+          },
+          "AP75": {
+            "delta": 0.18569077994452243,
+            "lo": -1.075145451524211,
+            "hi": 1.8455536190649124
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.4594984676727947,
+            "lo": -1.2453688817481656,
+            "hi": 0.5397200783525747
+          },
+          "AP50": {
+            "delta": -0.9424820951125241,
+            "lo": -1.583040580945576,
+            "hi": -0.2946093800698437
+          },
+          "AP75": {
+            "delta": -1.754435357397739,
+            "lo": -3.3532560355836774,
+            "hi": 0.18034510511884477
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.5639053096729967,
+            "lo": -0.21412110603888831,
+            "hi": 1.5043365732278715
+          },
+          "AP50": {
+            "delta": -0.4765326077318832,
+            "lo": -1.2059349642540702,
+            "hi": 0.09875424300743588
+          },
+          "AP75": {
+            "delta": 0.4723952698790441,
+            "lo": -1.0020626038443026,
+            "hi": 2.218414051419073
+          }
+        }
+      }
+    },
+    "few_two_top": {
+      "sha256": "a5c5cf446f23113eb2f2fde079da3f5ea2ddb9ebcbd2ac1723fd8b175fffb78f",
+      "detections": 69352,
+      "metrics": {
+        "AP": 61.12734642243519,
+        "AP50": 91.49941794440903,
+        "AP75": 73.2816200724772,
+        "APs": 60.918040299808254,
+        "APm": 63.95802121106681,
+        "APl": 41.31325426540468,
+        "AR100": 68.6026936026936,
+        "AP90": 6.526889183346424
+      },
+      "max_abs_difference": 7.105427357601002e-15,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 1.054369570057176,
+            "lo": 0.28116935321023034,
+            "hi": 1.762297076842325
+          },
+          "AP50": {
+            "delta": 0.2754213254913651,
+            "lo": -0.6485667715582967,
+            "hi": 1.0574223340504092
+          },
+          "AP75": {
+            "delta": 1.3574666017364763,
+            "lo": -0.016412135865459705,
+            "hi": 2.9193145991935716
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": 0.016534306302851576,
+            "lo": -0.6549452488527872,
+            "hi": 0.6968251303984332
+          },
+          "AP50": {
+            "delta": 0.06770212317523772,
+            "lo": -0.6574252188339453,
+            "hi": 0.6198303625634846
+          },
+          "AP75": {
+            "delta": 0.3517773798043464,
+            "lo": -0.9180283690082043,
+            "hi": 1.954291516747143
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.330253935752836,
+            "lo": -1.075357186572733,
+            "hi": 0.6289467258756851
+          },
+          "AP50": {
+            "delta": -0.9745034404387241,
+            "lo": -1.5822168276776352,
+            "hi": -0.3088304187877809
+          },
+          "AP75": {
+            "delta": -1.588348757537915,
+            "lo": -3.068692006764622,
+            "hi": 0.32013125576181445
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.6931498415929553,
+            "lo": -0.05106515207915816,
+            "hi": 1.6129282178250732
+          },
+          "AP50": {
+            "delta": -0.5085539530580832,
+            "lo": -1.1960013626450952,
+            "hi": 0.06452169204036759
+          },
+          "AP75": {
+            "delta": 0.6384818697388681,
+            "lo": -0.8248815394081237,
+            "hi": 2.320397036326321
+          }
+        }
+      }
+    },
+    "few_two_trim": {
+      "sha256": "b4374203bca56f576dba478ee9c99c646e81a2f14a6e9dabeb7fdfcd3ff716ac",
+      "detections": 69352,
+      "metrics": {
+        "AP": 60.7876207201248,
+        "AP50": 91.68322924789435,
+        "AP75": 73.04231173967042,
+        "APs": 60.542774659322895,
+        "APm": 63.84559085364927,
+        "APl": 41.0384694231025,
+        "AR100": 68.47923681257015,
+        "AP90": 6.361510828253139
+      },
+      "max_abs_difference": 0.0,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 0.7146438677467799,
+            "lo": -0.2088650467433684,
+            "hi": 1.5538836005444232
+          },
+          "AP50": {
+            "delta": 0.4592326289766788,
+            "lo": -0.4255265835860214,
+            "hi": 1.2128476309074474
+          },
+          "AP75": {
+            "delta": 1.1181582689297045,
+            "lo": -0.8255191175191314,
+            "hi": 2.905569158321764
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -0.32319139600754454,
+            "lo": -1.061256677374136,
+            "hi": 0.3705998802724908
+          },
+          "AP50": {
+            "delta": 0.25151342666055143,
+            "lo": -0.4072012966840067,
+            "hi": 0.7496392409211818
+          },
+          "AP75": {
+            "delta": 0.11246904699757465,
+            "lo": -1.4545077222518459,
+            "hi": 1.6569241216575163
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.6699796380632321,
+            "lo": -1.4770756324559975,
+            "hi": 0.24373836371062657
+          },
+          "AP50": {
+            "delta": -0.7906921369534103,
+            "lo": -1.3351331311434844,
+            "hi": -0.23670215335298653
+          },
+          "AP75": {
+            "delta": -1.8276570903446867,
+            "lo": -3.839247381366176,
+            "hi": 0.5042389102288093
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.3534241392825592,
+            "lo": -0.6660967502962437,
+            "hi": 1.3827857888993649
+          },
+          "AP50": {
+            "delta": -0.32474264957276944,
+            "lo": -1.0290717086502787,
+            "hi": 0.24505903851248864
+          },
+          "AP75": {
+            "delta": 0.39917353693209634,
+            "lo": -1.664241230479941,
+            "hi": 2.630646286849311
+          }
+        }
+      }
+    },
+    "few_two_vote": {
+      "sha256": "a5c5cf446f23113eb2f2fde079da3f5ea2ddb9ebcbd2ac1723fd8b175fffb78f",
+      "detections": 69352,
+      "metrics": {
+        "AP": 61.12734642243519,
+        "AP50": 91.49941794440903,
+        "AP75": 73.2816200724772,
+        "APs": 60.918040299808254,
+        "APm": 63.95802121106681,
+        "APl": 41.31325426540468,
+        "AR100": 68.6026936026936,
+        "AP90": 6.526889183346424
+      },
+      "max_abs_difference": 7.105427357601002e-15,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 1.054369570057176,
+            "lo": 0.28116935321023034,
+            "hi": 1.762297076842325
+          },
+          "AP50": {
+            "delta": 0.2754213254913651,
+            "lo": -0.6485667715582967,
+            "hi": 1.0574223340504092
+          },
+          "AP75": {
+            "delta": 1.3574666017364763,
+            "lo": -0.016412135865459705,
+            "hi": 2.9193145991935716
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": 0.016534306302851576,
+            "lo": -0.6549452488527872,
+            "hi": 0.6968251303984332
+          },
+          "AP50": {
+            "delta": 0.06770212317523772,
+            "lo": -0.6574252188339453,
+            "hi": 0.6198303625634846
+          },
+          "AP75": {
+            "delta": 0.3517773798043464,
+            "lo": -0.9180283690082043,
+            "hi": 1.954291516747143
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.330253935752836,
+            "lo": -1.075357186572733,
+            "hi": 0.6289467258756851
+          },
+          "AP50": {
+            "delta": -0.9745034404387241,
+            "lo": -1.5822168276776352,
+            "hi": -0.3088304187877809
+          },
+          "AP75": {
+            "delta": -1.588348757537915,
+            "lo": -3.068692006764622,
+            "hi": 0.32013125576181445
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.6931498415929553,
+            "lo": -0.05106515207915816,
+            "hi": 1.6129282178250732
+          },
+          "AP50": {
+            "delta": -0.5085539530580832,
+            "lo": -1.1960013626450952,
+            "hi": 0.06452169204036759
+          },
+          "AP75": {
+            "delta": 0.6384818697388681,
+            "lo": -0.8248815394081237,
+            "hi": 2.320397036326321
+          }
+        }
+      }
+    },
+    "many_eight_cover": {
+      "sha256": "9c17aed6e3f7012644f71ee274b0a1096fde6d9b81e4a7e80de523bcddf52b2e",
+      "detections": 70500,
+      "metrics": {
+        "AP": 60.35327811563962,
+        "AP50": 92.29616029430686,
+        "AP75": 72.8784565295817,
+        "APs": 59.6827554530355,
+        "APm": 66.19310025824895,
+        "APl": 51.18837936164916,
+        "AR100": 68.44556677890012,
+        "AP90": 3.7381090410607714
+      },
+      "max_abs_difference": 7.105427357601002e-15,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 0.28030126326159177,
+            "lo": -1.0057623648993932,
+            "hi": 1.4662035421363804
+          },
+          "AP50": {
+            "delta": 1.0721636753891914,
+            "lo": 0.22853197205780307,
+            "hi": 1.9096607734635336
+          },
+          "AP75": {
+            "delta": 0.9543030588409778,
+            "lo": -1.5994565243778545,
+            "hi": 3.483537732709575
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -0.7575340004927327,
+            "lo": -2.084451672069687,
+            "hi": 0.5168956655241762
+          },
+          "AP50": {
+            "delta": 0.864444473073064,
+            "lo": 0.024715046273666275,
+            "hi": 1.6699681150296415
+          },
+          "AP75": {
+            "delta": -0.05138616309115207,
+            "lo": -3.0573574018214993,
+            "hi": 2.997227165709794
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -1.1043222425484203,
+            "lo": -1.8726895089549527,
+            "hi": -0.2491425570618431
+          },
+          "AP50": {
+            "delta": -0.17776109054089773,
+            "lo": -0.8210981789486919,
+            "hi": 0.7699152078006143
+          },
+          "AP75": {
+            "delta": -1.9915123004334134,
+            "lo": -3.8601845698754222,
+            "hi": 0.15479280517564017
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": -0.08091846520262891,
+            "lo": -0.7426632857978077,
+            "hi": 0.6839906544583684
+          },
+          "AP50": {
+            "delta": 0.2881883968397432,
+            "lo": -0.6218690636056519,
+            "hi": 1.3108933381762167
+          },
+          "AP75": {
+            "delta": 0.23531832684336962,
+            "lo": -1.5496892648037728,
+            "hi": 2.2297510961255003
+          }
+        }
+      }
+    },
+    "many_eight_distance": {
+      "sha256": "aadaae3b930b3052ffcd3208c6e11ca5aad65a9482b37edfb33f2742132f7956",
+      "detections": 70500,
+      "metrics": {
+        "AP": 60.34913477240862,
+        "AP50": 92.51548964816261,
+        "AP75": 73.40020868679798,
+        "APs": 59.630010745051884,
+        "APm": 65.74307520035194,
+        "APl": 50.99075818619616,
+        "AR100": 68.13692480359147,
+        "AP90": 3.641857025749883
+      },
+      "max_abs_difference": 0.0,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 0.2761579200305988,
+            "lo": -0.8770468995649588,
+            "hi": 1.1770057155576044
+          },
+          "AP50": {
+            "delta": 1.291493029244947,
+            "lo": 0.3946716195717528,
+            "hi": 2.1542709103586466
+          },
+          "AP75": {
+            "delta": 1.4760552160572615,
+            "lo": -0.16889960496804757,
+            "hi": 3.179350075721998
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -0.7616773437237256,
+            "lo": -1.8867827457905062,
+            "hi": 0.17045960192328688
+          },
+          "AP50": {
+            "delta": 1.0837738269288195,
+            "lo": 0.2112598521770405,
+            "hi": 1.8392333460645856
+          },
+          "AP75": {
+            "delta": 0.4703659941251317,
+            "lo": -1.2054553818236937,
+            "hi": 2.257381418169489
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -1.1084655857794132,
+            "lo": -1.713139261292792,
+            "hi": -0.40078313775839436
+          },
+          "AP50": {
+            "delta": 0.041568263314857745,
+            "lo": -0.6054409564168808,
+            "hi": 0.8929369043289058
+          },
+          "AP75": {
+            "delta": -1.4697601432171297,
+            "lo": -3.236506330250244,
+            "hi": 0.32422159975433085
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": -0.08506180843362188,
+            "lo": -0.7855933179988215,
+            "hi": 0.6077401770625087
+          },
+          "AP50": {
+            "delta": 0.5075177506954986,
+            "lo": -0.41156661830152574,
+            "hi": 1.4270154682695564
+          },
+          "AP75": {
+            "delta": 0.7570704840596534,
+            "lo": -0.7317961144910992,
+            "hi": 2.335956568514756
+          }
+        }
+      }
+    },
+    "many_eight_plain": {
+      "sha256": "1dcd7ffda00fe5776dc911b8fa9a825aa7267aa3fd396f8b63cf963d61e86017",
+      "detections": 70500,
+      "metrics": {
+        "AP": 60.296095017523946,
+        "AP50": 92.57815897372275,
+        "AP75": 73.52231571210142,
+        "APs": 59.753628196039145,
+        "APm": 65.21069132025399,
+        "APl": 52.66943367825174,
+        "AR100": 68.49046015712683,
+        "AP90": 3.5652681619271918
+      },
+      "max_abs_difference": 1.4210854715202004e-14,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 0.22311816514593374,
+            "lo": -0.9905863842826662,
+            "hi": 1.2775098325385914
+          },
+          "AP50": {
+            "delta": 1.3541623548050836,
+            "lo": 0.4596014788800993,
+            "hi": 2.2364338417901037
+          },
+          "AP75": {
+            "delta": 1.5981622413607113,
+            "lo": -0.2589434694161017,
+            "hi": 3.498905236007845
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -0.8147170986083907,
+            "lo": -1.995895012757996,
+            "hi": 0.28731836585552223
+          },
+          "AP50": {
+            "delta": 1.1464431524889562,
+            "lo": 0.2639647472212676,
+            "hi": 1.985980975343683
+          },
+          "AP75": {
+            "delta": 0.5924730194285814,
+            "lo": -1.4177490208665628,
+            "hi": 2.795228340113285
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -1.1615053406640783,
+            "lo": -1.7989015511545132,
+            "hi": -0.3651025713385398
+          },
+          "AP50": {
+            "delta": 0.10423758887499446,
+            "lo": -0.5117141400223222,
+            "hi": 1.0118797704195914
+          },
+          "AP75": {
+            "delta": -1.34765311791368,
+            "lo": -2.842519297417539,
+            "hi": 0.2664449104867414
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": -0.13810156331828694,
+            "lo": -0.8202106114510876,
+            "hi": 0.6631881152471205
+          },
+          "AP50": {
+            "delta": 0.5701870762556354,
+            "lo": -0.3123583963736816,
+            "hi": 1.567144003816475
+          },
+          "AP75": {
+            "delta": 0.8791775093631031,
+            "lo": -0.666730434754481,
+            "hi": 2.4287738314226495
+          }
+        }
+      }
+    },
+    "many_eight_top": {
+      "sha256": "89e2d857b34ad4def2852471b5e356c3f28095fc80945c84d07119983ff1c1e2",
+      "detections": 70500,
+      "metrics": {
+        "AP": 56.231276835301145,
+        "AP50": 91.92797606241815,
+        "AP75": 65.32713806863694,
+        "APs": 55.16270632353609,
+        "APm": 64.97690365196127,
+        "APl": 49.22233125278467,
+        "AR100": 66.66666666666667,
+        "AP90": 2.982734155389557
+      },
+      "max_abs_difference": 2.842170943040401e-14,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": -3.841700017076846,
+            "lo": -4.922662785557464,
+            "hi": -2.8292556111497342
+          },
+          "AP50": {
+            "delta": 0.7039794435004865,
+            "lo": -0.1739316781668375,
+            "hi": 1.3892224746230206
+          },
+          "AP75": {
+            "delta": -6.597015402103779,
+            "lo": -8.95459932065571,
+            "hi": -4.212483931106138
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -4.8795352808311705,
+            "lo": -5.960531450239247,
+            "hi": -3.8360797347254034
+          },
+          "AP50": {
+            "delta": 0.4962602411843591,
+            "lo": -0.37073094090380465,
+            "hi": 1.1693472110629983
+          },
+          "AP75": {
+            "delta": -7.602704624035908,
+            "lo": -10.324167215804183,
+            "hi": -4.849257086771632
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -5.226323522886858,
+            "lo": -6.2586476240720215,
+            "hi": -4.02859392780859
+          },
+          "AP50": {
+            "delta": -0.5459453224296027,
+            "lo": -1.2439018787019502,
+            "hi": 0.31037081404722594
+          },
+          "AP75": {
+            "delta": -9.54283076137817,
+            "lo": -12.00933874962383,
+            "hi": -6.443810268993406
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": -4.202919745541067,
+            "lo": -5.197124903500213,
+            "hi": -3.0457399562733
+          },
+          "AP50": {
+            "delta": -0.0799958350489618,
+            "lo": -1.042251289944265,
+            "hi": 0.7923218911420405
+          },
+          "AP75": {
+            "delta": -7.316000134101387,
+            "lo": -9.66473342124957,
+            "hi": -4.780797407416617
+          }
+        }
+      }
+    },
+    "many_eight_trim": {
+      "sha256": "389d20763d7403568091319e1894ffa06733cf57206ec54a09e00e9cf1293f27",
+      "detections": 70500,
+      "metrics": {
+        "AP": 59.728015460601135,
+        "AP50": 92.51398162111761,
+        "AP75": 72.4064844722776,
+        "APs": 59.04639866143631,
+        "APm": 65.02044490241354,
+        "APl": 50.86004373897932,
+        "AR100": 68.0976430976431,
+        "AP90": 3.1366436689161827
+      },
+      "max_abs_difference": 0.0,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": -0.34496139177688434,
+            "lo": -1.7462447340408693,
+            "hi": 0.8076373910406996
+          },
+          "AP50": {
+            "delta": 1.2899850021999413,
+            "lo": 0.3470854542126148,
+            "hi": 2.213729696622421
+          },
+          "AP75": {
+            "delta": 0.4823310015368776,
+            "lo": -1.4292950923127716,
+            "hi": 2.151787367861316
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -1.3827966555312088,
+            "lo": -2.678181380855394,
+            "hi": -0.22394796052149682
+          },
+          "AP50": {
+            "delta": 1.0822657998838139,
+            "lo": 0.20128780698283927,
+            "hi": 1.9906355606309603
+          },
+          "AP75": {
+            "delta": -0.5233582203952523,
+            "lo": -2.3344639502774087,
+            "hi": 1.1698780021978916
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -1.7295848975868964,
+            "lo": -2.518868114293191,
+            "hi": -0.9204012777739047
+          },
+          "AP50": {
+            "delta": 0.04006023626985211,
+            "lo": -0.5888044998049189,
+            "hi": 0.8967998455695346
+          },
+          "AP75": {
+            "delta": -2.4634843577375136,
+            "lo": -4.443635103441513,
+            "hi": -0.5163125413577458
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": -0.706181120241105,
+            "lo": -1.766461358556855,
+            "hi": 0.28145898651171286
+          },
+          "AP50": {
+            "delta": 0.506009723650493,
+            "lo": -0.42569697051568195,
+            "hi": 1.462925790024836
+          },
+          "AP75": {
+            "delta": -0.23665373046073057,
+            "lo": -2.1494016811256254,
+            "hi": 1.4178943995319129
+          }
+        }
+      }
+    },
+    "many_eight_vote": {
+      "sha256": "50eb113055d2c464b95d7f8573e61cf1867e552364133e8709a41e158765ac7b",
+      "detections": 70500,
+      "metrics": {
+        "AP": 60.3118939760528,
+        "AP50": 92.41608088959907,
+        "AP75": 73.4847576236884,
+        "APs": 59.67044231675437,
+        "APm": 65.46741451201952,
+        "APl": 51.80702117902876,
+        "AR100": 68.30527497194164,
+        "AP90": 3.6756478095918435
+      },
+      "max_abs_difference": 7.105427357601002e-15,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 0.23891712367478846,
+            "lo": -0.9778610693873169,
+            "hi": 1.2700870764930108
+          },
+          "AP50": {
+            "delta": 1.1920842706814057,
+            "lo": 0.3512230813184516,
+            "hi": 1.99979916401314
+          },
+          "AP75": {
+            "delta": 1.5606041529476755,
+            "lo": -0.2819805076669407,
+            "hi": 3.4668989499923955
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -0.798918140079536,
+            "lo": -1.9924943512906756,
+            "hi": 0.2768615037713772
+          },
+          "AP50": {
+            "delta": 0.9843650683652783,
+            "lo": 0.13431591677396926,
+            "hi": 1.7692607879366204
+          },
+          "AP75": {
+            "delta": 0.5549149310155457,
+            "lo": -1.4630121801340787,
+            "hi": 2.7711427078678534
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -1.1457063821352236,
+            "lo": -1.770253661591684,
+            "hi": -0.38138724203179364
+          },
+          "AP50": {
+            "delta": -0.05784049524868351,
+            "lo": -0.6713439716709158,
+            "hi": 0.8263288732373554
+          },
+          "AP75": {
+            "delta": -1.3852112063267157,
+            "lo": -2.8122589878248743,
+            "hi": 0.1683345502655086
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": -0.12230260478943222,
+            "lo": -0.8155019421221255,
+            "hi": 0.6371225681985566
+          },
+          "AP50": {
+            "delta": 0.4081089921319574,
+            "lo": -0.4646719477989183,
+            "hi": 1.3665928113442456
+          },
+          "AP75": {
+            "delta": 0.8416194209500674,
+            "lo": -0.6387652342760024,
+            "hi": 2.374017125175401
+          }
+        }
+      }
+    },
+    "many_six_cover": {
+      "sha256": "5ce180ea8793032d72cc03d7d5466431980bd0fe7ca7746876fa6e6d2a3bad64",
+      "detections": 70500,
+      "metrics": {
+        "AP": 61.138805290222685,
+        "AP50": 92.32007575316776,
+        "AP75": 74.0245874726629,
+        "APs": 60.52274792740047,
+        "APm": 66.26261645709882,
+        "APl": 54.8641729324694,
+        "AR100": 68.55218855218854,
+        "AP90": 5.0142818261275455
+      },
+      "max_abs_difference": 7.105427357601002e-15,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 1.0658284378446723,
+            "lo": 0.05345186427672766,
+            "hi": 1.9355340436108794
+          },
+          "AP50": {
+            "delta": 1.0960791342500897,
+            "lo": 0.4146271028166201,
+            "hi": 1.706347327871041
+          },
+          "AP75": {
+            "delta": 2.1004340019221814,
+            "lo": 0.3324779921264355,
+            "hi": 4.081117829606513
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": 0.02799317409034785,
+            "lo": -0.9062463093194234,
+            "hi": 0.9336101096934233
+          },
+          "AP50": {
+            "delta": 0.8883599319339623,
+            "lo": 0.27520853595419015,
+            "hi": 1.4584271559404633
+          },
+          "AP75": {
+            "delta": 1.0947447799900516,
+            "lo": -0.9000306876320646,
+            "hi": 3.312808263798693
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.31879506796533974,
+            "lo": -0.8549347493426224,
+            "hi": 0.3100881009878905
+          },
+          "AP50": {
+            "delta": -0.15384563167999943,
+            "lo": -0.5167035197534158,
+            "hi": 0.481996672443427
+          },
+          "AP75": {
+            "delta": -0.8453813573522098,
+            "lo": -2.0793116379145284,
+            "hi": 0.6856686913008019
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.7046087093804516,
+            "lo": 0.2669497664183233,
+            "hi": 1.1691923765214456
+          },
+          "AP50": {
+            "delta": 0.3121038557006415,
+            "lo": -0.3118823464540924,
+            "hi": 0.9392730248379144
+          },
+          "AP75": {
+            "delta": 1.3814492699245733,
+            "lo": 0.052030022238789206,
+            "hi": 2.9012894474687467
+          }
+        }
+      }
+    },
+    "many_six_distance": {
+      "sha256": "d006a880e439add9eed8a16c7a88ebbc17271b2c22f756afc51a2818ef45b5e2",
+      "detections": 70500,
+      "metrics": {
+        "AP": 60.97565432936195,
+        "AP50": 92.52205133745585,
+        "AP75": 74.28559628482704,
+        "APs": 60.3730403730246,
+        "APm": 65.94865563425277,
+        "APl": 54.38595843107728,
+        "AR100": 68.43434343434342,
+        "AP90": 4.401531341443487
+      },
+      "max_abs_difference": 1.4210854715202004e-14,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 0.902677476983925,
+            "lo": -0.06877800949707032,
+            "hi": 1.7426676528496088
+          },
+          "AP50": {
+            "delta": 1.2980547185381823,
+            "lo": 0.5068780385393836,
+            "hi": 2.0889342418565273
+          },
+          "AP75": {
+            "delta": 2.3614428140863026,
+            "lo": 0.7760367809207651,
+            "hi": 3.998966957880913
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -0.13515778677039947,
+            "lo": -1.0998457810973297,
+            "hi": 0.7046198052704017
+          },
+          "AP50": {
+            "delta": 1.090335516222055,
+            "lo": 0.3482963591902994,
+            "hi": 1.7275391421478103
+          },
+          "AP75": {
+            "delta": 1.3557535921541728,
+            "lo": -0.20947504191723496,
+            "hi": 3.125478717594029
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.48194602882608706,
+            "lo": -0.8280472459610886,
+            "hi": -0.030084838144762576
+          },
+          "AP50": {
+            "delta": 0.04812995260809316,
+            "lo": -0.3007728006890666,
+            "hi": 0.59074933857439
+          },
+          "AP75": {
+            "delta": -0.5843725451880886,
+            "lo": -2.02517299595315,
+            "hi": 0.8907076596000412
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.5414577485197043,
+            "lo": 0.03949361956621225,
+            "hi": 1.0539243802458707
+          },
+          "AP50": {
+            "delta": 0.5140794399887341,
+            "lo": -0.16168706927004592,
+            "hi": 1.1550770262920722
+          },
+          "AP75": {
+            "delta": 1.6424580820886945,
+            "lo": 0.3314511405230885,
+            "hi": 3.1237113099563696
+          }
+        }
+      }
+    },
+    "many_six_plain": {
+      "sha256": "550018f89cfd38b31000da5f6e6304bfe6cb1c54c1c80377c3481900616e6882",
+      "detections": 70500,
+      "metrics": {
+        "AP": 61.16741096606702,
+        "AP50": 92.55359381126526,
+        "AP75": 73.97740733547221,
+        "APs": 60.63928724801766,
+        "APm": 65.82056237366687,
+        "APl": 53.90521539152022,
+        "AR100": 68.72615039281705,
+        "AP90": 4.89557522400534
+      },
+      "max_abs_difference": 2.842170943040401e-14,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 1.0944341136890117,
+            "lo": 0.09339811008212653,
+            "hi": 1.906409083249566
+          },
+          "AP50": {
+            "delta": 1.3295971923475918,
+            "lo": 0.5584234580165799,
+            "hi": 1.968124164274554
+          },
+          "AP75": {
+            "delta": 2.0532538647314595,
+            "lo": 0.20604420606261478,
+            "hi": 4.0092703479471465
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": 0.05659884993468722,
+            "lo": -0.9268842367828763,
+            "hi": 0.892633753471457
+          },
+          "AP50": {
+            "delta": 1.1218779900314644,
+            "lo": 0.38830782708545153,
+            "hi": 1.6906845168447322
+          },
+          "AP75": {
+            "delta": 1.0475646427993297,
+            "lo": -0.8808415995954803,
+            "hi": 3.246865512321525
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.29018939212100037,
+            "lo": -0.7107107049593475,
+            "hi": 0.1865766822189559
+          },
+          "AP50": {
+            "delta": 0.0796724264175026,
+            "lo": -0.32805584255337444,
+            "hi": 0.6557948520370422
+          },
+          "AP75": {
+            "delta": -0.8925614945429317,
+            "lo": -2.217171120959848,
+            "hi": 0.49097135673945896
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.733214385224791,
+            "lo": 0.19756286617938343,
+            "hi": 1.2451645193242153
+          },
+          "AP50": {
+            "delta": 0.5456219137981435,
+            "lo": -0.1149308285511889,
+            "hi": 1.1363233012536018
+          },
+          "AP75": {
+            "delta": 1.3342691327338514,
+            "lo": -0.04094039388742167,
+            "hi": 2.8521144083344336
+          }
+        }
+      }
+    },
+    "many_six_top": {
+      "sha256": "f409dfd8ee5fa7c7c767ec92bcc11b1f44c5789718dbfd787f1e866b8d230c34",
+      "detections": 70500,
+      "metrics": {
+        "AP": 57.247969584746464,
+        "AP50": 92.09221116465012,
+        "AP75": 66.31159806440249,
+        "APs": 56.290888209176956,
+        "APm": 65.14745424302603,
+        "APl": 48.38830017065403,
+        "AR100": 67.30078563411898,
+        "AP90": 3.3753459517081357
+      },
+      "max_abs_difference": 1.4210854715202004e-14,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": -2.825007267631541,
+            "lo": -3.58308400229049,
+            "hi": -2.1004053529535827
+          },
+          "AP50": {
+            "delta": 0.8682145457324566,
+            "lo": 0.156744551321637,
+            "hi": 1.4520823688236222
+          },
+          "AP75": {
+            "delta": -5.612555406338231,
+            "lo": -7.938260581198222,
+            "hi": -3.4520784945639607
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -3.8628425313858656,
+            "lo": -4.6374483902504435,
+            "hi": -3.0790941636270657
+          },
+          "AP50": {
+            "delta": 0.6604953434163292,
+            "lo": 0.015666393786943192,
+            "hi": 1.2399347437377133
+          },
+          "AP75": {
+            "delta": -6.618244628270361,
+            "lo": -9.069083128255881,
+            "hi": -4.204099979421497
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -4.209630773441553,
+            "lo": -4.9742390595092365,
+            "hi": -3.2718647551896165
+          },
+          "AP50": {
+            "delta": -0.38171022019763257,
+            "lo": -0.8816924457746431,
+            "hi": 0.30767189061610384
+          },
+          "AP75": {
+            "delta": -8.558370765612622,
+            "lo": -10.691835819536333,
+            "hi": -5.804493904050025
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": -3.186226996095762,
+            "lo": -3.918805299143466,
+            "hi": -2.2711243177764078
+          },
+          "AP50": {
+            "delta": 0.08423926718300834,
+            "lo": -0.5830057094719204,
+            "hi": 0.7296641980159574
+          },
+          "AP75": {
+            "delta": -6.331540138335839,
+            "lo": -8.465171037098127,
+            "hi": -4.238066192526645
+          }
+        }
+      }
+    },
+    "many_six_trim": {
+      "sha256": "8f8ba4992ebba8e487fa158db28db86541fc60957bbaa3262353180b89d0438b",
+      "detections": 70500,
+      "metrics": {
+        "AP": 60.90515572226324,
+        "AP50": 92.54981706092084,
+        "AP75": 73.90392359420133,
+        "APs": 60.30258330140023,
+        "APm": 65.38146646174503,
+        "APl": 51.238672747417205,
+        "AR100": 68.40628507295173,
+        "AP90": 4.460122851821645
+      },
+      "max_abs_difference": 1.4210854715202004e-14,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 0.8321788698852046,
+            "lo": -0.24600775540066094,
+            "hi": 1.6955072288166726
+          },
+          "AP50": {
+            "delta": 1.3258204420031774,
+            "lo": 0.4543716715151035,
+            "hi": 2.1103912406326373
+          },
+          "AP75": {
+            "delta": 1.9797701234606109,
+            "lo": 0.16933817584083075,
+            "hi": 3.6317369769008057
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -0.20565639386911982,
+            "lo": -1.1719275986045223,
+            "hi": 0.6468987899453055
+          },
+          "AP50": {
+            "delta": 1.11810123968705,
+            "lo": 0.3523888163457684,
+            "hi": 1.8434341212458747
+          },
+          "AP75": {
+            "delta": 0.974080901528481,
+            "lo": -0.7098770416842061,
+            "hi": 2.6310450170035975
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.5524446359248074,
+            "lo": -1.0781966742681994,
+            "hi": 0.005791085877138033
+          },
+          "AP50": {
+            "delta": 0.07589567607308823,
+            "lo": -0.3632020221136642,
+            "hi": 0.7055201714279429
+          },
+          "AP75": {
+            "delta": -0.9660452358137803,
+            "lo": -2.5818704359600217,
+            "hi": 0.855317295200182
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.47095914142098394,
+            "lo": -0.331071186654778,
+            "hi": 1.1852332762994966
+          },
+          "AP50": {
+            "delta": 0.5418451634537291,
+            "lo": -0.18665584098051546,
+            "hi": 1.2906143147299385
+          },
+          "AP75": {
+            "delta": 1.2607853914630027,
+            "lo": -0.5081124220018225,
+            "hi": 3.0332376405833275
+          }
+        }
+      }
+    },
+    "many_six_vote": {
+      "sha256": "86d3a554092ba6c36ca92f92dd1603133b4d01541ed524556928bddde302093b",
+      "detections": 70500,
+      "metrics": {
+        "AP": 61.158532688854386,
+        "AP50": 92.43296903539522,
+        "AP75": 73.90382696431945,
+        "APs": 60.527684185854866,
+        "APm": 65.97189833756006,
+        "APl": 54.470360685330924,
+        "AR100": 68.52413019079685,
+        "AP90": 4.894633650195784
+      },
+      "max_abs_difference": 1.4210854715202004e-14,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 1.0855558364763596,
+            "lo": 0.09101835037825286,
+            "hi": 1.90591781185807
+          },
+          "AP50": {
+            "delta": 1.2089724164775504,
+            "lo": 0.4313411707251561,
+            "hi": 1.8117308199524695
+          },
+          "AP75": {
+            "delta": 1.9796734935787157,
+            "lo": 0.15474840296651748,
+            "hi": 3.989855033425343
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": 0.047720572722035115,
+            "lo": -0.9330514269357414,
+            "hi": 0.8834100095884396
+          },
+          "AP50": {
+            "delta": 1.001253214161423,
+            "lo": 0.29922644538543325,
+            "hi": 1.5206098379829853
+          },
+          "AP75": {
+            "delta": 0.9739842716465859,
+            "lo": -0.9014264246210946,
+            "hi": 3.1651609785400527
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.2990676693336525,
+            "lo": -0.726904896939206,
+            "hi": 0.18884045863008203
+          },
+          "AP50": {
+            "delta": -0.04095234945253878,
+            "lo": -0.45179316352967547,
+            "hi": 0.5018370089842487
+          },
+          "AP75": {
+            "delta": -0.9661418656956755,
+            "lo": -2.2369329378521243,
+            "hi": 0.5006868685491899
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.7243361080121389,
+            "lo": 0.17881552330200262,
+            "hi": 1.2337548684975592
+          },
+          "AP50": {
+            "delta": 0.4249971379281021,
+            "lo": -0.23469478204633099,
+            "hi": 0.9779900691450026
+          },
+          "AP75": {
+            "delta": 1.2606887615811075,
+            "lo": -0.04684728532018381,
+            "hi": 2.8515716038361725
+          }
+        }
+      }
+    },
+    "control_eight_distance": {
+      "sha256": "a1c93b3d80ff4c96d3d067d7fde432e470a6b7f3768cf39b870c0b6e7d434550",
+      "detections": 70500,
+      "metrics": {
+        "AP": 59.550433503310465,
+        "AP50": 92.41230610228463,
+        "AP75": 71.21975601103189,
+        "APs": 58.720196865775,
+        "APm": 65.91656000418766,
+        "APl": 50.99050494866357,
+        "AR100": 67.45230078563414,
+        "AP90": 3.4833709099690835
+      },
+      "max_abs_difference": 7.105427357601002e-15,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": -0.5225433490675613,
+            "lo": -1.561235226226346,
+            "hi": 0.3414617331770944
+          },
+          "AP50": {
+            "delta": 1.1883094833669645,
+            "lo": 0.3181421923046948,
+            "hi": 2.0111989975093736
+          },
+          "AP75": {
+            "delta": -0.7043974597088294,
+            "lo": -2.755198124091114,
+            "hi": 1.5560466165651807
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -1.5603786128218857,
+            "lo": -2.5967032654270223,
+            "hi": -0.6715714149891996
+          },
+          "AP50": {
+            "delta": 0.9805902810508371,
+            "lo": 0.13711833028467169,
+            "hi": 1.7331594340621124
+          },
+          "AP75": {
+            "delta": -1.7100866816409592,
+            "lo": -3.9234814604284383,
+            "hi": 0.7298444797747087
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -1.9071668548775733,
+            "lo": -2.5433243839154973,
+            "hi": -1.1751660298865427
+          },
+          "AP50": {
+            "delta": -0.06161528256312465,
+            "lo": -0.7389724290441165,
+            "hi": 0.8504582358772488
+          },
+          "AP75": {
+            "delta": -3.6502128189832206,
+            "lo": -5.92042996998314,
+            "hi": -1.3949929329125814
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": -0.883763077531782,
+            "lo": -1.453710855440037,
+            "hi": -0.23382997527258814
+          },
+          "AP50": {
+            "delta": 0.40433420481751625,
+            "lo": -0.518510212285842,
+            "hi": 1.3524557234410666
+          },
+          "AP75": {
+            "delta": -1.4233821917064375,
+            "lo": -3.2873905606604845,
+            "hi": 0.627623555216723
+          }
+        }
+      }
+    },
+    "control_eight_vote": {
+      "sha256": "1183f761aae7707a3161b4f031681b9a36ead51c190092d33c3c78c204c27d90",
+      "detections": 70500,
+      "metrics": {
+        "AP": 59.519705659991786,
+        "AP50": 92.25066774294052,
+        "AP75": 71.66085388041272,
+        "APs": 58.79240433359529,
+        "APm": 65.63013246338637,
+        "APl": 51.80683426974881,
+        "AR100": 67.51402918069586,
+        "AP90": 3.928214633248565
+      },
+      "max_abs_difference": 7.105427357601002e-15,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": -0.5532711923862408,
+            "lo": -1.629200620253402,
+            "hi": 0.3705387002030023
+          },
+          "AP50": {
+            "delta": 1.0266711240228545,
+            "lo": 0.10523844537008603,
+            "hi": 1.7949707053175739
+          },
+          "AP75": {
+            "delta": -0.2632995903280033,
+            "lo": -2.0016314817013945,
+            "hi": 1.709504970021042
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -1.5911064561405652,
+            "lo": -2.679961347878207,
+            "hi": -0.6364736777301774
+          },
+          "AP50": {
+            "delta": 0.8189519217067271,
+            "lo": -0.061021372165457416,
+            "hi": 1.5067456153943204
+          },
+          "AP75": {
+            "delta": -1.2689888122601332,
+            "lo": -3.281099085114859,
+            "hi": 0.9948659367728018
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -1.9378946981962528,
+            "lo": -2.565596086380141,
+            "hi": -1.1210811931096025
+          },
+          "AP50": {
+            "delta": -0.22325364190723462,
+            "lo": -0.9369470609999784,
+            "hi": 0.6494068569215331
+          },
+          "AP75": {
+            "delta": -3.2091149496023945,
+            "lo": -4.916614142591076,
+            "hi": -1.465612284963649
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": -0.9144909208504615,
+            "lo": -1.4737165004066637,
+            "hi": -0.22064406186238322
+          },
+          "AP50": {
+            "delta": 0.24269584547340628,
+            "lo": -0.7414190257233187,
+            "hi": 1.206165756817402
+          },
+          "AP75": {
+            "delta": -0.9822843223256115,
+            "lo": -2.2347148427146033,
+            "hi": 0.3239772823162466
+          }
+        }
+      }
+    },
+    "control_four_distance": {
+      "sha256": "a88cf9743c8dc0a9975001ba1cbf1bbff5c9bf8116c88a8f10fadb0a8d8a28c0",
+      "detections": 70492,
+      "metrics": {
+        "AP": 60.43419658084225,
+        "AP50": 92.00797189746712,
+        "AP75": 72.64313820273833,
+        "APs": 59.89572812421221,
+        "APm": 65.40150653771994,
+        "APl": 46.38498634894406,
+        "AR100": 68.15937149270482,
+        "AP90": 4.880751527637434
+      },
+      "max_abs_difference": 7.105427357601002e-15,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 0.3612197284642207,
+            "lo": -0.5964759282969293,
+            "hi": 1.2250470780573657
+          },
+          "AP50": {
+            "delta": 0.7839752785494483,
+            "lo": 0.09200111467138898,
+            "hi": 1.452661605521545
+          },
+          "AP75": {
+            "delta": 0.7189847319976082,
+            "lo": -0.8584667197467806,
+            "hi": 2.3225656458213955
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -0.6766155352901038,
+            "lo": -1.5924045260053503,
+            "hi": 0.16385598065064558
+          },
+          "AP50": {
+            "delta": 0.5762560762333209,
+            "lo": 0.011806301935923738,
+            "hi": 1.0989476557272093
+          },
+          "AP75": {
+            "delta": -0.2867044899345217,
+            "lo": -2.0356152678362656,
+            "hi": 1.2069165212993034
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -1.0234037773457914,
+            "lo": -1.4023546652973402,
+            "hi": -0.5773761401850893
+          },
+          "AP50": {
+            "delta": -0.4659494873806409,
+            "lo": -0.8012341985867636,
+            "hi": 0.010143583031564025
+          },
+          "AP75": {
+            "delta": -2.226830627276783,
+            "lo": -3.3458043209758435,
+            "hi": -0.8704758993459014
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "AP50": {
+            "delta": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "AP75": {
+            "delta": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          }
+        }
+      }
+    },
+    "control_four_vote": {
+      "sha256": "2f3719f40e1b55295fec89b715fd146b1bebb361053d135f90ad093ace4e58ea",
+      "detections": 70492,
+      "metrics": {
+        "AP": 60.28836938873642,
+        "AP50": 91.9685465366687,
+        "AP75": 72.12152399753357,
+        "APs": 59.72873261471524,
+        "APm": 65.48618539527743,
+        "APl": 46.766677708850324,
+        "AR100": 68.25476992143659,
+        "AP90": 4.738866551947957
+      },
+      "max_abs_difference": 0.0,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 0.21539253635840083,
+            "lo": -0.7228635741426398,
+            "hi": 1.091407732542054
+          },
+          "AP50": {
+            "delta": 0.74454991775103,
+            "lo": 0.08211067138500143,
+            "hi": 1.444622596466156
+          },
+          "AP75": {
+            "delta": 0.19737052679285227,
+            "lo": -1.4369948010784312,
+            "hi": 1.946934382772499
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -0.8224427273959236,
+            "lo": -1.7538033567690277,
+            "hi": 0.03146314364204093
+          },
+          "AP50": {
+            "delta": 0.5368307154349026,
+            "lo": 0.03279033467322814,
+            "hi": 0.9912320785450894
+          },
+          "AP75": {
+            "delta": -0.8083186951392776,
+            "lo": -2.6183283617449598,
+            "hi": 0.8601759910760068
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -1.1692309694516112,
+            "lo": -1.6092226295070504,
+            "hi": -0.6360781959480629
+          },
+          "AP50": {
+            "delta": -0.5053748481790592,
+            "lo": -0.751752246672174,
+            "hi": -0.08380129300088413
+          },
+          "AP75": {
+            "delta": -2.748444832481539,
+            "lo": -3.9895200870000602,
+            "hi": -1.35406754771853
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": -0.14582719210581985,
+            "lo": -0.33068149476591824,
+            "hi": 0.07253004302187822
+          },
+          "AP50": {
+            "delta": -0.039425360798418296,
+            "lo": -0.27345119140986507,
+            "hi": 0.1785554568786832
+          },
+          "AP75": {
+            "delta": -0.5216142052047559,
+            "lo": -0.8968895284967584,
+            "hi": -0.16828845260862055
+          }
+        }
+      }
+    },
+    "aug_eight_distance": {
+      "sha256": "a80df9f3c1e900d203cc530afcf35fff61d4f7428d0d09eed1fb7b39faf93f29",
+      "detections": 70500,
+      "metrics": {
+        "AP": 60.49168653811303,
+        "AP50": 92.50262597007224,
+        "AP75": 73.79692430150516,
+        "APs": 59.78537020086344,
+        "APm": 65.78368199994024,
+        "APl": 50.99075818619616,
+        "AR100": 68.29405162738497,
+        "AP90": 3.7115219315078836
+      },
+      "max_abs_difference": 2.842170943040401e-14,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 0.41870968573498146,
+            "lo": -0.7561581602010096,
+            "hi": 1.4062150877782251
+          },
+          "AP50": {
+            "delta": 1.2786293511545779,
+            "lo": 0.403742627665148,
+            "hi": 2.0935096454273916
+          },
+          "AP75": {
+            "delta": 1.8727708307644377,
+            "lo": 0.1259522432648158,
+            "hi": 3.844716345750395
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -0.619125578019343,
+            "lo": -1.7743568902710156,
+            "hi": 0.3951002875782093
+          },
+          "AP50": {
+            "delta": 1.0709101488384505,
+            "lo": 0.2124799319312441,
+            "hi": 1.8055609816935596
+          },
+          "AP75": {
+            "delta": 0.8670816088323079,
+            "lo": -0.8635222682973097,
+            "hi": 2.881665013279488
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.9659138200750306,
+            "lo": -1.5860077107213217,
+            "hi": -0.2864745093637991
+          },
+          "AP50": {
+            "delta": 0.02870458522448871,
+            "lo": -0.6314206490506731,
+            "hi": 0.897350869271815
+          },
+          "AP75": {
+            "delta": -1.0730445285099535,
+            "lo": -2.7663767281644334,
+            "hi": 0.6292619517596203
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.05748995727076078,
+            "lo": -0.6334566282869817,
+            "hi": 0.7468036843418263
+          },
+          "AP50": {
+            "delta": 0.4946540726051296,
+            "lo": -0.42919030713478956,
+            "hi": 1.4081146868507577
+          },
+          "AP75": {
+            "delta": 1.1537860987668296,
+            "lo": -0.42453361038726595,
+            "hi": 2.8091797952674336
+          }
+        }
+      }
+    },
+    "aug_eight_vote": {
+      "sha256": "259a6089fbb4bfa4eb2235274b0f9b5dbf7be75e9e32a532d5537133b8bf2d1a",
+      "detections": 70500,
+      "metrics": {
+        "AP": 60.39243493648308,
+        "AP50": 92.32696299438776,
+        "AP75": 73.41673741327837,
+        "APs": 59.754850789212554,
+        "APm": 65.45090331989726,
+        "APl": 51.80702117902876,
+        "AR100": 68.3838383838384,
+        "AP90": 3.6596489561673375
+      },
+      "max_abs_difference": 1.4210854715202004e-14,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 0.31945808410504384,
+            "lo": -0.9225309292574014,
+            "hi": 1.3512943978840208
+          },
+          "AP50": {
+            "delta": 1.1029663754700891,
+            "lo": 0.2581153323082194,
+            "hi": 1.9021737860172785
+          },
+          "AP75": {
+            "delta": 1.4925839425376495,
+            "lo": -0.4615630774177692,
+            "hi": 3.614857529475068
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -0.7183771796492806,
+            "lo": -1.9641396050327729,
+            "hi": 0.34864164843038487
+          },
+          "AP50": {
+            "delta": 0.8952471731539617,
+            "lo": 0.030576668655747957,
+            "hi": 1.6384364226746564
+          },
+          "AP75": {
+            "delta": 0.48689472060551964,
+            "lo": -1.6215354844118388,
+            "hi": 2.8818933633922112
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -1.0651654217049682,
+            "lo": -1.7015221142489516,
+            "hi": -0.31437017284186475
+          },
+          "AP50": {
+            "delta": -0.14695839046000003,
+            "lo": -0.8133234560823244,
+            "hi": 0.765210165309785
+          },
+          "AP75": {
+            "delta": -1.4532314167367417,
+            "lo": -2.838091981516434,
+            "hi": 0.016269837058703135
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": -0.04176164435917684,
+            "lo": -0.7864468808299371,
+            "hi": 0.7454421010318011
+          },
+          "AP50": {
+            "delta": 0.31899109692064087,
+            "lo": -0.6089399885610494,
+            "hi": 1.2843276363376142
+          },
+          "AP75": {
+            "delta": 0.7735992105400413,
+            "lo": -0.7269607347976589,
+            "hi": 2.4101088000203545
+          }
+        }
+      }
+    },
+    "aug_four_distance": {
+      "sha256": "a034f230d7f17bba30af7d75c1801da04b305c205c132ee9eefc5c46e6bdd9d0",
+      "detections": 70492,
+      "metrics": {
+        "AP": 61.30329991055133,
+        "AP50": 92.30670001740808,
+        "AP75": 74.27691260262307,
+        "APs": 60.78128119825398,
+        "APm": 65.62565414713232,
+        "APl": 46.38500770783484,
+        "AR100": 69.08529741863076,
+        "AP90": 4.6878984045291965
+      },
+      "max_abs_difference": 1.4210854715202004e-14,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 1.230323058173326,
+            "lo": 0.11964884116372582,
+            "hi": 2.213831174582272
+          },
+          "AP50": {
+            "delta": 1.082703398490409,
+            "lo": 0.41702210629939246,
+            "hi": 1.7635016660270728
+          },
+          "AP75": {
+            "delta": 2.3527591318823653,
+            "lo": 0.3086329938751781,
+            "hi": 4.170971674205191
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": 0.19248779441900155,
+            "lo": -0.8384989977280675,
+            "hi": 1.1191640861057217
+          },
+          "AP50": {
+            "delta": 0.8749841961742817,
+            "lo": 0.3515471730893879,
+            "hi": 1.3585443563803818
+          },
+          "AP75": {
+            "delta": 1.3470699099502355,
+            "lo": -0.7727994334807715,
+            "hi": 3.1528930602783305
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.15430044763668604,
+            "lo": -0.2684067853070701,
+            "hi": 0.009028812026453843
+          },
+          "AP50": {
+            "delta": -0.16722136743968008,
+            "lo": -0.28176765750881355,
+            "hi": 0.13048578814814224
+          },
+          "AP75": {
+            "delta": -0.5930562273920259,
+            "lo": -0.9925370627210487,
+            "hi": -0.08859085314841353
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.8691033297091053,
+            "lo": 0.3987764631997674,
+            "hi": 1.3075714092268136
+          },
+          "AP50": {
+            "delta": 0.2987281199409608,
+            "lo": 0.00023555168261246747,
+            "hi": 0.6129647734986594
+          },
+          "AP75": {
+            "delta": 1.6337743998847571,
+            "lo": 0.3923518406532818,
+            "hi": 2.820094311239304
+          }
+        }
+      }
+    },
+    "aug_four_vote": {
+      "sha256": "f6c48e80e9c96ac2aec54bf481b9794cb389ec33df20befb53737375fa24c14c",
+      "detections": 70492,
+      "metrics": {
+        "AP": 61.05454873604626,
+        "AP50": 92.19898808758461,
+        "AP75": 74.10150606626537,
+        "APs": 60.576580478319975,
+        "APm": 65.55177181190336,
+        "APl": 46.76669846757718,
+        "AR100": 69.0909090909091,
+        "AP90": 4.687310830398371
+      },
+      "max_abs_difference": 7.105427357601002e-15,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 0.981571883668245,
+            "lo": -0.15410812626493262,
+            "hi": 1.973982176446337
+          },
+          "AP50": {
+            "delta": 0.9749914686669428,
+            "lo": 0.30505454509447394,
+            "hi": 1.5885262313025044
+          },
+          "AP75": {
+            "delta": 2.1773525955246527,
+            "lo": -0.07588108604797304,
+            "hi": 3.8987148125754056
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -0.05626338008607945,
+            "lo": -1.1353888186484233,
+            "hi": 0.9064393596895688
+          },
+          "AP50": {
+            "delta": 0.7672722663508154,
+            "lo": 0.25645816243291186,
+            "hi": 1.1407294906774044
+          },
+          "AP75": {
+            "delta": 1.1716633735925228,
+            "lo": -1.0481398867495983,
+            "hi": 3.000833254563537
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.40305162214176704,
+            "lo": -0.6216036784109862,
+            "hi": -0.16377716600971476
+          },
+          "AP50": {
+            "delta": -0.2749332972631464,
+            "lo": -0.4935749811964872,
+            "hi": 0.0276251034050162
+          },
+          "AP75": {
+            "delta": -0.7684627637497385,
+            "lo": -1.3748893288645827,
+            "hi": -0.170602577742546
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.6203521552040243,
+            "lo": 0.19761497273149936,
+            "hi": 1.0334658526256149
+          },
+          "AP50": {
+            "delta": 0.1910161901174945,
+            "lo": -0.1377988410604445,
+            "hi": 0.4772522297864352
+          },
+          "AP75": {
+            "delta": 1.4583678635270445,
+            "lo": 0.036222417811808336,
+            "hi": 2.738683041768945
+          }
+        }
+      }
+    },
+    "wide_eight_cover": {
+      "sha256": "c92cc205c92cc331eacb9ca946a7d36d0980abfebc2963079876ac08fa2eb0b1",
+      "detections": 70500,
+      "metrics": {
+        "AP": 60.28217901659204,
+        "AP50": 92.34575965220515,
+        "AP75": 72.8971288606439,
+        "APs": 59.61542233827054,
+        "APm": 66.10907414637572,
+        "APl": 51.18843303386934,
+        "AR100": 68.36700336700336,
+        "AP90": 3.5831520444008786
+      },
+      "max_abs_difference": 7.105427357601002e-15,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 0.2092021642140267,
+            "lo": -1.1476606886017688,
+            "hi": 1.4332215196759932
+          },
+          "AP50": {
+            "delta": 1.121763033287479,
+            "lo": 0.2334690986331637,
+            "hi": 1.9410922243375366
+          },
+          "AP75": {
+            "delta": 0.9729753899031834,
+            "lo": -1.584240863459357,
+            "hi": 3.654990021969381
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -0.8286330995402977,
+            "lo": -2.1927934907966318,
+            "hi": 0.4536436463334375
+          },
+          "AP50": {
+            "delta": 0.9140438309713517,
+            "lo": 0.03175487999182212,
+            "hi": 1.717469400378389
+          },
+          "AP75": {
+            "delta": -0.0327138320289464,
+            "lo": -2.9557740393105716,
+            "hi": 3.024744609816636
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -1.1754213415959853,
+            "lo": -2.0196057553374853,
+            "hi": -0.2689409382388553
+          },
+          "AP50": {
+            "delta": -0.1281617326426101,
+            "lo": -0.8133969039512646,
+            "hi": 0.8383640989855226
+          },
+          "AP75": {
+            "delta": -1.9728399693712078,
+            "lo": -3.8315384828996,
+            "hi": 0.21792027666488623
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": -0.15201756425019397,
+            "lo": -0.8682168280925137,
+            "hi": 0.6259650704988624
+          },
+          "AP50": {
+            "delta": 0.3377877547380308,
+            "lo": -0.5951040752179534,
+            "hi": 1.328799600038371
+          },
+          "AP75": {
+            "delta": 0.2539906579055753,
+            "lo": -1.557161735926482,
+            "hi": 2.251977744588754
+          }
+        }
+      }
+    },
+    "wide_eight_distance": {
+      "sha256": "0ed01a46151d90c9eb79e281e5048c4efc0c636a544f656bcfb8f7bdc5fa027c",
+      "detections": 70500,
+      "metrics": {
+        "AP": 60.41975676314036,
+        "AP50": 92.4538427825298,
+        "AP75": 73.88788706105463,
+        "APs": 59.7344879134438,
+        "APm": 65.76120969137659,
+        "APl": 50.99075818619616,
+        "AR100": 68.26038159371492,
+        "AP90": 3.933821352334936
+      },
+      "max_abs_difference": 7.105427357601002e-15,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 0.3467799107623506,
+            "lo": -0.8846755053015425,
+            "hi": 1.3387000653111996
+          },
+          "AP50": {
+            "delta": 1.2298461636121374,
+            "lo": 0.4222519324774634,
+            "hi": 2.048773127669125
+          },
+          "AP75": {
+            "delta": 1.9637335903139075,
+            "lo": 0.25754147963736074,
+            "hi": 3.6724446883525754
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -0.6910553529919738,
+            "lo": -1.8888239387921921,
+            "hi": 0.3381129317786894
+          },
+          "AP50": {
+            "delta": 1.02212696129601,
+            "lo": 0.22630118183763878,
+            "hi": 1.7628528715706726
+          },
+          "AP75": {
+            "delta": 0.9580443683817776,
+            "lo": -0.9259819301634089,
+            "hi": 2.824852142908368
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -1.0378435950476614,
+            "lo": -1.6871887127709408,
+            "hi": -0.3402989199105468
+          },
+          "AP50": {
+            "delta": -0.020078602317951777,
+            "lo": -0.6505349793198807,
+            "hi": 0.8397386562549232
+          },
+          "AP75": {
+            "delta": -0.9820817689604837,
+            "lo": -2.306869504419285,
+            "hi": 0.3824391021925349
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": -0.014439817701870084,
+            "lo": -0.7287658269411172,
+            "hi": 0.6898233625471356
+          },
+          "AP50": {
+            "delta": 0.4458708850626891,
+            "lo": -0.45313296833885097,
+            "hi": 1.38292152293882
+          },
+          "AP75": {
+            "delta": 1.2447488583162993,
+            "lo": -0.1489124320475813,
+            "hi": 2.590582010844041
+          }
+        }
+      }
+    },
+    "wide_eight_plain": {
+      "sha256": "a98dc6ae90ce114266db05294e9315d65096ca81e29ab5a9bc0e9a4856169b52",
+      "detections": 70500,
+      "metrics": {
+        "AP": 60.50743015994428,
+        "AP50": 92.56078881801754,
+        "AP75": 73.78476177010899,
+        "APs": 59.95921258851672,
+        "APm": 65.43742857523145,
+        "APl": 52.669243062394635,
+        "AR100": 68.61952861952864,
+        "AP90": 3.7701552764912374
+      },
+      "max_abs_difference": 7.105427357601002e-15,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 0.4344533075662511,
+            "lo": -0.8115605790213782,
+            "hi": 1.4950664009412198
+          },
+          "AP50": {
+            "delta": 1.3367921990998752,
+            "lo": 0.40994322383138454,
+            "hi": 2.2580028970871764
+          },
+          "AP75": {
+            "delta": 1.8606082993682662,
+            "lo": -0.05949671186738604,
+            "hi": 4.100245425118276
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -0.6033819561880733,
+            "lo": -1.8529723111090073,
+            "hi": 0.5242969756099866
+          },
+          "AP50": {
+            "delta": 1.1290729967837478,
+            "lo": 0.237622323832991,
+            "hi": 1.9745753881914896
+          },
+          "AP75": {
+            "delta": 0.8549190774361364,
+            "lo": -1.3047675705883204,
+            "hi": 3.354449099492829
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.9501701982437609,
+            "lo": -1.6574443128676255,
+            "hi": -0.16008129958575723
+          },
+          "AP50": {
+            "delta": 0.08686743316978607,
+            "lo": -0.576730644367036,
+            "hi": 1.0366419321406206
+          },
+          "AP75": {
+            "delta": -1.085207059906125,
+            "lo": -2.607023747801407,
+            "hi": 0.6552694062767774
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.07323357910203043,
+            "lo": -0.6237155775098246,
+            "hi": 0.8458491919470564
+          },
+          "AP50": {
+            "delta": 0.552816920550427,
+            "lo": -0.3975076815538312,
+            "hi": 1.5585334691702755
+          },
+          "AP75": {
+            "delta": 1.141623567370658,
+            "lo": -0.2970391403177014,
+            "hi": 2.811587372288503
+          }
+        }
+      }
+    },
+    "wide_eight_top": {
+      "sha256": "aa2f9d6a1e85bd96a054b6b4529dc35fbd0b78625f9e5cfb17db59226fd061df",
+      "detections": 70500,
+      "metrics": {
+        "AP": 56.22045163791979,
+        "AP50": 91.91780691432996,
+        "AP75": 65.22136080570459,
+        "APs": 55.191649650888884,
+        "APm": 65.1368151067215,
+        "APl": 49.22233125278467,
+        "AR100": 66.75645342312009,
+        "AP90": 3.121126822834198
+      },
+      "max_abs_difference": 7.105427357601002e-15,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": -3.8525252144582396,
+            "lo": -4.985578701893882,
+            "hi": -2.7584938553056277
+          },
+          "AP50": {
+            "delta": 0.6938102954122911,
+            "lo": -0.20100979221731485,
+            "hi": 1.3500876558027006
+          },
+          "AP75": {
+            "delta": -6.702792665036128,
+            "lo": -9.103094641120457,
+            "hi": -4.005815914414663
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -4.890360478212564,
+            "lo": -6.029069576516787,
+            "hi": -3.722899810500252
+          },
+          "AP50": {
+            "delta": 0.4860910930961637,
+            "lo": -0.3666644618341934,
+            "hi": 1.1640702009905284
+          },
+          "AP75": {
+            "delta": -7.708481886968258,
+            "lo": -10.649173227339382,
+            "hi": -4.827176499990671
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -5.237148720268252,
+            "lo": -6.275227691766772,
+            "hi": -3.95802640602965
+          },
+          "AP50": {
+            "delta": -0.556114470517798,
+            "lo": -1.310834960124541,
+            "hi": 0.33968751437630107
+          },
+          "AP75": {
+            "delta": -9.64860802431052,
+            "lo": -12.331846738857335,
+            "hi": -6.521012742970041
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": -4.21374494292246,
+            "lo": -5.181989243615193,
+            "hi": -3.0351200189912926
+          },
+          "AP50": {
+            "delta": -0.09016498313715715,
+            "lo": -1.088527746425757,
+            "hi": 0.8416106706131802
+          },
+          "AP75": {
+            "delta": -7.421777397033736,
+            "lo": -9.686212820388908,
+            "hi": -5.001720659989965
+          }
+        }
+      }
+    },
+    "wide_eight_trim": {
+      "sha256": "c49c53fa245935c3212bb39144c3190fdb5b249b12bd7d6f2e964cb8507990d0",
+      "detections": 70500,
+      "metrics": {
+        "AP": 60.06715147930686,
+        "AP50": 92.43790483337389,
+        "AP75": 73.31440702392446,
+        "APs": 59.4643396829751,
+        "APm": 64.8150963787975,
+        "APl": 50.86004373897932,
+        "AR100": 68.26038159371492,
+        "AP90": 3.218357331195477
+      },
+      "max_abs_difference": 1.4210854715202004e-14,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": -0.005825373071175477,
+            "lo": -1.4140261300513877,
+            "hi": 1.1964478865167933
+          },
+          "AP50": {
+            "delta": 1.2139082144562252,
+            "lo": 0.330602258168343,
+            "hi": 2.0331562453579353
+          },
+          "AP75": {
+            "delta": 1.3902535531837543,
+            "lo": -0.5523372595431443,
+            "hi": 3.0560106104080305
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -1.0436606368255,
+            "lo": -2.37323267213459,
+            "hi": 0.18827916127876204
+          },
+          "AP50": {
+            "delta": 1.0061890121400978,
+            "lo": 0.13708903388446353,
+            "hi": 1.769096434538137
+          },
+          "AP75": {
+            "delta": 0.3845643312516245,
+            "lo": -1.4332104406659556,
+            "hi": 2.1403873269313793
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -1.3904488788811875,
+            "lo": -2.071747007918355,
+            "hi": -0.6008900364310463
+          },
+          "AP50": {
+            "delta": -0.036016551473863956,
+            "lo": -0.6202864072001631,
+            "hi": 0.7554345895907553
+          },
+          "AP75": {
+            "delta": -1.5555618060906369,
+            "lo": -3.0480556916919124,
+            "hi": 0.2708792916636816
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": -0.36704510153539616,
+            "lo": -1.3424804664696564,
+            "hi": 0.5786966944502784
+          },
+          "AP50": {
+            "delta": 0.42993293590677695,
+            "lo": -0.44146776171610147,
+            "hi": 1.2982167193837848
+          },
+          "AP75": {
+            "delta": 0.6712688211861462,
+            "lo": -1.0454493725014515,
+            "hi": 2.2141717603646778
+          }
+        }
+      }
+    },
+    "wide_eight_vote": {
+      "sha256": "dcf300785d212f4ac819033864268c5113bfc1bcbc428454bb08cf6c2d317607",
+      "detections": 70500,
+      "metrics": {
+        "AP": 60.463505765456105,
+        "AP50": 92.364912623152,
+        "AP75": 73.81156799081124,
+        "APs": 59.87206015635811,
+        "APm": 65.65655689671263,
+        "APl": 51.80702117902876,
+        "AR100": 68.42312008978675,
+        "AP90": 3.853030378166536
+      },
+      "max_abs_difference": 0.0,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 0.3905289130780858,
+            "lo": -0.8532279382257617,
+            "hi": 1.4586985164577706
+          },
+          "AP50": {
+            "delta": 1.1409160042343274,
+            "lo": 0.29176261737776416,
+            "hi": 1.9991459066247066
+          },
+          "AP75": {
+            "delta": 1.8874145200705215,
+            "lo": -0.010121459806135031,
+            "hi": 4.010781969280517
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -0.6473063506762387,
+            "lo": -1.8945197936045866,
+            "hi": 0.48107129742754545
+          },
+          "AP50": {
+            "delta": 0.9331968019182,
+            "lo": 0.08919294085117749,
+            "hi": 1.729780476334429
+          },
+          "AP75": {
+            "delta": 0.8817252981383916,
+            "lo": -1.2565696655388796,
+            "hi": 3.3145649254840976
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.9940945927319262,
+            "lo": -1.6628013599440972,
+            "hi": -0.22867911004838803
+          },
+          "AP50": {
+            "delta": -0.10900876169576179,
+            "lo": -0.7133077631375456,
+            "hi": 0.8080665059003204
+          },
+          "AP75": {
+            "delta": -1.0584008392038697,
+            "lo": -2.536997296001648,
+            "hi": 0.5861831853561595
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.029309184613865114,
+            "lo": -0.6323467834021691,
+            "hi": 0.7720116862521714
+          },
+          "AP50": {
+            "delta": 0.3569407256848791,
+            "lo": -0.5371607122598757,
+            "hi": 1.360117363596984
+          },
+          "AP75": {
+            "delta": 1.1684297880729133,
+            "lo": -0.2829361566055287,
+            "hi": 2.796005270852767
+          }
+        }
+      }
+    },
+    "wide_four_cover": {
+      "sha256": "08d491ebab965c2a34d8e9f8cb7bbbe8221ba2706b33e43fa71cf2b697d31632",
+      "detections": 70492,
+      "metrics": {
+        "AP": 61.23385068934214,
+        "AP50": 92.01423731739166,
+        "AP75": 73.91548100908301,
+        "APs": 60.78414514424748,
+        "APm": 65.2136454915683,
+        "APl": 53.03097225502699,
+        "AR100": 69.1189674523008,
+        "AP90": 4.784570902154238
+      },
+      "max_abs_difference": 2.842170943040401e-14,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 1.1608738369641074,
+            "lo": -0.011668566705425215,
+            "hi": 2.2196140378588565
+          },
+          "AP50": {
+            "delta": 0.790240698473994,
+            "lo": 0.26648576858351236,
+            "hi": 1.380868864167848
+          },
+          "AP75": {
+            "delta": 1.9913275383422615,
+            "lo": -0.13169031097185133,
+            "hi": 4.207491539959471
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": 0.12303857320978295,
+            "lo": -0.981504819187709,
+            "hi": 1.235600705271321
+          },
+          "AP50": {
+            "delta": 0.5825214961578666,
+            "lo": 0.14810114836906402,
+            "hi": 1.0550244416937917
+          },
+          "AP75": {
+            "delta": 0.9856383164101317,
+            "lo": -1.3882511603720633,
+            "hi": 3.2438463472185743
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.22374966884590464,
+            "lo": -0.945566326821613,
+            "hi": 0.5983184122956299
+          },
+          "AP50": {
+            "delta": -0.45968406745609514,
+            "lo": -0.745478525846395,
+            "hi": 0.11252548302796045
+          },
+          "AP75": {
+            "delta": -0.9544878209321297,
+            "lo": -2.3502214061545517,
+            "hi": 0.4828869948856075
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.7996541084998867,
+            "lo": 0.33680188150644474,
+            "hi": 1.3420873482487965
+          },
+          "AP50": {
+            "delta": 0.006265419924545768,
+            "lo": -0.2538484514665278,
+            "hi": 0.4145252641161302
+          },
+          "AP75": {
+            "delta": 1.2723428063446534,
+            "lo": -0.12094191966251201,
+            "hi": 2.6735867153327435
+          }
+        }
+      }
+    },
+    "wide_four_distance": {
+      "sha256": "d0866e3de831a18104189f3526d522bffcaaae2e74ba8c483bb6ac16d8d4fcc8",
+      "detections": 70492,
+      "metrics": {
+        "AP": 61.290805236486115,
+        "AP50": 92.11374474045887,
+        "AP75": 74.27591275743336,
+        "APs": 60.85944318141303,
+        "APm": 65.62352564362195,
+        "APl": 46.38498634894406,
+        "AR100": 69.00112233445567,
+        "AP90": 5.062709282457611
+      },
+      "max_abs_difference": 7.105427357601002e-15,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 1.2178283841081026,
+            "lo": 0.17238664493052233,
+            "hi": 2.146466944710286
+          },
+          "AP50": {
+            "delta": 0.8897481215412029,
+            "lo": 0.31334205470187554,
+            "hi": 1.5438012061082833
+          },
+          "AP75": {
+            "delta": 2.3517592866926407,
+            "lo": 0.37710052353474033,
+            "hi": 4.146991062252068
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": 0.17999312035377812,
+            "lo": -0.8135942336052929,
+            "hi": 1.1568719384398227
+          },
+          "AP50": {
+            "delta": 0.6820289192250755,
+            "lo": 0.23019731436244834,
+            "hi": 1.1668957280624532
+          },
+          "AP75": {
+            "delta": 1.3460700647605108,
+            "lo": -0.7226688255809857,
+            "hi": 3.2348274735926767
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.16679512170190947,
+            "lo": -0.3434272961667467,
+            "hi": 0.14247603549239893
+          },
+          "AP50": {
+            "delta": -0.3601766443888863,
+            "lo": -0.5942531519751977,
+            "hi": 0.06744691523930048
+          },
+          "AP75": {
+            "delta": -0.5940560725817505,
+            "lo": -1.135009866864851,
+            "hi": 0.06800206071133023
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.8566086556438819,
+            "lo": 0.5963765200319887,
+            "hi": 1.152467262966463
+          },
+          "AP50": {
+            "delta": 0.1057728429917546,
+            "lo": -0.03804313321007946,
+            "hi": 0.40011759929182134
+          },
+          "AP75": {
+            "delta": 1.6327745546950325,
+            "lo": 0.47527570725840357,
+            "hi": 2.6617181054128283
+          }
+        }
+      }
+    },
+    "wide_four_plain": {
+      "sha256": "86e41a736df1d8c7ec20b2baf58b208ce39040a5d035c2aa6e9a47bb3a7ada35",
+      "detections": 70492,
+      "metrics": {
+        "AP": 61.09559060197787,
+        "AP50": 92.20450149329994,
+        "AP75": 74.23072228907532,
+        "APs": 60.72267437176709,
+        "APm": 65.4468219068665,
+        "APl": 47.14845929563676,
+        "AR100": 69.17508417508418,
+        "AP90": 4.738686978581757
+      },
+      "max_abs_difference": 1.4210854715202004e-14,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 1.0226137495998486,
+            "lo": -0.0978065538989412,
+            "hi": 1.9714958579205109
+          },
+          "AP50": {
+            "delta": 0.9805048743822766,
+            "lo": 0.3720686954623247,
+            "hi": 1.6001774353952583
+          },
+          "AP75": {
+            "delta": 2.306568818334611,
+            "lo": 0.22619103881674046,
+            "hi": 4.00843012478099
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -0.015221514154475813,
+            "lo": -1.0801937628019873,
+            "hi": 0.9501595096628094
+          },
+          "AP50": {
+            "delta": 0.7727856720661492,
+            "lo": 0.31446906436603966,
+            "hi": 1.1681411547919909
+          },
+          "AP75": {
+            "delta": 1.3008795964024813,
+            "lo": -0.8109511298288204,
+            "hi": 3.0811407126633275
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.3620097562101634,
+            "lo": -0.6480655452428967,
+            "hi": -0.011689346144285672
+          },
+          "AP50": {
+            "delta": -0.26941989154781254,
+            "lo": -0.5285460573829106,
+            "hi": 0.12251832379568448
+          },
+          "AP75": {
+            "delta": -0.6392465409397801,
+            "lo": -1.1950747838005793,
+            "hi": -0.049120861828130864
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.661394021135628,
+            "lo": 0.2884140086672698,
+            "hi": 1.0021018851504218
+          },
+          "AP50": {
+            "delta": 0.19652959583282836,
+            "lo": -0.04889662983717642,
+            "hi": 0.4927617271280031
+          },
+          "AP75": {
+            "delta": 1.587584086337003,
+            "lo": 0.40323852599054966,
+            "hi": 2.689105348732328
+          }
+        }
+      }
+    },
+    "wide_four_top": {
+      "sha256": "a726e2074bc9bc7fc7bd273bcc45e500f04d5bca2485edc2d7776ba5756e5b0c",
+      "detections": 70492,
+      "metrics": {
+        "AP": 59.88239440794071,
+        "AP50": 92.0302982973762,
+        "AP75": 72.12047967816314,
+        "APs": 59.383447852564494,
+        "APm": 64.67194400507182,
+        "APl": 43.498679592159796,
+        "AR100": 68.84960718294052,
+        "AP90": 4.729853805054768
+      },
+      "max_abs_difference": 7.105427357601002e-15,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": -0.19058244443730388,
+            "lo": -1.2539136513835314,
+            "hi": 0.7382913572194458
+          },
+          "AP50": {
+            "delta": 0.8063016784585386,
+            "lo": 0.04654383418212086,
+            "hi": 1.4290964258262646
+          },
+          "AP75": {
+            "delta": 0.19632620742241613,
+            "lo": -2.1021521042356217,
+            "hi": 2.5430361742798144
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -1.2284177081916283,
+            "lo": -2.2657314088325045,
+            "hi": -0.2813106228420882
+          },
+          "AP50": {
+            "delta": 0.5985824761424112,
+            "lo": -0.008733357170418538,
+            "hi": 1.1101522224948333
+          },
+          "AP75": {
+            "delta": -0.8093630145097137,
+            "lo": -3.0051336774995487,
+            "hi": 1.4528043421056067
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -1.575205950247316,
+            "lo": -1.9400223894883113,
+            "hi": -1.127909050081892
+          },
+          "AP50": {
+            "delta": -0.44362308747155055,
+            "lo": -0.8677067449254533,
+            "hi": 0.06712425474697557
+          },
+          "AP75": {
+            "delta": -2.749489151851975,
+            "lo": -4.081396935396215,
+            "hi": -1.1407845736804154
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": -0.5518021729015246,
+            "lo": -0.9006633449856961,
+            "hi": -0.19783225328291787
+          },
+          "AP50": {
+            "delta": 0.022326399909090355,
+            "lo": -0.46819207511707184,
+            "hi": 0.4435251404861958
+          },
+          "AP75": {
+            "delta": -0.522658524575192,
+            "lo": -1.9886315905144412,
+            "hi": 0.9960037919499468
+          }
+        }
+      }
+    },
+    "wide_four_trim": {
+      "sha256": "765db49ecc467eeae7bc7a205186831ccfcdecca1acf84219ea558678fe0c273",
+      "detections": 70492,
+      "metrics": {
+        "AP": 61.16707458436258,
+        "AP50": 92.33240976671804,
+        "AP75": 74.5933920143327,
+        "APs": 60.841806506181875,
+        "APm": 64.48083089008942,
+        "APl": 44.10397759593889,
+        "AR100": 69.02918069584736,
+        "AP90": 4.646024161791891
+      },
+      "max_abs_difference": 0.0,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 1.0940977319845615,
+            "lo": -0.008697729071800707,
+            "hi": 2.127841768600276
+          },
+          "AP50": {
+            "delta": 1.108413147800377,
+            "lo": 0.390183528094045,
+            "hi": 1.6788246499433046
+          },
+          "AP75": {
+            "delta": 2.669238543591973,
+            "lo": 0.913360518193706,
+            "hi": 4.236404184229473
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": 0.05626246823023706,
+            "lo": -0.932111314247176,
+            "hi": 1.0386013156987395
+          },
+          "AP50": {
+            "delta": 0.9006939454842495,
+            "lo": 0.32239917628653386,
+            "hi": 1.2965494490786187
+          },
+          "AP75": {
+            "delta": 1.6635493216598434,
+            "lo": 0.10245839415799268,
+            "hi": 3.1439009561183626
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.29052577382545053,
+            "lo": -0.7256463745983537,
+            "hi": 0.20648101402229027
+          },
+          "AP50": {
+            "delta": -0.14151161812971225,
+            "lo": -0.365578465982135,
+            "hi": 0.0997783780856814
+          },
+          "AP75": {
+            "delta": -0.276576815682418,
+            "lo": -1.5054380165032764,
+            "hi": 0.9973351053358585
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.7328780035203408,
+            "lo": 0.009667056578037871,
+            "hi": 1.4154987836468822
+          },
+          "AP50": {
+            "delta": 0.32443786925092866,
+            "lo": -0.12183992331172817,
+            "hi": 0.6980816108418305
+          },
+          "AP75": {
+            "delta": 1.950253811594365,
+            "lo": 0.4570751077109108,
+            "hi": 3.4293087290851973
+          }
+        }
+      }
+    },
+    "wide_four_vote": {
+      "sha256": "c4c2f500fbde07eb97e9bb043b199f813e6861d2d224887e3a0ffa3a7b9879f7",
+      "detections": 70492,
+      "metrics": {
+        "AP": 61.15998041778834,
+        "AP50": 92.13371902965774,
+        "AP75": 74.30030612592738,
+        "APs": 60.70195405652387,
+        "APm": 65.45477076165197,
+        "APl": 46.766677708850324,
+        "AR100": 69.10213243546576,
+        "AP90": 4.83628510733085
+      },
+      "max_abs_difference": 1.4210854715202004e-14,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 1.0870035654103063,
+            "lo": -0.04541869827755141,
+            "hi": 2.0373650956354914
+          },
+          "AP50": {
+            "delta": 0.9097224107400734,
+            "lo": 0.30033787532806466,
+            "hi": 1.544296769705969
+          },
+          "AP75": {
+            "delta": 2.376152655186658,
+            "lo": 0.3134584257654592,
+            "hi": 4.066205012835861
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": 0.04916830165598185,
+            "lo": -1.0101253751590593,
+            "hi": 1.011925081967908
+          },
+          "AP50": {
+            "delta": 0.702003208423946,
+            "lo": 0.26887067099931555,
+            "hi": 1.106028827134098
+          },
+          "AP75": {
+            "delta": 1.3704634332545282,
+            "lo": -0.7332320122852902,
+            "hi": 3.132746120437043
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.29761994039970574,
+            "lo": -0.6040619475894056,
+            "hi": 0.04305350468712753
+          },
+          "AP50": {
+            "delta": -0.34020235519001574,
+            "lo": -0.5875983582852747,
+            "hi": 0.058113935113566474
+          },
+          "AP75": {
+            "delta": -0.5696627040877331,
+            "lo": -1.1213889585694694,
+            "hi": -0.034559940333584574
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.7257838369460856,
+            "lo": 0.36147900829012636,
+            "hi": 1.0382934550236187
+          },
+          "AP50": {
+            "delta": 0.12574713219062517,
+            "lo": -0.1265682803695558,
+            "hi": 0.4357430891404483
+          },
+          "AP75": {
+            "delta": 1.65716792318905,
+            "lo": 0.4172826410383319,
+            "hi": 2.7881405024051173
+          }
+        }
+      }
+    },
+    "triple_six_cover": {
+      "sha256": "1493d76fed7d62de98302ea5078b61f0a8ce58700e086384d6a77febe799965d",
+      "detections": 70500,
+      "metrics": {
+        "AP": 61.24534550481179,
+        "AP50": 92.34108141889385,
+        "AP75": 74.11770884960801,
+        "APs": 60.739213599420104,
+        "APm": 65.99677952459523,
+        "APl": 54.8641729324694,
+        "AR100": 68.68686868686868,
+        "AP90": 4.892208838100133
+      },
+      "max_abs_difference": 7.105427357601002e-15,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 1.172368652433775,
+            "lo": 0.1706771516166736,
+            "hi": 2.059526989809643
+          },
+          "AP50": {
+            "delta": 1.1170847999761833,
+            "lo": 0.42725585904852464,
+            "hi": 1.6934051882581713
+          },
+          "AP75": {
+            "delta": 2.1935553788672877,
+            "lo": 0.502613728362002,
+            "hi": 4.039071526144623
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": 0.13453338867945064,
+            "lo": -0.8334079300955023,
+            "hi": 1.0661807156312466
+          },
+          "AP50": {
+            "delta": 0.9093655976600559,
+            "lo": 0.271656872177023,
+            "hi": 1.4431085427698414
+          },
+          "AP75": {
+            "delta": 1.1878661569351578,
+            "lo": -0.692803990799456,
+            "hi": 3.1912700047700078
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.21225485337623695,
+            "lo": -0.6927241473758711,
+            "hi": 0.38262122203825405
+          },
+          "AP50": {
+            "delta": -0.1328399659539059,
+            "lo": -0.5510101381659975,
+            "hi": 0.5173831684897635
+          },
+          "AP75": {
+            "delta": -0.7522599804071035,
+            "lo": -1.859726895428889,
+            "hi": 0.6138721380141237
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.8111489239695544,
+            "lo": 0.38749476310951164,
+            "hi": 1.2931890439067373
+          },
+          "AP50": {
+            "delta": 0.333109521426735,
+            "lo": -0.31522943232256007,
+            "hi": 1.0015812496642937
+          },
+          "AP75": {
+            "delta": 1.4745706468696795,
+            "lo": 0.28754192383559424,
+            "hi": 2.8497889201726028
+          }
+        }
+      }
+    },
+    "triple_six_distance": {
+      "sha256": "e07bb12be9d425b129819802f54be8fbac25e0c5ca7254b50523e767e8a60517",
+      "detections": 70500,
+      "metrics": {
+        "AP": 61.22073059202263,
+        "AP50": 92.54015575787984,
+        "AP75": 74.29400967038848,
+        "APs": 60.702643852345325,
+        "APm": 65.836547027176,
+        "APl": 54.38595843107728,
+        "AR100": 68.73176206509541,
+        "AP90": 4.860282935400586
+      },
+      "max_abs_difference": 7.105427357601002e-15,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 1.147753739644621,
+            "lo": 0.11652523955836909,
+            "hi": 2.0197060410034067
+          },
+          "AP50": {
+            "delta": 1.3161591389621776,
+            "lo": 0.5586571632142917,
+            "hi": 2.095717031493545
+          },
+          "AP75": {
+            "delta": 2.3698561996477565,
+            "lo": 0.7823312397940282,
+            "hi": 4.122608543392368
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": 0.10991847589029646,
+            "lo": -0.89041207538893,
+            "hi": 0.9899999661295075
+          },
+          "AP50": {
+            "delta": 1.1084399366460502,
+            "lo": 0.39920290068904696,
+            "hi": 1.7533842056815803
+          },
+          "AP75": {
+            "delta": 1.3641669777156267,
+            "lo": -0.1983441035110779,
+            "hi": 3.226180064950115
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.23686976616539113,
+            "lo": -0.5637587569115763,
+            "hi": 0.21095630109577632
+          },
+          "AP50": {
+            "delta": 0.06623437303208846,
+            "lo": -0.25946506228759103,
+            "hi": 0.6136939161647799
+          },
+          "AP75": {
+            "delta": -0.5759591596266347,
+            "lo": -2.0725233428702277,
+            "hi": 0.8905239687560094
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.7865340111804002,
+            "lo": 0.2717342501444815,
+            "hi": 1.2762386905972813
+          },
+          "AP50": {
+            "delta": 0.5321838604127294,
+            "lo": -0.11268636369899097,
+            "hi": 1.1690604630777535
+          },
+          "AP75": {
+            "delta": 1.6508714676501484,
+            "lo": 0.3813994303981254,
+            "hi": 3.1166830777646553
+          }
+        }
+      }
+    },
+    "triple_six_plain": {
+      "sha256": "11816a29a9c48199a115134d96c83fc48fb9719aa56958fa78790570a17bee52",
+      "detections": 70500,
+      "metrics": {
+        "AP": 61.20654424953739,
+        "AP50": 92.50473438647452,
+        "AP75": 73.94324322557091,
+        "APs": 60.73687959091531,
+        "APm": 65.60601340113944,
+        "APl": 53.90511843985605,
+        "AR100": 68.79910213243546,
+        "AP90": 4.435350045898261
+      },
+      "max_abs_difference": 2.1316282072803006e-14,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 1.1335673971593891,
+            "lo": 0.09586840749432145,
+            "hi": 1.9393824590875837
+          },
+          "AP50": {
+            "delta": 1.2807377675568574,
+            "lo": 0.5526239474745271,
+            "hi": 1.9359750219267404
+          },
+          "AP75": {
+            "delta": 2.0190897548301763,
+            "lo": 0.19216116794774188,
+            "hi": 3.895802083090047
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": 0.0957321334050647,
+            "lo": -0.9269462420996435,
+            "hi": 0.9610242431249043
+          },
+          "AP50": {
+            "delta": 1.07301856524073,
+            "lo": 0.3933202336188941,
+            "hi": 1.654945138136248
+          },
+          "AP75": {
+            "delta": 1.0134005328980464,
+            "lo": -0.9088340550867133,
+            "hi": 3.1114982751140166
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.2510561086506229,
+            "lo": -0.6541456661662725,
+            "hi": 0.24045942186145455
+          },
+          "AP50": {
+            "delta": 0.030813001626768255,
+            "lo": -0.33536366197276024,
+            "hi": 0.6494091869411832
+          },
+          "AP75": {
+            "delta": -0.9267256044442149,
+            "lo": -2.108553885108338,
+            "hi": 0.30246263740797813
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.7723476686951685,
+            "lo": 0.25643663294163055,
+            "hi": 1.2819993400275005
+          },
+          "AP50": {
+            "delta": 0.49676248900740916,
+            "lo": -0.12500460545140868,
+            "hi": 1.1412974991688511
+          },
+          "AP75": {
+            "delta": 1.3001050228325681,
+            "lo": 0.030837016273071432,
+            "hi": 2.52344459859834
+          }
+        }
+      }
+    },
+    "triple_six_top": {
+      "sha256": "820d8d111db01ca406579449b5c1276f1d28d88a5c10e763015e1072a6bea792",
+      "detections": 70500,
+      "metrics": {
+        "AP": 57.477697625391365,
+        "AP50": 92.13268359219778,
+        "AP75": 66.76163215125544,
+        "APs": 56.59708360834048,
+        "APm": 65.15056421231161,
+        "APl": 48.38830017065403,
+        "AR100": 67.42424242424244,
+        "AP90": 3.476653729491355
+      },
+      "max_abs_difference": 2.1316282072803006e-14,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": -2.5952792269866336,
+            "lo": -3.4069595243444546,
+            "hi": -1.8367362348870786
+          },
+          "AP50": {
+            "delta": 0.9086869732801119,
+            "lo": 0.22288762765264886,
+            "hi": 1.4849553059408205
+          },
+          "AP75": {
+            "delta": -5.162521319485265,
+            "lo": -7.779774994011675,
+            "hi": -2.8185739499824143
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -3.633114490740958,
+            "lo": -4.41376559899696,
+            "hi": -2.8023196379172934
+          },
+          "AP50": {
+            "delta": 0.7009677709639845,
+            "lo": 0.08788374548013636,
+            "hi": 1.2602653756518583
+          },
+          "AP75": {
+            "delta": -6.168210541417395,
+            "lo": -8.791133592972706,
+            "hi": -3.657954257072657
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -3.9799027327966456,
+            "lo": -4.682540698510872,
+            "hi": -3.058826051767378
+          },
+          "AP50": {
+            "delta": -0.3412377926499772,
+            "lo": -0.8531812870378538,
+            "hi": 0.35885583581819164
+          },
+          "AP75": {
+            "delta": -8.108336678759656,
+            "lo": -10.436666897726564,
+            "hi": -5.382580465969355
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": -2.9564989554508543,
+            "lo": -3.6946652912376883,
+            "hi": -2.056477133286559
+          },
+          "AP50": {
+            "delta": 0.12471169473066368,
+            "lo": -0.5443594285762522,
+            "hi": 0.7665248724824494
+          },
+          "AP75": {
+            "delta": -5.881506051482873,
+            "lo": -8.223515387303538,
+            "hi": -3.526492516236274
+          }
+        }
+      }
+    },
+    "triple_six_trim": {
+      "sha256": "487ea801227780ffe3487595e4da56561da2273f6f1bb246c789e49975eecab3",
+      "detections": 70500,
+      "metrics": {
+        "AP": 60.90112898639687,
+        "AP50": 92.51955010218235,
+        "AP75": 73.57274132629342,
+        "APs": 60.391551172754355,
+        "APm": 65.4171535386048,
+        "APl": 51.238672747417205,
+        "AR100": 68.40067340067341,
+        "AP90": 4.443743077375357
+      },
+      "max_abs_difference": 7.105427357601002e-15,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 0.8281521340188434,
+            "lo": -0.2253000274087858,
+            "hi": 1.7363995749234633
+          },
+          "AP50": {
+            "delta": 1.2955534832646833,
+            "lo": 0.3911209008689113,
+            "hi": 2.257508811148192
+          },
+          "AP75": {
+            "delta": 1.6485878555527052,
+            "lo": -0.0440145066699923,
+            "hi": 3.2514594546272644
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": -0.2096831297354811,
+            "lo": -1.215252709629906,
+            "hi": 0.6902539886653046
+          },
+          "AP50": {
+            "delta": 1.087834280948556,
+            "lo": 0.23454557815160298,
+            "hi": 1.9269348880334647
+          },
+          "AP75": {
+            "delta": 0.6428986336205753,
+            "lo": -0.9279129037640537,
+            "hi": 2.2807940751951836
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.5564713717911687,
+            "lo": -1.0512843854554155,
+            "hi": 0.01032619616626661
+          },
+          "AP50": {
+            "delta": 0.04562871733459417,
+            "lo": -0.4421946881419728,
+            "hi": 0.7896116879236842
+          },
+          "AP75": {
+            "delta": -1.297227503721686,
+            "lo": -2.811459820115927,
+            "hi": 0.38669958343493
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.4669324055546227,
+            "lo": -0.3508456352322499,
+            "hi": 1.144126411806374
+          },
+          "AP50": {
+            "delta": 0.5115782047152351,
+            "lo": -0.2763563676808968,
+            "hi": 1.3330533916667147
+          },
+          "AP75": {
+            "delta": 0.929603123555097,
+            "lo": -0.6610953714887511,
+            "hi": 2.3174562360993516
+          }
+        }
+      }
+    },
+    "triple_six_vote": {
+      "sha256": "242b9864713de6cbea1c128300a0716f3cc322b1b27a4f96c8da105a7e54c85f",
+      "detections": 70500,
+      "metrics": {
+        "AP": 61.16114668874285,
+        "AP50": 92.37472284738779,
+        "AP75": 73.85353424979321,
+        "APs": 60.6632098330545,
+        "APm": 65.6490007652075,
+        "APl": 54.470360685330924,
+        "AR100": 68.61391694725027,
+        "AP90": 4.4755147850898584
+      },
+      "max_abs_difference": 2.842170943040401e-14,
+      "comparisons": {
+        "agree_base": {
+          "AP": {
+            "delta": 1.0881698363648198,
+            "lo": 0.06521308280948832,
+            "hi": 1.9374173440893503
+          },
+          "AP50": {
+            "delta": 1.1507262284701198,
+            "lo": 0.4199804855858261,
+            "hi": 1.783795576157792
+          },
+          "AP75": {
+            "delta": 1.9293807790525221,
+            "lo": 0.1634635869831922,
+            "hi": 3.842143554650667
+          }
+        },
+        "agree_vote1": {
+          "AP": {
+            "delta": 0.05033457261049534,
+            "lo": -0.9109490031869427,
+            "hi": 0.9014809567036767
+          },
+          "AP50": {
+            "delta": 0.9430070261539925,
+            "lo": 0.29230690160034883,
+            "hi": 1.5171428129448077
+          },
+          "AP75": {
+            "delta": 0.9236915571203923,
+            "lo": -0.9100877559335717,
+            "hi": 3.0413045628034885
+          }
+        },
+        "few_four_distance": {
+          "AP": {
+            "delta": -0.29645366944519225,
+            "lo": -0.6769467998459998,
+            "hi": 0.21744488391739447
+          },
+          "AP50": {
+            "delta": -0.09919853745996932,
+            "lo": -0.45063639957698387,
+            "hi": 0.5253196170844004
+          },
+          "AP75": {
+            "delta": -1.016434580221869,
+            "lo": -2.136079310375665,
+            "hi": 0.29792429815422516
+          }
+        },
+        "control_four_distance": {
+          "AP": {
+            "delta": 0.7269501079005991,
+            "lo": 0.22785093297872586,
+            "hi": 1.2406348542891377
+          },
+          "AP50": {
+            "delta": 0.3667509499206716,
+            "lo": -0.2247692749982562,
+            "hi": 1.0088913509095512
+          },
+          "AP75": {
+            "delta": 1.210396047054914,
+            "lo": -0.0071789253197220345,
+            "hi": 2.49536752655299
+          }
+        }
+      }
+    }
+  }
+}
