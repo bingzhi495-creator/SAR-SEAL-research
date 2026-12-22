@@ -1,0 +1,116 @@
+{
+  "source_sha256": {
+    "LIE.py": "f8780b6ffd4dcf1dad9304010c087438d073876d05f39543be09b73d2cdc1733",
+    "guess.py": "fc1c8bc717c9d59b5bc1cd8794f628bf91dbece2474a16bc447c982becbec606",
+    "dsconv.py": "b4b612edf9f87cf29dc48bb675d501658fdec5dbee1ea363a7f02d86d197e5f0",
+    "KD/teacher_model.py": "1ab7c8973bf534d5221cfe4030fc445e9475894e8643426c0d840b3761bf89aa",
+    "KD/new_student_model.py": "73c3fa1dbd27fdc578618ffd40d307c9f1015da0d62c266343e78cce30816dea",
+    "KD/head_student.py": "86d1dcd4365f3a50d0545dbcccf2fa5795f841f74c0c5cc88c3d6bca060e8330",
+    "KD/train_KD.py": "13e53b7218cc45a67489304849f648c4fb2ad71b34ebb4445dedc5e7f1a7d955",
+    "model_full.py": "c210b318be29aca7d26516e9f47c8849e2c6a76642d4049fe7b133726ee809b9",
+    "model_old_zuobiao.py": "578ac95cc6516559c0d4b36654feabe4294eab02117a54470a030922585b833a",
+    "archive/old_code/root_legacy_models/model_new3.py": "761527fefab4362f7f2a18d7c1b32e23bf855917abe0466468b2fb3af461acb5"
+  },
+  "device": "cpu",
+  "torch": "2.10.0+cu130",
+  "seed": 20261222,
+  "evaluation": "synthetic only",
+  "LIE.py": {
+    "outputs": [
+      [
+        1,
+        1,
+        144,
+        144
+      ],
+      [
+        1,
+        1,
+        144,
+        144
+      ]
+    ],
+    "kernel_trainable": true,
+    "kernel_grad": true,
+    "unused": [
+      "local_sum.weight",
+      "local_sum.bias"
+    ],
+    "unequal_channels_3_to_8": "rejected"
+  },
+  "guess.py": {
+    "outputs": [
+      [
+        1,
+        1,
+        144,
+        144
+      ],
+      [
+        1,
+        1,
+        144,
+        144
+      ]
+    ],
+    "kernel_trainable": false,
+    "kernel_grad": false,
+    "unused": [
+      "local_sum.weight",
+      "local_sum.bias"
+    ],
+    "unequal_channels_3_to_8": "rejected"
+  },
+  "student": {
+    "output": [
+      1,
+      1,
+      400,
+      400
+    ],
+    "calls": [
+      "ShuffleUnitV1",
+      "ShuffleUnitV1",
+      "ShuffleUnitV1",
+      "ShuffleUnitV1",
+      "ShuffleUnitV1",
+      "ShuffleUnitV1",
+      "ShuffleUnitV1",
+      "ShuffleUnitV1",
+      "ShuffleUnitV1",
+      "ShuffleUnitV1"
+    ],
+    "isolated_unit": [
+      1,
+      256,
+      144,
+      144
+    ]
+  },
+  "teacher_stage2_components": {
+    "input": [
+      1,
+      128,
+      16,
+      16
+    ],
+    "output": [
+      1,
+      256,
+      16,
+      16
+    ]
+  },
+  "batch_former": {
+    "first_half_unchanged": true,
+    "second_half_changed": true
+  },
+  "DSConv_morph0": {
+    "second_output_max_abs_change_when_only_first_zeroed": 2.9281513690948486,
+    "second_output_max_abs_difference_vs_single": 2.618029832839966
+  },
+  "DSConv_morph1": {
+    "second_output_max_abs_change_when_only_first_zeroed": 3.153179883956909,
+    "second_output_max_abs_difference_vs_single": 2.5431621074676514
+  }
+}
