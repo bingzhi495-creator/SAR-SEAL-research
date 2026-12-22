@@ -1,5 +1,12 @@
 # SEAL：公共 SAR 船舶实例分割研究
 
+## RF-DETR 旧算子、采样与检测头对照（2026-12-22）
+
+[实验结论](docs/rfdetr_ops_20261222/README.md) · [逐项评分](docs/rfdetr_ops_20261222/scores.csv) · [离线交互表](docs/rfdetr_ops_20261222/results.html) · [旧算子来源](docs/rfdetr_ops_20261222/OPERATORS.md) · [最高分复现](docs/rfdetr_ops_20261222/REPLAY.md)
+
+HRSID DEV705 上，两个中心对齐 E24 原模型的平均掩膜 AP 为 55.993。单模型一次前向接原图监督、NORA 与重排平均为 57.772，单模型两次前向为 58.463。两个检测器共享原图与水平翻转的四次前向，再精修和合并，最高 59.610 AP、71.243 AP75。开发集参与选型，尚未运行正式 TEST。Instance-RSDD 留存 74 图只复核了部分分支。
+
+
 ## RF-DETR 末层接入 GeoField（2026-12-21）
 
 [接入位置与实验证据](docs/rfdetr_geofield_20261221/RFDETR_旧算子接入方案.md) · [可选适配器](docs/rfdetr_geofield_20261221/rf_geofield.py) · [分割头检查](docs/rfdetr_geofield_20261221/check_head.py) · [合成结果](docs/rfdetr_geofield_20261221/synthetic_checks.json)。[真实数据实验](docs/rfdetr_geofield_20261221/real/README.md) · [指标汇总](docs/rfdetr_geofield_20261221/real/results.json)。在共同监督 5202、5203 上各做一轮冻结读出训练，DEV705 上 local 相对原模型的掩膜 AP 分别变化 +0.059、−0.041 点，单独微调原末块分别为 +0.389、+0.309 点。5202 的三个冻结 NORA 点头加上 local 后，平均 AP 与原流程相差 +0.00025 点。已做 Instance-RSDD 74 图迁移，结论限于该预算和已有评估集。
