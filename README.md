@@ -1,5 +1,11 @@
 # SEAL：公共 SAR 船舶实例分割研究
 
+## HRSID JPG 自研检测与双栅格舰船分割（2026-12-23）
+
+[完整结果和公开方法对照](docs/sar_design_20261222/README.md) · [交互表](docs/sar_design_20261222/index.html) · [模型及误差分析](docs/sar_design_20261222/METHOD.md) · [训练与验证](docs/sar_design_20261222/REPLAY.md) · [复算](docs/sar_design_20261222/REPLAY_TEST.md) · [执行核验](docs/sar_design_20261222/refine-logs/EXPERIMENT_AUDIT.md)
+
+本轮仅研究舰船实例分割。官方历史测试 1,962 图，自研检测和分割主模型 62.170 mask AP，加入 RF-DETR 检测分支后 63.392，均未使用 RSI4EO 训练权重或输出。单掩膜同框原图细化和合成改动为主模型带来 0.570 点。两套主结果均经独立 COCO 文件读回，仍低于作者报告的 68.68 和 68.51。
+
 ## HRSID JPG 公开权重与自训轮廓对照（2026-12-22）
 
 [测试结果和公开代码对手](docs/rfdetr_prompt_20261222/README.md) · [离线交互表](docs/rfdetr_prompt_20261222/index.html) · [两种子验证](docs/rfdetr_prompt_20261222/DEV.md) · [执行核验](docs/rfdetr_prompt_20261222/refine-logs/EXPERIMENT_AUDIT.md) · [复算](docs/rfdetr_prompt_20261222/REPLAY.md)
