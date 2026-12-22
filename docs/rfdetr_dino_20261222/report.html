@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RF-DETR · DINO 联合训练对照</title>
+<style>
+:root{--ink:#183242;--muted:#536b79;--line:#d8e4e7;--green:#046a58;--orange:#a33c22;--soft:#f1f7f7}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f8f9;color:var(--ink);font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1440px;margin:auto;padding:28px clamp(14px,3vw,48px)}
+header,.line,nav,.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+header,.line{justify-content:space-between}
+header{padding-bottom:20px}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,33px);line-height:1.5}h2{font-size:18px}
+small,p,.hint{color:var(--muted)}small,.hint{font-size:12px}
+.brand{font-size:12px;color:var(--green);font-weight:700;letter-spacing:1.5px}
+.key{padding:9px 15px 9px 16px;border-left:3px solid #249988;background:#eaf4f2;font-size:13px}
+.key code{display:inline-block;width:58px;font-size:14px;color:var(--green);font-weight:bold}
+input,button,select{font:inherit;color:inherit;background:white;border:1px solid #c9d8df;border-radius:7px;padding:7px 12px}
+button,select,summary{cursor:pointer}
+button:hover,select:hover{background:#ecf5f4}
+button[aria-pressed=true]{background:#173e50;color:white;border-color:#173e50}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #287ba1;outline-offset:2px}
+nav{margin-right:auto;gap:6px}
+.tools{padding:14px 0;border-block:1px solid var(--line);margin-bottom:10px}
+input{min-width:0;max-width:100%}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;margin:18px 0;overflow:hidden}
+.panel .line{padding:14px 18px}
+.clip{overflow-x:auto}
+table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;font-size:13px}
+th{background:#edf3f6;color:#47616f;font-weight:600}
+th,td{border-top:1px solid #e3ebee;padding:10px 13px}
+th:first-child,td:first-child{text-align:left;padding-left:18px}
+tbody tr:hover{background:#f1faf8}
+tr.ref{background:#f6f9fc}
+td small{display:block}
+.name{display:block;border:none;padding:0;background:none;color:#134f63;font:700 14px/1.6 ui-monospace,Consolas,monospace}
+.name:hover{text-decoration:underline}
+.ap{font-weight:700;font-size:15px}
+.delta{display:inline-block;font-size:14px;font-weight:700;border-radius:4px;padding:1px 6px}
+.up{color:var(--green);background:#e3f5ee}.down{color:var(--orange);background:#fcece5}
+.tag{font-size:12px;margin-right:6px;color:var(--muted)}
+.note{padding:15px 18px;background:var(--soft);border:1px solid var(--line);border-radius:10px}
+.note summary{font-weight:600}.note p{margin-top:7px;font-size:13px}
+dialog{color:inherit;max-width:min(94vw,760px);max-height:94vh;border:1px solid var(--line);border-radius:14px;padding:20px}
+dialog::backdrop{background:#0e233563}
+dialog .clip,dialog p{margin-top:12px}
+dialog h2{max-width:80%;overflow-wrap:anywhere}
+dialog table{font-size:13px}
+.training{border-left:3px solid #8db7bd;padding-left:10px;font-size:13px}
+footer{font-size:12px;color:var(--muted);margin-top:14px}
+@media(max-width:1020px){th,td{padding:9px}.panel .line{padding:12px}.tools nav{width:100%}}
+@media(max-width:760px){
+ main{padding-top:16px}.key{width:100%}.tools input{width:100%}button,select{font-size:13px;padding:7px 9px}
+ .panel table,.panel tbody{display:block}.panel thead{display:none}
+ .panel tr{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding:10px 12px;gap:7px}
+ .panel td,.panel td:first-child{text-align:left;border:none;padding:0;white-space:normal;min-width:0;overflow-wrap:anywhere}
+ .panel td:first-child{grid-column:1/-1}
+ .panel td:not(:first-child):before{content:attr(data-key);display:block;font-weight:400;font-size:11px;color:var(--muted)}
+ .panel td:last-child,.panel td:nth-last-child(2){grid-column:span 2}
+ .panel td small{font-size:11px}
+ .panel td:nth-last-child(-n+2){padding-top:6px;border-top:1px dashed var(--line)}
+ dialog{padding:13px}dialog table{font-size:12px}
+}
+@media print{.tools,dialog{display:none}.panel,.clip{overflow:visible}tr{break-inside:avoid}table{font-size:10px}th,td{padding:6px}}
+</style></head>
+<body>
+<main>
+<header><div><div class="brand">RF-DETR SEG NANO　/　实例分割</div>
+<h1>DINO 联合训练对照</h1><p id="cohort"></p></div>
+<div class="key"><div><code>anchor</code>已训双头，尚未续训</div>
+<div><code>full</code>直接联合续训，解冻全部 12 块</div></div></header>
+<noscript>请启用 JavaScript 查看内嵌的实验数据。</noscript>
+<div class="tools">
+<nav id="tabs" aria-label="选择基座种子"></nav>
+<input type="search" id="search" placeholder="搜索配置或算子" aria-label="搜索配置或算子">
+<select id="order" aria-label="表内排序">
+<option value="record">按实验顺序</option><option value="AP">按 HRSID AP 降序</option>
+<option value="AP75">按 AP75 降序</option><option value="AP90">按 AP90 降序</option>
+<option value="reserve">按外部 AP 降序</option>
+</select>
+<button id="reset">重置</button></div>
+<p class="hint">不同种子组合分表呈现。点击配置可看逐种子差值与训练记录。ΔAP 使用共同种子，正值表示高于对照，括号内为配对 95% 区间。</p>
+<section id="results" aria-live="polite"></section>
+<details class="note" open><summary>如何解读这些对照</summary>
+<p>HRSID 掩膜 AP 按 COCO 规则计算，每图最多 100 个预测。AP75 和 AP90 分别使用 IoU 0.75 和 0.90。表中增量均为 HRSID AP 点，细节头和质量头来自同一基座的已训练权重。</p>
+<p id="method"></p><p id="reserve"></p>
+</details>
+<footer>数据来自 summary.json、reserve.json 和 trained.json。页面可离线使用。</footer>
+</main>
+<dialog id="detail" aria-labelledby="title"><div class="line"><h2 id="title"></h2><button id="close">关闭</button></div><div id="content"></div></dialog>
+<script type="application/json" id="data">{"meta":{"split":"DEV705","images":705,"annotations":1782,"groups":28,"draws":1000,"external":{"dataset":"Instance-RSDD, author training subset","images":74,"annotations":81,"groups":13}},"rows":[{"name":"base","label":"原始 RF-DETR Seg Nano","seeds":["5202","5203"],"metrics":{"AP":55.99306630399162,"AP75":65.49782730247622,"AP90":2.4464711603770377,"reserve":59.17003604983673},"contrasts":{"anchor":{"seeds":["5202","5203"],"delta":-1.7942734334933093,"candidate":55.99306630399162,"control":57.78733973748493,"interval":[-2.5467128007307385,-1.109842769415422]},"full":{"seeds":["5202","5203"],"delta":-1.702566689607231,"candidate":55.99306630399162,"control":57.69563299359885,"interval":[-2.5291944107964417,-0.9651472963157747]}}},{"name":"anchor","label":"已训 LIE 细节头与 65% 质量分数，未续训","seeds":["5202","5203"],"metrics":{"AP":57.78733973748493,"AP75":67.76964900535444,"AP90":5.4924091723838036,"reserve":59.6068416980367},"contrasts":{"anchor":{"seeds":["5202","5203"],"delta":0.0,"candidate":57.78733973748493,"control":57.78733973748493,"interval":null},"full":{"seeds":["5202","5203"],"delta":0.09170674388607836,"candidate":57.78733973748493,"control":57.69563299359885,"interval":[-0.04989206538672915,0.2263326871651273]}}},{"name":"head","label":"仅续训细节头与质量头","seeds":["5202","5203"],"metrics":{"AP":57.7451714612303,"AP75":67.75390050835199,"AP90":5.298271782239697,"reserve":59.75917082664557},"contrasts":{"anchor":{"seeds":["5202","5203"],"delta":-0.04216827625462827,"candidate":57.7451714612303,"control":57.78733973748493,"interval":[-0.12192748790483324,0.03991421718273739]},"full":{"seeds":["5202","5203"],"delta":0.04953846763145009,"candidate":57.7451714612303,"control":57.69563299359885,"interval":[-0.05178717200983742,0.15844394068506942]}}},{"name":"late","label":"联合续训，解冻 DINO 末 3 块","seeds":["5202"],"metrics":{"AP":57.89628607254529,"AP75":67.89622388214744,"AP90":5.807024714580942,"reserve":59.64600566427184},"contrasts":{"anchor":{"seeds":["5202"],"delta":-0.04098553672920957,"candidate":57.89628607254529,"control":57.9372716092745,"interval":[-0.19665190911487365,0.12634074589283018]},"full":{"seeds":["5202"],"delta":-0.07813297726963953,"candidate":57.89628607254529,"control":57.97441904981493,"interval":[-0.1992742885334584,0.05393343754584254]}}},{"name":"full","label":"联合续训，解冻 DINO 全 12 块","seeds":["5202","5203"],"metrics":{"AP":57.69563299359885,"AP75":67.6953964387857,"AP90":5.164841598316318,"reserve":59.91054634309555},"contrasts":{"anchor":{"seeds":["5202","5203"],"delta":-0.09170674388607836,"candidate":57.69563299359885,"control":57.78733973748493,"interval":[-0.2263326871651273,0.04989206538672915]},"full":{"seeds":["5202","5203"],"delta":0.0,"candidate":57.69563299359885,"control":57.69563299359885,"interval":null}}},{"name":"plain6","label":"第 6 块普通卷积对照","seeds":["5202","5203"],"metrics":{"AP":57.69084291165278,"AP75":67.59276908170426,"AP90":5.358669621841929,"reserve":60.02431623198905},"contrasts":{"anchor":{"seeds":["5202","5203"],"delta":-0.09649682583214769,"candidate":57.69084291165278,"control":57.78733973748493,"interval":[-0.2386558842057238,0.045928829052746686]},"full":{"seeds":["5202","5203"],"delta":-0.004790081946069336,"candidate":57.69084291165278,"control":57.69563299359885,"interval":[-0.06318551845683054,0.04703625611497368]}}},{"name":"lie6","label":"第 6 块原图 LIE","seeds":["5202"],"metrics":{"AP":57.92255572141271,"AP75":67.73790622686302,"AP90":5.700226234430249,"reserve":59.37023543265958},"contrasts":{"anchor":{"seeds":["5202"],"delta":-0.014715887861790122,"candidate":57.92255572141271,"control":57.9372716092745,"interval":[-0.1776001271351511,0.13229718552055691]},"full":{"seeds":["5202"],"delta":-0.05186332840222008,"candidate":57.92255572141271,"control":57.97441904981493,"interval":[-0.165881929638255,0.0391392126209519]}}},{"name":"sar3","label":"第 3 块局部归一化 LIE","seeds":["5202"],"metrics":{"AP":57.94111714593191,"AP75":67.77467852730179,"AP90":5.785990815603773,"reserve":59.489571124297036},"contrasts":{"anchor":{"seeds":["5202"],"delta":0.0038455366574154937,"candidate":57.94111714593191,"control":57.9372716092745,"interval":[-0.174677355376871,0.17213795555193503]},"full":{"seeds":["5202"],"delta":-0.03330190388301446,"candidate":57.94111714593191,"control":57.97441904981493,"interval":[-0.10829274854968318,0.023955481619907987]}}},{"name":"sar6","label":"第 6 块局部归一化 LIE","seeds":["5202","5203"],"metrics":{"AP":57.672776831734375,"AP75":67.55382650056936,"AP90":5.199308528714031,"reserve":59.71262738803172},"contrasts":{"anchor":{"seeds":["5202","5203"],"delta":-0.11456290575055306,"candidate":57.672776831734375,"control":57.78733973748493,"interval":[-0.2512097231753292,0.03064584495510471]},"full":{"seeds":["5202","5203"],"delta":-0.0228561618644747,"candidate":57.672776831734375,"control":57.69563299359885,"interval":[-0.07906350719395831,0.03581410883757331]}}},{"name":"sar9","label":"第 9 块局部归一化 LIE","seeds":["5202"],"metrics":{"AP":57.99008762694543,"AP75":67.90165678404196,"AP90":5.728203821575678,"reserve":58.96653129486589},"contrasts":{"anchor":{"seeds":["5202"],"delta":0.05281601767093491,"candidate":57.99008762694543,"control":57.9372716092745,"interval":[-0.09862853039642801,0.2164389661940534]},"full":{"seeds":["5202"],"delta":0.015668577130504957,"candidate":57.99008762694543,"control":57.97441904981493,"interval":[-0.07098700342934752,0.1046133057320336]}}},{"name":"pooled6","label":"第 6 块九格求均值后复制","seeds":["5202"],"metrics":{"AP":57.836983484520275,"AP75":67.83896663549639,"AP90":5.553209598971718,"reserve":58.718469749622805},"contrasts":{"anchor":{"seeds":["5202"],"delta":-0.100288124754222,"candidate":57.836983484520275,"control":57.9372716092745,"interval":[-0.30504410078192484,0.10978167929684107]},"full":{"seeds":["5202"],"delta":-0.13743556529465195,"candidate":57.836983484520275,"control":57.97441904981493,"interval":[-0.2608405029576673,-0.024338654219657686]}}},{"name":"cells6","label":"第 6 块保留块内九格","seeds":["5202","5203"],"metrics":{"AP":57.61544675285152,"AP75":67.52006454712033,"AP90":5.115697177117017,"reserve":59.52850773351851},"contrasts":{"anchor":{"seeds":["5202","5203"],"delta":-0.17189298463340918,"candidate":57.61544675285152,"control":57.78733973748493,"interval":[-0.32001170340119406,-0.021112310734662854]},"full":{"seeds":["5202","5203"],"delta":-0.08018624074733083,"candidate":57.61544675285152,"control":57.69563299359885,"interval":[-0.16642863863862428,0.007323818464440099]}}},{"name":"bridge6","label":"第 6 块九格跨接掩膜","seeds":["5202","5203"],"metrics":{"AP":57.619954713088205,"AP75":67.61935275293513,"AP90":5.268736123494028,"reserve":59.66546107724969},"contrasts":{"anchor":{"seeds":["5202","5203"],"delta":-0.16738502439672232,"candidate":57.619954713088205,"control":57.78733973748493,"interval":[-0.3244390595119323,0.011873567341728968]},"full":{"seeds":["5202","5203"],"delta":-0.07567828051064396,"candidate":57.619954713088205,"control":57.69563299359885,"interval":[-0.1431624786461983,0.004155817731049003]}}},{"name":"graybridge6","label":"九格跨接，灰度替代 LIE","seeds":["5202"],"metrics":{"AP":57.94561476532406,"AP75":67.95874321868791,"AP90":5.228497025314086,"reserve":59.411086600100745},"contrasts":{"anchor":{"seeds":["5202"],"delta":0.008343156049562594,"candidate":57.94561476532406,"control":57.9372716092745,"interval":[-0.1363234701535326,0.17609115548498352]},"full":{"seeds":["5202"],"delta":-0.02880428449086736,"candidate":57.94561476532406,"control":57.97441904981493,"interval":[-0.13382378095021147,0.09639386656724226]}}},{"name":"misaligned6","label":"九格跨接，图像条件循环移位","seeds":["5202"],"metrics":{"AP":57.86544325228141,"AP75":67.5210974062092,"AP90":5.65074337624875,"reserve":59.5160783138704},"contrasts":{"anchor":{"seeds":["5202"],"delta":-0.07182835699308754,"candidate":57.86544325228141,"control":57.9372716092745,"interval":[-0.23252375754410579,0.09861051534196431]},"full":{"seeds":["5202"],"delta":-0.1089757975335175,"candidate":57.86544325228141,"control":57.97441904981493,"interval":[-0.24446599871712033,0.03783465038982601]}}},{"name":"multi","label":"四处组合接入","seeds":["5202"],"metrics":{"AP":57.88229476052188,"AP75":67.9527902965453,"AP90":5.108200099303361,"reserve":58.8122995204709},"contrasts":{"anchor":{"seeds":["5202"],"delta":-0.05497684875261655,"candidate":57.88229476052188,"control":57.9372716092745,"interval":[-0.25218312188895775,0.12556600024136733]},"full":{"seeds":["5202"],"delta":-0.0921242892930465,"candidate":57.88229476052188,"control":57.97441904981493,"interval":[-0.21006573175297003,-0.0062382568758312966]}}}],"single":{"base":{"5202":{"name":"base","label":"原始 RF-DETR Seg Nano","seeds":["5202"],"metrics":{"AP":56.07175557236393,"AP75":65.43270055410144,"AP90":2.4852087496618522,"reserve":58.24553956731769},"contrasts":{"anchor":{"seeds":["5202"],"delta":-1.86551603691057,"candidate":56.07175557236393,"control":57.9372716092745,"interval":[-2.6690369553300624,-1.0720835613341224]},"full":{"seeds":["5202"],"delta":-1.902663477451,"candidate":56.07175557236393,"control":57.97441904981493,"interval":[-2.7672871918028177,-1.1281040375471396]}}},"5203":{"name":"base","label":"原始 RF-DETR Seg Nano","seeds":["5203"],"metrics":{"AP":55.91437703561931,"AP75":65.56295405085099,"AP90":2.4077335710922236,"reserve":60.09453253235577},"contrasts":{"anchor":{"seeds":["5203"],"delta":-1.7230308300760484,"candidate":55.91437703561931,"control":57.63740786569536,"interval":[-2.4376827253758897,-1.0643956611420071]},"full":{"seeds":["5203"],"delta":-1.5024699017634688,"candidate":55.91437703561931,"control":57.41684693738278,"interval":[-2.33604946729737,-0.7555006210181714]}}}},"anchor":{"5202":{"name":"anchor","label":"已训 LIE 细节头与 65% 质量分数，未续训","seeds":["5202"],"metrics":{"AP":57.9372716092745,"AP75":67.84912768141612,"AP90":5.829054526520131,"reserve":59.235352858043214},"contrasts":{"anchor":{"seeds":["5202"],"delta":0.0,"candidate":57.9372716092745,"control":57.9372716092745,"interval":null},"full":{"seeds":["5202"],"delta":-0.037147440540429955,"candidate":57.9372716092745,"control":57.97441904981493,"interval":[-0.22743768761254815,0.13880056606586777]}}},"5203":{"name":"anchor","label":"已训 LIE 细节头与 65% 质量分数，未续训","seeds":["5203"],"metrics":{"AP":57.63740786569536,"AP75":67.69017032929276,"AP90":5.155763818247475,"reserve":59.9783305380302},"contrasts":{"anchor":{"seeds":["5203"],"delta":0.0,"candidate":57.63740786569536,"control":57.63740786569536,"interval":null},"full":{"seeds":["5203"],"delta":0.22056092831257956,"candidate":57.63740786569536,"control":57.41684693738278,"interval":[-0.0016715790906765024,0.44907740434021176]}}}},"head":{"5202":{"name":"head","label":"仅续训细节头与质量头","seeds":["5202"],"metrics":{"AP":57.920755730890974,"AP75":68.21632887042067,"AP90":5.686186066478091,"reserve":59.248932293677115},"contrasts":{"anchor":{"seeds":["5202"],"delta":-0.01651587838352242,"candidate":57.920755730890974,"control":57.9372716092745,"interval":[-0.12448309044404322,0.08730014700037425]},"full":{"seeds":["5202"],"delta":-0.053663318923952374,"candidate":57.920755730890974,"control":57.97441904981493,"interval":[-0.2001952855478443,0.08878007274120667]}}},"5203":{"name":"head","label":"仅续训细节头与质量头","seeds":["5203"],"metrics":{"AP":57.56958719156962,"AP75":67.29147214628333,"AP90":4.910357498001303,"reserve":60.26940935961402},"contrasts":{"anchor":{"seeds":["5203"],"delta":-0.06782067412574122,"candidate":57.56958719156962,"control":57.63740786569536,"interval":[-0.18828588579122735,0.06134963274262688]},"full":{"seeds":["5203"],"delta":0.15274025418683834,"candidate":57.56958719156962,"control":57.41684693738278,"interval":[-0.016698380668618635,0.32873404727349065]}}}},"late":{"5202":{"name":"late","label":"联合续训，解冻 DINO 末 3 块","seeds":["5202"],"metrics":{"AP":57.89628607254529,"AP75":67.89622388214744,"AP90":5.807024714580942,"reserve":59.64600566427184},"contrasts":{"anchor":{"seeds":["5202"],"delta":-0.04098553672920957,"candidate":57.89628607254529,"control":57.9372716092745,"interval":[-0.19665190911487365,0.12634074589283018]},"full":{"seeds":["5202"],"delta":-0.07813297726963953,"candidate":57.89628607254529,"control":57.97441904981493,"interval":[-0.1992742885334584,0.05393343754584254]}}}},"full":{"5202":{"name":"full","label":"联合续训，解冻 DINO 全 12 块","seeds":["5202"],"metrics":{"AP":57.97441904981493,"AP75":68.02649153636705,"AP90":5.564698186788456,"reserve":59.56149521734165},"contrasts":{"anchor":{"seeds":["5202"],"delta":0.037147440540429955,"candidate":57.97441904981493,"control":57.9372716092745,"interval":[-0.13880056606586777,0.22743768761254815]},"full":{"seeds":["5202"],"delta":0.0,"candidate":57.97441904981493,"control":57.97441904981493,"interval":null}}},"5203":{"name":"full","label":"联合续训，解冻 DINO 全 12 块","seeds":["5203"],"metrics":{"AP":57.41684693738278,"AP75":67.36430134120435,"AP90":4.76498500984418,"reserve":60.25959746884945},"contrasts":{"anchor":{"seeds":["5203"],"delta":-0.22056092831257956,"candidate":57.41684693738278,"control":57.63740786569536,"interval":[-0.44907740434021176,0.0016715790906765024]},"full":{"seeds":["5203"],"delta":0.0,"candidate":57.41684693738278,"control":57.41684693738278,"interval":null}}}},"plain6":{"5202":{"name":"plain6","label":"第 6 块普通卷积对照","seeds":["5202"],"metrics":{"AP":58.0078982652939,"AP75":67.84519907637147,"AP90":5.902433229502637,"reserve":59.6044256557296},"contrasts":{"anchor":{"seeds":["5202"],"delta":0.07062665601940665,"candidate":58.0078982652939,"control":57.9372716092745,"interval":[-0.11381089831310173,0.2296085521763441]},"full":{"seeds":["5202"],"delta":0.0334792154789767,"candidate":58.0078982652939,"control":57.97441904981493,"interval":[-0.09563346405595219,0.12186676450535143]}}},"5203":{"name":"plain6","label":"第 6 块普通卷积对照","seeds":["5203"],"metrics":{"AP":57.37378755801166,"AP75":67.34033908703705,"AP90":4.814906014181221,"reserve":60.44420680824849},"contrasts":{"anchor":{"seeds":["5203"],"delta":-0.26362030768370204,"candidate":57.37378755801166,"control":57.63740786569536,"interval":[-0.49084704573830695,-0.011923025117438783]},"full":{"seeds":["5203"],"delta":-0.043059379371122475,"candidate":57.37378755801166,"control":57.41684693738278,"interval":[-0.09901440551030252,0.035452520471630854]}}}},"lie6":{"5202":{"name":"lie6","label":"第 6 块原图 LIE","seeds":["5202"],"metrics":{"AP":57.92255572141271,"AP75":67.73790622686302,"AP90":5.700226234430249,"reserve":59.37023543265958},"contrasts":{"anchor":{"seeds":["5202"],"delta":-0.014715887861790122,"candidate":57.92255572141271,"control":57.9372716092745,"interval":[-0.1776001271351511,0.13229718552055691]},"full":{"seeds":["5202"],"delta":-0.05186332840222008,"candidate":57.92255572141271,"control":57.97441904981493,"interval":[-0.165881929638255,0.0391392126209519]}}}},"sar3":{"5202":{"name":"sar3","label":"第 3 块局部归一化 LIE","seeds":["5202"],"metrics":{"AP":57.94111714593191,"AP75":67.77467852730179,"AP90":5.785990815603773,"reserve":59.489571124297036},"contrasts":{"anchor":{"seeds":["5202"],"delta":0.0038455366574154937,"candidate":57.94111714593191,"control":57.9372716092745,"interval":[-0.174677355376871,0.17213795555193503]},"full":{"seeds":["5202"],"delta":-0.03330190388301446,"candidate":57.94111714593191,"control":57.97441904981493,"interval":[-0.10829274854968318,0.023955481619907987]}}}},"sar6":{"5202":{"name":"sar6","label":"第 6 块局部归一化 LIE","seeds":["5202"],"metrics":{"AP":57.895046202731436,"AP75":67.71480938506328,"AP90":5.634618289799596,"reserve":59.26473578640735},"contrasts":{"anchor":{"seeds":["5202"],"delta":-0.04222540654306073,"candidate":57.895046202731436,"control":57.9372716092745,"interval":[-0.19387951114581412,0.1113692316170205]},"full":{"seeds":["5202"],"delta":-0.07937284708349068,"candidate":57.895046202731436,"control":57.97441904981493,"interval":[-0.18160590481652772,0.023216750952387417]}}},"5203":{"name":"sar6","label":"第 6 块局部归一化 LIE","seeds":["5203"],"metrics":{"AP":57.45050746073731,"AP75":67.39284361607544,"AP90":4.7639987676284665,"reserve":60.16051898965608},"contrasts":{"anchor":{"seeds":["5203"],"delta":-0.18690040495804539,"candidate":57.45050746073731,"control":57.63740786569536,"interval":[-0.43500431898845326,0.0633036554855682]},"full":{"seeds":["5203"],"delta":0.03366052335453418,"candidate":57.45050746073731,"control":57.41684693738278,"interval":[-0.025848757664430264,0.10332328079421274]}}}},"sar9":{"5202":{"name":"sar9","label":"第 9 块局部归一化 LIE","seeds":["5202"],"metrics":{"AP":57.99008762694543,"AP75":67.90165678404196,"AP90":5.728203821575678,"reserve":58.96653129486589},"contrasts":{"anchor":{"seeds":["5202"],"delta":0.05281601767093491,"candidate":57.99008762694543,"control":57.9372716092745,"interval":[-0.09862853039642801,0.2164389661940534]},"full":{"seeds":["5202"],"delta":0.015668577130504957,"candidate":57.99008762694543,"control":57.97441904981493,"interval":[-0.07098700342934752,0.1046133057320336]}}}},"pooled6":{"5202":{"name":"pooled6","label":"第 6 块九格求均值后复制","seeds":["5202"],"metrics":{"AP":57.836983484520275,"AP75":67.83896663549639,"AP90":5.553209598971718,"reserve":58.718469749622805},"contrasts":{"anchor":{"seeds":["5202"],"delta":-0.100288124754222,"candidate":57.836983484520275,"control":57.9372716092745,"interval":[-0.30504410078192484,0.10978167929684107]},"full":{"seeds":["5202"],"delta":-0.13743556529465195,"candidate":57.836983484520275,"control":57.97441904981493,"interval":[-0.2608405029576673,-0.024338654219657686]}}}},"cells6":{"5202":{"name":"cells6","label":"第 6 块保留块内九格","seeds":["5202"],"metrics":{"AP":57.886870494142805,"AP75":67.91503550927125,"AP90":5.3786268243991815,"reserve":58.73650186251832},"contrasts":{"anchor":{"seeds":["5202"],"delta":-0.050401115131691654,"candidate":57.886870494142805,"control":57.9372716092745,"interval":[-0.24195892082119758,0.10548116076875592]},"full":{"seeds":["5202"],"delta":-0.08754855567212161,"candidate":57.886870494142805,"control":57.97441904981493,"interval":[-0.23370036913722442,0.03855658657382149]}}},"5203":{"name":"cells6","label":"第 6 块保留块内九格","seeds":["5203"],"metrics":{"AP":57.34402301156023,"AP75":67.1250935849694,"AP90":4.8527675298348525,"reserve":60.32051360451871},"contrasts":{"anchor":{"seeds":["5203"],"delta":-0.2933848541351267,"candidate":57.34402301156023,"control":57.63740786569536,"interval":[-0.5075056567244944,-0.04159982206712559]},"full":{"seeds":["5203"],"delta":-0.07282392582254715,"candidate":57.34402301156023,"control":57.41684693738278,"interval":[-0.14449222728147504,0.023015343154066944]}}}},"bridge6":{"5202":{"name":"bridge6","label":"第 6 块九格跨接掩膜","seeds":["5202"],"metrics":{"AP":57.88460607324245,"AP75":67.90205334291144,"AP90":5.7479857430914345,"reserve":59.03539789037476},"contrasts":{"anchor":{"seeds":["5202"],"delta":-0.05266553603204471,"candidate":57.88460607324245,"control":57.9372716092745,"interval":[-0.2625637699479132,0.16950186765119904]},"full":{"seeds":["5202"],"delta":-0.08981297657247467,"candidate":57.88460607324245,"control":57.97441904981493,"interval":[-0.21110829331283104,0.028087482678357544]}}},"5203":{"name":"bridge6","label":"第 6 块九格跨接掩膜","seeds":["5203"],"metrics":{"AP":57.35530335293396,"AP75":67.33665216295881,"AP90":4.789486503896622,"reserve":60.29552426412461},"contrasts":{"anchor":{"seeds":["5203"],"delta":-0.2821045127613999,"candidate":57.35530335293396,"control":57.63740786569536,"interval":[-0.48510685463867864,-0.02066951602739757]},"full":{"seeds":["5203"],"delta":-0.061543584448820354,"candidate":57.35530335293396,"control":57.41684693738278,"interval":[-0.10850545773018272,0.016916716120334005]}}}},"graybridge6":{"5202":{"name":"graybridge6","label":"九格跨接，灰度替代 LIE","seeds":["5202"],"metrics":{"AP":57.94561476532406,"AP75":67.95874321868791,"AP90":5.228497025314086,"reserve":59.411086600100745},"contrasts":{"anchor":{"seeds":["5202"],"delta":0.008343156049562594,"candidate":57.94561476532406,"control":57.9372716092745,"interval":[-0.1363234701535326,0.17609115548498352]},"full":{"seeds":["5202"],"delta":-0.02880428449086736,"candidate":57.94561476532406,"control":57.97441904981493,"interval":[-0.13382378095021147,0.09639386656724226]}}}},"misaligned6":{"5202":{"name":"misaligned6","label":"九格跨接，图像条件循环移位","seeds":["5202"],"metrics":{"AP":57.86544325228141,"AP75":67.5210974062092,"AP90":5.65074337624875,"reserve":59.5160783138704},"contrasts":{"anchor":{"seeds":["5202"],"delta":-0.07182835699308754,"candidate":57.86544325228141,"control":57.9372716092745,"interval":[-0.23252375754410579,0.09861051534196431]},"full":{"seeds":["5202"],"delta":-0.1089757975335175,"candidate":57.86544325228141,"control":57.97441904981493,"interval":[-0.24446599871712033,0.03783465038982601]}}}},"multi":{"5202":{"name":"multi","label":"四处组合接入","seeds":["5202"],"metrics":{"AP":57.88229476052188,"AP75":67.9527902965453,"AP90":5.108200099303361,"reserve":58.8122995204709},"contrasts":{"anchor":{"seeds":["5202"],"delta":-0.05497684875261655,"candidate":57.88229476052188,"control":57.9372716092745,"interval":[-0.25218312188895775,0.12556600024136733]},"full":{"seeds":["5202"],"delta":-0.0921242892930465,"candidate":57.88229476052188,"control":57.97441904981493,"interval":[-0.21006573175297003,-0.0062382568758312966]}}}}},"training":{"base":{},"anchor":{},"head":{"5202":{"limit":384,"steps":96,"init":5221,"depth":-1,"matched":1134,"sites":[],"params":110623,"active":[]},"5203":{"limit":384,"steps":96,"init":5221,"depth":-1,"matched":1134,"sites":[],"params":110623,"active":[]}},"late":{"5202":{"limit":384,"steps":96,"init":5221,"depth":3,"matched":1134,"sites":[],"params":14587510,"active":[10,11,12]}},"full":{"5202":{"limit":384,"steps":96,"init":5221,"depth":12,"matched":1134,"sites":[],"params":31616758,"active":[1,2,3,4,5,6,7,8,9,10,11,12]},"5203":{"limit":384,"steps":96,"init":5221,"depth":12,"matched":1134,"sites":[],"params":31616758,"active":[1,2,3,4,5,6,7,8,9,10,11,12]}},"plain6":{"5202":{"limit":384,"steps":96,"init":5221,"depth":12,"matched":1134,"sites":["6-plain"],"params":31632022,"active":[1,2,3,4,5,6,7,8,9,10,11,12]},"5203":{"limit":384,"steps":96,"init":5221,"depth":12,"matched":1134,"sites":["6-plain"],"params":31632022,"active":[1,2,3,4,5,6,7,8,9,10,11,12]}},"lie6":{"5202":{"limit":384,"steps":96,"init":5221,"depth":12,"matched":1134,"sites":["6-lie"],"params":31632228,"active":[1,2,3,4,5,6,7,8,9,10,11,12]}},"sar3":{"5202":{"limit":384,"steps":96,"init":5221,"depth":12,"matched":1134,"sites":["3-sar"],"params":31632228,"active":[1,2,3,4,5,6,7,8,9,10,11,12]}},"sar6":{"5202":{"limit":384,"steps":96,"init":5221,"depth":12,"matched":1134,"sites":["6-sar"],"params":31632228,"active":[1,2,3,4,5,6,7,8,9,10,11,12]},"5203":{"limit":384,"steps":96,"init":5221,"depth":12,"matched":1134,"sites":["6-sar"],"params":31632228,"active":[1,2,3,4,5,6,7,8,9,10,11,12]}},"sar9":{"5202":{"limit":384,"steps":96,"init":5221,"depth":12,"matched":1134,"sites":["9-sar"],"params":31632228,"active":[1,2,3,4,5,6,7,8,9,10,11,12]}},"pooled6":{"5202":{"limit":384,"steps":96,"init":5221,"depth":12,"matched":1134,"sites":["6-pooled"],"params":31630104,"active":[1,2,3,4,5,6,7,8,9,10,11,12]}},"cells6":{"5202":{"limit":384,"steps":96,"init":5221,"depth":12,"matched":1134,"sites":["6-cells"],"params":31630104,"active":[1,2,3,4,5,6,7,8,9,10,11,12]},"5203":{"limit":384,"steps":96,"init":5221,"depth":12,"matched":1134,"sites":["6-cells"],"params":31630104,"active":[1,2,3,4,5,6,7,8,9,10,11,12]}},"bridge6":{"5202":{"limit":384,"steps":96,"init":5221,"depth":12,"matched":1134,"sites":["6-bridge"],"params":31635312,"active":[1,2,3,4,5,6,7,8,9,10,11,12]},"5203":{"limit":384,"steps":96,"init":5221,"depth":12,"matched":1134,"sites":["6-bridge"],"params":31635312,"active":[1,2,3,4,5,6,7,8,9,10,11,12]}},"graybridge6":{"5202":{"limit":384,"steps":96,"init":5221,"depth":12,"matched":1134,"sites":["6-graybridge"],"params":31635106,"active":[1,2,3,4,5,6,7,8,9,10,11,12]}},"misaligned6":{"5202":{"limit":384,"steps":96,"init":5221,"depth":12,"matched":1134,"sites":["6-misaligned"],"params":31635312,"active":[1,2,3,4,5,6,7,8,9,10,11,12]}},"multi":{"5202":{"limit":384,"steps":96,"init":5221,"depth":12,"matched":1134,"sites":["3-sar","6-shuffle","9-tem","11-ps"],"params":31688352,"active":[1,2,3,4,5,6,7,8,9,10,11,12]}}}}</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const d=JSON.parse(el("data").textContent), m=d.meta;
+const order=[...new Set(d.rows.flatMap(r=>r.seeds))].sort();
+const esc=v=>String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const fmt=(v,n=3)=>v==null?"—":v.toFixed(n);
+const signed=(v,n=3)=>(v>0?"+":v<0?"−":"")+fmt(Math.abs(v),n);
+const controls=["anchor","full"];
+const keys=["AP","AP75","AP90","reserve"];
+const columns=["配置","HRSID AP","AP75","AP90","外部 AP","ΔAP 对 anchor","ΔAP 对 full"];
+const seedName=seeds=>seeds.join(" + ");
+const headings=names=>"<thead><tr>"+names.map(t=>"<th>"+t+"</th>").join("")+"</tr></thead>";
+let scope="all";
+el("cohort").textContent="HRSID "+m.split+"　·　"+m.images+" 张图像　·　"+m.annotations.toLocaleString("zh-CN")+" 个标注";
+el("method").textContent="按 "+m.groups+" 个来源前缀配对重采样 "+m.draws.toLocaleString("zh-CN")+" 次。每次先计算同一种子的差值，再对共同种子求均值。区间只反映固定预测的抽样变化，未包含重新训练和开发集选型的不确定性。缺少配对记录时只列点差。";
+el("reserve").textContent="外部 AP 来自 Instance-RSDD 作者训练子集，共 "+m.external.images+" 张图像、"+m.external.annotations+" 个标注。仅展示与本行相同种子齐全的结果，供迁移观察。";
+function delta(r,control,n=3){
+  if(r.name===control)return '<span class="hint">参照项</span>';
+  const c=r.contrasts[control];
+  if(!c)return '<span class="hint">无共同种子</span>';
+  const partial=c.seeds.length!==r.seeds.length;
+  const tag=partial?'<span class="tag">仅 '+esc(seedName(c.seeds))+'</span>':"";
+  const ci=c.interval?"["+c.interval.map(v=>signed(v,n)).join(", ")+"]":"区间未提供";
+  const tip=seedName(c.seeds)+"　"+fmt(c.candidate,6)+" − "+fmt(c.control,6);
+  return tag+'<span title="'+esc(tip)+'" class="delta '+(c.delta>0?"up":c.delta<0?"down":"")+'">'+signed(c.delta,n)+'</span><small>'+ci+'</small>';
+}
+function row(r){
+  const i=d.rows.findIndex(v=>v.name===r.name);
+  const config='<button class="name" data-index="'+i+'">'+esc(r.name)+'</button><small>'+esc(r.label)+'</small>';
+  const cells=[config,...keys.map(k=>fmt(r.metrics[k])),...controls.map(k=>delta(r,k))];
+  return '<tr class="'+(controls.includes(r.name)?"ref":"")+'">'+cells.map((v,j)=>
+    '<td data-key="'+columns[j]+'" class="'+(j===1?"ap":"")+'">'+v+'</td>').join("")+'</tr>';
+}
+function render(){
+  const q=el("search").value.toLowerCase().trim(), k=el("order").value;
+  const inputs=scope==="all"?d.rows:d.rows.map(r=>d.single[r.name][scope]).filter(Boolean);
+  const groups=new Map();
+  for(const r of inputs){
+    if(!(r.name+" "+r.label).toLowerCase().includes(q))continue;
+    const key=seedName(r.seeds);
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(r);
+  }
+  el("tabs").innerHTML=["all",...order].map(s=>'<button data-seed="'+esc(s)+'" aria-pressed="'+
+    (scope===s)+'">'+(s==="all"?"按种子分组":"仅 "+esc(s))+'</button>').join("");
+  const sections=[...groups.values()].sort((a,b)=>b[0].seeds.length-a[0].seeds.length);
+  el("results").innerHTML=sections.map(rows=>{
+    const seeds=rows[0].seeds;
+    if(k!=="record")rows.sort((a,b)=>(b.metrics[k]??-1)-(a.metrics[k]??-1));
+    const desc=seeds.length>1?"双基座均值":"单基座结果";
+    const refs=controls.map(key=>{
+      const values=seeds.map(s=>d.single[key]?.[s]?.metrics.AP);
+      const value=values.every(Number.isFinite)?values.reduce((x,y)=>x+y,0)/seeds.length:null;
+      return key+" "+fmt(value);
+    });
+    const hdr='<div class="line"><h2>'+desc+'　'+esc(seedName(seeds))+'</h2><span class="hint">'+rows.length+
+      ' 项 · 同种子参照 AP　'+refs.join('　')+'</span></div>';
+    return '<article class="panel">'+hdr+'<div class="clip"><table>'+headings(columns)+
+      '<tbody>'+rows.map(row).join("")+'</tbody></table></div></article>';
+  }).join("")||'<div class="panel"><p class="line">没有匹配的配置，请调整筛选条件。</p></div>';
+}
+function inspect(index){
+  const r=d.rows[index], name=r.name;
+  const seeds=scope==="all"?r.seeds:[scope];
+  const train=d.training[name];
+  el("title").textContent=name;
+  let html='<p>'+esc(r.label)+'</p><div class="clip"><table>'+
+    headings(["种子",...columns.slice(1)])+'<tbody>';
+  for(const seed of seeds){
+    const item=d.single[name][seed];
+    html+='<tr><td>'+esc(seed)+'</td>'+keys.map(k=>'<td>'+fmt(item.metrics[k],4)+'</td>').join("")+
+      controls.map(c=>'<td>'+delta(item,c,4)+'</td>').join("")+'</tr>';
+  }
+  html+='</tbody></table></div>';
+  for(const seed of seeds){
+    const t=train[seed];
+    if(!t)continue;
+    const sites=t.sites.length?" · 接入 "+esc(t.sites.join("、")):"";
+    const blocks=t.active.length?" · 第 2 步有梯度的 DINO 块为 "+esc(t.active.join("、")):"";
+    html+='<p class="training"><b>'+esc(seed)+'</b>　FIT '+t.limit+' 张 · '+t.matched+' 次匹配 · '+
+      t.steps+' 步 · 初始化 '+t.init+' · '+t.params.toLocaleString("zh-CN")+' 个训练参数'+sites+blocks+'</p>';
+  }
+  if(!seeds.some(s=>train[s]))html+='<p>此项未附本轮续训记录。</p>';
+  html+='<p class="hint">每个增量只减去同一种子的参照 AP。双基座区间由配对重采样直接估计，不对上下界求均值。</p>';
+  el("content").innerHTML=html;
+  el("detail").showModal();
+}
+document.addEventListener("click",event=>{
+  const btn=event.target.closest("button");
+  if(!btn)return;
+  if(btn.dataset.seed){scope=btn.dataset.seed;render();}
+  if(btn.dataset.index!==undefined)inspect(Number(btn.dataset.index));
+});
+el("close").onclick=()=>el("detail").close();
+el("reset").onclick=()=>{scope="all";el("order").value="record";el("search").value="";render();};
+el("search").oninput=render;
+el("order").onchange=render;
+render();
+</script></body></html>
