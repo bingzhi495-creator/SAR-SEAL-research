@@ -2,9 +2,9 @@
 
 ## HRSID 舰船分割夜间实验（2026-12-23）
 
-[两个种子对照](docs/sar_night_20261223/TWO_SEEDS.md) · [首轮组合结果](docs/sar_night_20261223/FIRST_MIX.md) · [检测长训练对照](docs/sar_night_20261223/DETECTOR_BASELINE.md) · [初始结果与结构](docs/sar_night_20261223/README.md) · [公开方法核查](docs/sar_night_20261223/RELATED.md) · [验证计划](docs/sar_night_20261223/refine-logs/EXPERIMENT_PLAN.md) · [首批独立复算](docs/sar_night_20261223/results/initial_checks.json)
+[三个种子对照](docs/sar_night_20261223/THREE_SEEDS.md) · [两个种子对照](docs/sar_night_20261223/TWO_SEEDS.md) · [首轮组合结果](docs/sar_night_20261223/FIRST_MIX.md) · [检测长训练对照](docs/sar_night_20261223/DETECTOR_BASELINE.md) · [初始结果与结构](docs/sar_night_20261223/README.md) · [公开方法核查](docs/sar_night_20261223/RELATED.md) · [验证计划](docs/sar_night_20261223/refine-logs/EXPERIMENT_PLAN.md) · [首批独立复算](docs/sar_night_20261223/results/initial_checks.json)
 
-阶段核验覆盖 42 个配置。552 图验证集自研组合 63.535 mask AP，含 RF-DETR 的扩展组合 64.052。两组配对种子中，定位细节与原图方向配对平均提高 0.145 和 0.109 点。后续复验仍在运行，未测官方测试集。
+阶段复核覆盖 57 个配置。552 图验证集自研组合 63.609 mask AP，含 RF-DETR 的扩展组合 64.137。原图边界方向配对三个种子均提高 AP，平均 +0.151。定位细节第三次下降，三次平均 −0.010。后续复验仍在运行，未测官方测试集。
 
 ## HRSID JPG 自研检测与双栅格舰船分割（2026-12-23）
 
