@@ -1,5 +1,11 @@
 # SEAL：公共 SAR 船舶实例分割研究
 
+## SAR 舰船虚警、漏警与无 RF 消融（2026-12-23）
+
+[研究总结](docs/sar_rebuild_20261223/README.md) · [12 页工作簿](docs/sar_rebuild_20261223/results/SAR_Ablations.xlsx) · [独立推理](docs/sar_rebuild_20261223/online.py) · [专用方法](docs/sar_rebuild_20261223/SAR_MODELS.md) · [定性图与核验](docs/sar_rebuild_20261223/refine-logs/EXPERIMENT_TRACKER.md)
+
+无 RF 的查询加尺度校准方案和完整组合在历史 HRSID JPG 测试集分别为 64.867 和 64.889 mask AP。完整组合相对原自研组合提高 0.405 点，仍低于含 RF 扩展的 65.189。近岸大目标缺失和并泊粘连仍待改善。
+
 ## HRSID 模型对照（2026-12-23）
 
 [11 个本机配置与 23 项公开成绩](docs/sar_compare_20261223/README.md) · [Excel 对照表](docs/sar_compare_20261223/results/HRSID_Model_Comparison.xlsx) · [同图分析与邻船核验](docs/sar_compare_20261223/FIGURE_QA.md) · [全链路速度及存档复算](docs/sar_compare_20261223/SPEED.md)
