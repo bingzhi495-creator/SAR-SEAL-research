@@ -1,0 +1,323 @@
+{
+  "budget": {
+    "target": 217.97925708309984,
+    "actual": 217.44769168883118,
+    "fraction": 0.9975613945960646,
+    "source": "082e00cb8b7709bac50b1162073be447472fd395e981c473d3066ba088a3aa85"
+  },
+  "training": {
+    "seed": 9201,
+    "model": "cat",
+    "domain": "ssdd",
+    "source": "7367b169029981538f3e8a20857e432d42bf754602ae080eccf1cdbcf7256292",
+    "init": "0da9459c9468a0efd51a970edd86a19e02b72df93a2239a5c35d572e22173c66",
+    "weights": "c747c74f1c63e4df9cbc24e6a8ff92f12974b7db41874b5840af8ff8e313a49b",
+    "parameters": 54614130,
+    "trainable": 54388786,
+    "frozen_stages": 1,
+    "norm_eval": false,
+    "precision": "FP32",
+    "steps": 386,
+    "batch": 2,
+    "samples": 772,
+    "sampling": "b7891d1ec8a4c6f5bd0a97a87d37f838b7cd0fb82bc5c1d026d43987fa6bb090",
+    "optimizer": "SGD",
+    "momentum": 0.9,
+    "lr": 0.0025,
+    "weight_decay": 0.0001,
+    "grad_clip": 35.0,
+    "schedule": "5% linear warmup from 0.001 then cosine to 0.01 of LR",
+    "last_loss": 0.27294838428497314,
+    "mean_loss": 0.33571892054124197,
+    "last50_loss": 0.31120710223913195,
+    "peak_allocated": 12722125824,
+    "setup_seconds": 7.6058232,
+    "first_seconds": 9.0005238,
+    "elapsed": 225.8848795,
+    "equivalent_seconds": 217.44769168883118,
+    "train": "0636a5dc8483eede7a8bd3fd165b89dfd776b6631022af97ddd0e76bd646112c",
+    "images": 742,
+    "instances": 1611,
+    "jpg": "7d43e662bf67ad35f6830ddffcf2da16f8a4d2a1d833505da567ae3636fc140d"
+  },
+  "prediction": {
+    "domain": "ssdd",
+    "split": "test",
+    "profile": "cat",
+    "model": "cat",
+    "seed": 9201,
+    "images": 232,
+    "roster": "5f8cd0cfaefbc816f8e14cd72ac12fcc197ae0905a6d9e6919ba46838b9e5079",
+    "jpg": "1a58a2770a376e47dde1b6886b6ac012e74b35e983599581c75f9d8ab7e6e617",
+    "source": "3e77203addab2284b0c86d55ea297dd7a53c4809193fb2ee080474daccaad98d",
+    "loader": "7367b169029981538f3e8a20857e432d42bf754602ae080eccf1cdbcf7256292",
+    "fit": "dc0f17fdecbae4dba4e5305233ca4afdcd2a21d20228773f2098e817ea50cb8b",
+    "weights": "c747c74f1c63e4df9cbc24e6a8ff92f12974b7db41874b5840af8ff8e313a49b",
+    "train": "0636a5dc8483eede7a8bd3fd165b89dfd776b6631022af97ddd0e76bd646112c",
+    "init": "0da9459c9468a0efd51a970edd86a19e02b72df93a2239a5c35d572e22173c66",
+    "replay": "21b66baed799e8c8003361e45efbcccddfad35d303ea18aa55fcff16d6bca2d7",
+    "config": {
+      "models/dfpn.py": "c034799a8642b70d77cf41569a21ac0415761254a9b6f7af0bb22068d6220ed4",
+      "models/hroie.py": "88dc0f43c23bfc94146e6cf6a2c4dcd5c7a2cd25b514841573ef59885a2f12d5",
+      "models/scp.py": "8bb1e54f71411142920a647c4edb779cc33495de73b13cee470eef1513593e33",
+      "configs/_base_/datasets/hrsid.py": "71e41a096c0ac8c09d1829a0b0c39fd3d011fe10d2cb8bb2426c1482a86392f4",
+      "configs/_base_/models/cat_mask_rcnn_r50_fpn.py": "a722a366b730e55c5a3731ea00a35981ec8e2fca56b2116b9390d5c937071e04",
+      "configs/hrsid/cat_mask_rcnn_r50_6x_hrsid.py": "9f8ebed6d0a7e3eb6eeec61b91f1d3091dcac6aef8f5ee9b16fd68a7206e5c5a",
+      "configs/hrsid/cat_mask_rcnn_r50_aug_6x_hrsid.py": "ec0c6b37749ac43a0c58146fd8b05d49cb49f4cf108e145a49b9c3dd6807f6b1"
+    },
+    "name": "CAT Mask R-CNN R50 aug 6x HRSID",
+    "classes": 1,
+    "url": "https://github.com/yeliudev/CATNet/tree/64775d0885995f99f0547161abef6032db1b65aa",
+    "versions": {
+      "torch": "2.0.1+cu118",
+      "mmdet": "3.3.0",
+      "mmcv": "2.1.0",
+      "mmengine": "0.10.3",
+      "mmcv_cuda": "11.8",
+      "torch_cuda": "11.8"
+    },
+    "parameters": 54614130,
+    "rcnn": {
+      "score_thr": 0.05,
+      "nms": {
+        "type": "soft_nms",
+        "iou_threshold": 0.5
+      },
+      "max_per_img": 1000,
+      "mask_thr_binary": 0.5
+    },
+    "pad_divisor": 64,
+    "params": 54614130,
+    "device": "NVIDIA GeForce RTX 3090 Ti",
+    "steps": 386,
+    "batch": 1,
+    "warmup": 4,
+    "size": 800,
+    "native_pixels": true,
+    "max_dets": 100,
+    "views": {
+      "cat": 1,
+      "cat4": 4
+    },
+    "merge": "per-view model postprocessing; 4 views use greedy mask NMS > 0.60 on restored masks",
+    "timing": "synchronized 0-degree prefix and total 4-view pass from decoded gray to RLE, excluding file I/O",
+    "timings": {
+      "cat": {
+        "seconds": 24.219156600000158,
+        "fps": 9.579194017020333,
+        "detections": 3721,
+        "median_ms": 103.52485000000122,
+        "p95_ms": 118.52111000000177
+      },
+      "cat4": {
+        "seconds": 97.04616870000018,
+        "fps": 2.3906147260401798,
+        "detections": 2466,
+        "median_ms": 411.62695000000224,
+        "p95_ms": 491.299445000002
+      }
+    },
+    "fps": {
+      "cat": 9.579194017020333,
+      "cat4": 2.3906147260401798
+    },
+    "outputs": {
+      "cat": "9215701960b5220a6446569c1a1344e31226a907f8e93fffd343c3764abb4a1f",
+      "cat4": "e4c2b33e1c20336047ec20e3608118fe00bd097fd6676ace9209e0a1de0bf6be"
+    }
+  },
+  "views": {
+    "cat": {
+      "metrics": {
+        "AP": 53.1061428494428,
+        "AP50": 86.03207492015905,
+        "AP75": 64.28172587944958,
+        "APs": 52.46524315420652,
+        "APm": 57.02954618839138,
+        "APl": 19.17839407030686,
+        "AR100": 62.01465201465201,
+        "images": 232,
+        "instances": 546,
+        "TP": 466,
+        "FP": 156,
+        "FN": 80,
+        "recall": 85.34798534798534,
+        "false_per_image": 0.6724137931034483,
+        "omission": 13.507840197871179,
+        "spill": 34.14404480182379,
+        "fgIoU": 59.71433667042552,
+        "froc": {
+          "0.1": 70.87912087912088,
+          "0.25": 81.13553113553114,
+          "0.5": 83.33333333333333,
+          "1.0": 87.91208791208791
+        }
+      },
+      "errors": {
+        "TP": 466,
+        "FP": 156,
+        "FN": 80,
+        "gt_pixels": 432916,
+        "pred_pixels": 439372,
+        "overlap": 388468,
+        "localization": 34,
+        "background": 120,
+        "score_only": 35,
+        "duplicate": 2,
+        "unsupported": 45,
+        "matched_missing": 10.267118794408148
+      },
+      "subgroups": {
+        "inshore": {
+          "AP": 36.27649767258202,
+          "AP50": 63.47646224093536,
+          "AP75": 38.07943252455212,
+          "APs": 34.38050070303162,
+          "APm": 42.95291920777985,
+          "APl": 1.62037037037037,
+          "AR100": 48.95348837209303,
+          "images": 46,
+          "instances": 172,
+          "TP": 114,
+          "FP": 124,
+          "FN": 58,
+          "recall": 66.27906976744185,
+          "false_per_image": 2.6956521739130435,
+          "omission": 15.231422655779369,
+          "spill": 52.98538891758946,
+          "fgIoU": 43.35233627438797,
+          "froc": {
+            "0.1": 38.372093023255815,
+            "0.25": 43.02325581395349,
+            "0.5": 55.81395348837209,
+            "1.0": 61.627906976744185
+          }
+        },
+        "offshore": {
+          "AP": 60.63719383449635,
+          "AP50": 95.30427396144768,
+          "AP75": 76.50805137029961,
+          "APs": 59.78278432317959,
+          "APm": 65.00472045573916,
+          "APl": 71.66666666666666,
+          "AR100": 68.02139037433156,
+          "images": 186,
+          "instances": 374,
+          "TP": 352,
+          "FP": 32,
+          "FN": 22,
+          "recall": 94.11764705882354,
+          "false_per_image": 0.17204301075268819,
+          "omission": 12.350132950689229,
+          "spill": 10.965390991986734,
+          "fgIoU": 79.11005674546789,
+          "froc": {
+            "0.1": 90.37433155080214,
+            "0.25": 95.45454545454545,
+            "0.5": 96.2566844919786,
+            "1.0": 96.2566844919786
+          }
+        }
+      }
+    },
+    "cat4": {
+      "metrics": {
+        "AP": 53.2007010566353,
+        "AP50": 87.0779024516667,
+        "AP75": 63.3250553128751,
+        "APs": 52.706461863847196,
+        "APm": 57.33495752047703,
+        "APl": 28.217821782178216,
+        "AR100": 61.098901098901095,
+        "images": 232,
+        "instances": 546,
+        "TP": 491,
+        "FP": 377,
+        "FN": 55,
+        "recall": 89.92673992673993,
+        "false_per_image": 1.625,
+        "omission": 10.689477720169316,
+        "spill": 50.25237504461175,
+        "fgIoU": 46.951991513824254,
+        "froc": {
+          "0.1": 68.13186813186813,
+          "0.25": 78.3882783882784,
+          "0.5": 83.88278388278388,
+          "1.0": 86.81318681318682
+        }
+      },
+      "errors": {
+        "TP": 491,
+        "FP": 377,
+        "FN": 55,
+        "gt_pixels": 473423,
+        "pred_pixels": 459435,
+        "overlap": 411110,
+        "localization": 87,
+        "background": 269,
+        "duplicate": 21,
+        "score_only": 23,
+        "unsupported": 32,
+        "matched_missing": 13.162224902465658
+      },
+      "subgroups": {
+        "inshore": {
+          "AP": 37.65711765727075,
+          "AP50": 65.63255113500325,
+          "AP75": 39.65418255756996,
+          "APs": 35.38945217499028,
+          "APm": 46.11749228200842,
+          "APl": 30.624999999999996,
+          "AR100": 50.0,
+          "images": 46,
+          "instances": 172,
+          "TP": 129,
+          "FP": 290,
+          "FN": 43,
+          "recall": 75.0,
+          "false_per_image": 6.304347826086956,
+          "omission": 8.320888533403526,
+          "spill": 68.94663200707825,
+          "fgIoU": 30.202140309155766,
+          "froc": {
+            "0.1": 34.30232558139535,
+            "0.25": 44.76744186046512,
+            "0.5": 54.651162790697676,
+            "1.0": 62.7906976744186
+          }
+        },
+        "offshore": {
+          "AP": 60.13283344681436,
+          "AP50": 95.76880425214026,
+          "AP75": 73.92007341948347,
+          "APs": 59.62756546196031,
+          "APm": 64.16929261791402,
+          "APl": 69.99999999999999,
+          "AR100": 66.20320855614973,
+          "images": 186,
+          "instances": 374,
+          "TP": 362,
+          "FP": 87,
+          "FN": 12,
+          "recall": 96.79144385026738,
+          "false_per_image": 0.46774193548387094,
+          "omission": 12.280427346358646,
+          "spill": 13.840471045591629,
+          "fgIoU": 76.88557080483407,
+          "froc": {
+            "0.1": 81.28342245989305,
+            "0.25": 92.24598930481284,
+            "0.5": 97.59358288770053,
+            "1.0": 98.39572192513369
+          }
+        }
+      }
+    }
+  },
+  "script": "e6e1faad561ee057cff793b2dfbdf70e0eaa9fed1bd17173b7706cbdea8f217d",
+  "split": "9b7678e01797d4d5803a1d69925e26c4bf3ace8ced9a44f1838033714764f824",
+  "version": "2.0.7",
+  "run": 0,
+  "domain": "ssdd",
+  "model": "cat"
+}
