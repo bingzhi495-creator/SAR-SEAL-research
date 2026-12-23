@@ -1,0 +1,296 @@
+{
+  "version": "2.0.7",
+  "data": "8ec423a5f5454d054767b2b316ab4d0ed14a373aa1a049ba2590deea72eb21e3",
+  "rules": "9d205644e2e129a35d9d1d15b33ce9fb1ac2a4bb57c54521cc1fbbfa683ba730",
+  "script": "157a2873ddad05d0c305eed526a871ce64e7b21c6e8e6da4b87726b4013d79e1",
+  "evaluation": "701e45aa0b080d6eb02dba2af475a9b4bd5b93f858bcd1a898975bd789cc405d",
+  "run": {
+    "model": "ours",
+    "domain": "rsdd",
+    "run": 1,
+    "train": {
+      "det": {
+        "seed": 9302,
+        "steps": 4000,
+        "batch": 8,
+        "seconds": 588.0580145036259,
+        "first": {
+          "step": 1,
+          "loss": 1.2497084140777588,
+          "grad": 10.153975486755371,
+          "lr_factor": 0.01,
+          "elapsed": 8.825
+        },
+        "last": {
+          "step": 4000,
+          "loss": 1.0510455346107483,
+          "grad": 6.706707954406738,
+          "lr_factor": 0.05,
+          "elapsed": 596.736
+        },
+        "init": "3aefa8df75ff6a2d7cd2ff027679a5801301a819d36e4314d4fbc5de0ce13f7b",
+        "weights": "7730a4edfc9b6d3dc9eb17fc8eb011371de6e21d4e3b69d1196f9ec95684c013",
+        "receipt": "d279cbd1251f80c981ddddd5319a0dc0a881ef46ea58290c2edab6c0338afae4",
+        "source": "025cf480712c74c091b6e424be4f5240ca6ef0cfe4fd6b9e5d18a7b744492b15",
+        "supervision": "a8ebb2a11a19220b940249d3a9e0b52dd32e8e938836655902fe06e9c8fef77a",
+        "train_images": 2736,
+        "train_instances": 3066,
+        "train_jpg": "51e6a428035082a52762040c1a2dd2938b1a69e4ed12f68dc62f2001e760e162"
+      },
+      "mask": {
+        "seed": 9614,
+        "steps": 3200,
+        "batch": 16,
+        "seconds": 333.1431072210066,
+        "first": {
+          "step": 1,
+          "loss": 0.56796795129776,
+          "train_iou": 0.8093174695968628,
+          "grad": 0.8957419991493225,
+          "seconds": 1.702
+        },
+        "last": {
+          "step": 3200,
+          "loss": 0.4484899938106537,
+          "train_iou": 0.8569743633270264,
+          "grad": 0.504557192325592,
+          "seconds": 334.741
+        },
+        "init": "1cbb0fae01afe1defdba43597281f5e2bb2363d1997e0f4169ea64bcdc0f23df",
+        "weights": "83e21352c830705b196b207556c410476f40a389f8d09c837ebebe93e5593fc0",
+        "receipt": "a9ec5cd2a64a5df1292c0c71f9e1583f43c2427235e1dc07e12ac2c2aafbe808",
+        "source": "c8545f19502e8424c3d058317c5b00f211ea9c3b28ddef5778698f2312c8c9c2",
+        "supervision": "a8ebb2a11a19220b940249d3a9e0b52dd32e8e938836655902fe06e9c8fef77a",
+        "train_images": 2736,
+        "train_instances": 3066,
+        "train_jpg": "51e6a428035082a52762040c1a2dd2938b1a69e4ed12f68dc62f2001e760e162"
+      }
+    },
+    "seconds": 921.2011217246325,
+    "inference": {
+      "profile": "native",
+      "domain": "rsdd",
+      "split": "test",
+      "images": 740,
+      "source": "e728baaf4ef0340ce74d3675d33342add4ec1eeb62abdf3d31370ffb914d61f4",
+      "loader": "04f6c9e3b60fad9cbe5b8c36baf4909c1ce2efac0cfd60bd5f622b64c1bf2dea",
+      "network": "7e6fe8e9e1001aefae30929284564d92c7c0059b001cef930c38d2615b7ca0c7",
+      "roster": "b5ab1c02e5863ff7199d8b82f0ffc7bbce7d93d9c92bc70ee8aee5ffb9813a4d",
+      "jpg": "1803f9a8dc345c1ede2ed89454a003a64ed4a334e574e7972fe412c97c5aa1fb",
+      "params": {
+        "detector": 24831154,
+        "masks": 25812231,
+        "edge": 64900,
+        "query": 122451
+      },
+      "variant": "both",
+      "supplied": {
+        "det": {
+          "receipt": "d279cbd1251f80c981ddddd5319a0dc0a881ef46ea58290c2edab6c0338afae4",
+          "weights": "7730a4edfc9b6d3dc9eb17fc8eb011371de6e21d4e3b69d1196f9ec95684c013",
+          "init": "3aefa8df75ff6a2d7cd2ff027679a5801301a819d36e4314d4fbc5de0ce13f7b"
+        },
+        "mask": {
+          "receipt": "a9ec5cd2a64a5df1292c0c71f9e1583f43c2427235e1dc07e12ac2c2aafbe808",
+          "weights": "83e21352c830705b196b207556c410476f40a389f8d09c837ebebe93e5593fc0",
+          "init": "1cbb0fae01afe1defdba43597281f5e2bb2363d1997e0f4169ea64bcdc0f23df"
+        }
+      },
+      "seconds": 218.30234540230595,
+      "fps": 3.3897940887271076,
+      "median_ms": 322.3540000617504,
+      "p95_ms": 412.21947497688234,
+      "warmup": 4,
+      "device": "NVIDIA GeForce RTX 3090 Ti",
+      "outputs": {
+        "raw": "e6d25aa5939fb04eec10912f2a87cda41dfec62efb0fa714727b90a3be01e045",
+        "cal": "e9c2fcc25993962d30931445defaab0165e390e34119caeefeb735d16c8c1429"
+      }
+    },
+    "record": "58c0cc21389c421e1906694b9ee7f56c35733a2b1214aaf46c3efb4edf76cd0e"
+  },
+  "metrics": {
+    "AP": 71.63957651429982,
+    "AP50": 96.4258088804391,
+    "AP75": 90.29010751469332,
+    "APs": 71.70735836834307,
+    "APm": 71.69880640301201,
+    "APl": 45.44554455445544,
+    "AR100": 79.00229357798165,
+    "images": 740,
+    "instances": 872,
+    "TP": 841,
+    "FP": 40,
+    "FN": 31,
+    "recall": 96.44495412844037,
+    "false_per_image": 0.05405405405405406,
+    "omission": 14.471064742099637,
+    "spill": 9.783039762755074,
+    "fgIoU": 78.2696771736162,
+    "froc": {
+      "0.1": 96.78899082568807,
+      "0.25": 97.8211009174312,
+      "0.5": 97.8211009174312,
+      "1.0": 97.8211009174312
+    }
+  },
+  "errors": {
+    "TP": 841,
+    "FP": 40,
+    "FN": 31,
+    "gt_pixels": 948643,
+    "pred_pixels": 933076,
+    "overlap": 868126,
+    "localization": 3,
+    "background": 36,
+    "score_only": 11,
+    "unsupported": 19,
+    "competing": 1,
+    "duplicate": 1,
+    "matched_missing": 8.48759754723326
+  },
+  "subgroups": {
+    "GF-3": {
+      "AP": 72.56463008644441,
+      "AP50": 98.76308807396612,
+      "AP75": 91.88101762849917,
+      "APs": 71.48825962962896,
+      "APm": 75.25216555247464,
+      "APl": null,
+      "AR100": 80.28526148969888,
+      "images": 583,
+      "instances": 631,
+      "TP": 628,
+      "FP": 13,
+      "FN": 3,
+      "recall": 99.52456418383518,
+      "false_per_image": 0.022298456260720412,
+      "omission": 8.96247285013273,
+      "spill": 8.741318656949614,
+      "fgIoU": 83.73566407695154,
+      "froc": {
+        "0.1": 99.84152139461173,
+        "0.25": 99.84152139461173,
+        "0.5": 99.84152139461173,
+        "1.0": 99.84152139461173
+      }
+    },
+    "TerraSAR-X": {
+      "AP": 69.41771111935849,
+      "AP50": 89.96612658582427,
+      "AP75": 86.0377328667305,
+      "APs": 73.25375542058788,
+      "APm": 67.37349246515625,
+      "APl": 45.44554455445544,
+      "AR100": 75.64315352697096,
+      "images": 157,
+      "instances": 241,
+      "TP": 213,
+      "FP": 27,
+      "FN": 28,
+      "recall": 88.38174273858921,
+      "false_per_image": 0.17197452229299362,
+      "omission": 22.259952606635068,
+      "spill": 11.456609925211392,
+      "fgIoU": 70.63503341601212,
+      "froc": {
+        "0.1": 85.06224066390041,
+        "0.25": 88.79668049792531,
+        "0.5": 91.70124481327801,
+        "1.0": 92.5311203319502
+      }
+    }
+  },
+  "paired166": {
+    "metrics": {
+      "AP": 71.39034264252237,
+      "AP50": 98.21414936489916,
+      "AP75": 89.99241463080281,
+      "APs": 70.09456890596101,
+      "APm": 75.85357615153437,
+      "APl": null,
+      "AR100": 79.84455958549222,
+      "images": 166,
+      "instances": 193,
+      "TP": 189,
+      "FP": 5,
+      "FN": 4,
+      "recall": 97.92746113989638,
+      "false_per_image": 0.030120481927710843,
+      "omission": 8.683511543962407,
+      "spill": 10.035716497718683,
+      "fgIoU": 82.87443598655402,
+      "froc": {
+        "0.1": 98.44559585492227,
+        "0.25": 99.48186528497409,
+        "0.5": 99.48186528497409,
+        "1.0": 99.48186528497409
+      }
+    },
+    "errors": {
+      "TP": 189,
+      "FP": 5,
+      "FN": 4,
+      "gt_pixels": 187782,
+      "pred_pixels": 190358,
+      "overlap": 174293,
+      "localization": 1,
+      "score_only": 3,
+      "background": 4,
+      "unsupported": 1,
+      "matched_missing": 7.183329605606503
+    },
+    "subgroups": {
+      "GF-3": {
+        "AP": 72.08171500144506,
+        "AP50": 99.7646754576869,
+        "AP75": 90.07351631029013,
+        "APs": 70.74924348336357,
+        "APm": 78.52356435576701,
+        "APl": null,
+        "AR100": 80.625,
+        "images": 131,
+        "instances": 144,
+        "TP": 142,
+        "FP": 2,
+        "FN": 2,
+        "recall": 98.61111111111111,
+        "false_per_image": 0.015267175572519083,
+        "omission": 8.112567755987687,
+        "spill": 9.282397979962532,
+        "fgIoU": 83.99055828299511,
+        "froc": {
+          "0.1": 100.0,
+          "0.25": 100.0,
+          "0.5": 100.0,
+          "1.0": 100.0
+        }
+      },
+      "TerraSAR-X": {
+        "AP": 70.7281500614445,
+        "AP50": 94.67742477767645,
+        "AP75": 89.45551970327938,
+        "APs": 69.27735498289394,
+        "APm": 73.57465867156488,
+        "APl": null,
+        "AR100": 77.55102040816327,
+        "images": 35,
+        "instances": 49,
+        "TP": 47,
+        "FP": 3,
+        "FN": 2,
+        "recall": 95.91836734693878,
+        "false_per_image": 0.08571428571428572,
+        "omission": 9.676771156275121,
+        "spill": 11.338724675251488,
+        "fgIoU": 80.97014925373135,
+        "froc": {
+          "0.1": 95.91836734693878,
+          "0.25": 95.91836734693878,
+          "0.5": 97.95918367346938,
+          "1.0": 97.95918367346938
+        }
+      }
+    }
+  }
+}
