@@ -1,0 +1,220 @@
+{
+  "goal": "COCO Mask AP, followed by parameters and timed throughput. Compare both score policies per selected geometry.",
+  "reuse": "Previously used HRSID JPG test. Full-view models replay closed detection and query intermediates; check 64 online. Reduced views run directly.",
+  "sources": {
+    "network.py": "546288a72441623f6dae74d3237e27e37f3fcfe501490d4f5abe996f6cef7d8f",
+    "fast_detector.py": "131a39362864083bc7a4767a5bf4cf165cb420153f48217b36cf086e7a4191ee",
+    "fast_masks.py": "7794e1b6447a8a07adbd5cc6d95a0734f9c7dd395812f27f123c7c8066bba37c",
+    "fit.py": "4a0d3f11ca60a4783c5047f7705bf6baddc9695091f0569085b820c9f8a69b67",
+    "ranking.py": "de12174ea78eb843f1532ed83702fd124e57cab1541d607c774950dc424458f9",
+    "outline.py": "2dc82b8bba2591384472f999d7a1f77cefd465e58fa3bba06f8ea1ad13fc14a3",
+    "evidence.py": "acbbba1bc3e553e5dcbfb14074e2d1510d4cdd40136b191aa686332f7249d519",
+    "extract.py": "7f941a5849ce20cf6ae52a0c359adac49f6139f125e64d98a94e4daf243693bb",
+    "refine.py": "1f095d06ad7c6720ce3da67727e1864b7f07cabfba39f7f5b917fac9b2fc63ec",
+    "select.py": "31b1bf77cde0deef70920156da421bdca0cf2365b5b3dd895fef9dd563e643a6",
+    "deploy.py": "c4c11a86d4a6e08aeb38fbd41f09fe1f6c5b76cfdcef687e91516057a35fe3c4"
+  },
+  "models": {
+    "pair": {
+      "arm": "pair",
+      "profile": "all",
+      "geometry": "adapt_diagonal",
+      "primary": "raw",
+      "comparison_count": 28,
+      "validation": {
+        "raw": {
+          "AP": 64.02521320214424,
+          "AP50": 88.95835795359743,
+          "AP75": 77.24755842500151,
+          "APs": 65.97220603285943,
+          "APm": 55.593703694667276,
+          "APl": 26.800407293569894,
+          "AR100": 71.62656903765689,
+          "AP90": 15.642216704036699,
+          "AP95": 0.2538999700641956
+        },
+        "prev": {
+          "AP": 63.98955001525063,
+          "AP50": 88.97950902631709,
+          "AP75": 77.2655028820441,
+          "APs": 65.95020809821519,
+          "APm": 55.51211056710086,
+          "APl": 27.01387762845764,
+          "AR100": 71.62656903765689,
+          "AP90": 15.12887599590584,
+          "AP95": 0.5020425526955286
+        }
+      },
+      "calibration": [
+        0.2758247621834307,
+        1.3192428396056615,
+        -0.39727893394836494,
+        0.7647815541412134,
+        0.13592038041177676,
+        -0.10239959815961142,
+        0.06494416730977765
+      ],
+      "parameters": {
+        "detector": 68654436,
+        "masks": 51624462,
+        "edge": 64900,
+        "query": 122451
+      },
+      "selected": "adapt_diagonal_raw",
+      "training": "9e6c5f106fc1c45684c2bf9cd9030805f1373bace7efb779df2bc23f8a9b9cfc",
+      "detector_input": "a77290b72fa31b4be8c5749fe6dfd03a4341c23ddd9b90c911ee2e5fe7eba7a8",
+      "detector_sources": [
+        "829c80d1c45a94bb5633efd73d0c243f4a05c58e40a857e717b22fe61e0bb7d7",
+        "7d35f4911f289d3aa27420efc076d40305fd3242aab26ed6788ccd438781833c"
+      ]
+    },
+    "mono": {
+      "arm": "mono",
+      "profile": "all",
+      "geometry": "adapt_diagonal",
+      "primary": "raw",
+      "comparison_count": 28,
+      "validation": {
+        "raw": {
+          "AP": 63.87917156729163,
+          "AP50": 88.77665131254827,
+          "AP75": 76.9373234249128,
+          "APs": 65.86334004322823,
+          "APm": 55.56662425448631,
+          "APl": 17.975169359041168,
+          "AR100": 71.48012552301255,
+          "AP90": 16.01314855804154,
+          "AP95": 0.254116257672924
+        },
+        "prev": {
+          "AP": 63.81753760890874,
+          "AP50": 88.78435265348466,
+          "AP75": 76.88662312656972,
+          "APs": 65.8332966538631,
+          "APm": 55.447420449037466,
+          "APl": 17.940617442311037,
+          "AR100": 71.48012552301255,
+          "AP90": 15.51012786438038,
+          "AP95": 0.5018875988318257
+        }
+      },
+      "calibration": [
+        0.3008317489849597,
+        1.319908022699782,
+        -0.3431543835280687,
+        0.683661898550621,
+        0.09493569729506132,
+        -0.11742931500259753,
+        0.05725303835098984
+      ],
+      "parameters": {
+        "detector": 24831154,
+        "masks": 25812231,
+        "edge": 64900,
+        "query": 122451
+      },
+      "selected": "adapt_diagonal_raw",
+      "training": "ded7e2d2f56a70609472c2be2b0165a2b70a2cc541a2095b5d6b7fb3d33b41b1",
+      "detector_input": "3ca65a9250430886f2904cf28d243aba65ab616703fe3a9ba06a34f49aa58fd7",
+      "detector_sources": [
+        "829c80d1c45a94bb5633efd73d0c243f4a05c58e40a857e717b22fe61e0bb7d7"
+      ]
+    },
+    "dual2": {
+      "arm": "mono",
+      "profile": "dual2",
+      "geometry": "plain",
+      "primary": "raw",
+      "comparison_count": 16,
+      "validation": {
+        "raw": {
+          "AP": 63.42667324559531,
+          "AP50": 88.4662226624416,
+          "AP75": 76.31463073666906,
+          "APs": 65.50342593604796,
+          "APm": 54.56720270594098,
+          "APl": 17.644347401773146,
+          "AR100": 70.74790794979079,
+          "AP90": 15.3321652988377,
+          "AP95": 0.22610155752417344
+        },
+        "prev": {
+          "AP": 63.32554069588344,
+          "AP50": 88.40127286089013,
+          "AP75": 76.15952144713289,
+          "APs": 65.42238499181545,
+          "APm": 54.50541491075279,
+          "APl": 17.575888092788063,
+          "AR100": 70.74790794979079,
+          "AP90": 15.046194995665141,
+          "AP95": 0.25440243011276525
+        }
+      },
+      "calibration": [
+        0.30298959095165046,
+        1.3395745587626633,
+        -0.3135125246891412,
+        0.6367958823478894,
+        0.0913474171499427,
+        -0.077021913162497,
+        0.026649733148848935
+      ],
+      "parameters": {
+        "detector": 24831154,
+        "masks": 25812231,
+        "edge": 64900,
+        "query": 122451
+      },
+      "selected": "plain_raw",
+      "training": "9c183ac6b42425f7fc093a5f4d538351d6a41cc86f1db493c5903ae46c2d92b5"
+    },
+    "native": {
+      "arm": "mono",
+      "profile": "native",
+      "geometry": "plain",
+      "primary": "size",
+      "comparison_count": 16,
+      "validation": {
+        "raw": {
+          "AP": 62.615997779377885,
+          "AP50": 87.60026972038169,
+          "AP75": 75.5095332630324,
+          "APs": 64.84795177570871,
+          "APm": 53.53738491409976,
+          "APl": 12.55284074951531,
+          "AR100": 70.01046025104603,
+          "AP90": 14.817234004448926,
+          "AP95": 0.25278424256768306
+        },
+        "prev": {
+          "AP": 62.622481386005234,
+          "AP50": 87.54466648525155,
+          "AP75": 75.48688516107815,
+          "APs": 64.81912479844432,
+          "APm": 53.50929598716318,
+          "APl": 12.440638498680741,
+          "AR100": 70.01046025104603,
+          "AP90": 14.76295920945438,
+          "AP95": 0.3369018765107432
+        }
+      },
+      "calibration": [
+        0.28206475114525137,
+        1.283088093630995,
+        -0.30391198466598685,
+        0.4496048688288646,
+        0.10446987795869998,
+        -0.1189520927831989,
+        0.02106778850432293
+      ],
+      "parameters": {
+        "detector": 24831154,
+        "masks": 25812231,
+        "edge": 64900,
+        "query": 122451
+      },
+      "selected": "plain_prev",
+      "training": "7d8a0215cc93d8d626900167726a2bd86a1118aa34183a919f2ed206807bc005"
+    }
+  }
+}
