@@ -1,0 +1,60 @@
+{
+  "source_sha256": "94c30b1a7b5994abab105462d4a02139cfa3043e9d0f5c3cf1ff51f83d1c0364",
+  "scope": "inshore, stable top 100 per image, mask IoU >= .50. Exclusive GT area classes s <1024, m <9216, l otherwise. Mixed omissions counted once.",
+  "images": 369,
+  "classes": {
+    "tp": "TP with score >= 0.30",
+    "recover_at_010": "FN at 0.30 but matched if lowered to 0.10",
+    "recover_below_010": "FN at both thresholds but matched later without a score cut",
+    "one_to_one": "IoU >= 0.50 exists, never matched in the complete greedy pass",
+    "partial": "Best available mask has 0 < IoU < 0.50",
+    "disjoint": "No mask intersects the nonempty GT",
+    "empty_gt": "GT has zero rasterized area"
+  },
+  "systems": {
+    "dfss": {
+      "instances": {
+        "partial": 1009,
+        "tp": 1402,
+        "disjoint": 429,
+        "empty_gt": 1
+      },
+      "by_annotation_area": {
+        "s": {
+          "partial": 767,
+          "tp": 1276,
+          "disjoint": 371,
+          "empty_gt": 1
+        },
+        "m": {
+          "tp": 126,
+          "partial": 195,
+          "disjoint": 34
+        },
+        "l": {
+          "partial": 47,
+          "disjoint": 24
+        }
+      },
+      "images_with_class": {
+        "partial": 239,
+        "tp": 308,
+        "disjoint": 122,
+        "empty_gt": 1
+      },
+      "omitted_pixels_exclusive": {
+        "partial": 1108268,
+        "tp": 98477,
+        "disjoint": 880844,
+        "empty_gt": 0
+      },
+      "mixed_omitted_pixels": 27,
+      "pixels": {
+        "gt": 3034153,
+        "pred": 6178546,
+        "omitted": 2087616
+      },
+      "pred_sha256": "a786b29e9ec607b4e9a13d3d598e65053044187b484a42bbbfc0287e40e36bdc"
+    }
+  }
+}

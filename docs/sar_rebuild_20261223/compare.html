@@ -1,0 +1,165 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HRSID | 虚警、漏警与船体分割误差</title><style>
+
+*{box-sizing:border-box}body{margin:0;color:#162e40;background:#eaf0f3;font:15px/1.5 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1540px;margin:auto;background:white;padding:26px 32px 28px}h1,h2,h3,p{margin:0}h1{font-size:27px;line-height:1.25;letter-spacing:.02em}h2{font-size:21px}p{color:#466171}
+.strap{color:#24716e;font-weight:700;letter-spacing:.11em;font-size:12px;margin-bottom:9px}
+header,nav,.legend,.headline,.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{border-bottom:2px solid #1b4258;padding-bottom:17px}header p{font-size:13px;text-align:right}
+nav{padding:14px 0;border-bottom:1px solid #cad6dc}button,select{font:inherit;font-size:14px;color:#16374b;background:#fff;border:1px solid #becdd4;border-radius:5px;padding:7px 12px;cursor:pointer}
+button[aria-pressed=true]{background:#16384d;color:white;border-color:#16384d}button:focus-visible,select:focus-visible{outline:3px solid #f5b941}
+option{color:#132c3c}.controls{justify-content:flex-start;gap:6px}.controls label{margin-right:6px}
+.legend{justify-content:flex-start;font-size:14px;gap:7px 18px;color:#334d58;padding:12px 0}.legend span{display:inline-flex;align-items:center;gap:6px}.swatch{display:inline-block;width:15px;height:15px;border:1px solid #10283826;border-radius:2px}
+#plates{overflow:auto}.plate{min-width:1020px;margin-bottom:26px}.headline{padding:11px 0 10px}.headline small{font-size:13px;color:#456275}
+.matrix{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px 9px}.col{background:#ecf2f5;padding:9px 1px;text-align:center;font-weight:700;font-size:15px;line-height:1.45}.col.local{background:#d8f0e9;color:#075653}
+.rowTitle{grid-column:1/-1;font-size:15px;display:flex;align-items:baseline;gap:10px;margin-top:5px;color:#18354a}.rowTitle span{font-size:13px;color:#436171}.rowTitle .end{margin-left:auto;color:#536b78;font-family:Consolas,monospace}
+canvas{display:block;width:100%;height:auto;background:#0c141c;image-rendering:pixelated}.tile{position:relative;cursor:zoom-in;min-width:0}.tile .stat{font-size:13px;text-align:center;padding:4px 1px 2px;color:#324e62;border-bottom:1px solid #dce5e8}.tile b{color:#123145}
+.foot{margin-top:14px;padding:12px 15px;background:#f1f5f6;line-height:1.7;font-size:13px;color:#3b5662}.foot p+p{margin-top:4px}
+#choose{padding:11px 0;display:flex;gap:7px;flex-wrap:wrap}#choose select{font-size:13px}details summary{cursor:pointer;font-weight:700}details{margin-top:8px}footer{font-size:13px;color:#5a7281}a{color:#006a6a}
+dialog{width:min(1250px,96vw);padding:22px;color:#143346;border-radius:10px;border:0}dialog::backdrop{background:#071920c9}.zoom{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0;text-align:center}.zoom canvas{margin-top:5px}
+@media(max-width:800px){main{padding:15px}header p{text-align:left}.zoom{grid-template-columns:1fr}.zoom>div:first-child{display:none}h1{font-size:22px}}
+.diagnosis{min-width:970px;padding:5px 0 18px}.diagnosis h2{margin:8px 0}.diagnosis p{line-height:1.7;font-size:15px}.diagnosis table{width:100%;border-collapse:collapse;text-align:right;font-size:15px;margin:14px 0}.diagnosis td,.diagnosis th{border-bottom:2px solid #fff;padding:7px 13px}.diagnosis td:first-child,.diagnosis th:first-child{text-align:left}.diagnosis tr{background:#f2f6f8}.diagnosis th{background:#14394c;color:white}.diagnosis .own{color:#035e53;background:#e1f4ee;font-weight:700}.diagnosis .take{margin:9px 0}.take b{color:#13445a;display:block}.diagnosis h2:nth-of-type(1){margin-top:12px}.diagnosis .take span{display:block}.diagnosis .foot{font-size:14px}
+@page{size:350mm 340mm;margin:8mm 9mm}
+@media print{body{background:white}main{max-width:none;padding:0}nav,header,details,.interactive,footer,dialog{display:none!important}.legend{font-size:13px;padding:8px 0}.plate{min-width:0;break-after:page;margin:0}.plate:last-child{break-after:auto}#plates{overflow:visible}.matrix{gap:6px 8px}.headline{padding:0 0 4px}.foot{margin-top:9px;padding:9px 11px}.col{padding:7px 1px}.tile .stat{padding:2px 1px}.rowTitle{margin-top:4px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+.tile .stat{font-size:13px;color:#264459;min-height:25px}
+.matrix{gap:5px 8px}.headline{font-size:16px}.rowTitle span{font-size:14px}
+dialog p{line-height:1.8}.legend{margin-bottom:2px}.headline h2{font-size:22px}
+.col{font-size:14px}.tile .warn{color:#a94029}.note{padding-top:6px;font-size:14px}
+@media print{.plate .foot{font-size:13px}.plate{break-inside:avoid}.col{font-size:14px}.rowTitle{margin-top:3px}.tile .stat{font-size:13px}body{background:white}}
+</style></head><body><main>
+<header><div><div class="strap">SAR　/　HRSID JPG　/　1,962 幅影像</div><h1>舰船虚警、漏警与分割缺失</h1></div><p>12 个场景　·　5 列可选模型<br>点击图块核对原图位置和实例诊断</p></header>
+<nav><div class="controls"><button id="sar">SAR 专用与公开权重</button><button id="abl">主网络消融</button><button id="sem">语义转实例</button></div>
+<div class="controls"><select id="view" aria-label="显示方式"><option value="px">像素误差</option><option value="target">检出与虚漏警</option><option value="ins">实例着色</option><option value="contour">轮廓对齐</option></select>
+<label>分数下限 <select id="cut"><option>0.10</option><option selected>0.30</option><option>0.50</option><option>0.76</option></select></label><button id="print">打印</button></div></nav>
+<details><summary>自选 5 个模型并排显示</summary><div id="choose"></div></details>
+<div id="plates"></div>
+<footer>同图据 HRSID JPG 的灰度影像与原始标注绘制。GCBANet 使用作者公布的按序预测，CAT 使用公开权重，OS-CFAR 与 DFSS 用公开实现复算。UNet++ 系列按四连通域转为实例。各模型训练预算与置信度校准不同。外链仅供核对，交互不需要联网。 <a href="https://github.com/TianwenZhang0825/GCBANet">GCBANet</a>　<a href="https://github.com/sezginercelik/DFSS">DFSS</a>　<a href="https://github.com/yeliudev/CATNet">CAT</a></footer>
+<dialog id="zoom"><div class="headline"><h2 id="zt"></h2><button id="close">关闭</button></div><div class="zoom" id="zb"></div><p id="zn"></p></dialog></main>
+<script>
+const data=__DATA__
+const D=data.models,S=data.panels,$=id=>document.getElementById(id)
+const presets={sar:['cfar',D.dfss?'dfss':'sbrf','gcba','cat','joint_size'],abl:['deep_pair','query','query_size','joint_size','deep_opt'],sem:['unet_clean','freq','unet_edge','freq_edge','sbrf']}
+const groups={sar:'SAR 专用方法与公开权重',abl:'自研候选与评分消融',sem:'语义分割转实例'}
+const names=['形态与邻船分离','虚警、漏警与定位偏差','近岸大船的覆盖与遗漏']
+const remarks=['小目标的像素误差可能显著改变交并比','检查船首和船尾的欠分割与外溢','一个预测可覆盖两艘船，仍会同时出现虚警和漏警','核对密集排列时的漏警数与粘连',
+'中央亮块未标为船，局部图以外也可能有虚警','观察四个标注中哪些目标低于分数门槛','左侧亮区易产生额外响应，检查模型间的检出差异','对照船体以外的虚警位置',
+'检查较大目标是否被切成局部响应','四艘船的标注面积差异较大','按完整组合相对原自研的全图前景缺失率降幅选例','按相反方向选例，检查两种方案均有遗漏的情形']
+const good=[24,216,190],lack=[255,204,62],over=[255,90,71],blue=[83,165,255]
+const palette=[good,[242,161,51],[153,123,255],[249,115,172],[137,220,94],[250,230,117],blue]
+let mode='px',cut=.30,keys=[],current='sar'
+function make(tag,c,txt){let x=document.createElement(tag);if(c)x.className=c;if(txt!=null)x.textContent=txt;return x}
+function label(k){return k==='gt'?'人工标注':k==='raw'?'SAR 原图':D[k]}
+function loadimg(src){let img=new Image();img.src=src;return img.decode().then(()=>img)}
+function fill(a,r,n){for(let j=0;j<r.length;j+=2)a.fill(n,r[j],r[j+1])}
+function edge(p,k,n){let v=p[k];return v&&(k%n===0||k%n===n-1||p[k+1]!==v||p[k-1]!==v||p[k+n]!==v||p[k-n]!==v)}
+function info(r,k){return r.stats[k][String(cut)]}
+function fmt(x){return x==null?'无定义':x.toFixed(1)+'%'}
+function tile(r,k){
+ const s=r.size,canvas=make('canvas');canvas.width=canvas.height=s
+ const ctx=canvas.getContext('2d');ctx.drawImage(r.img,0,0)
+ if(k==='raw')return canvas
+ const pix=ctx.getImageData(0,0,s,s),buf=pix.data
+ const arr=new Uint16Array(s*s),truth=r.gt,hit=[0],covered=new Set()
+ if(k!=='gt')for(let [v,span,match]of r.layers[k]){
+  if(v<cut)continue
+  hit.push(match>=0);if(match>=0)covered.add(match+1);fill(arr,span,hit.length-1)
+ }
+ for(let i=0;i<arr.length;i++){
+  const a=truth[i],b=arr[i]
+  if(!a&&!b)continue
+  let c=null,opacity=.88
+  if(k==='gt'){
+    c=mode==='ins'?palette[(a-1)%palette.length]:blue;opacity=edge(truth,i,s)?1:.42
+  }else if(mode==='px'){
+    c=b&&a?good:a?lack:over;opacity=b&&a?(edge(arr,i,s)?.97:.56):.97
+  }else if(mode==='ins'){
+    if(b){c=palette[(b-1)%palette.length];opacity=edge(arr,i,s)?1:.65}
+  }else if(mode==='contour'){
+    if(edge(truth,i,s))c=lack
+    if(edge(arr,i,s))c=good
+  }else{
+    if(b){c=hit[b]?good:over;opacity=.72}
+    if(a&&!covered.has(a)&&(edge(truth,i,s)||!b)){c=lack;opacity=.98}
+  }
+  if(c)for(let j=0;j<3;j++)buf[4*i+j]=Math.round((1-opacity)*buf[4*i+j]+opacity*c[j])
+ }
+ ctx.putImageData(pix,0,0)
+ return canvas
+}
+function zoom(r,k,list){
+ const id=D[k]?k:list.at(-1),z=info(r,id)
+ $('zt').textContent=r.title+'　·　'+D[id]+'　·　ID '+r.id
+ const c=make('canvas');c.width=c.height=320
+ const ctx=c.getContext('2d');ctx.drawImage(r.src,0,0)
+ const [x,y,s]=r.window;ctx.strokeStyle='#ffdc53';ctx.lineWidth=2;ctx.strokeRect(x*.4,y*.4,s*.4,s*.4)
+ $('zb').replaceChildren()
+ for(let [t,img]of [['完整影像',c],['标注 × '+r.n,tile(r,'gt')],[D[id],tile(r,id)]]){let el=make('div',null,t);el.append(img);$('zb').append(el)}
+ $('zn').textContent='整图检出 '+z[0]+' 艘，虚警 '+z[1]+' 次（背景 '+z[5]+'、定位 '+z[6]+'、重复 '+z[7]+'），漏警 '+z[2]+' 艘。邻船粘连 '+z[3]+' 对，碎裂 '+z[4]+' 艘。前景缺失率 '+fmt(z[8])+'，外溢率 '+fmt(z[9])+'，前景 IoU '+fmt(z[10])+'。图块起点 ('+x+', '+y+')，边长 '+s+' 像素。'
+ $('zoom').showModal()
+}
+function legend(){
+ const el=make('div','legend')
+ const ls=mode==='px'?[['正确覆盖',good],['分割缺失',lack],['掩膜外溢',over]]:mode==='target'?[['正确检出',good],['漏警真值轮廓',lack],['虚警预测',over]]:mode==='contour'?[['真值边界',lack],['预测边界',good]]:[]
+ if(mode!=='ins')ls.unshift(['标注列',blue])
+ for(let [t,c] of ls){let span=make('span'),i=make('i','swatch');i.style.background='rgb('+c.join(',')+')';span.append(i,t);el.append(span)}
+ if(mode==='ins')el.append('颜色区分同一列的不同实例。')
+ el.append(make('span',null,'分数 ≥ '+cut.toFixed(2)+'　　整图统计顺序　正确检出 / 虚警 / 漏警　　掩膜 IoU ≥ 0.50'))
+ return el
+}
+function plate(list,h,block,index){
+ let page=make('section','plate'),head=make('div','headline')
+ head.append(make('h2',null,h+'　·　'+names[block]),make('small',null,'HRSID　/　'+String(index).padStart(2,'0')))
+ page.append(head,legend())
+ const grid=make('div','matrix'),cells=['raw','gt',...list]
+ for(let id of cells)grid.append(make('div','col'+(['query_size','joint_size'].includes(id)?' local':''),label(id)))
+ for(let i=block*4;i<block*4+4;i++){
+  const r=S[i],row=make('div','rowTitle')
+  row.append(make('b',null,String.fromCharCode(65+i)+'　'+r.title),make('span',null,remarks[i]),make('span','end',r.shore+'　ID '+r.id+'　'+r.size+' × '+r.size+' px'))
+  grid.append(row)
+  for(let id of cells){
+    const t=make('div','tile'),z=D[id]?info(r,id):null
+    let msg=id==='raw'?'原图局部':id==='gt'?'整图 '+r.n+' 艘':z.slice(0,3).join('　/　')
+    if(z&&z[3])msg+='　粘连'
+    t.append(tile(r,id),make('div','stat',msg))
+    t.tabIndex=0;t.setAttribute('role','button');t.setAttribute('aria-label',label(id)+' '+r.title)
+    t.onclick=()=>zoom(r,id,list);t.onkeydown=e=>{if(e.key==='Enter')t.click()}
+    grid.append(t)
+  }
+ }
+ page.append(grid)
+ const f=make('div','foot')
+ f.append(make('p',null,'同一行使用相同窗口，包含该图全部真值。统计在完整 800 × 800 影像上完成，窗外虚警也计入。粘连是几何诊断，可与定位虚警、漏警同时出现。'))
+ f.append(make('p',null,['A–D 按标注形态选择。局部按最近邻缩放。分数未经跨模型统一校准，固定阈值的虚警和漏警不能替代 AP。','E–H 按原自研与 CAT 增强版、含 RF 扩展的正反例选择。像素分割缺失与实例漏警按两种不同口径计算。','I、J 按近岸大目标标注选例，K、L 按 0.30 阈值下的全图覆盖差异选取。极端样本不用于估算胜率。'][block]))
+ f.append(make('p',null,h===groups.sem?'语义模型以 0.50 二值化后按四连通域形成实例，分数取域内平均值。模块使用同一语义基础网络。':h===groups.abl?'自研完整组合为新增检测分支、查询评分与尺度校准。含 RF 扩展另用 RF-DETR 检测。查询与尺度校准组合省去新增检测器。':'DFSS 作者门槛为 0.76，可在交互页切换。OS-CFAR 为其基线。GCBANet 采用作者存档，CAT 采用公开权重。完整组合无 RF。'))
+ page.append(f);$('plates').append(page)
+}
+function render(){
+ $('plates').replaceChildren()
+ let n=0
+ for(let [name,models] of location.search.includes('all')?Object.entries(presets):[[current,keys]])
+  for(let i=0;i<3;i++)plate(models,groups[name]||'自选模型',i,++n)
+}
+function pick(id){
+ current=id
+ if(id)keys=presets[id].slice()
+ for(let k in presets)$(k).setAttribute('aria-pressed',id===k)
+ $('choose').replaceChildren()
+ keys.forEach((v,i)=>{
+  const sel=make('select');sel.setAttribute('aria-label','第 '+(i+1)+' 列')
+  for(let k in D)sel.add(new Option(D[k],k,false,v===k))
+  sel.onchange=()=>{keys[i]=sel.value;pick(null)}
+  $('choose').append(sel)
+ })
+ render()
+}
+for(let id in presets)$(id).onclick=()=>pick(id)
+$('close').onclick=()=>$('zoom').close()
+$('view').onchange=e=>{mode=e.target.value;render()}
+$('cut').onchange=e=>{cut=Number(e.target.value);render()}
+$('print').onclick=()=>window.print()
+Promise.all(S.map(async r=>{
+ r.img=await loadimg(r.image);r.src=await loadimg(r.thumb)
+ r.gt=new Uint16Array(r.size*r.size)
+ r.truth.forEach((v,j)=>fill(r.gt,v,j+1))
+})).then(()=>{pick('sar');window.ready=true})
+</script></body></html>
