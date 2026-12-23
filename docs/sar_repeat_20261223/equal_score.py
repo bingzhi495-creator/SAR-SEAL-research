@@ -14,6 +14,8 @@ def main(a):
     def split(name):
         return HERE/'results/split_equal.json' if name=='equal' else previous(name)
     records.protocol=split
+    previous_root=records.mainroot
+    records.mainroot=lambda args,d,i: args.local if d=='equal' else previous_root(args,d,i)
     db=paired(a);eq=truth(a,'equal')
     for k in ('images','annotations'):
         assert sorted(eq[k],key=lambda r:r['id'])==sorted(db[k],key=lambda r:r['id'])
