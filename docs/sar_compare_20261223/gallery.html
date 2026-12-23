@@ -1,0 +1,189 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HRSID 舰船实例分割定性对比</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#162e40;background:#eaf0f3;font:15px/1.5 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1540px;margin:auto;background:white;padding:26px 32px 28px}h1,h2,h3,p{margin:0}h1{font-size:27px;line-height:1.25;letter-spacing:.02em}h2{font-size:21px}p{color:#466171}
+.strap{color:#24716e;font-weight:700;letter-spacing:.11em;font-size:12px;margin-bottom:9px}
+header,nav,.legend,.headline,.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{border-bottom:2px solid #1b4258;padding-bottom:17px}header p{font-size:13px;text-align:right}
+nav{padding:14px 0;border-bottom:1px solid #cad6dc}button,select{font:inherit;font-size:14px;color:#16374b;background:#fff;border:1px solid #becdd4;border-radius:5px;padding:7px 12px;cursor:pointer}
+button[aria-pressed=true]{background:#16384d;color:white;border-color:#16384d}button:focus-visible,select:focus-visible{outline:3px solid #f5b941}
+option{color:#132c3c}.controls{justify-content:flex-start;gap:6px}.controls label{margin-right:6px}
+.legend{justify-content:flex-start;font-size:14px;gap:7px 18px;color:#334d58;padding:12px 0}.legend span{display:inline-flex;align-items:center;gap:6px}.swatch{display:inline-block;width:15px;height:15px;border:1px solid #10283826;border-radius:2px}
+#plates{overflow:auto}.plate{min-width:1020px;margin-bottom:26px}.headline{padding:11px 0 10px}.headline small{font-size:13px;color:#456275}
+.matrix{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px 9px}.col{background:#ecf2f5;padding:9px 1px;text-align:center;font-weight:700;font-size:15px;line-height:1.45}.col.local{background:#d8f0e9;color:#075653}
+.rowTitle{grid-column:1/-1;font-size:15px;display:flex;align-items:baseline;gap:10px;margin-top:5px;color:#18354a}.rowTitle span{font-size:13px;color:#436171}.rowTitle .end{margin-left:auto;color:#536b78;font-family:Consolas,monospace}
+canvas{display:block;width:100%;height:auto;background:#0c141c;image-rendering:pixelated}.tile{position:relative;cursor:zoom-in;min-width:0}.tile .stat{font-size:13px;text-align:center;padding:4px 1px 2px;color:#324e62;border-bottom:1px solid #dce5e8}.tile b{color:#123145}
+.foot{margin-top:14px;padding:12px 15px;background:#f1f5f6;line-height:1.7;font-size:13px;color:#3b5662}.foot p+p{margin-top:4px}
+#choose{padding:11px 0;display:flex;gap:7px;flex-wrap:wrap}#choose select{font-size:13px}details summary{cursor:pointer;font-weight:700}details{margin-top:8px}footer{font-size:13px;color:#5a7281}a{color:#006a6a}
+dialog{width:min(1250px,96vw);padding:22px;color:#143346;border-radius:10px;border:0}dialog::backdrop{background:#071920c9}.zoom{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0;text-align:center}.zoom canvas{margin-top:5px}
+@media(max-width:800px){main{padding:15px}header p{text-align:left}.zoom{grid-template-columns:1fr}.zoom>div:first-child{display:none}h1{font-size:22px}}
+.diagnosis{min-width:970px;padding:5px 0 18px}.diagnosis h2{margin:8px 0}.diagnosis p{line-height:1.7;font-size:15px}.diagnosis table{width:100%;border-collapse:collapse;text-align:right;font-size:15px;margin:14px 0}.diagnosis td,.diagnosis th{border-bottom:2px solid #fff;padding:7px 13px}.diagnosis td:first-child,.diagnosis th:first-child{text-align:left}.diagnosis tr{background:#f2f6f8}.diagnosis th{background:#14394c;color:white}.diagnosis .own{color:#035e53;background:#e1f4ee;font-weight:700}.diagnosis .take{margin:9px 0}.take b{color:#13445a;display:block}.diagnosis h2:nth-of-type(1){margin-top:12px}.diagnosis .take span{display:block}.diagnosis .foot{font-size:14px}
+@page{size:350mm 340mm;margin:8mm 9mm}
+@media print{body{background:white}main{max-width:none;padding:0}nav,header,details,.interactive,footer,dialog{display:none!important}.legend{font-size:13px;padding:8px 0}.plate{min-width:0;break-after:page;margin:0}.plate:last-child{break-after:auto}#plates{overflow:visible}.matrix{gap:6px 8px}.headline{padding:0 0 4px}.foot{margin-top:9px;padding:9px 11px}.col{padding:7px 1px}.tile .stat{padding:2px 1px}.rowTitle{margin-top:4px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head>
+<body><main>
+<header><div><div class="strap">SAR   /   HRSID JPG   /   2026.12.23</div><h1>舰船实例分割的同图对比</h1></div><p>1,962 张官方测试图中选取 8 个局部样本<br>各列使用相同的灰度、位置和缩放比例</p></header>
+<nav><div class="controls"><button id="main" aria-pressed="true">主要模型</button><button id="more">更多基线</button><button id="ours">自研版本</button></div>
+<div class="controls"><label>显示方式 <select id="view"><option value="error">误差分布</option><option value="color">实例着色</option><option value="border">轮廓叠加</option></select></label>
+<label>最低分数 <select id="cut"><option>0.10</option><option>0.20</option><option selected>0.30</option><option>0.40</option><option>0.50</option><option>0.60</option></select></label><button id="print">打印当前对比</button></div></nav>
+<details class="interactive"><summary>自选 5 个并排模型</summary><div id="choose"></div></details>
+<div id="plates"></div>
+<footer>点击任意图块可以放大并查看原图位置。定性图包含本地复评模型和本项目的真实预测。LFG-Net* 和 DACF-Net 未取得逐图结果，另见 <a href="https://github.com/Evarray/LFG-Net/blob/master/demo/HRSID_results.png">LFG-Net 原图</a> 与 <a href="https://www.tandfonline.com/doi/full/10.1080/17538947.2026.2696657#F0008">DACF-Net 图 8</a>。这些外部示例与本页样本没有逐图对应关系。</footer>
+<dialog id="zoom"><div class="headline"><h2 id="ztitle"></h2><button id="close">关闭</button></div><div class="zoom" id="zbody"></div><p id="znote"></p></dialog>
+</main>
+<script>
+const data=__CASEDATA__
+const $=id=>document.getElementById(id),D=data.models,scene=data.panels
+const sets={main:['maskrcnn','point_rend','cat','deep_pair','deep_opt'],more:['solo','yolact','dcn','instaboost','cat_base'],ours:['cat_base','cat','base_edge','deep_pair','deep_opt']}
+const teal=[16,213,194],gold=[255,204,60],coral=[255,88,70],blue=[87,166,255]
+const palette=[teal,[255,163,35],[143,138,255],[237,85,177],[135,216,83],[255,226,108],[71,187,244],[238,102,70]]
+let keys=sets.main.slice(),mode='error',threshold=0.3
+function make(tag,c,txt){const t=document.createElement(tag);if(c)t.className=c;if(txt!=null)t.textContent=txt;return t}
+function loadImg(v){let img=new Image();img.src=v;return img.decode().then(()=>img)}
+function classify(r,key){
+ let n=r.size**2,q=new Uint16Array(n),list=key==='gt'?r.truth:key==='input'?[]:r.layers[key]
+ let m=0
+ for(const [sc,span] of list){if(sc<threshold)continue;m++;for(let j=0;j<span.length;j+=2)q.fill(m,span[j],span[j+1])}
+ return [q,m]
+}
+function edge(p,k,n){let v=p[k];return v&&(k%n===0||k%n===n-1||p[k+1]!==v||p[k-1]!==v||p[k+n]!==v||p[k-n]!==v)}
+function panel(r,key){
+ const canvas=make('canvas'),size=r.size
+ canvas.width=canvas.height=size
+ const ctx=canvas.getContext('2d')
+ ctx.drawImage(r.img,0,0)
+ const pixels=ctx.getImageData(0,0,size,size),buf=pixels.data
+ const [pred,count]=classify(r,key),gt=r.gt
+ let common=0,union=0
+ for(let k=0;k<gt.length;k++){
+   const v=pred[k],g=gt[k]
+   if(v||g)union++
+   if(v&&g)common++
+   if(key==='input'||(!v&&!g))continue
+   let c=null,a=0
+   if(key==='gt'){c=mode==='color'?palette[(v-1)%palette.length]:blue;a=edge(pred,k,size)?1:.34}
+   else if(mode==='error'){c=g&&v?teal:g?gold:coral;a=g&&v?(edge(pred,k,size)?.95:.50):.98}
+   else if(mode==='border'){if(edge(gt,k,size)){c=gold;a=1}if(edge(pred,k,size)){c=teal;a=1}}
+   else if(v){c=palette[(v-1)%palette.length];a=edge(pred,k,size)?1:.53}
+   if(c)for(let j=0;j<3;j++)buf[4*k+j]=Math.round((1-a)*buf[4*k+j]+a*c[j])
+ }
+ ctx.putImageData(pixels,0,0)
+ const iou=common/union
+ if(threshold===0.3&&key in D&&Math.abs(iou-r.overlap[key])>1e-9)throw Error('IoU mismatch')
+ return {canvas,count,iou}
+}
+function label(k){return k==='input'?'SAR 原图':k==='gt'?'人工标注':D[k].name}
+function enlarge(r,key){
+ if(!(key in D))key=Array.from(document.querySelectorAll('#choose select')).at(-1).value
+ $('ztitle').textContent=r.title+'　'+label(key)
+ const full=make('canvas');full.width=full.height=320
+ const ctx=full.getContext('2d');ctx.drawImage(r.thumb,0,0);ctx.lineWidth=2;ctx.strokeStyle='#ffce35'
+ const [x,y,s]=r.window;ctx.strokeRect(x*.4,y*.4,s*.4,s*.4)
+ const res=panel(r,key)
+ const list=[['完整影像',full],['人工标注',panel(r,'gt').canvas],[label(key)+'　IoU '+res.iou.toFixed(3),res.canvas]]
+ $('zbody').replaceChildren()
+ for(const [k,v]of list){const t=make('div',null,k);t.append(v);$('zbody').append(t)}
+ $('znote').textContent=r.file+'　左上角 ('+x+', '+y+')，边长 '+s+' 像素。'+r.reason+'。本列显示 '+res.count+' 条可见掩膜。'
+ $('zoom').showModal()
+}
+function legend(){
+ let t=make('div','legend')
+ let spec=mode==='error'?[['人工标注',blue],['交集',teal],['漏分像素',gold],['多分像素',coral]]:mode==='border'?[['标注列',blue],['真值轮廓',gold],['预测轮廓',teal]]:[]
+ for(const [txt,c]of spec){let s=make('span'),i=make('i','swatch');i.style.background='rgb('+c.join(',')+')';s.append(i,txt);t.append(s)}
+ t.append(make('span',null,mode==='color'?'颜色区分同列实例，跨列颜色不代表同一目标。':''))
+ t.append(make('span',null,'预测分数 ≥ '+threshold.toFixed(2)+'　窗口 IoU 按掩膜并集计算'))
+ return t
+}
+function draw(to,name,list,ids,idx){
+ const pane=make('section','plate')
+ const title=make('div','headline')
+ title.append(make('h2',null,name),make('small',null,'HRSID JPG　舰船实例分割　'+idx))
+ pane.append(title,legend())
+ const grid=make('div','matrix')
+ for(const k of ['input','gt',...list])grid.append(make('div','col'+(['deep_pair','deep_opt','base_edge'].includes(k)?' local':''),label(k)))
+ for(const i of ids){
+   const r=scene[i]
+   let head=make('div','rowTitle')
+   head.append(make('b',null,String.fromCharCode(65+i)+'　'+r.title),make('span',null,r.reason),make('span','end','ID '+r.i+'　'+r.size+' × '+r.size+' px'))
+   grid.append(head)
+   for(const k of ['input','gt',...list]){
+     const t=make('div','tile'),q=panel(r,k)
+     t.append(q.canvas,make('div','stat',k==='input'?'原图局部':k==='gt'?q.count+' 个标注':q.count+' 条　IoU '+q.iou.toFixed(3)))
+     t.tabIndex=0;t.setAttribute('role','button');t.setAttribute('aria-label',r.title+' '+label(k)+' 放大')
+     t.onclick=()=>enlarge(r,k);t.onkeydown=e=>{if(e.key==='Enter')enlarge(r,k)}
+     grid.append(t)
+   }
+ }
+ pane.append(grid)
+ let foot=make('div','foot')
+ foot.append(make('p',null,'各列使用同一窗口。条数为窗口内有可见像素的预测数，低分备用和空掩膜可能不显示。IoU 是窗口内预测前景与真值前景的交并比，不能替代全量实例 AP。'))
+ foot.append(make('p',null,ids[0]===0?'A–D 仅按标注条件选取。所有原图为 800 × 800 像素，局部按最近邻放大。模型分数未经统一校准，同一显示阈值不代表同一召回率。':'E–H 按 0.30 阈值下的正反差异选取。E、F 比较自研组合与 CAT 增强版，G、H 比较含 RF 扩展与自研组合。所选样本不估计总体胜率。'))
+ pane.append(foot);to.append(pane)
+}
+function diagnosis(to,all){
+ const box=make('section','diagnosis'),meta=data.pairs
+ let header=make('div','headline')
+ header.append(make('h2',null,'邻船能否分别识别'),make('small',null,'1,962 张测试图　·　5,922 条标注　·　分数 ≥ '+threshold.toFixed(2)+(all?'　　07':'')))
+ box.append(header)
+ box.append(make('p',null,'两艘船的标注掩膜外接矩形相距不超过 8 像素，就计为一对。182 张图共 834 对，同一艘船可以属于多对。只有两艘船都与不同预测匹配时，这一对才计入成对率。'))
+ let t=make('table'),h=t.createTHead().insertRow()
+ for(let l of ['模型','预测数','漏检数 50','精确率 50','召回率 50','成对率 50','成对率 75'])h.append(make('th',null,l))
+ let b=t.createTBody()
+ const ids=['deep_opt','deep_pair','base_edge','cat','cat_base','instaboost','maskrcnn','dcn','point_rend','yolact','solo']
+ const pct=v=>(v*100).toFixed(1)+'%'
+ for(let id of ids){
+  let r=meta.systems[id].rows.find(q=>q.score===threshold),tr=b.insertRow()
+  if(ids.indexOf(id)<3)tr.className='own'
+  const N=meta.annotations
+  for(let l of [D[id].name,r.detections.toLocaleString('en-US'),(N-r.hits50).toLocaleString('en-US'),r.detections?pct(r.hits50/r.detections):'—',pct(r.hits50/N)])tr.insertCell().textContent=l
+  for(let f of ['pairs50','pairs75']){
+   const v=r[f]/meta.pairs,td=tr.insertCell()
+   td.textContent=r[f]+' 对　'+pct(v)
+   td.style.background='linear-gradient(to right,'+(f==='pairs50'?'#cee8f4':'#bdeada')+' '+pct(v)+',#f3f7f9 '+pct(v)+')'
+  }
+ }
+ box.append(t)
+ box.append(make('p',null,'50 和 75 分别要求掩膜 IoU ≥ 0.50 和 ≥ 0.75。每张图按分数降序取前 100 条，再应用分数阈值并逐个匹配。空掩膜计入预测数。条形长度表示占 834 对的比例。'))
+ box.append(make('h2',null,'怎样读这组图'))
+ const notes=[
+ ['C　前景重合不代表分开了两艘船','图 C 有两个标注。分数阈值为 0.30 时，自研组合的窗口 IoU 为 0.891，却只有一条预测。切到实例着色可检查相邻船体是否连在一起。'],
+ ['E 与 F　多分与漏分','图 E 中，CAT 增强版把中央亮块也划入前景，自研组合避开了这处多分。图 F 中，自研组合只显示一条预测，四个标注中有三个未被覆盖。'],
+ ['G 与 H　扩展版的得失','图 G 左侧的多分区域在含 RF 扩展中缩小，图 H 则在左侧和右下多出前景。扩展版同时改变了检测器、权重和候选阈值，无法把差异单独归因给 RF。'],
+ ['全量结果　阈值会影响排序','分数取 0.30，CAT 增强版与自研组合在 IoU ≥ 0.50 下分别匹配 443 和 330 对，在 IoU ≥ 0.75 下分别为 188 和 262 对。分数降至 0.10，前一组变为 470 和 487 对。各模型的分数没有统一校准。']
+ ]
+ for(const [h,txt]of notes){let line=make('p','take');line.append(make('b',null,h),make('span',null,txt));box.append(line)}
+ box.append(make('div','foot','以上案例说明按默认阈值 0.30 撰写。前四例按标注条件选，后四例刻意展示改善和退化。全量成对率按原图实例计算，图块 IoU 按裁剪区域内的前景计算。训练预算不同，跨模型差异只描述这些配置。'))
+ to.append(box)
+}
+function render(){
+ const p=$('plates');p.replaceChildren()
+ const all=location.search.includes('printAll')
+ let n=1
+ for(const [group,list] of all?[['主要模型',sets.main],['补充基线',sets.more],['自研方案',sets.ours]]:[['同图对比',keys]]){
+  for(const [name,indices]of [['目标形态与密度',[0,1,2,3]],['改进与退化案例',[4,5,6,7]]])
+   draw(p,group+'　'+name,list,indices,String(n++).padStart(2,'0'))
+  if(!all||group==='自研方案')diagnosis(p,all)
+ }
+}
+function pick(key){
+ if(key)keys=sets[key].slice()
+ Object.keys(sets).forEach(t=>$(t).setAttribute('aria-pressed',t===key))
+ $('choose').replaceChildren()
+ keys.forEach((k,j)=>{
+ const sel=make('select')
+ sel.setAttribute('aria-label','选择第 '+(j+1)+' 个模型')
+ for(const id in D)sel.add(new Option(D[id].name,id,false,id===k))
+ sel.onchange=()=>{keys[j]=sel.value;pick(null)}
+ $('choose').append(sel)
+ })
+ render()
+}
+$('view').onchange=e=>{mode=e.target.value;render()}
+$('cut').onchange=e=>{threshold=Number(e.target.value);render()}
+$('close').onclick=()=>$('zoom').close()
+$('print').onclick=()=>window.print()
+for(const key in sets)$(key).onclick=()=>pick(key)
+Promise.all(scene.map(async r=>{
+ r.img=await loadImg(r.image);r.thumb=await loadImg(r.thumbnail);r.gt=classify(r,'gt')[0]
+})).then(()=>{pick('main');window.ready=true})
+</script></body></html>
