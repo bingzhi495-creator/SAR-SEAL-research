@@ -2,9 +2,9 @@
 
 ## HRSID 模型对照（2026-12-23）
 
-[全链路速度及存档复算](docs/sar_compare_20261223/SPEED.md)
+[11 个本机配置与 23 项公开成绩](docs/sar_compare_20261223/README.md) · [Excel 对照表](docs/sar_compare_20261223/results/HRSID_Model_Comparison.xlsx) · [同图分析与邻船核验](docs/sar_compare_20261223/FIGURE_QA.md) · [全链路速度及存档复算](docs/sar_compare_20261223/SPEED.md)
 
-RTX 3090 Ti，单图在线执行，自研单路、组合和含 RF 扩展分别达到 3.327、1.630 和 1.026 FPS。完整测速与历史测试 AP 的拼批方式不同。
+RTX 3090 Ti，单图在线执行，自研单路、组合和含 RF 扩展分别达到 3.327、1.630 和 1.026 FPS。完整测速与历史测试 AP 的拼批方式不同。已复评 CAT 两套公开权重。834 对邻船在六档分数、两档 IoU 下的全量匹配数已逐项复核。
 
 ## HRSID 自研模型优化（2026-12-23）
 
