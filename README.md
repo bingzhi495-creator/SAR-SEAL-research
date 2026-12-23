@@ -2,7 +2,7 @@
 
 ## HRSID 舰船分割夜间实验（2026-12-23）
 
-[晨报与结构结论](docs/sar_night_20261223/MORNING.md) · [64 项验证明细](docs/sar_night_20261223/results/validation.csv) · [完整复核](docs/sar_night_20261223/refine-logs/FINAL_AUDIT.md) · [结构与复现](docs/sar_night_20261223/README.md) · [开源方法核查](docs/sar_night_20261223/RELATED.md)
+[架构与开源模型对照](docs/sar_night_20261223/COMPARISON.md) · [离线交互表](docs/sar_night_20261223/comparison.html) · [晨报与结构结论](docs/sar_night_20261223/MORNING.md) · [64 项验证明细](docs/sar_night_20261223/results/validation.csv) · [完整复核](docs/sar_night_20261223/refine-logs/FINAL_AUDIT.md) · [结构与复现](docs/sar_night_20261223/README.md) · [开源方法核查](docs/sar_night_20261223/RELATED.md)
 
 已完成 32 次分支训练和 64 项主评分的 COCO 文件读回复核。HRSID 552 图验证集上，自研单路 63.361 mask AP（+1.951），自研组合 63.609（+2.199），含 RF-DETR 的扩展 64.137（+1.782）。差值均相对同组同评分参照。原图边界方向配对三次均有提升，平均 +0.151。0 项运行失败，2 项因磁盘预留跳过。本轮未测官方测试集，不能据此判定外部排名。
 
