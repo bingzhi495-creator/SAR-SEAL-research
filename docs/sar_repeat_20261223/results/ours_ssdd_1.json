@@ -1,0 +1,202 @@
+{
+  "version": "2.0.7",
+  "data": "9b7678e01797d4d5803a1d69925e26c4bf3ace8ced9a44f1838033714764f824",
+  "rules": "9d205644e2e129a35d9d1d15b33ce9fb1ac2a4bb57c54521cc1fbbfa683ba730",
+  "script": "157a2873ddad05d0c305eed526a871ce64e7b21c6e8e6da4b87726b4013d79e1",
+  "evaluation": "701e45aa0b080d6eb02dba2af475a9b4bd5b93f858bcd1a898975bd789cc405d",
+  "run": {
+    "model": "ours",
+    "domain": "ssdd",
+    "run": 1,
+    "train": {
+      "det": {
+        "seed": 9302,
+        "steps": 2200,
+        "batch": 8,
+        "seconds": 290.4830377444293,
+        "first": {
+          "step": 1,
+          "loss": 1.84452486038208,
+          "grad": 14.45900821685791,
+          "lr_factor": 0.01,
+          "elapsed": 3.849
+        },
+        "last": {
+          "step": 2200,
+          "loss": 1.4636363184452057,
+          "grad": 4.742779731750488,
+          "lr_factor": 0.05,
+          "elapsed": 294.2
+        },
+        "init": "3aefa8df75ff6a2d7cd2ff027679a5801301a819d36e4314d4fbc5de0ce13f7b",
+        "weights": "0f6a11022174548b7c6a89ba6ddafc0e0d11dc0217ba970fa9d97af787ccd96d",
+        "receipt": "2854e9c52e0d7dd6d30e8f508cc621a385f22a65fe4f8bbcd4c5a0162c760f29",
+        "source": "025cf480712c74c091b6e424be4f5240ca6ef0cfe4fd6b9e5d18a7b744492b15",
+        "supervision": "0636a5dc8483eede7a8bd3fd165b89dfd776b6631022af97ddd0e76bd646112c",
+        "train_images": 742,
+        "train_instances": 1611,
+        "train_jpg": "7d43e662bf67ad35f6830ddffcf2da16f8a4d2a1d833505da567ae3636fc140d"
+      },
+      "mask": {
+        "seed": 9614,
+        "steps": 1800,
+        "batch": 16,
+        "seconds": 195.61167315175095,
+        "first": {
+          "step": 1,
+          "loss": 0.7778679132461548,
+          "train_iou": 0.7233728766441345,
+          "grad": 2.2528605461120605,
+          "seconds": 1.657
+        },
+        "last": {
+          "step": 1800,
+          "loss": 0.4527033269405365,
+          "train_iou": 0.8483451008796692,
+          "grad": 0.4340980648994446,
+          "seconds": 197.16
+        },
+        "init": "1cbb0fae01afe1defdba43597281f5e2bb2363d1997e0f4169ea64bcdc0f23df",
+        "weights": "5729aac4327676c7b7ecc9de49ab9916630026ab4924225303235a9e46a0f1d0",
+        "receipt": "a0d52190fac199eb154571921c65338bb24bcdadf5d7b41cab8411d8db1199e0",
+        "source": "c8545f19502e8424c3d058317c5b00f211ea9c3b28ddef5778698f2312c8c9c2",
+        "supervision": "0636a5dc8483eede7a8bd3fd165b89dfd776b6631022af97ddd0e76bd646112c",
+        "train_images": 742,
+        "train_instances": 1611,
+        "train_jpg": "7d43e662bf67ad35f6830ddffcf2da16f8a4d2a1d833505da567ae3636fc140d"
+      }
+    },
+    "seconds": 486.09471089618023,
+    "inference": {
+      "profile": "native",
+      "domain": "ssdd",
+      "split": "test",
+      "images": 232,
+      "source": "e728baaf4ef0340ce74d3675d33342add4ec1eeb62abdf3d31370ffb914d61f4",
+      "loader": "04f6c9e3b60fad9cbe5b8c36baf4909c1ce2efac0cfd60bd5f622b64c1bf2dea",
+      "network": "7e6fe8e9e1001aefae30929284564d92c7c0059b001cef930c38d2615b7ca0c7",
+      "roster": "5f8cd0cfaefbc816f8e14cd72ac12fcc197ae0905a6d9e6919ba46838b9e5079",
+      "jpg": "1a58a2770a376e47dde1b6886b6ac012e74b35e983599581c75f9d8ab7e6e617",
+      "params": {
+        "detector": 24831154,
+        "masks": 25812231,
+        "edge": 64900,
+        "query": 122451
+      },
+      "variant": "both",
+      "supplied": {
+        "det": {
+          "receipt": "2854e9c52e0d7dd6d30e8f508cc621a385f22a65fe4f8bbcd4c5a0162c760f29",
+          "weights": "0f6a11022174548b7c6a89ba6ddafc0e0d11dc0217ba970fa9d97af787ccd96d",
+          "init": "3aefa8df75ff6a2d7cd2ff027679a5801301a819d36e4314d4fbc5de0ce13f7b"
+        },
+        "mask": {
+          "receipt": "a0d52190fac199eb154571921c65338bb24bcdadf5d7b41cab8411d8db1199e0",
+          "weights": "5729aac4327676c7b7ecc9de49ab9916630026ab4924225303235a9e46a0f1d0",
+          "init": "1cbb0fae01afe1defdba43597281f5e2bb2363d1997e0f4169ea64bcdc0f23df"
+        }
+      },
+      "seconds": 96.47116089891642,
+      "fps": 2.4048637731548834,
+      "median_ms": 353.2518499996513,
+      "p95_ms": 734.8652148852121,
+      "warmup": 4,
+      "device": "NVIDIA GeForce RTX 3090 Ti",
+      "outputs": {
+        "raw": "2cba0a7fccd4c0b273267d952664e6b0dc978ea4eceff9c6030febd53dd83427",
+        "cal": "65dcec1837edd345751f66d3c269f298e5ba3cb54eec8285a09d403992d44aaa"
+      }
+    },
+    "record": "832f9c5cf04a0c436f04b3c8252771ffb00289cf4feca5815e0f518c8a2b47ad"
+  },
+  "metrics": {
+    "AP": 65.82639701471463,
+    "AP50": 94.61256717072418,
+    "AP75": 82.36773040233246,
+    "APs": 67.24850269517654,
+    "APm": 62.24506395216382,
+    "APl": 36.584158415841586,
+    "AR100": 75.25641025641025,
+    "images": 232,
+    "instances": 546,
+    "TP": 505,
+    "FP": 38,
+    "FN": 41,
+    "recall": 92.4908424908425,
+    "false_per_image": 0.16379310344827586,
+    "omission": 19.714909292093896,
+    "spill": 15.085697812753452,
+    "fgIoU": 70.26324596444007,
+    "froc": {
+      "0.1": 89.37728937728937,
+      "0.25": 95.6043956043956,
+      "0.5": 96.15384615384616,
+      "1.0": 96.33699633699634
+    }
+  },
+  "errors": {
+    "TP": 505,
+    "FP": 38,
+    "FN": 41,
+    "gt_pixels": 432960,
+    "pred_pixels": 420168,
+    "overlap": 381543,
+    "localization": 12,
+    "unsupported": 17,
+    "score_only": 24,
+    "background": 26,
+    "matched_missing": 11.87569290465632
+  },
+  "subgroups": {
+    "inshore": {
+      "AP": 56.167021407993744,
+      "AP50": 86.70701248522082,
+      "AP75": 67.31530893867748,
+      "APs": 60.276587451949325,
+      "APm": 48.38973338734601,
+      "APl": 24.999999999999996,
+      "AR100": 67.44186046511628,
+      "images": 46,
+      "instances": 172,
+      "TP": 146,
+      "FP": 23,
+      "FN": 26,
+      "recall": 84.88372093023256,
+      "false_per_image": 0.5,
+      "omission": 20.95991171363629,
+      "spill": 22.157464926362813,
+      "fgIoU": 64.52339430205552,
+      "froc": {
+        "0.1": 71.51162790697674,
+        "0.25": 80.81395348837209,
+        "0.5": 84.88372093023256,
+        "1.0": 89.53488372093024
+      }
+    },
+    "offshore": {
+      "AP": 70.4562356970069,
+      "AP50": 98.42992443263316,
+      "AP75": 89.13664578795797,
+      "APs": 70.31459491856987,
+      "APm": 71.40111375912535,
+      "APl": 69.99999999999999,
+      "AR100": 78.85026737967912,
+      "images": 186,
+      "instances": 374,
+      "TP": 359,
+      "FP": 15,
+      "FN": 15,
+      "recall": 95.98930481283422,
+      "false_per_image": 0.08064516129032258,
+      "omission": 18.87865784409066,
+      "spill": 9.717959682576927,
+      "fgIoU": 74.60675351967328,
+      "froc": {
+        "0.1": 98.39572192513369,
+        "0.25": 99.19786096256685,
+        "0.5": 99.19786096256685,
+        "1.0": 99.19786096256685
+      }
+    }
+  }
+}
