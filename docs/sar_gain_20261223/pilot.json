@@ -1,0 +1,101 @@
+[
+  {
+    "name": "align",
+    "detectors": [
+      "d_base_8201"
+    ],
+    "heads": [
+      "m_iso_8113"
+    ],
+    "edges": [
+      "b_edge_8302"
+    ],
+    "shift": -0.375,
+    "variant": "baseline",
+    "weights": [
+      1
+    ],
+    "grid": [
+      "mask"
+    ],
+    "cut": 0.02,
+    "tta": 4,
+    "zoom": 0.93
+  },
+  {
+    "name": "native",
+    "detectors": [
+      "d_base_8201"
+    ],
+    "heads": [
+      "native8501"
+    ],
+    "edges": [
+      "b_edge_8302"
+    ],
+    "shift": 0,
+    "variant": "baseline",
+    "weights": [
+      1
+    ],
+    "grid": [
+      "mask"
+    ],
+    "cut": 0.02,
+    "tta": 4,
+    "zoom": 0.93
+  },
+  {
+    "name": "resize",
+    "detectors": [
+      "d_base_8201"
+    ],
+    "heads": [
+      "resize8501"
+    ],
+    "edges": [
+      "b_edge_8302"
+    ],
+    "shift": 0,
+    "variant": "baseline",
+    "weights": [
+      1
+    ],
+    "grid": [
+      "mask"
+    ],
+    "cut": 0.02,
+    "tta": 4,
+    "zoom": 0.93
+  },
+  {
+    "name": "rfalign",
+    "detectors": [
+      "d_detail_8201",
+      "d_detail_8202",
+      "rf"
+    ],
+    "heads": [
+      "m_iso_8113",
+      "m_iso_8112"
+    ],
+    "edges": [
+      "b_edge_8302"
+    ],
+    "shift": -0.375,
+    "variant": "consensus",
+    "weights": [
+      1,
+      1,
+      1
+    ],
+    "grid": [
+      "mask",
+      "mask",
+      "box"
+    ],
+    "cut": 0.065,
+    "tta": 4,
+    "zoom": 0.93
+  }
+]
