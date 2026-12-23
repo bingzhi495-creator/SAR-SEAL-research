@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-24",
+  "auditor": "Codex 只读子任务复核公开脚本和汇总，主执行任务核对本地原始凭证和评分",
+  "overall_verdict": "warn",
+  "integrity_status": "warn",
+  "checks": {
+    "gt_provenance": {
+      "status": "pass",
+      "details": "records.py 第 18–29、78–99 行核对测试标签、图像身份、标注计数和共享子集。scenes.py 第 78–87、191–226 行按采集信息检查分组及来源。真实测试标签用于评分，推理读取移除标注的清单。"
+    },
+    "score_normalization": {
+      "status": "pass",
+      "details": "../sar_transfer_20261223/assess.py 第 63–103 行使用 pycocotools COCOeval 的 segm 模式，单类、每图最多 100 个，AP 乘 100。重采样程序用原测试权重还原 AP 并与 COCOeval 核对，未使用各模型自身峰值作归一化。"
+    },
+    "result_existence": {
+      "status": "pass",
+      "details": "核对本项目主实验 9 组、等量训练 3 组、CAT 等时 9 组和历史 Mask R-CNN 3 组。verify.py 第 47–51 行检查定性图引用的首组预测，results/verification.json 记录 156 条主表记录、12 对预算和 3 组图的来源校验。配平另见 results/size_matched.json。"
+    },
+    "dead_code": {
+      "status": "pass",
+      "details": "external_run.py 第 30–43 行、summary.py 第 24–108 行和 equal_score.py 第 19–51 行连接外部训练、真实预测、评分与汇总。备用激活重计算与恢复脚本未运行，不计入实验。原 CAT 运行记录确认没有启用备用路径。"
+    },
+    "scope": {
+      "status": "warn",
+      "details": "测试名单有历史使用记录。按景测试仅有 25 景，坐标仍有重复，且无大目标。外部方法匹配每组优化时间，预训练、数值精度、样本曝光、更新量和实现均有差异。历史 Mask R-CNN 只训练一组，保留了 80 类头。"
+    },
+    "eval_type": "real_gt"
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "impact": "supported",
+      "claim": "SSDD 和 RSDD 公开名单上，固定 HRSID 初始化的三次本域微调均优于直接迁移。"
+    },
+    {
+      "id": "C2",
+      "impact": "needs_qualifier",
+      "claim": "三个划分上本项目的三次均值都超过四视图 CAT，仅限本机和指定微调预算。与标准 Mask R-CNN 的比较限于首组。"
+    },
+    {
+      "id": "C3",
+      "impact": "unsupported",
+      "claim": "把等量同图实验观察到的 0.83 点变化全部归因于同景污染。"
+    },
+    {
+      "id": "C4",
+      "impact": "unsupported",
+      "claim": "达到开源 SOTA、充分收敛、大船或新港口泛化领先、所有阈值和所有误差指标均优。"
+    }
+  ],
+  "action_items": [
+    "后续方法排名应在统一数据使用规则下给各方法匹配充分的开发与训练预算，依据独立验证集确定训练长度，保留未参与设计的测试场景。",
+    "对难例召回和前景缺失做训练内改进，在匹配的虚警水平下验证，再以独立地点及大船样本检查外推范围。"
+  ],
+  "recovery": "CAT 公开 RSDD 第 2 组首次运行在主机 CPU 分配时中断，最后记录到第 250 步，没有导出模型。恢复后从原 HRSID 权重以种子 9302、批量 2、921.20 秒预算重跑，最终 1,473 步、920.47 秒。失败计时未并入有效训练预算，见 [RUN_LOG.md](RUN_LOG.md)。",
+  "supplement": "[抽样回放](coverage_check.py)核对了 12 次按时限训练和 1 次完整遍历的抽样与翻转摘要、初始化和导出权重、训练名单与测试图像身份。9 次等时 CAT 有 5 次覆盖不足。按景隔离首组完整遍历 2,121 张后四视图 AP 为 64.698，比同种子等时版高 0.113，区间 [−0.358, +0.537]。首组本项目比完整遍历 CAT 高 5.722，区间 [4.414, 6.944]。该组为事后补充，训练时长与学习率进度同时改变。见[核验结果](results/coverage.json)。最终 8 页报告逐页比对渲染，37 份目标域权重均与来源凭证匹配。"
+}

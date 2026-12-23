@@ -1,5 +1,9 @@
 # SEAL：公共 SAR 船舶实例分割研究
 
+## 三种子复训、采集景隔离与开源对照（2026-12-24）
+
+[训练结果与分组误差](docs/sar_repeat_20261223/README.md) · [隔离方案](docs/sar_repeat_20261223/SCENES.md) · [同图等量复训](docs/sar_repeat_20261223/SIZE_RESULT.md) · [执行审查](docs/sar_repeat_20261223/EXPERIMENT_AUDIT.md)。PSeg-SSDD、Instance-RSDD 公开名单、RSDD 按景隔离分别获得 65.79 ± 0.07、71.48 ± 0.18、70.52 ± 0.11 Mask AP。目标域优化时间逐组匹配，四视图相对 CAT 分别高 11.71、5.43、6.24 点。另列标准 Mask R-CNN 单组及 CAT 完整遍历检查。按景隔离后同图等量对照平均下降 0.83 点，区间含零。各模型训练量和预训练不同，排名只适用于本轮预算。
+
 ## 分数据集独立训练的 SAR 舰船实例分割（2026-12-23）
 
 [训练、消融与误差分析](docs/sar_domain_train_20261223/README.md) · [直接迁移对照及开源方法差距](docs/sar_transfer_20261223/README.md)。两套模型分别从 HRSID 初始化，在各自训练集微调检测与掩膜网络。原尺度单路 50.83 M，PSeg-SSDD 测试 Mask AP 65.71、11.28 FPS，Instance-RSDD 71.29、16.48 FPS。相同网络相对直接推理增加 29.03 和 15.07 点。各域仅一个训练种子组合，RSDD 训练与测试共享采集组，未做同预算外部模型重训。
