@@ -1,5 +1,11 @@
 # SEAL：公共 SAR 船舶实例分割研究
 
+## HRSID 模型对照（2026-12-23）
+
+[全链路速度及存档复算](docs/sar_compare_20261223/SPEED.md)
+
+RTX 3090 Ti，单图在线执行，自研单路、组合和含 RF 扩展分别达到 3.327、1.630 和 1.026 FPS。完整测速与历史测试 AP 的拼批方式不同。
+
 ## HRSID 自研模型优化（2026-12-23）
 
 [官方测试复评](docs/sar_gain_20261223/README.md) · [离线交互表](docs/sar_gain_20261223/comparison.html) · [81 行验证台账](docs/sar_gain_20261223/results/validation.csv) · [终检记录](docs/sar_gain_20261223/refine-logs/FINAL_AUDIT.md) · [三组冻结清单](docs/sar_gain_20261223/LOCK.md) · [候选来源对照](docs/sar_gain_20261223/SOURCES.md) · [选型规则与轮廓验证](docs/sar_gain_20261223/SELECTION.md) · [切块与逐船匹配](docs/sar_gain_20261223/DENSITY.md) · [轮廓、采样与排序](docs/sar_gain_20261223/INTERIM.md) · [检测与边界交叉](docs/sar_gain_20261223/CROSS.md) · [误差分解](docs/sar_gain_20261223/DIAGNOSTIC.md) · [计划](docs/sar_gain_20261223/refine-logs/EXPERIMENT_PLAN.md)
