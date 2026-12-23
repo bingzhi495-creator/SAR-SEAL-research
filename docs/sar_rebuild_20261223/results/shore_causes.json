@@ -1,0 +1,390 @@
+{
+  "source_sha256": "94c30b1a7b5994abab105462d4a02139cfa3043e9d0f5c3cf1ff51f83d1c0364",
+  "scope": "inshore, stable top 100 per image, mask IoU >= .50. Exclusive GT area classes s <1024, m <9216, l otherwise. Mixed omissions counted once.",
+  "images": 369,
+  "classes": {
+    "tp": "TP with score >= 0.30",
+    "recover_at_010": "FN at 0.30 but matched if lowered to 0.10",
+    "recover_below_010": "FN at both thresholds but matched later without a score cut",
+    "one_to_one": "IoU >= 0.50 exists, never matched in the complete greedy pass",
+    "partial": "Best available mask has 0 < IoU < 0.50",
+    "disjoint": "No mask intersects the nonempty GT",
+    "empty_gt": "GT has zero rasterized area"
+  },
+  "systems": {
+    "base_edge": {
+      "instances": {
+        "recover_at_010": 412,
+        "tp": 2038,
+        "partial": 252,
+        "recover_below_010": 121,
+        "disjoint": 17,
+        "empty_gt": 1
+      },
+      "by_annotation_area": {
+        "s": {
+          "recover_at_010": 343,
+          "tp": 1794,
+          "partial": 199,
+          "recover_below_010": 61,
+          "disjoint": 17,
+          "empty_gt": 1
+        },
+        "m": {
+          "tp": 244,
+          "recover_at_010": 58,
+          "partial": 29,
+          "recover_below_010": 24
+        },
+        "l": {
+          "recover_at_010": 11,
+          "recover_below_010": 36,
+          "partial": 24
+        }
+      },
+      "images_with_class": {
+        "recover_at_010": 163,
+        "tp": 330,
+        "partial": 101,
+        "recover_below_010": 86,
+        "disjoint": 14,
+        "empty_gt": 1
+      },
+      "omitted_pixels_exclusive": {
+        "recover_at_010": 401841,
+        "tp": 80041,
+        "partial": 984448,
+        "recover_below_010": 719356,
+        "disjoint": 1499,
+        "empty_gt": 0
+      },
+      "mixed_omitted_pixels": 29,
+      "pixels": {
+        "gt": 3034153,
+        "pred": 1043270,
+        "omitted": 2187214
+      },
+      "pred_sha256": "05cbd16c7abd735dfe39d23bd7256f8633c32521ace4d96a1a2f9a5b53c02ed3"
+    },
+    "deep_pair": {
+      "instances": {
+        "recover_at_010": 400,
+        "tp": 2052,
+        "partial": 242,
+        "recover_below_010": 129,
+        "disjoint": 17,
+        "empty_gt": 1
+      },
+      "by_annotation_area": {
+        "s": {
+          "recover_at_010": 334,
+          "tp": 1804,
+          "partial": 191,
+          "recover_below_010": 68,
+          "disjoint": 17,
+          "empty_gt": 1
+        },
+        "m": {
+          "tp": 248,
+          "recover_at_010": 52,
+          "partial": 28,
+          "recover_below_010": 27
+        },
+        "l": {
+          "recover_at_010": 14,
+          "partial": 23,
+          "recover_below_010": 34
+        }
+      },
+      "images_with_class": {
+        "recover_at_010": 166,
+        "tp": 329,
+        "partial": 99,
+        "recover_below_010": 90,
+        "disjoint": 15,
+        "empty_gt": 1
+      },
+      "omitted_pixels_exclusive": {
+        "recover_at_010": 436034,
+        "tp": 84135,
+        "partial": 952750,
+        "recover_below_010": 687209,
+        "disjoint": 1519,
+        "empty_gt": 0
+      },
+      "mixed_omitted_pixels": 34,
+      "pixels": {
+        "gt": 3034153,
+        "pred": 1079033,
+        "omitted": 2161681
+      },
+      "pred_sha256": "de1fdfaadd34291d136740a12ecc38cd716de1e8ab34c4d9c1372fb3e76ef69d"
+    },
+    "deep_opt": {
+      "instances": {
+        "tp": 2086,
+        "partial": 212,
+        "recover_at_010": 457,
+        "recover_below_010": 66,
+        "disjoint": 19,
+        "empty_gt": 1
+      },
+      "by_annotation_area": {
+        "s": {
+          "tp": 1801,
+          "partial": 190,
+          "recover_at_010": 364,
+          "recover_below_010": 40,
+          "disjoint": 19,
+          "empty_gt": 1
+        },
+        "m": {
+          "tp": 271,
+          "recover_at_010": 51,
+          "recover_below_010": 15,
+          "partial": 18
+        },
+        "l": {
+          "tp": 14,
+          "recover_at_010": 42,
+          "partial": 4,
+          "recover_below_010": 11
+        }
+      },
+      "images_with_class": {
+        "tp": 343,
+        "partial": 86,
+        "recover_at_010": 185,
+        "recover_below_010": 54,
+        "disjoint": 13,
+        "empty_gt": 1
+      },
+      "omitted_pixels_exclusive": {
+        "tp": 118645,
+        "partial": 131742,
+        "recover_at_010": 1328754,
+        "recover_below_010": 243937,
+        "disjoint": 1399,
+        "empty_gt": 0
+      },
+      "mixed_omitted_pixels": 4,
+      "pixels": {
+        "gt": 3034153,
+        "pred": 1516699,
+        "omitted": 1824481
+      },
+      "pred_sha256": "19803d3106f2f2b34b926480f7e8e45099563238b67c9158d57f28193c263713"
+    },
+    "cat": {
+      "instances": {
+        "tp": 2263,
+        "partial": 214,
+        "recover_at_010": 79,
+        "disjoint": 236,
+        "recover_below_010": 48,
+        "empty_gt": 1
+      },
+      "by_annotation_area": {
+        "s": {
+          "tp": 1892,
+          "partial": 187,
+          "recover_at_010": 69,
+          "disjoint": 223,
+          "recover_below_010": 43,
+          "empty_gt": 1
+        },
+        "m": {
+          "tp": 314,
+          "partial": 18,
+          "recover_below_010": 3,
+          "disjoint": 13,
+          "recover_at_010": 7
+        },
+        "l": {
+          "tp": 57,
+          "recover_at_010": 3,
+          "partial": 9,
+          "recover_below_010": 2
+        }
+      },
+      "images_with_class": {
+        "tp": 363,
+        "partial": 91,
+        "recover_at_010": 61,
+        "disjoint": 85,
+        "recover_below_010": 39,
+        "empty_gt": 1
+      },
+      "omitted_pixels_exclusive": {
+        "tp": 331971,
+        "partial": 102787,
+        "recover_at_010": 71798,
+        "disjoint": 68646,
+        "recover_below_010": 16892,
+        "empty_gt": 0
+      },
+      "mixed_omitted_pixels": 0,
+      "pixels": {
+        "gt": 3034153,
+        "pred": 3159443,
+        "omitted": 592094
+      },
+      "pred_sha256": "7164b68d0ab93e1c4b6a66c463760caad05694ac730068c10574747810de44db"
+    },
+    "cat_base": {
+      "instances": {
+        "tp": 2140,
+        "partial": 246,
+        "disjoint": 350,
+        "recover_at_010": 66,
+        "recover_below_010": 38,
+        "empty_gt": 1
+      },
+      "by_annotation_area": {
+        "s": {
+          "tp": 1776,
+          "partial": 213,
+          "disjoint": 332,
+          "recover_at_010": 61,
+          "recover_below_010": 32,
+          "empty_gt": 1
+        },
+        "m": {
+          "tp": 307,
+          "recover_below_010": 4,
+          "partial": 23,
+          "disjoint": 18,
+          "recover_at_010": 3
+        },
+        "l": {
+          "tp": 57,
+          "partial": 10,
+          "recover_at_010": 2,
+          "recover_below_010": 2
+        }
+      },
+      "images_with_class": {
+        "tp": 361,
+        "partial": 95,
+        "disjoint": 128,
+        "recover_at_010": 49,
+        "recover_below_010": 36,
+        "empty_gt": 1
+      },
+      "omitted_pixels_exclusive": {
+        "tp": 304826,
+        "partial": 180356,
+        "disjoint": 92384,
+        "recover_at_010": 13502,
+        "recover_below_010": 21420,
+        "empty_gt": 0
+      },
+      "mixed_omitted_pixels": 0,
+      "pixels": {
+        "gt": 3034153,
+        "pred": 3328765,
+        "omitted": 612488
+      },
+      "pred_sha256": "765e6f19a7ff4e780668ddb015794a15a3c40bb50636021297b6066fd423dbd1"
+    },
+    "gcba": {
+      "instances": {
+        "tp": 2183,
+        "partial": 357,
+        "recover_at_010": 141,
+        "disjoint": 118,
+        "recover_below_010": 41,
+        "empty_gt": 1
+      },
+      "by_annotation_area": {
+        "s": {
+          "tp": 1821,
+          "partial": 305,
+          "recover_at_010": 134,
+          "disjoint": 117,
+          "recover_below_010": 37,
+          "empty_gt": 1
+        },
+        "m": {
+          "tp": 318,
+          "partial": 32,
+          "recover_at_010": 4,
+          "disjoint": 1
+        },
+        "l": {
+          "tp": 44,
+          "recover_at_010": 3,
+          "partial": 20,
+          "recover_below_010": 4
+        }
+      },
+      "images_with_class": {
+        "tp": 360,
+        "partial": 126,
+        "recover_at_010": 79,
+        "disjoint": 53,
+        "recover_below_010": 34,
+        "empty_gt": 1
+      },
+      "omitted_pixels_exclusive": {
+        "tp": 296986,
+        "partial": 339930,
+        "recover_at_010": 68490,
+        "disjoint": 16797,
+        "recover_below_010": 239386,
+        "empty_gt": 0
+      },
+      "mixed_omitted_pixels": 5,
+      "pixels": {
+        "gt": 3034153,
+        "pred": 3017677,
+        "omitted": 961594
+      },
+      "pred_sha256": "e209375aeadb5bc79b1a1e29a08648aedf36bf18769f557bc6a645d19d4a4227"
+    },
+    "cfar": {
+      "instances": {
+        "partial": 1096,
+        "disjoint": 521,
+        "tp": 1223,
+        "empty_gt": 1
+      },
+      "by_annotation_area": {
+        "s": {
+          "partial": 816,
+          "disjoint": 408,
+          "tp": 1190,
+          "empty_gt": 1
+        },
+        "m": {
+          "tp": 33,
+          "partial": 249,
+          "disjoint": 73
+        },
+        "l": {
+          "disjoint": 40,
+          "partial": 31
+        }
+      },
+      "images_with_class": {
+        "partial": 252,
+        "disjoint": 144,
+        "tp": 287,
+        "empty_gt": 1
+      },
+      "omitted_pixels_exclusive": {
+        "partial": 1176550,
+        "disjoint": 1283445,
+        "tp": 67057,
+        "empty_gt": 0
+      },
+      "mixed_omitted_pixels": 27,
+      "pixels": {
+        "gt": 3034153,
+        "pred": 2168648,
+        "omitted": 2527079
+      },
+      "pred_sha256": "cccfc737c41dda5de569ef7ce5f0c599b5ffd9705db8a3ec3793f8fae4627888"
+    }
+  }
+}
