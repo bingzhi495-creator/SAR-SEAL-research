@@ -1,0 +1,739 @@
+{
+  "split": "test",
+  "images": 1962,
+  "annotations": 5922,
+  "gt_sha256": "ca2ec30f30e377aa1667892d0fd69ccb912c09446484478d938525393ea1de7e",
+  "source_sha256": "ca9514219b181fca8eb97c4dcfbbc0bd9b17de3be620ceb3db64664b85f1f5a1",
+  "score_sha256": "dba01990cd3a2fefb4c9dd23ab9435576bb0f005babfe89a67b1872bf9e38950",
+  "units": "percent except counts and contrasts (points)",
+  "max_dets": [
+    1,
+    10,
+    100
+  ],
+  "protocol": "400 native semantic threshold 0.50 before 4-connected components. Foreground union at 800 uses every pixel before top 100. COCO segm on the 800 projection keeps up to 100 components.",
+  "scope": "Historical HRSID semantic variants, not external instance segmentation checkpoints. All 3642 train images include the 552-image local validation subset.",
+  "bootstrap": "Only 800-pixel foreground Dice contrasts, paired percentile, 136 filename prefixes, 1000 draws, seed 20261223. No AP intervals.",
+  "systems": {
+    "sbrf": {
+      "tag": "sbrf",
+      "module": "model_sbrf",
+      "model": "SBRFUNetPlusPlus",
+      "kwargs": {
+        "num_classes": 1,
+        "in_channels": 3,
+        "base_channels": 32,
+        "deep_supervision": false,
+        "norm_type": "group",
+        "lowpass_kernel_size": 5,
+        "lambda_i": 1.0,
+        "lambda_b": 1.0,
+        "lambda_c": 1.0
+      },
+      "parameters": 9159888,
+      "weights_sha256": "08284a890eb63f37261b6e625abc599dc7f8baf22a602f8abe2998e4570c24ac",
+      "training_log_sha256": "354054b23c71f85380766d7909bb2f5038fda442d10cc443225e873c13a90055",
+      "config_at_training": "51b29fa111a69ae8b0d5144c7709933fc3ce30c47add1b066e1dd5a28e7817ad",
+      "current_config": "51b29fa111a69ae8b0d5144c7709933fc3ce30c47add1b066e1dd5a28e7817ad",
+      "config_unchanged": true,
+      "train_json_sha256": "b475bd3842b1a26f8f41a90d54406b633a0a8dce0afb2feb5b5a7ea3d77030b0",
+      "seed": 42,
+      "epochs": 50,
+      "batches_per_epoch": 1821,
+      "images": 1962,
+      "manifest_sha256": "dd42cbf5ef415dc152bab9160c5eb385ea33255d697fba2dddf49917eda3ee1b",
+      "roster": "6196c0253d195845f80773c5bfc6bb77ad888bb1553cd5df39d8012c167a13ed",
+      "split": "test",
+      "image_zip": {
+        "JPEGImages1.zip": "312b2a1b46f8a507a5547a0593c129d6f800a22fa1412e79a28b6d95a84235b6",
+        "JPEGImages2.zip": "45f3143cc6da857409a7f8976b0d34261c14d6b8052330885383f7624fd72914"
+      },
+      "source_sha256": "74916dfd38e816f470f922776c6880600cbb4136aa2689ac3bd5f31d3d5bd09a",
+      "batch": 4,
+      "rule": {
+        "threshold": 0.5,
+        "native_side": 400,
+        "connectivity": 4,
+        "component_score": "mean sigmoid at native resolution",
+        "pixel_resize": "2x nearest after threshold",
+        "order": "descending, stable row-major tie",
+        "min_area": 1,
+        "nms": false,
+        "per_image": 100,
+        "tta": false
+      },
+      "device": "NVIDIA GeForce RTX 3090 Ti",
+      "versions": {
+        "torch": "2.0.1+cu118",
+        "scipy": "1.10.1",
+        "pillow": "9.4.0",
+        "numpy": "1.23.5"
+      },
+      "project_sources": {
+        "dataset1.py": "6441633b0620ef3b6f61bf32ba8054deba9d9bd8e0798c192706a893dfff2514",
+        "eval_instance.py": "60f51f5e3a4cc6a6d331aceff8fc89f480392378733d4a680ad07d3dcd607036",
+        "model_sbrf.py": "ecc5c14241e3edc5bb8a92899de367486cd56210c4e7fd9560f6208eea6055a2",
+        "model_sfic_boundary.py": "e73b249bafa141ca329b3d61ae32879f5bdfc044848f1351b649779bacf811ba",
+        "model_sfic_frequency.py": "aba485fc3a30e93b714cc847b73b0cb82e3efc38cc54cb624ee0f242e5fb375b",
+        "model_sfic_frequency_boundary.py": "7e3419a5be83f0bd95108a233d88f14d8fe29536d8c932b582ddae6d70c8f634",
+        "model_unetpp_clean.py": "d070accd73c5fd08f5cc6b3733754e4569dfdd5adbe3d52360cc3eda646f61eb"
+      },
+      "training_images": 3642,
+      "overlap_with_test": 0,
+      "overlap_with_project_val": 552,
+      "coco_sha256": "d3bc78cccad2a677eb9de16f57550c9991b123fe175c1a7e3afbee8aeeae6909",
+      "semantic_sha256": "a1d3b79dc65d017e1b148fbc4d7741b5312f07f764b5c25d9875013584bae563",
+      "detections": 7626,
+      "empty_images": 0,
+      "truncated_images": 4,
+      "peak_allocated_mib": 1242,
+      "peak_reserved_mib": 1966,
+      "label": "SBRF-UNet++",
+      "metrics": {
+        "AP": 30.204780122036794,
+        "AP50": 71.21605994552759,
+        "AP75": 18.631319557498532,
+        "APs": 29.23723022985981,
+        "APm": 43.51501108056187,
+        "APl": 13.997894019246734,
+        "AP90": 0.007420442258358599,
+        "AP95": 0.0,
+        "AR100": 36.77811550151976
+      },
+      "native400": {
+        "tp": 1098195,
+        "fp": 329848,
+        "fn": 309128,
+        "precision": 76.90209608534197,
+        "recall": 78.03432474279181,
+        "dice": 77.46407342120911,
+        "foreground_iou": 63.217438006966496
+      },
+      "semantic800": {
+        "tp": 3870939,
+        "fp": 1841233,
+        "fn": 1045871,
+        "precision": 67.76649932810146,
+        "recall": 78.72866757104708,
+        "dice": 72.83743636032125,
+        "foreground_iou": 57.2789933417115
+      },
+      "historical_metric_sha256": "ff6d2f4fdfb416245063a06231ab1fc73681b3d60f66482ee8067a8d25a4c60a",
+      "historical_native_dice": 77.46382554295633,
+      "dice400_minus_historical": 0.0002478782527788326
+    },
+    "freq_edge": {
+      "tag": "freq_edge",
+      "module": "model_sfic_frequency_boundary",
+      "model": "ScatteringBoundaryUNetPlusPlus",
+      "kwargs": {
+        "num_classes": 1,
+        "in_channels": 3,
+        "base_channels": 32,
+        "deep_supervision": false,
+        "norm_type": "group",
+        "lowpass_kernel_size": 5,
+        "gate_scale": 0.5,
+        "gate_init_bias": -4.0
+      },
+      "parameters": 9178501,
+      "weights_sha256": "3b845d316d1fcb1837e3ff42acca3d23e8d4b995a8c77d5a54762d1c4971083b",
+      "training_log_sha256": "8c45bfe6e1e58187f428d5f5144c472f365fc10ca70e68b921003fe4229ac4e9",
+      "config_at_training": "35c224c776ffcfd74f5b309856c8ab30149a278633580b6c59f2506f1910d49c",
+      "current_config": "35c224c776ffcfd74f5b309856c8ab30149a278633580b6c59f2506f1910d49c",
+      "config_unchanged": true,
+      "train_json_sha256": "b475bd3842b1a26f8f41a90d54406b633a0a8dce0afb2feb5b5a7ea3d77030b0",
+      "seed": 42,
+      "epochs": 50,
+      "batches_per_epoch": 1821,
+      "images": 1962,
+      "manifest_sha256": "dd42cbf5ef415dc152bab9160c5eb385ea33255d697fba2dddf49917eda3ee1b",
+      "roster": "6196c0253d195845f80773c5bfc6bb77ad888bb1553cd5df39d8012c167a13ed",
+      "split": "test",
+      "image_zip": {
+        "JPEGImages1.zip": "312b2a1b46f8a507a5547a0593c129d6f800a22fa1412e79a28b6d95a84235b6",
+        "JPEGImages2.zip": "45f3143cc6da857409a7f8976b0d34261c14d6b8052330885383f7624fd72914"
+      },
+      "source_sha256": "74916dfd38e816f470f922776c6880600cbb4136aa2689ac3bd5f31d3d5bd09a",
+      "batch": 4,
+      "rule": {
+        "threshold": 0.5,
+        "native_side": 400,
+        "connectivity": 4,
+        "component_score": "mean sigmoid at native resolution",
+        "pixel_resize": "2x nearest after threshold",
+        "order": "descending, stable row-major tie",
+        "min_area": 1,
+        "nms": false,
+        "per_image": 100,
+        "tta": false
+      },
+      "device": "NVIDIA GeForce RTX 3090 Ti",
+      "versions": {
+        "torch": "2.0.1+cu118",
+        "scipy": "1.10.1",
+        "pillow": "9.4.0",
+        "numpy": "1.23.5"
+      },
+      "project_sources": {
+        "dataset1.py": "6441633b0620ef3b6f61bf32ba8054deba9d9bd8e0798c192706a893dfff2514",
+        "eval_instance.py": "60f51f5e3a4cc6a6d331aceff8fc89f480392378733d4a680ad07d3dcd607036",
+        "model_sbrf.py": "ecc5c14241e3edc5bb8a92899de367486cd56210c4e7fd9560f6208eea6055a2",
+        "model_sfic_boundary.py": "e73b249bafa141ca329b3d61ae32879f5bdfc044848f1351b649779bacf811ba",
+        "model_sfic_frequency.py": "aba485fc3a30e93b714cc847b73b0cb82e3efc38cc54cb624ee0f242e5fb375b",
+        "model_sfic_frequency_boundary.py": "7e3419a5be83f0bd95108a233d88f14d8fe29536d8c932b582ddae6d70c8f634",
+        "model_unetpp_clean.py": "d070accd73c5fd08f5cc6b3733754e4569dfdd5adbe3d52360cc3eda646f61eb"
+      },
+      "training_images": 3642,
+      "overlap_with_test": 0,
+      "overlap_with_project_val": 552,
+      "coco_sha256": "92db0b59445366a5f1661dda7a007fea3b91c0ff6eec4ef0811a67492ce36435",
+      "semantic_sha256": "e94648cb75a0732841230536cb57ab1b212256584b1941a33b9787f61805b08a",
+      "detections": 7186,
+      "empty_images": 0,
+      "truncated_images": 0,
+      "peak_allocated_mib": 1303,
+      "peak_reserved_mib": 2086,
+      "label": "散射门控 + 边界 UNet++",
+      "metrics": {
+        "AP": 30.532379261375198,
+        "AP50": 71.5260186240774,
+        "AP75": 18.301912148927954,
+        "APs": 29.625144440571567,
+        "APm": 42.52940683000916,
+        "APl": 10.625884399072731,
+        "AP90": 0.008935911641705686,
+        "AP95": 0.0,
+        "AR100": 36.68186423505573
+      },
+      "native400": {
+        "tp": 1148127,
+        "fp": 356387,
+        "fn": 259196,
+        "precision": 76.31215129935647,
+        "recall": 81.5823375301903,
+        "dice": 78.85929054407922,
+        "foreground_iou": 65.09726655742725
+      },
+      "semantic800": {
+        "tp": 4070519,
+        "fp": 1947537,
+        "fn": 846291,
+        "precision": 67.63843673106399,
+        "recall": 82.7878034742038,
+        "dice": 74.45027675693511,
+        "foreground_iou": 59.29943518298244
+      },
+      "historical_metric_sha256": "4d2609560ceb96020a5b24e611f79e02e4010cf31408914a519856bb05216a6b",
+      "historical_native_dice": 78.85937847721148,
+      "dice400_minus_historical": -8.793313226362898e-05
+    },
+    "unet_clean": {
+      "tag": "unet_clean",
+      "module": "model_unetpp_clean",
+      "model": "CleanUNetPlusPlus",
+      "kwargs": {
+        "num_classes": 1,
+        "in_channels": 3,
+        "base_channels": 32,
+        "deep_supervision": false,
+        "norm_type": "group"
+      },
+      "parameters": 9159780,
+      "weights_sha256": "32da9b69fafa7b69a50613fe826e08ca3f8678ed3e35f556f047e25fcd066651",
+      "training_log_sha256": "5e69b35ba641b58153b370fdf80177173951ef7ae7ab5e14b69f1a1d39e8a031",
+      "config_at_training": "660915f25a055c0fee1919f1228fb407b8050b51e6779359e5b9d6bf006441ae",
+      "current_config": "3b11d3ec4c6f48627edce397ad7d8616a221efc3566547bf9c82518db6153a3b",
+      "config_unchanged": false,
+      "train_json_sha256": "b475bd3842b1a26f8f41a90d54406b633a0a8dce0afb2feb5b5a7ea3d77030b0",
+      "seed": 42,
+      "epochs": 50,
+      "batches_per_epoch": 1821,
+      "images": 1962,
+      "manifest_sha256": "dd42cbf5ef415dc152bab9160c5eb385ea33255d697fba2dddf49917eda3ee1b",
+      "roster": "6196c0253d195845f80773c5bfc6bb77ad888bb1553cd5df39d8012c167a13ed",
+      "split": "test",
+      "image_zip": {
+        "JPEGImages1.zip": "312b2a1b46f8a507a5547a0593c129d6f800a22fa1412e79a28b6d95a84235b6",
+        "JPEGImages2.zip": "45f3143cc6da857409a7f8976b0d34261c14d6b8052330885383f7624fd72914"
+      },
+      "source_sha256": "74916dfd38e816f470f922776c6880600cbb4136aa2689ac3bd5f31d3d5bd09a",
+      "batch": 4,
+      "rule": {
+        "threshold": 0.5,
+        "native_side": 400,
+        "connectivity": 4,
+        "component_score": "mean sigmoid at native resolution",
+        "pixel_resize": "2x nearest after threshold",
+        "order": "descending, stable row-major tie",
+        "min_area": 1,
+        "nms": false,
+        "per_image": 100,
+        "tta": false
+      },
+      "device": "NVIDIA GeForce RTX 3090 Ti",
+      "versions": {
+        "torch": "2.0.1+cu118",
+        "scipy": "1.10.1",
+        "pillow": "9.4.0",
+        "numpy": "1.23.5"
+      },
+      "project_sources": {
+        "dataset1.py": "6441633b0620ef3b6f61bf32ba8054deba9d9bd8e0798c192706a893dfff2514",
+        "eval_instance.py": "60f51f5e3a4cc6a6d331aceff8fc89f480392378733d4a680ad07d3dcd607036",
+        "model_sbrf.py": "ecc5c14241e3edc5bb8a92899de367486cd56210c4e7fd9560f6208eea6055a2",
+        "model_sfic_boundary.py": "e73b249bafa141ca329b3d61ae32879f5bdfc044848f1351b649779bacf811ba",
+        "model_sfic_frequency.py": "aba485fc3a30e93b714cc847b73b0cb82e3efc38cc54cb624ee0f242e5fb375b",
+        "model_sfic_frequency_boundary.py": "7e3419a5be83f0bd95108a233d88f14d8fe29536d8c932b582ddae6d70c8f634",
+        "model_unetpp_clean.py": "d070accd73c5fd08f5cc6b3733754e4569dfdd5adbe3d52360cc3eda646f61eb"
+      },
+      "training_images": 3642,
+      "overlap_with_test": 0,
+      "overlap_with_project_val": 552,
+      "coco_sha256": "2137ad5c3cd5cf9e4163dc2b5b1ae1261facad5de9f4f8d873e11a284b312165",
+      "semantic_sha256": "cba95373ea98e078756cf5e500665d8a001d2cca6be12d38e71286d9fb462a8c",
+      "detections": 7406,
+      "empty_images": 0,
+      "truncated_images": 1,
+      "peak_allocated_mib": 1222,
+      "peak_reserved_mib": 1966,
+      "label": "UNet++",
+      "metrics": {
+        "AP": 32.03068583637591,
+        "AP50": 72.37218842673178,
+        "AP75": 20.567170111125957,
+        "APs": 31.15861594142832,
+        "APm": 44.95725144761351,
+        "APl": 12.685679772103697,
+        "AP90": 0.009706853038245,
+        "AP95": 0.0,
+        "AR100": 38.19148936170213
+      },
+      "native400": {
+        "tp": 1200576,
+        "fp": 532565,
+        "fn": 206747,
+        "precision": 69.27168649290508,
+        "recall": 85.3092005175784,
+        "dice": 76.45851058951799,
+        "foreground_iou": 61.88893379411595
+      },
+      "semantic800": {
+        "tp": 4291757,
+        "fp": 2640807,
+        "fn": 625053,
+        "precision": 61.90721066549115,
+        "recall": 87.28742823090582,
+        "dice": 72.43854401084816,
+        "foreground_iou": 56.78717246454802
+      },
+      "historical_metric_sha256": "b36e45571d76db924de5e72b2bf848623455d07f2b985cf6cb0931c729ea1193",
+      "historical_native_dice": 76.45842806540239,
+      "dice400_minus_historical": 8.252411559794837e-05
+    },
+    "freq": {
+      "tag": "freq",
+      "module": "model_sfic_frequency",
+      "model": "ScatteringResidualUNetPlusPlus",
+      "kwargs": {
+        "num_classes": 1,
+        "in_channels": 3,
+        "base_channels": 32,
+        "deep_supervision": false,
+        "norm_type": "group",
+        "lowpass_kernel_size": 5,
+        "gate_scale": 0.5,
+        "gate_init_bias": -4.0
+      },
+      "parameters": 9159908,
+      "weights_sha256": "26a0f8ae426fa10eaebac37ed76acd267b8f6f768d6a6deedb8a4bcfffcfec80",
+      "training_log_sha256": "82b09e7da17336cac190c53de4978b5ca85f9539d2a8ddca878da1a178d0dcd4",
+      "config_at_training": "a14e4ee1bfeb5eb6d0a6a95c6e1973cd59d1a8f7ce5f52fe3451ec29a496337e",
+      "current_config": "c8c5464e52a28330cfcbeb5d961b5f9354ad529a74f022b82ab1863586b77419",
+      "config_unchanged": false,
+      "train_json_sha256": "b475bd3842b1a26f8f41a90d54406b633a0a8dce0afb2feb5b5a7ea3d77030b0",
+      "seed": 42,
+      "epochs": 50,
+      "batches_per_epoch": 1821,
+      "images": 1962,
+      "manifest_sha256": "dd42cbf5ef415dc152bab9160c5eb385ea33255d697fba2dddf49917eda3ee1b",
+      "roster": "6196c0253d195845f80773c5bfc6bb77ad888bb1553cd5df39d8012c167a13ed",
+      "split": "test",
+      "image_zip": {
+        "JPEGImages1.zip": "312b2a1b46f8a507a5547a0593c129d6f800a22fa1412e79a28b6d95a84235b6",
+        "JPEGImages2.zip": "45f3143cc6da857409a7f8976b0d34261c14d6b8052330885383f7624fd72914"
+      },
+      "source_sha256": "74916dfd38e816f470f922776c6880600cbb4136aa2689ac3bd5f31d3d5bd09a",
+      "batch": 4,
+      "rule": {
+        "threshold": 0.5,
+        "native_side": 400,
+        "connectivity": 4,
+        "component_score": "mean sigmoid at native resolution",
+        "pixel_resize": "2x nearest after threshold",
+        "order": "descending, stable row-major tie",
+        "min_area": 1,
+        "nms": false,
+        "per_image": 100,
+        "tta": false
+      },
+      "device": "NVIDIA GeForce RTX 3090 Ti",
+      "versions": {
+        "torch": "2.0.1+cu118",
+        "scipy": "1.10.1",
+        "pillow": "9.4.0",
+        "numpy": "1.23.5"
+      },
+      "project_sources": {
+        "dataset1.py": "6441633b0620ef3b6f61bf32ba8054deba9d9bd8e0798c192706a893dfff2514",
+        "eval_instance.py": "60f51f5e3a4cc6a6d331aceff8fc89f480392378733d4a680ad07d3dcd607036",
+        "model_sbrf.py": "ecc5c14241e3edc5bb8a92899de367486cd56210c4e7fd9560f6208eea6055a2",
+        "model_sfic_boundary.py": "e73b249bafa141ca329b3d61ae32879f5bdfc044848f1351b649779bacf811ba",
+        "model_sfic_frequency.py": "aba485fc3a30e93b714cc847b73b0cb82e3efc38cc54cb624ee0f242e5fb375b",
+        "model_sfic_frequency_boundary.py": "7e3419a5be83f0bd95108a233d88f14d8fe29536d8c932b582ddae6d70c8f634",
+        "model_unetpp_clean.py": "d070accd73c5fd08f5cc6b3733754e4569dfdd5adbe3d52360cc3eda646f61eb"
+      },
+      "training_images": 3642,
+      "overlap_with_test": 0,
+      "overlap_with_project_val": 552,
+      "coco_sha256": "0877087a841ae4dee585188c6b577ef408a44d1df3372de6849f67814f56e644",
+      "semantic_sha256": "97c99ba04687a9a5fad2d985891bc87e697f49641edb2742e4724938788ef3cd",
+      "detections": 6613,
+      "empty_images": 0,
+      "truncated_images": 0,
+      "peak_allocated_mib": 1300,
+      "peak_reserved_mib": 2086,
+      "label": "散射门控 UNet++",
+      "metrics": {
+        "AP": 29.785396434432908,
+        "AP50": 69.86758674799852,
+        "AP75": 18.486807783191352,
+        "APs": 28.80333841213853,
+        "APm": 42.94920628157578,
+        "APl": 9.323787428003886,
+        "AP90": 0.05211047420531526,
+        "AP95": 0.0,
+        "AR100": 36.00303951367781
+      },
+      "native400": {
+        "tp": 1042798,
+        "fp": 283927,
+        "fn": 364525,
+        "precision": 78.59940831747348,
+        "recall": 74.09798603447823,
+        "dice": 76.28234763983662,
+        "foreground_iou": 61.65841832963784
+      },
+      "semantic800": {
+        "tp": 3686762,
+        "fp": 1620138,
+        "fn": 1230048,
+        "precision": 69.4711036575025,
+        "recall": 74.9828038911408,
+        "dice": 72.12180314191228,
+        "foreground_iou": 56.39882709790563
+      },
+      "historical_metric_sha256": "30fe1a1a9264ef71715d1c12507f001c20887c7e7fc91e4648fee2732c6a8d35",
+      "historical_native_dice": 76.28242759010159,
+      "dice400_minus_historical": -7.995026497553681e-05
+    },
+    "unet_edge": {
+      "tag": "unet_edge",
+      "module": "model_sfic_boundary",
+      "model": "BoundaryUNetPlusPlus",
+      "kwargs": {
+        "num_classes": 1,
+        "in_channels": 3,
+        "base_channels": 32,
+        "deep_supervision": false,
+        "norm_type": "group"
+      },
+      "parameters": 9178373,
+      "weights_sha256": "fd3ff5688e84192c6aec4f77423594b8ad2654a80d7325a47418df4a7d38bf0e",
+      "training_log_sha256": "44d3f8aa42d28ce53af0d90e14b628f9ab5dfdcaae4eb3fdfdd93844ead56a0d",
+      "config_at_training": "feb55cf230505aab70d4e8d0f3301eb13cee867e76b1eac5537aa42fe51c5537",
+      "current_config": "982ffe4f55dc961e705304b0fa7ba9de7c52ca6818f1e34f45addd6929cf6bee",
+      "config_unchanged": false,
+      "train_json_sha256": "b475bd3842b1a26f8f41a90d54406b633a0a8dce0afb2feb5b5a7ea3d77030b0",
+      "seed": 42,
+      "epochs": 50,
+      "batches_per_epoch": 1821,
+      "images": 1962,
+      "manifest_sha256": "dd42cbf5ef415dc152bab9160c5eb385ea33255d697fba2dddf49917eda3ee1b",
+      "roster": "6196c0253d195845f80773c5bfc6bb77ad888bb1553cd5df39d8012c167a13ed",
+      "split": "test",
+      "image_zip": {
+        "JPEGImages1.zip": "312b2a1b46f8a507a5547a0593c129d6f800a22fa1412e79a28b6d95a84235b6",
+        "JPEGImages2.zip": "45f3143cc6da857409a7f8976b0d34261c14d6b8052330885383f7624fd72914"
+      },
+      "source_sha256": "74916dfd38e816f470f922776c6880600cbb4136aa2689ac3bd5f31d3d5bd09a",
+      "batch": 4,
+      "rule": {
+        "threshold": 0.5,
+        "native_side": 400,
+        "connectivity": 4,
+        "component_score": "mean sigmoid at native resolution",
+        "pixel_resize": "2x nearest after threshold",
+        "order": "descending, stable row-major tie",
+        "min_area": 1,
+        "nms": false,
+        "per_image": 100,
+        "tta": false
+      },
+      "device": "NVIDIA GeForce RTX 3090 Ti",
+      "versions": {
+        "torch": "2.0.1+cu118",
+        "scipy": "1.10.1",
+        "pillow": "9.4.0",
+        "numpy": "1.23.5"
+      },
+      "project_sources": {
+        "dataset1.py": "6441633b0620ef3b6f61bf32ba8054deba9d9bd8e0798c192706a893dfff2514",
+        "eval_instance.py": "60f51f5e3a4cc6a6d331aceff8fc89f480392378733d4a680ad07d3dcd607036",
+        "model_sbrf.py": "ecc5c14241e3edc5bb8a92899de367486cd56210c4e7fd9560f6208eea6055a2",
+        "model_sfic_boundary.py": "e73b249bafa141ca329b3d61ae32879f5bdfc044848f1351b649779bacf811ba",
+        "model_sfic_frequency.py": "aba485fc3a30e93b714cc847b73b0cb82e3efc38cc54cb624ee0f242e5fb375b",
+        "model_sfic_frequency_boundary.py": "7e3419a5be83f0bd95108a233d88f14d8fe29536d8c932b582ddae6d70c8f634",
+        "model_unetpp_clean.py": "d070accd73c5fd08f5cc6b3733754e4569dfdd5adbe3d52360cc3eda646f61eb"
+      },
+      "training_images": 3642,
+      "overlap_with_test": 0,
+      "overlap_with_project_val": 552,
+      "coco_sha256": "6e436abd2527aa12c57c3126992945ff91acbf3e8278ce15d4ed273561b8803e",
+      "semantic_sha256": "30bc99286a2621df633bfc6c03135996a32f0dffffe97269f87126926f3e8fa2",
+      "detections": 7359,
+      "empty_images": 0,
+      "truncated_images": 1,
+      "peak_allocated_mib": 1224,
+      "peak_reserved_mib": 1966,
+      "label": "边界 UNet++",
+      "metrics": {
+        "AP": 30.779029786049062,
+        "AP50": 71.14963549893572,
+        "AP75": 19.76198559904521,
+        "APs": 29.85831561416778,
+        "APm": 44.33157677054961,
+        "APl": 9.090211868615189,
+        "AP90": 0.00972273986809483,
+        "AP95": 0.0,
+        "AR100": 37.661263086795
+      },
+      "native400": {
+        "tp": 1101906,
+        "fp": 315130,
+        "fn": 305417,
+        "precision": 77.76132716458862,
+        "recall": 78.29801687316984,
+        "dice": 78.0287491781321,
+        "foreground_iou": 63.9730663187907
+      },
+      "semantic800": {
+        "tp": 3912730,
+        "fp": 1755414,
+        "fn": 1004080,
+        "precision": 69.0301798966293,
+        "recall": 79.57862923318167,
+        "dice": 73.93003313949215,
+        "foreground_iou": 58.642065973804236
+      },
+      "historical_metric_sha256": "090578090710835a7c553e77cec61d4c9c32a68d632c9471af139d6c279c83aa",
+      "historical_native_dice": 78.02847988885344,
+      "dice400_minus_historical": 0.0002692892786626544
+    },
+    "sbrf_control": {
+      "tag": "sbrf_control",
+      "module": "model_sbrf",
+      "model": "SBRFGenericControlUNetPlusPlus",
+      "kwargs": {
+        "num_classes": 1,
+        "in_channels": 3,
+        "base_channels": 32,
+        "deep_supervision": false,
+        "norm_type": "group",
+        "lowpass_kernel_size": 5,
+        "lambda_i": 1.0,
+        "lambda_b": 1.0,
+        "lambda_c": 1.0
+      },
+      "parameters": 9159879,
+      "weights_sha256": "2780b91c7740f3463c1935fc31fc2f00ca1c15be20215dbbffd0673385f6192f",
+      "training_log_sha256": "f507d9a2d2a57c02123c20dbded801922e2791a09aa1dcbe8f83ffe723f97776",
+      "config_at_training": "fba3eef37ed441adc15cffe338aea946b94d1c7ade6a3b71fa879abe5ccc4784",
+      "current_config": "fba3eef37ed441adc15cffe338aea946b94d1c7ade6a3b71fa879abe5ccc4784",
+      "config_unchanged": true,
+      "train_json_sha256": "b475bd3842b1a26f8f41a90d54406b633a0a8dce0afb2feb5b5a7ea3d77030b0",
+      "seed": 42,
+      "epochs": 50,
+      "batches_per_epoch": 1821,
+      "images": 1962,
+      "manifest_sha256": "dd42cbf5ef415dc152bab9160c5eb385ea33255d697fba2dddf49917eda3ee1b",
+      "roster": "6196c0253d195845f80773c5bfc6bb77ad888bb1553cd5df39d8012c167a13ed",
+      "split": "test",
+      "image_zip": {
+        "JPEGImages1.zip": "312b2a1b46f8a507a5547a0593c129d6f800a22fa1412e79a28b6d95a84235b6",
+        "JPEGImages2.zip": "45f3143cc6da857409a7f8976b0d34261c14d6b8052330885383f7624fd72914"
+      },
+      "source_sha256": "74916dfd38e816f470f922776c6880600cbb4136aa2689ac3bd5f31d3d5bd09a",
+      "batch": 4,
+      "rule": {
+        "threshold": 0.5,
+        "native_side": 400,
+        "connectivity": 4,
+        "component_score": "mean sigmoid at native resolution",
+        "pixel_resize": "2x nearest after threshold",
+        "order": "descending, stable row-major tie",
+        "min_area": 1,
+        "nms": false,
+        "per_image": 100,
+        "tta": false
+      },
+      "device": "NVIDIA GeForce RTX 3090 Ti",
+      "versions": {
+        "torch": "2.0.1+cu118",
+        "scipy": "1.10.1",
+        "pillow": "9.4.0",
+        "numpy": "1.23.5"
+      },
+      "project_sources": {
+        "dataset1.py": "6441633b0620ef3b6f61bf32ba8054deba9d9bd8e0798c192706a893dfff2514",
+        "eval_instance.py": "60f51f5e3a4cc6a6d331aceff8fc89f480392378733d4a680ad07d3dcd607036",
+        "model_sbrf.py": "ecc5c14241e3edc5bb8a92899de367486cd56210c4e7fd9560f6208eea6055a2",
+        "model_sfic_boundary.py": "e73b249bafa141ca329b3d61ae32879f5bdfc044848f1351b649779bacf811ba",
+        "model_sfic_frequency.py": "aba485fc3a30e93b714cc847b73b0cb82e3efc38cc54cb624ee0f242e5fb375b",
+        "model_sfic_frequency_boundary.py": "7e3419a5be83f0bd95108a233d88f14d8fe29536d8c932b582ddae6d70c8f634",
+        "model_unetpp_clean.py": "d070accd73c5fd08f5cc6b3733754e4569dfdd5adbe3d52360cc3eda646f61eb"
+      },
+      "training_images": 3642,
+      "overlap_with_test": 0,
+      "overlap_with_project_val": 552,
+      "coco_sha256": "99f59753cf936bee423f380fd89732590e75470d3a92f23d42b3f1a0fa861721",
+      "semantic_sha256": "6b9ad1c8d823a853e413eb584571aef2ebd9fcd272d1eb71d82d5df3b45d70d1",
+      "detections": 7929,
+      "empty_images": 0,
+      "truncated_images": 4,
+      "peak_allocated_mib": 1242,
+      "peak_reserved_mib": 1966,
+      "label": "SBRF 无 SAR 描述子",
+      "metrics": {
+        "AP": 30.964711590011806,
+        "AP50": 71.98154520836212,
+        "AP75": 19.5947850105367,
+        "APs": 30.09570310038435,
+        "APm": 43.02025090713531,
+        "APl": 10.543903166056381,
+        "AP90": 0.005657708628005658,
+        "AP95": 0.0,
+        "AR100": 37.36237757514353
+      },
+      "native400": {
+        "tp": 1086213,
+        "fp": 308523,
+        "fn": 321110,
+        "precision": 77.87946966307602,
+        "recall": 77.18292104939663,
+        "dice": 77.52963088928534,
+        "foreground_iou": 63.30480707476079
+      },
+      "semantic800": {
+        "tp": 3851946,
+        "fp": 1726998,
+        "fn": 1064864,
+        "precision": 69.04435678149844,
+        "recall": 78.34238052721174,
+        "dice": 73.40008159490019,
+        "foreground_iou": 57.97798491467544
+      },
+      "historical_metric_sha256": "53186956b2d9293e229fecf03e3c3140b4ddb25202d7c166ffbfcd1dbef1d332",
+      "historical_native_dice": 77.53023238384823,
+      "dice400_minus_historical": -0.0006014945628862733
+    }
+  },
+  "contrasts": {
+    "gate_without_edge": {
+      "weights": {
+        "freq": 1,
+        "unet_clean": -1
+      },
+      "AP": -2.245289401943001,
+      "dice800": -0.3167408689358808,
+      "dice800_interval": [
+        -2.8660357449164233,
+        2.6659556116870666
+      ]
+    },
+    "edge_without_gate": {
+      "weights": {
+        "unet_edge": 1,
+        "unet_clean": -1
+      },
+      "AP": -1.2516560503268472,
+      "dice800": 1.491489128643991,
+      "dice800_interval": [
+        -0.7371576084712543,
+        3.5149368761653332
+      ]
+    },
+    "gate_with_edge": {
+      "weights": {
+        "freq_edge": 1,
+        "unet_edge": -1
+      },
+      "AP": -0.24665052467386417,
+      "dice800": 0.5202436174429579,
+      "dice800_interval": [
+        -0.5080016065579013,
+        1.460696625493561
+      ]
+    },
+    "edge_with_gate": {
+      "weights": {
+        "freq_edge": 1,
+        "freq": -1
+      },
+      "AP": 0.7469828269422898,
+      "dice800": 2.32847361502283,
+      "dice800_interval": [
+        -0.2858343380715723,
+        4.457599033945246
+      ]
+    },
+    "joint_vs_clean": {
+      "weights": {
+        "freq_edge": 1,
+        "unet_clean": -1
+      },
+      "AP": -1.4983065750007114,
+      "dice800": 2.011732746086949,
+      "dice800_interval": [
+        0.18549753875896188,
+        3.642813612667646
+      ]
+    },
+    "gate_x_edge": {
+      "weights": {
+        "freq_edge": 1,
+        "freq": -1,
+        "unet_edge": -1,
+        "unet_clean": 1
+      },
+      "AP": 1.998638877269137,
+      "dice800": 0.8369844863788387,
+      "dice800_interval": [
+        -2.8139818547197764,
+        4.187797623710703
+      ]
+    },
+    "sar_descriptors": {
+      "weights": {
+        "sbrf": 1,
+        "sbrf_control": -1
+      },
+      "AP": -0.7599314679750115,
+      "dice800": -0.5626452345789374,
+      "dice800_interval": [
+        -3.482307931081979,
+        1.596165766296743
+      ]
+    }
+  }
+}
