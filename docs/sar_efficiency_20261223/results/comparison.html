@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HRSID · 舰船实例分割精度与效率</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102b3e;--sub:#536c7b;--edge:#d9e3e8;--teal:#06796e;--pale:#e5f5f1;--amber:#aa5911;--blue:#475b9c}
+body{margin:0;background:#f4f7f8;color:var(--ink);font:14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1540px;margin:auto;padding:24px 3vw 30px}
+header,.bar,.tools,.legend,.seg,.brand,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.bar,.line{justify-content:space-between}
+.brand{color:var(--teal);font-size:12px;font-weight:700;letter-spacing:1px;gap:9px}
+.brand:before{content:"";width:19px;height:13px;transform:skew(-24deg);background:repeating-linear-gradient(90deg,var(--teal) 0 4px,transparent 4px 7px)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(21px,2vw,29px);margin-top:4px;letter-spacing:.4px}
+h2{font-size:16px}
+button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0}
+button:focus-visible,.point:focus-visible{outline:2px solid #2676be;outline-offset:2px}
+.seg{gap:2px;padding:3px;border:1px solid var(--edge);background:#f1f5f6;border-radius:9px}
+.seg button{border-radius:6px;padding:5px 13px;font-size:13px;color:var(--sub)}
+.seg button[aria-pressed="true"]{background:white;box-shadow:0 1px 4px #19354620;color:var(--ink);font-weight:700}
+small,.muted,footer{color:var(--sub);font-size:12px}
+.panel{background:white;border:1px solid var(--edge);border-radius:13px;margin-top:16px;overflow:hidden}
+.overview{display:grid;grid-template-columns:minmax(0,1fr) 316px}
+.plot{padding:17px 20px 10px}
+.legend{gap:15px;color:var(--sub);font-size:12px;margin:9px 0 2px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.ref{--color:var(--blue)}
+.pick{--color:var(--teal)}
+.other{--color:#778997}
+.dot{display:inline-block;width:8px;height:8px;background:var(--color);border-radius:50%}
+.ref .dot{border-radius:1px}
+.other .dot{background:white;border:1.5px solid var(--color)}
+#chart{display:block;width:100%;height:282px;overflow:visible}
+#chart text{font-family:inherit;font-variant-numeric:tabular-nums;fill:var(--sub);font-size:12px}
+.point{cursor:pointer}
+.point .tag{fill:white;stroke:var(--color)}
+#chart .point text{font-weight:700;font-size:11px;fill:var(--color)}
+.point:hover .tag,.point.active .tag{fill:var(--color)}
+#chart .point:hover text,#chart .point.active text{fill:white}
+.focus{padding:20px 21px 16px;background:#113246;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.focus small{color:#b5cbd6}
+.focus h2{margin:6px 0;line-height:1.4;overflow-wrap:anywhere}
+.focus b{font-weight:600}
+.big{font-size:37px;font-weight:600;letter-spacing:-.7px;line-height:1.25;margin-right:8px}
+.profile{display:block;overflow-wrap:anywhere}
+.change{color:#84e4ca}
+.change.down{color:#ffbf88}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px 14px;border-top:1px solid #ffffff35;padding-top:12px}
+.stats b{font-size:18px;display:block}
+.results .bar{padding:15px 19px 13px}
+.scroll{overflow-x:auto}
+table{border-collapse:separate;border-spacing:0;width:100%;white-space:nowrap;font-size:13px;text-align:right}
+th,td{padding:9px 9px;border-top:1px solid #e4ebee}
+th{background:#f3f7f8;font-size:12px;color:var(--sub);font-weight:600}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;padding-left:18px;background:inherit;z-index:1}
+th:first-child{background:#f3f7f8}
+th:last-child,td:last-child{padding-right:18px}
+th button:hover,th[aria-sort]{color:var(--teal)}
+tbody tr{cursor:pointer;background:white}
+tbody tr:hover{background:#f5f9fa}
+tbody tr.active{background:#eaf7f4}
+tbody tr.active td:first-child{box-shadow:inset 3px 0 var(--teal)}
+td:first-child button{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;text-align:left}
+td:first-child .name{max-width:25ch;overflow:hidden;text-overflow:ellipsis}
+.num{font-size:11px;font-weight:700;border-radius:5px;color:var(--color);border:1px solid currentColor;padding:1px 5px}
+.active .num{background:var(--color);color:white;border-color:var(--color)}
+.metric{font-weight:700}
+.up{color:var(--teal)}
+td.down{color:var(--amber)}
+.interval{font-size:12px;color:var(--sub)}
+.foot{border-top:1px solid var(--edge);padding:11px 18px 13px;color:var(--sub);font-size:12px}
+footer{margin:14px 3px;line-height:1.8;white-space:pre-line;overflow-wrap:anywhere}
+@media(max-width:970px){
+  .overview{display:block}.focus{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+  .stats{grid-column:1/-1;grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:620px){
+  .focus{display:flex;align-items:stretch}.stats{grid-template-columns:1fr 1fr}
+  .plot{padding:14px 10px 4px}.legend{gap:8px}#chart{height:325px}
+  .seg button{padding:5px 9px}.tools{gap:8px}td:first-child .name{max-width:13ch}
+}
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  main{padding:0}body{background:white}.overview{display:grid;grid-template-columns:1fr 275px}
+  .panel{margin-top:8px}.focus{display:flex;align-items:stretch;padding:12px;gap:6px}
+  .stats{grid-template-columns:1fr 1fr;gap:5px}.stats b{font-size:15px}.big{font-size:27px}
+  #chart{height:210px}.seg,.hint{display:none}.scroll{overflow:visible}
+  th,td,td:first-child button,.interval{font-size:10px;padding:4px}
+  td:first-child button{padding:0}td:first-child .name{max-width:20ch}
+  footer,.foot{font-size:10px;line-height:1.4;margin-top:6px}
+}
+</style>
+<main>
+  <header>
+    <div><div class="brand">HRSID　/　SAR 舰船实例分割</div><h1>精度与推理效率对比</h1></div>
+    <div class="tools">
+      <small id="count"></small>
+      <div class="seg" id="scope" aria-label="显示范围" role="group">
+        <button data-key="pick">验证首选与对照</button><button data-key="all">全部配置</button>
+      </div>
+    </div>
+  </header>
+  <section class="panel overview">
+    <div class="plot">
+      <div class="bar">
+        <h2>Mask AP <small>（%）</small></h2>
+        <div class="tools">
+          <small id="direction"></small>
+          <div class="seg" id="axis" aria-label="横轴" role="group">
+            <button data-key="fps">FPS</button><button data-key="params">参数量 M</button>
+          </div>
+        </div>
+      </div>
+      <div class="legend">
+        <span class="pick"><i class="dot"></i>各档验证首选</span>
+        <span class="ref"><i class="dot"></i>上轮对照</span>
+        <span class="other"><i class="dot"></i>其他配置</span>
+        <span class="hint">点击编号查看配置，编号与下表对应</span>
+      </div>
+      <svg id="chart" aria-label="精度与推理效率散点图"></svg>
+    </div>
+    <aside class="focus" id="focus" aria-live="polite"></aside>
+  </section>
+  <section class="panel results">
+    <div class="bar">
+      <h2>逐项对比</h2>
+      <small class="hint">点击列名排序，点击行定位到图中</small>
+    </div>
+    <div class="scroll">
+      <table aria-label="各配置精度、资源开销与检测误差"><thead id="head"></thead><tbody id="rows"></tbody></table>
+    </div>
+    <div class="foot">AP、AP50、AP75、大目标 AP、全图分割缺失率和检出率均以 % 计。ΔAP 以百分点计。P95 为单图延迟的第 95 百分位。检出率按每图虚警不超过 0.5 次统计。横线表示缺少数据，缺少坐标的配置仅列于表内。</div>
+  </section>
+  <footer id="note"></footer>
+</main>
+<script>
+'use strict';
+const data = {"rows": [{"id": "old", "name": "上轮推荐版", "profile": "双路查询与尺度校准", "selected": false, "params": 120.466249, "fps": 1.5693262550596918, "p95": 1037.0689450763164, "ap": 64.8671821320332, "ap50": 91.20571561991122, "ap75": 79.28947891476432, "apl": 18.625645281008786, "delta": 0.0, "lo": 0.0, "hi": 0.0, "fp": 506, "fn": 877, "omission": 44.2919291166427, "pd05": 89.26038500506586, "inshore": 51.55367654659947, "offshore": 75.00090646408349, "no_low": 64.12719807511658}, {"id": "joint", "name": "上轮完整组合", "profile": "含第三路检测器与尺度校准", "selected": false, "params": 145.334361, "fps": 1.4510628641080443, "p95": 1101.907865039538, "ap": 64.88875782324484, "ap50": 91.33766979856578, "ap75": 79.10098981536564, "apl": 19.510103388220212, "delta": 0.021575691211637604, "lo": -0.11769250749324964, "hi": 0.16044338291858204, "fp": 501, "fn": 869, "omission": 42.855957419546414, "pd05": 89.10840932117527, "inshore": 51.700448305052504, "offshore": 75.00699013921573, "no_low": null}, {"id": "pair_raw", "name": "双路 · 原分", "profile": "R50 + R101，双分割器，32 个检测视角", "selected": true, "params": 120.466249, "fps": 1.8379094051748164, "p95": 909.5769050763919, "ap": 64.80113574684579, "ap50": 91.08996471822579, "ap75": 79.18365037988792, "apl": 18.46491964254461, "delta": -0.06604638518741979, "lo": -0.1922632849410201, "hi": 0.012558527435858613, "fp": 380, "fn": 969, "omission": 47.40895011196284, "pd05": 88.88888888888889, "inshore": 51.071680591196156, "offshore": 75.00782919208443, "no_low": 63.984252522844955}, {"id": "pair_size", "name": "双路 · 校准", "profile": "R50 + R101，双分割器，32 个检测视角", "selected": false, "params": 120.466249, "fps": 1.8149388627382121, "p95": 923.5928449081256, "ap": 64.98074496508686, "ap50": 91.22287122424744, "ap75": 79.41979209293592, "apl": 18.755420620864292, "delta": 0.11356283305364911, "lo": 0.023325134823240747, "hi": 0.15570789322335157, "fp": 521, "fn": 866, "omission": 43.975382412580515, "pd05": 89.19284025667004, "inshore": 51.634555764392665, "offshore": 75.12955468097908, "no_low": 64.15614139610187}, {"id": "mono_raw", "name": "单路 · 原分", "profile": "R50，单分割器，16 个检测视角", "selected": true, "params": 50.830736, "fps": 3.8665878801806484, "p95": 515.1020149583928, "ap": 64.56627220076733, "ap50": 90.55319231265018, "ap75": 78.69011760263078, "apl": 14.403996050752236, "delta": -0.3009099312658776, "lo": -0.5006581684811966, "hi": -0.0609234036596602, "fp": 421, "fn": 973, "omission": 47.686243723064344, "pd05": 88.34853090172238, "inshore": 50.722986175128916, "offshore": 74.98969658872635, "no_low": 63.699782507692184}, {"id": "mono_size", "name": "单路 · 校准", "profile": "R50，单分割器，16 个检测视角", "selected": false, "params": 50.830736, "fps": 3.8620343502417858, "p95": 514.8767800303176, "ap": 64.69460401265736, "ap50": 90.62289942255592, "ap75": 78.85190365382516, "apl": 14.364569050648676, "delta": -0.17257811937584222, "lo": -0.32529626606020157, "hi": 0.05280402966831468, "fp": 521, "fn": 886, "omission": 45.57361378617437, "pd05": 88.44984802431611, "inshore": 51.17456876935898, "offshore": 75.08769964700602, "no_low": 63.8335149452134}, {"id": "dual2_raw", "name": "单路半视角 · 原分", "profile": "R50，单分割器，8 个检测视角", "selected": true, "params": 50.830736, "fps": 6.03172691249138, "p95": 383.4631449659354, "ap": 64.43672166554076, "ap50": 90.38507219697586, "ap75": 78.75246968145397, "apl": 13.054651651713108, "delta": -0.4304604664924341, "lo": -0.669183003155853, "hi": -0.19556817695420212, "fp": 411, "fn": 994, "omission": 48.14442697602714, "pd05": 88.39918946301925, "inshore": 50.612458514808644, "offshore": 74.89661119497678, "no_low": 63.69087652813802}, {"id": "dual2_size", "name": "单路半视角 · 校准", "profile": "R50，单分割器，8 个检测视角", "selected": false, "params": 50.830736, "fps": 5.954896082198409, "p95": 374.7342149959877, "ap": 64.55350949729491, "ap50": 90.4556921506714, "ap75": 78.84791997142926, "apl": 12.836167013300809, "delta": -0.3136726347382961, "lo": -0.5066922746769993, "hi": -0.09618225961261329, "fp": 511, "fn": 892, "omission": 45.99449643162945, "pd05": 88.58493752110773, "inshore": 50.99728509206015, "offshore": 74.98663603357816, "no_low": 63.80638057280626}, {"id": "native_raw", "name": "单路原尺度 · 原分", "profile": "R50，单分割器，4 个检测视角", "selected": false, "params": 50.830736, "fps": 10.780217298653136, "p95": 246.26839489210397, "ap": 63.92344170315971, "ap50": 90.00349211941595, "ap75": 77.89626014478621, "apl": 11.169679397084913, "delta": -0.9437404288734967, "lo": -1.233414044377805, "hi": -0.6296013512364382, "fp": 432, "fn": 961, "omission": 47.305895489148455, "pd05": 88.65248226950355, "inshore": 49.812433144132136, "offshore": 74.53537151041385, "no_low": 63.13099990641251}, {"id": "native_size", "name": "单路原尺度 · 校准", "profile": "R50，单分割器，4 个检测视角", "selected": true, "params": 50.830736, "fps": 10.872029795743744, "p95": 244.34227014426142, "ap": 64.11259233881022, "ap50": 90.1337444085963, "ap75": 78.09154980753263, "apl": 10.939671031722156, "delta": -0.7545897932229764, "lo": -1.0363171690319475, "hi": -0.47953497532728523, "fp": 555, "fn": 874, "omission": 46.26664443002679, "pd05": 88.63559608240459, "inshore": 50.305971724060136, "offshore": 74.66634530637364, "no_low": 63.28954721795639}], "note": "HRSID JPG 历史测试集 1,962 张，5,922 条标注。ΔAP 相对上轮推荐版，区间为按 136 个影像来源前缀配对重采样 1,500 次的 95% 百分位区间。各档按验证 AP 选择，原分含候选查询，校准另用 7 个线性系数。虚警、漏警和全图缺失采用分数 0.30，匹配 IoU ≥ 0.50。不同模型的分数含义有差异，固定虚警预算的检出率由测试曲线计算。RTX 3090 Ti 同图单张推理，每轮预热 8 张、计时 64 张，两轮逆序，含检测至掩膜编码，不含加载和 JPEG 解码。测试集曾用于开发，区间未包含训练和选型误差。"};
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, x => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const valid = Number.isFinite;
+const fmt = (x, d=3) => !valid(x) ? '—' : x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const signed = x => (x>0 ? '+' : '') + fmt(x);
+const interval = r => valid(r.lo) && valid(r.hi) ? '['+signed(r.lo)+', '+signed(r.hi)+']' : '—';
+const kind = r => ['old','joint'].includes(r.id) ? 'ref' : r.selected ? 'pick' : 'other';
+const labels = {ref:'上轮对照',pick:'各档验证首选',other:'其他配置'};
+const all = (data?.rows || []).map((r,i)=>({...r,no:String(i+1).padStart(2,'0')}));
+let scope='all', axis='fps', order='ap', direction=-1, current=all.slice().sort((a,b)=>b.ap-a.ap)[0].no;
+const visible = () => all.filter(r=>scope==='all' || kind(r)!=='other');
+const columns = [
+  ['ap','AP ↑',3],['ap50','AP50 ↑',3],['ap75','AP75 ↑',3],['apl','大目标 AP ↑',3],
+  ['delta','ΔAP ↑',3],['ci','95% 区间'],['params','参数 M ↓',3],['fps','FPS ↑',3],
+  ['p95','P95 ms ↓',1],['fp','虚警 ↓',0],['fn','漏警 ↓',0],['omission','全图缺失 ↓',2],['pd05','检出率 ↑',2]
+];
+function select(no){
+  const r=all.find(row=>row.no===no);
+  if(!r)return;
+  current=no;
+  document.querySelectorAll('[data-no]').forEach(el=>{
+    el.classList.toggle('active',el.dataset.no===no);
+    (el.querySelector('button') || el).setAttribute('aria-pressed',String(el.dataset.no===no));
+  });
+  $('focus').innerHTML=
+    '<div><small>'+no+'　/　'+labels[kind(r)]+'</small><h2>'+esc(r.name)+'</h2><small class="profile">'+esc(r.profile)+'</small></div>'+
+    '<div><div><span class="big">'+fmt(r.ap)+'</span>Mask AP</div>'+
+    '<div class="line"><b class="change '+(r.delta<0?'down':'')+'">ΔAP '+signed(r.delta)+'</b><small>95% '+interval(r)+'</small></div></div>'+
+    '<div class="stats">'+[['FPS',fmt(r.fps)],['参数量 M',fmt(r.params)],['延迟 P95 ms',fmt(r.p95,1)],['大目标 AP',fmt(r.apl)]]
+    .map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div>';
+}
+function compare(a,b) {
+  const x=a[order],y=b[order];
+  return valid(x) && valid(y) ? (x-y)*direction : Number(valid(y))-Number(valid(x));
+}
+function table(){
+  $('head').innerHTML='<tr><th>配置</th>'+columns.map(([k,title])=>{
+    if(k==='ci')return '<th>'+title+'</th>';
+    const active=k===order;
+    return '<th'+(active?' aria-sort="'+(direction>0?'ascending':'descending')+'"':'')+'><button data-order="'+k+'">'+title+
+        (active ? (direction>0?' ▴':' ▾') : '')+'</button></th>';
+  }).join('')+'</tr>';
+  $('rows').innerHTML=visible().sort(compare).map(r=>
+    '<tr class="'+kind(r)+'" data-no="'+r.no+'"><td><button title="'+esc(r.name+' · '+labels[kind(r)])+'"><span class="num">'+r.no+
+    '</span><i class="dot"></i><span class="name">'+esc(r.name)+'</span></button></td>'+
+    columns.map(([k,,d])=>{
+      if(k==='ci')return '<td class="interval">'+interval(r)+'</td>';
+      if(k==='delta')return '<td class="'+(r.delta>0?'up':r.delta<0?'down':'')+'">'+signed(r.delta)+'</td>';
+      return '<td class="'+(k==='ap'?'metric':'')+'">'+fmt(r[k],d)+'</td>';
+    }).join('')+'</tr>').join('');
+}
+function scale(values,start,end,n){
+  const a=Math.min(...values), b=Math.max(...values);
+  const pad=Math.max((b-a)*.09,.003,b===a?a*.015:0);
+  const lo=Math.max(0,a-pad), hi=b+pad, s=(hi-lo)/n;
+  const p=Math.floor(Math.log10(s)), unit=10**p;
+  const step=unit*[1,2,5,10].find(t=>t>=s/unit);
+  const ticks=[];
+  for(let i=Math.ceil(lo/step);i*step<=hi+1e-9;i++)ticks.push([i*step,fmt(i*step,Math.min(3,Math.max(0,-p)))]);
+  return {ticks,at:v=>start+(end-start)*(v-lo)/(hi-lo)};
+}
+function plot(){
+  const svg=$('chart'), w=svg.clientWidth, h=svg.clientHeight;
+  const items=visible().filter(r=>valid(r[axis]) && valid(r.ap));
+  if(!items.length){svg.innerHTML='<text x="30" y="72">当前配置暂无可绘制的数据</text>';return;}
+  if(w<120)return;
+  const L=60,R=w-23,T=12,B=h-31;
+  const X=scale(items.map(r=>r[axis]),L,R,Math.max(3,Math.floor((R-L)/86)));
+  const Y=scale(items.map(r=>r.ap),B,T,6);
+  let grid='', lines='', tags='';
+  for(const [val,text] of Y.ticks){
+    const y=Y.at(val);
+    grid+='<path d="M'+L+' '+y+'H'+R+'" stroke="#dce7eb"/><text x="'+(L-9)+'" y="'+(y+4)+'" text-anchor="end">'+text+'</text>';
+  }
+  for(const [val,text] of X.ticks){
+    const x=X.at(val);
+    grid+='<path d="M'+x+' '+T+'V'+B+'" stroke="#e4edef" stroke-dasharray="3 4"/><text x="'+x+'" y="'+(B+20)+'" text-anchor="middle">'+text+'</text>';
+  }
+  // Only the numbered labels move. Their leaders start at the actual measurements.
+  const pts=items.map(r=>({r,x:X.at(r[axis]),y:Y.at(r.ap)})), used=[];
+  for(const {r,x,y} of pts){
+    let cost=Infinity,a=x,b=y;
+    for(let u=L+16;u<=R-16;u+=6)for(let v=T+11;v<=B-11;v+=6){
+      const d=(u-x)**2+(v-y)**2;
+      if(d>=cost || d<22**2 || used.some(([i,j])=>Math.abs(u-i)<34 && Math.abs(v-j)<25))continue;
+      if(pts.some(p=>Math.abs(u-p.x)<21 && Math.abs(v-p.y)<17))continue;
+      a=u;b=v;cost=d;
+    }
+    used.push([a,b]);
+    const type=kind(r), desc=esc(r.name+' · AP '+fmt(r.ap)+' · '+(axis==='fps'?'FPS ':'参数量 M ')+fmt(r[axis]));
+    lines+='<path class="'+type+'" stroke="var(--color)" opacity=".6" d="M'+x+' '+y+'L'+a+' '+b+'"/>';
+    tags+='<g class="point '+type+(r.no===current?' active':'')+'" data-no="'+r.no+'" tabindex="0" role="button" aria-label="'+desc+'" aria-pressed="'+(r.no===current)+'"><title>'+desc+'</title>'+
+      '<rect x="'+(x-4)+'" y="'+(y-4)+'" width="8" height="8" rx="'+(type==='ref'?1:4)+'" stroke="var(--color)" stroke-width="2" fill="'+(type==='other'?'white':'var(--color)')+'"/>'+
+      '<rect class="tag" x="'+(a-14)+'" y="'+(b-10)+'" width="28" height="20" rx="5"/><text x="'+a+'" y="'+(b+4)+'" text-anchor="middle">'+r.no+'</text></g>';
+  }
+  svg.innerHTML=grid+lines+tags;
+}
+function render(){
+  const rows=visible();
+  for(const [id,key] of [['scope',scope],['axis',axis]]){
+    $(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===key)));
+  }
+  $('count').textContent='显示 '+rows.length+' / '+all.length+' 组';
+  $('direction').textContent=axis==='fps'?'右上方精度更高、速度更快':'左上方精度更高、参数更少';
+  if(!rows.some(r=>r.no===current)){
+    const picks=rows.filter(r=>kind(r)==='pick');
+    current=(picks.length?picks:rows).sort((a,b)=>(b.ap??-1)-(a.ap??-1))[0]?.no;
+  }
+  plot();table();select(current);
+}
+$('scope').onclick=e=>{if(e.target.dataset.key){scope=e.target.dataset.key;render()}};
+$('axis').onclick=e=>{if(e.target.dataset.key){axis=e.target.dataset.key;render()}};
+$('head').onclick=e=>{
+  const k=e.target.dataset.order;
+  if(!k)return;
+  direction=order===k?-direction:['params','p95','fp','fn','omission'].includes(k)?1:-1;
+  order=k;table();select(current);
+};
+for(const id of ['chart','rows'])$(id).onclick=e=>select(e.target.closest('[data-no]')?.dataset.no);
+$('chart').onkeydown=e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();select(e.target.dataset.no)}
+};
+$('note').textContent=data?.note || '';
+render();
+new ResizeObserver(plot).observe($('chart'));
+</script>
+</html>

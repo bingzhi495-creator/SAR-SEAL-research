@@ -1,5 +1,11 @@
 # SEAL：公共 SAR 船舶实例分割研究
 
+## HRSID 舰船检测精度、参数量与推理速度（2026-12-23）
+
+[精度与速度](docs/sar_efficiency_20261223/README.md) · [验证消融](docs/sar_efficiency_20261223/VALIDATION.md) · [离线交互表](docs/sar_efficiency_20261223/results/comparison.html) · [复现步骤](docs/sar_efficiency_20261223/REPRODUCE.md)
+
+历史测试集上双路校准版 64.981 AP、120.466 M、1.815 FPS，单路校准版 64.695 AP、50.831 M、3.862 FPS。双路校准版较上轮推荐版高 0.114 AP，固定虚警预算下没有观察到检出率提高。双路验证首选为未校准版，测试 64.801 AP。
+
 ## SAR 舰船虚警、漏警与无 RF 消融（2026-12-23）
 
 [研究总结](docs/sar_rebuild_20261223/README.md) · [12 页工作簿](docs/sar_rebuild_20261223/results/SAR_Ablations.xlsx) · [独立推理](docs/sar_rebuild_20261223/online.py) · [专用方法](docs/sar_rebuild_20261223/SAR_MODELS.md) · [定性图与核验](docs/sar_rebuild_20261223/refine-logs/EXPERIMENT_TRACKER.md)
