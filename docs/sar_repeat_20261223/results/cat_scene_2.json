@@ -1,0 +1,325 @@
+{
+  "budget": {
+    "target": 383.3006593004925,
+    "actual": 382.90293527414633,
+    "fraction": 0.9989623706176973,
+    "source": "53041871766fca6d21115f362c706967d902749b897b58263196d7900f8eaddb"
+  },
+  "training": {
+    "seed": 9403,
+    "model": "cat",
+    "domain": "scene",
+    "source": "7367b169029981538f3e8a20857e432d42bf754602ae080eccf1cdbcf7256292",
+    "init": "0da9459c9468a0efd51a970edd86a19e02b72df93a2239a5c35d572e22173c66",
+    "weights": "09c051a417df71eb50f5658f9bb0fa049ec050c479f10393a9a90680ae92b265",
+    "parameters": 54614130,
+    "trainable": 54388786,
+    "frozen_stages": 1,
+    "norm_eval": false,
+    "precision": "FP32",
+    "steps": 616,
+    "batch": 2,
+    "samples": 1232,
+    "sampling": "83fef4bb2c44d8185650137851647a0dd0b622b2b61dd1ea2bedf5577822a2b6",
+    "optimizer": "SGD",
+    "momentum": 0.9,
+    "lr": 0.0025,
+    "weight_decay": 0.0001,
+    "grad_clip": 35.0,
+    "schedule": "5% linear warmup from 0.001 then cosine to 0.01 of LR",
+    "last_loss": 0.23863191902637482,
+    "mean_loss": 0.20763762440387304,
+    "last50_loss": 0.1922060938179493,
+    "peak_allocated": 12313504256,
+    "setup_seconds": 8.2260822,
+    "first_seconds": 9.4894401,
+    "elapsed": 391.7707797,
+    "equivalent_seconds": 382.90293527414633,
+    "train": "5bbc74bdcbaae0fa412fdcbdedc5c52ac8ba64681866050847ca9c3c685e3dc6",
+    "images": 2121,
+    "instances": 2360,
+    "jpg": "e2bffc51b93ae7287ec8913e5f200bb42c98258aa30377ed3ddf689f991f0a49"
+  },
+  "prediction": {
+    "domain": "scene",
+    "split": "test",
+    "profile": "cat",
+    "model": "cat",
+    "seed": 9403,
+    "images": 781,
+    "roster": "d253ccca34609a3133b65ea45fb21872d73c4640bdc000e061890f3a25b16ef3",
+    "jpg": "01089dc3e936a560acb189ac496f2731877bfc547cf99ff23118e45ba8ff5fb8",
+    "source": "3e77203addab2284b0c86d55ea297dd7a53c4809193fb2ee080474daccaad98d",
+    "loader": "7367b169029981538f3e8a20857e432d42bf754602ae080eccf1cdbcf7256292",
+    "fit": "8e5e11911a17946885aad55941233143c97ed61b355c527a0ad83a3e38514998",
+    "weights": "09c051a417df71eb50f5658f9bb0fa049ec050c479f10393a9a90680ae92b265",
+    "train": "5bbc74bdcbaae0fa412fdcbdedc5c52ac8ba64681866050847ca9c3c685e3dc6",
+    "init": "0da9459c9468a0efd51a970edd86a19e02b72df93a2239a5c35d572e22173c66",
+    "replay": "21b66baed799e8c8003361e45efbcccddfad35d303ea18aa55fcff16d6bca2d7",
+    "config": {
+      "models/dfpn.py": "c034799a8642b70d77cf41569a21ac0415761254a9b6f7af0bb22068d6220ed4",
+      "models/hroie.py": "88dc0f43c23bfc94146e6cf6a2c4dcd5c7a2cd25b514841573ef59885a2f12d5",
+      "models/scp.py": "8bb1e54f71411142920a647c4edb779cc33495de73b13cee470eef1513593e33",
+      "configs/_base_/datasets/hrsid.py": "71e41a096c0ac8c09d1829a0b0c39fd3d011fe10d2cb8bb2426c1482a86392f4",
+      "configs/_base_/models/cat_mask_rcnn_r50_fpn.py": "a722a366b730e55c5a3731ea00a35981ec8e2fca56b2116b9390d5c937071e04",
+      "configs/hrsid/cat_mask_rcnn_r50_6x_hrsid.py": "9f8ebed6d0a7e3eb6eeec61b91f1d3091dcac6aef8f5ee9b16fd68a7206e5c5a",
+      "configs/hrsid/cat_mask_rcnn_r50_aug_6x_hrsid.py": "ec0c6b37749ac43a0c58146fd8b05d49cb49f4cf108e145a49b9c3dd6807f6b1"
+    },
+    "name": "CAT Mask R-CNN R50 aug 6x HRSID",
+    "classes": 1,
+    "url": "https://github.com/yeliudev/CATNet/tree/64775d0885995f99f0547161abef6032db1b65aa",
+    "versions": {
+      "torch": "2.0.1+cu118",
+      "mmdet": "3.3.0",
+      "mmcv": "2.1.0",
+      "mmengine": "0.10.3",
+      "mmcv_cuda": "11.8",
+      "torch_cuda": "11.8"
+    },
+    "parameters": 54614130,
+    "rcnn": {
+      "score_thr": 0.05,
+      "nms": {
+        "type": "soft_nms",
+        "iou_threshold": 0.5
+      },
+      "max_per_img": 1000,
+      "mask_thr_binary": 0.5
+    },
+    "pad_divisor": 64,
+    "params": 54614130,
+    "device": "NVIDIA GeForce RTX 3090 Ti",
+    "steps": 616,
+    "batch": 1,
+    "warmup": 4,
+    "size": 800,
+    "native_pixels": true,
+    "max_dets": 100,
+    "views": {
+      "cat": 1,
+      "cat4": 4
+    },
+    "merge": "per-view model postprocessing; 4 views use greedy mask NMS > 0.60 on restored masks",
+    "timing": "synchronized 0-degree prefix and total 4-view pass from decoded gray to RLE, excluding file I/O",
+    "timings": {
+      "cat": {
+        "seconds": 81.99147289999995,
+        "fps": 9.525380778956594,
+        "detections": 4301,
+        "median_ms": 103.93379999999297,
+        "p95_ms": 118.5102000000029
+      },
+      "cat4": {
+        "seconds": 330.5399275999999,
+        "fps": 2.3628007837683094,
+        "detections": 2340,
+        "median_ms": 420.0979000000018,
+        "p95_ms": 481.27349999998614
+      }
+    },
+    "fps": {
+      "cat": 9.525380778956594,
+      "cat4": 2.3628007837683094
+    },
+    "outputs": {
+      "cat": "2eab59faf2403a8f9d3fd0d1bd0b038b5d508f90c105f2fa1dc845324adb152c",
+      "cat4": "0095410ec6fa6ef7c02ff18ff9791f99d83c6c82c4ed91a12ed84a61bc13b55b"
+    }
+  },
+  "views": {
+    "cat": {
+      "metrics": {
+        "AP": 64.22292993499809,
+        "AP50": 95.68807178779382,
+        "AP75": 81.01546362323661,
+        "APs": 63.76643016196838,
+        "APm": 66.13369215468022,
+        "APl": null,
+        "AR100": 69.97775305895439,
+        "images": 781,
+        "instances": 899,
+        "TP": 862,
+        "FP": 127,
+        "FN": 37,
+        "recall": 95.88431590656285,
+        "false_per_image": 0.16261203585147246,
+        "omission": 10.273182758072208,
+        "spill": 17.36365353033069,
+        "fgIoU": 75.49361863627952,
+        "froc": {
+          "0.1": 95.55061179087875,
+          "0.25": 96.21802002224695,
+          "0.5": 96.66295884315906,
+          "1.0": 97.10789766407119
+        }
+      },
+      "errors": {
+        "TP": 862,
+        "FP": 127,
+        "FN": 37,
+        "gt_pixels": 763642,
+        "pred_pixels": 780763,
+        "overlap": 700811,
+        "score_only": 15,
+        "localization": 45,
+        "unsupported": 21,
+        "background": 78,
+        "duplicate": 4,
+        "competing": 1,
+        "matched_missing": 8.22780831855765
+      },
+      "subgroups": {
+        "GF-3": {
+          "AP": 64.35685798482841,
+          "AP50": 96.59342427210798,
+          "AP75": 81.1689747760818,
+          "APs": 63.2512034633923,
+          "APm": 68.86857595266405,
+          "APl": null,
+          "AR100": 69.87050359712231,
+          "images": 634,
+          "instances": 695,
+          "TP": 672,
+          "FP": 40,
+          "FN": 23,
+          "recall": 96.69064748201438,
+          "false_per_image": 0.06309148264984227,
+          "omission": 9.366411933279451,
+          "spill": 12.957268395266908,
+          "fgIoU": 79.85914626645344,
+          "froc": {
+            "0.1": 96.83453237410072,
+            "0.25": 97.41007194244604,
+            "0.5": 97.55395683453237,
+            "1.0": 97.6978417266187
+          }
+        },
+        "TerraSAR-X": {
+          "AP": 63.95766109875448,
+          "AP50": 92.77829295615304,
+          "AP75": 80.18818123880939,
+          "APs": 66.3973453616301,
+          "APm": 62.016538896536474,
+          "APl": null,
+          "AR100": 70.34313725490196,
+          "images": 147,
+          "instances": 204,
+          "TP": 190,
+          "FP": 87,
+          "FN": 14,
+          "recall": 93.13725490196079,
+          "false_per_image": 0.5918367346938775,
+          "omission": 12.168940301717512,
+          "spill": 25.500052122696825,
+          "fgIoU": 67.52959519035709,
+          "froc": {
+            "0.1": 87.74509803921569,
+            "0.25": 91.17647058823529,
+            "0.5": 92.6470588235294,
+            "1.0": 94.11764705882354
+          }
+        }
+      }
+    },
+    "cat4": {
+      "metrics": {
+        "AP": 64.40775883140816,
+        "AP50": 96.87599647069295,
+        "AP75": 80.86179944800975,
+        "APs": 63.74825154062551,
+        "APm": 66.55495945114983,
+        "APl": null,
+        "AR100": 69.03225806451613,
+        "images": 781,
+        "instances": 899,
+        "TP": 880,
+        "FP": 308,
+        "FN": 19,
+        "recall": 97.8865406006674,
+        "false_per_image": 0.39436619718309857,
+        "omission": 7.623866709082227,
+        "spill": 23.75407956249449,
+        "fgIoU": 71.73208637369805,
+        "froc": {
+          "0.1": 96.440489432703,
+          "0.25": 97.55283648498332,
+          "0.5": 98.10901001112347,
+          "1.0": 98.44271412680756
+        }
+      },
+      "errors": {
+        "TP": 880,
+        "FP": 308,
+        "FN": 19,
+        "gt_pixels": 786733,
+        "pred_pixels": 821425,
+        "overlap": 727456,
+        "background": 190,
+        "localization": 99,
+        "score_only": 6,
+        "duplicate": 19,
+        "unsupported": 12,
+        "competing": 1,
+        "matched_missing": 7.53457653358891
+      },
+      "subgroups": {
+        "GF-3": {
+          "AP": 64.23807185882387,
+          "AP50": 97.21376762016217,
+          "AP75": 80.0632698341742,
+          "APs": 63.0597087564422,
+          "APm": 69.11504174053677,
+          "APl": null,
+          "AR100": 68.77697841726619,
+          "images": 634,
+          "instances": 695,
+          "TP": 682,
+          "FP": 103,
+          "FN": 13,
+          "recall": 98.12949640287769,
+          "false_per_image": 0.16246056782334384,
+          "omission": 7.524064957013743,
+          "spill": 16.63956442109935,
+          "fgIoU": 78.06570271259406,
+          "froc": {
+            "0.1": 97.98561151079137,
+            "0.25": 98.70503597122303,
+            "0.5": 98.70503597122303,
+            "1.0": 98.70503597122303
+          }
+        },
+        "TerraSAR-X": {
+          "AP": 64.84566408694246,
+          "AP50": 95.24588922799984,
+          "AP75": 83.65422194622579,
+          "APs": 66.80575357379111,
+          "APm": 63.04009172925365,
+          "APl": null,
+          "AR100": 69.90196078431372,
+          "images": 147,
+          "instances": 204,
+          "TP": 198,
+          "FP": 205,
+          "FN": 6,
+          "recall": 97.05882352941177,
+          "false_per_image": 1.3945578231292517,
+          "omission": 7.832519126186743,
+          "spill": 35.33155841076163,
+          "fgIoU": 61.29965005491839,
+          "froc": {
+            "0.1": 91.66666666666667,
+            "0.25": 94.11764705882354,
+            "0.5": 95.09803921568627,
+            "1.0": 97.05882352941177
+          }
+        }
+      }
+    }
+  },
+  "script": "e6e1faad561ee057cff793b2dfbdf70e0eaa9fed1bd17173b7706cbdea8f217d",
+  "split": "586babb4a2901c71557d81398d6a69b8e85402ef21fffc6906e0f412bb21dc8c",
+  "version": "2.0.7",
+  "run": 2,
+  "domain": "scene",
+  "model": "cat"
+}
