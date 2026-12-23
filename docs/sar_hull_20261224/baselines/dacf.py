@@ -102,9 +102,9 @@ def setup(a):
     assert cfg.train_cfg.max_epochs == 12 and cfg.train_cfg.val_interval == 1
     assert cfg.train_dataloader.batch_size == 4 and cfg.test_pipeline[1].scale == (512, 512)
     set_random_seed(a.seed, deterministic=True)
-    # CUDA bilinear backward can lack a deterministic kernel in PyTorch 2.0.
+    # Retain deterministic cuDNN; PyTorch 2.0.1 deterministic index_put fails on scalar CUDA assignments.
     if a.action != 'check':
-        torch.use_deterministic_algorithms(True, warn_only=True)
+        torch.use_deterministic_algorithms(False)
     cfg.model.backbone.init_cfg.checkpoint = str(weight)
     net = MODELS.build(cfg.model)
     assert type(net.neck).__name__ == 'MSAGFPN' and type(net.rpn_head).__name__ == 'CAGARPNHead'
@@ -128,7 +128,7 @@ def setup(a):
     origin = dict(upstream=UPSTREAM, backbone=a.depth, init=weight_pin, url=url, config=config_pin,
                   source=digest(Path(__file__)), scorer=digest(Path(assess.__file__)), splits=digest(SPLITS),
                   params=sum(v.numel() for v in net.parameters()), seed=a.seed, cudnn_deterministic=True,
-                  warn_only=a.action != 'check', cublas_workspace=os.environ['CUBLAS_WORKSPACE_CONFIG'],
+                  global_determinism=torch.are_deterministic_algorithms_enabled(), cublas_workspace=os.environ['CUBLAS_WORKSPACE_CONFIG'],
                   versions=dict(mmdet=mmdet.__version__, torch=str(torch.__version__), mmengine=mmengine.__version__,
                                 mmcv=mmcv.__version__, cuda=torch.version.cuda, pycocotools=assess.version('pycocotools')))
     print('SETUP', origin, flush=True)
