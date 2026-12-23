@@ -2,9 +2,9 @@
 
 ## HRSID 自研模型优化（2026-12-23）
 
-[三组冻结清单](docs/sar_gain_20261223/LOCK.md) · [候选来源对照](docs/sar_gain_20261223/SOURCES.md) · [选型规则与轮廓验证](docs/sar_gain_20261223/SELECTION.md) · [切块与逐船匹配](docs/sar_gain_20261223/DENSITY.md) · [轮廓、采样与排序](docs/sar_gain_20261223/INTERIM.md) · [检测与边界交叉](docs/sar_gain_20261223/CROSS.md) · [误差分解](docs/sar_gain_20261223/DIAGNOSTIC.md) · [计划](docs/sar_gain_20261223/refine-logs/EXPERIMENT_PLAN.md)
+[官方测试复评](docs/sar_gain_20261223/README.md) · [离线交互表](docs/sar_gain_20261223/comparison.html) · [81 行验证台账](docs/sar_gain_20261223/results/validation.csv) · [终检记录](docs/sar_gain_20261223/refine-logs/FINAL_AUDIT.md) · [三组冻结清单](docs/sar_gain_20261223/LOCK.md) · [候选来源对照](docs/sar_gain_20261223/SOURCES.md) · [选型规则与轮廓验证](docs/sar_gain_20261223/SELECTION.md) · [切块与逐船匹配](docs/sar_gain_20261223/DENSITY.md) · [轮廓、采样与排序](docs/sar_gain_20261223/INTERIM.md) · [检测与边界交叉](docs/sar_gain_20261223/CROSS.md) · [误差分解](docs/sar_gain_20261223/DIAGNOSTIC.md) · [计划](docs/sar_gain_20261223/refine-logs/EXPERIMENT_PLAN.md)
 
-在同一 552 张验证图上锁定三组方案。主评分下自研单路 63.490、自研组合 63.638、含 RF 的扩展 64.227 mask AP。额外 52 视角补漏为 63.512，仅用作诊断。本阶段历史测试尚无分数。
+在 552 张验证图上选型并于推理前锁定三套方案。HRSID JPG 原有 1,962 张官方测试图复评的 mask AP 为自研单路 **64.287**、自研组合 **64.483** 和含 RF 的扩展 **65.189**。相对历史预定主输出分别提高 2.117、2.313、1.796 点。六个新读出与两个历史主值均通过标准 COCO 文件读回复核。先前使用过该测试集，未同协议复现外部方法。
 
 ## HRSID 舰船分割夜间实验（2026-12-23）
 
