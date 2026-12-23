@@ -1,5 +1,11 @@
 # SEAL：公共 SAR 船舶实例分割研究
 
+## HRSID 自研模型优化（2026-12-23）
+
+[检测与边界交叉](docs/sar_gain_20261223/CROSS.md) · [误差分解](docs/sar_gain_20261223/DIAGNOSTIC.md) · [计划](docs/sar_gain_20261223/refine-logs/EXPERIMENT_PLAN.md)
+
+固定新分割器的自研单路交叉验证最高 63.490 mask AP，相对旧组合 +0.129，配对区间跨零。后续实验按验证集选型，暂无本阶段新测试成绩。
+
 ## HRSID 舰船分割夜间实验（2026-12-23）
 
 [架构与开源模型对照](docs/sar_night_20261223/COMPARISON.md) · [离线交互表](docs/sar_night_20261223/comparison.html) · [晨报与结构结论](docs/sar_night_20261223/MORNING.md) · [64 项验证明细](docs/sar_night_20261223/results/validation.csv) · [完整复核](docs/sar_night_20261223/refine-logs/FINAL_AUDIT.md) · [结构与复现](docs/sar_night_20261223/README.md) · [开源方法核查](docs/sar_night_20261223/RELATED.md)
