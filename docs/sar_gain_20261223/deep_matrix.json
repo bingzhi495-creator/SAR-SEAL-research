@@ -1,0 +1,115 @@
+[
+  {
+    "name": "deep_single",
+    "detectors": [
+      "deep8201"
+    ],
+    "heads": [
+      "m_iso_8113"
+    ],
+    "edges": [
+      "b_edge_8302"
+    ],
+    "shift": 0,
+    "variant": "baseline",
+    "weights": [
+      1
+    ],
+    "grid": [
+      "mask"
+    ],
+    "cut": 0.02,
+    "tta": 4,
+    "zoom": 0.93
+  },
+  {
+    "name": "deep_pair",
+    "detectors": [
+      "d_base_8201",
+      "deep8201"
+    ],
+    "heads": [
+      "m_iso_8113",
+      "m_iso_8112"
+    ],
+    "edges": [
+      "b_edge_8302"
+    ],
+    "shift": 0,
+    "variant": "baseline",
+    "weights": [
+      1,
+      1
+    ],
+    "grid": [
+      "mask",
+      "mask"
+    ],
+    "cut": 0.02,
+    "tta": 4,
+    "zoom": 0.93
+  },
+  {
+    "name": "deep_rf",
+    "detectors": [
+      "d_base_8201",
+      "deep8201",
+      "rf"
+    ],
+    "heads": [
+      "m_iso_8113",
+      "m_iso_8112"
+    ],
+    "edges": [
+      "b_edge_8302"
+    ],
+    "shift": 0,
+    "variant": "baseline",
+    "weights": [
+      1,
+      1,
+      1
+    ],
+    "grid": [
+      "mask",
+      "mask",
+      "box"
+    ],
+    "cut": 0.065,
+    "tta": 4,
+    "zoom": 0.93
+  },
+  {
+    "name": "deep_opt",
+    "detectors": [
+      "d_detail_8201",
+      "d_detail_8202",
+      "deep8201",
+      "rf"
+    ],
+    "heads": [
+      "m_iso_8113",
+      "m_iso_8112"
+    ],
+    "edges": [
+      "b_edge_8302"
+    ],
+    "shift": 0,
+    "variant": "baseline",
+    "weights": [
+      1,
+      1,
+      1,
+      1.5
+    ],
+    "grid": [
+      "mask",
+      "mask",
+      "mask",
+      "box"
+    ],
+    "cut": 0.065,
+    "tta": 4,
+    "zoom": 0.93
+  }
+]

@@ -2,7 +2,7 @@
 
 ## HRSID 自研模型优化（2026-12-23）
 
-[切块与逐船匹配](docs/sar_gain_20261223/DENSITY.md) · [轮廓、采样与排序](docs/sar_gain_20261223/INTERIM.md) · [检测与边界交叉](docs/sar_gain_20261223/CROSS.md) · [误差分解](docs/sar_gain_20261223/DIAGNOSTIC.md) · [计划](docs/sar_gain_20261223/refine-logs/EXPERIMENT_PLAN.md)
+[选型规则与轮廓验证](docs/sar_gain_20261223/SELECTION.md) · [切块与逐船匹配](docs/sar_gain_20261223/DENSITY.md) · [轮廓、采样与排序](docs/sar_gain_20261223/INTERIM.md) · [检测与边界交叉](docs/sar_gain_20261223/CROSS.md) · [误差分解](docs/sar_gain_20261223/DIAGNOSTIC.md) · [计划](docs/sar_gain_20261223/refine-logs/EXPERIMENT_PLAN.md)
 
 固定新分割器的自研单路交叉验证最高 63.490 mask AP，相对旧组合 +0.129，配对区间跨零。保留原框并用切块补漏得到 63.512，增益区间跨零。已准备历史测试代码，尚未执行。
 
