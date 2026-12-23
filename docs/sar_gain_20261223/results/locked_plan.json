@@ -1,0 +1,178 @@
+{
+  "split": "test",
+  "previously_evaluated": true,
+  "images": 1962,
+  "train_names": "ae97cca181d4e4b8196f16722cf6a645b0af4f74b793d984515c6eb9b2f5c92a",
+  "validation_names": "30d98fd52872d87b113b6a9ce663132bc7ed67b9fd0b7656754578da3570d42d",
+  "roster": "6196c0253d195845f80773c5bfc6bb77ad888bb1553cd5df39d8012c167a13ed",
+  "manifest": "dd42cbf5ef415dc152bab9160c5eb385ea33255d697fba2dddf49917eda3ee1b",
+  "image_zip": {
+    "JPEGImages1.zip": "312b2a1b46f8a507a5547a0593c129d6f800a22fa1412e79a28b6d95a84235b6",
+    "JPEGImages2.zip": "45f3143cc6da857409a7f8976b0d34261c14d6b8052330885383f7624fd72914"
+  },
+  "training_annotations": "b475bd3842b1a26f8f41a90d54406b633a0a8dce0afb2feb5b5a7ea3d77030b0",
+  "systems": [
+    {
+      "name": "base_edge",
+      "detectors": [
+        "d_base_8201"
+      ],
+      "heads": [
+        "m_iso_8113"
+      ],
+      "edges": [
+        "b_edge_8302"
+      ],
+      "shift": 0,
+      "variant": "baseline",
+      "weights": [
+        1
+      ],
+      "grid": [
+        "mask"
+      ],
+      "cut": 0.02,
+      "tta": 4,
+      "zoom": 0.93,
+      "category": "single",
+      "validation": 63.4903207746362,
+      "validation_output": "b0f52435a4c0a3bb68ca485d5b68b3e24eaee0b73d56d9637f31a35b83cadc4f"
+    },
+    {
+      "name": "deep_pair",
+      "detectors": [
+        "d_base_8201",
+        "deep8201"
+      ],
+      "heads": [
+        "m_iso_8113",
+        "m_iso_8112"
+      ],
+      "edges": [
+        "b_edge_8302"
+      ],
+      "shift": 0,
+      "variant": "baseline",
+      "weights": [
+        1,
+        1
+      ],
+      "grid": [
+        "mask",
+        "mask"
+      ],
+      "cut": 0.02,
+      "tta": 4,
+      "zoom": 0.93,
+      "category": "own",
+      "validation": 63.63815190104079,
+      "validation_output": "2cb6a83df1a9aca72525557b62299d2798d6c311b67a722d3dd5b12da2b62177"
+    },
+    {
+      "name": "deep_opt",
+      "detectors": [
+        "d_detail_8201",
+        "d_detail_8202",
+        "deep8201",
+        "rf"
+      ],
+      "heads": [
+        "m_iso_8113",
+        "m_iso_8112"
+      ],
+      "edges": [
+        "b_edge_8302"
+      ],
+      "shift": 0,
+      "variant": "baseline",
+      "weights": [
+        1,
+        1,
+        1,
+        1.5
+      ],
+      "grid": [
+        "mask",
+        "mask",
+        "mask",
+        "box"
+      ],
+      "cut": 0.065,
+      "tta": 4,
+      "zoom": 0.93,
+      "category": "extended",
+      "validation": 64.22720195424418,
+      "validation_output": "601dbc8707069ea57c0d1de257fcb18d195b897c266668ad9441414cbbefcee8"
+    }
+  ],
+  "recipe_sha256": "140e6b74d5bd1a06b66240c47f71474dbafb1a45949c19e17d4b6c06e5643f96",
+  "arms": {
+    "main_quality": [
+      "main",
+      0.5,
+      0.72,
+      0.5,
+      0.15,
+      2.0,
+      2
+    ],
+    "main_one": [
+      "main",
+      0.5,
+      1.0,
+      0.6,
+      0.6,
+      1.5,
+      0
+    ]
+  },
+  "primary": "main_quality",
+  "test_detectors": [
+    "d_base_8201",
+    "d_detail_8201",
+    "d_detail_8202",
+    "deep8201"
+  ],
+  "weights": {
+    "b_edge_8302": "443e54f5614e314ac9eac4eba5212fb3bcb0c51f5b6cc92b6fe8230035affb6f",
+    "d_base_8201": "3aefa8df75ff6a2d7cd2ff027679a5801301a819d36e4314d4fbc5de0ce13f7b",
+    "d_detail_8201": "10f0673f63251e800ec62bd3c0a37fe6fe85b2415ea5f271b558601d8e570a6c",
+    "d_detail_8202": "98784ac05bd03a0fc8399fdadbad36eb2c006201dae3f9fccfcf7c7d454dd262",
+    "deep8201": "410aa5bebf7a8c1f8ffd015b60eb1e160339724911f64874fbcee4672c7be47d",
+    "m_iso_8112": "8c6e7b45df1adf2ce1c6e5d148bbf752d8552f1ba89c5c1f958842334b19d3bb",
+    "m_iso_8113": "1cbb0fae01afe1defdba43597281f5e2bb2363d1997e0f4169ea64bcdc0f23df"
+  },
+  "rf": "9a9f8a1e663169906bc7ce2410e3ba7f795088dd19e12205c6614a078ca1bdf9",
+  "sources": {
+    "rfdetr_prompt_20261222/data.py": "7bd70e0bc20af7373b720d4fe1b965083eee6fe9de5ed52d225a509ec008f578",
+    "rfdetr_prompt_20261222/evaluate.py": "07879df0977218a9a9fb45796000094ddc518ef70b19ca746412ed77486904b9",
+    "rfdetr_prompt_20261222/independent.py": "11f3b17195996e8f8643d2bff4359d2236930f99dd27a2b22fecbf7d5e40f797",
+    "sar_design_20261222/assemble.py": "5adbc7baf798531c0289f10751b2ce18398bd9c7b2287531d7bfec3da76dc727",
+    "sar_design_20261222/crops.py": "bf22f3a6dcf6078226038ac4fbfe47d5f108a8aa233adb7c659d3dcca18fce7a",
+    "sar_design_20261222/decide.py": "b9b2d62cc1af51bc69b6c27cb89d2a3fd623f5bf7945e941f5e35a1bf8675859",
+    "sar_design_20261222/det_cnn.py": "f523fb48eccaee42739c098707c33760047b9d34a7818de27bcc01a338ba4077",
+    "sar_design_20261222/det_cnn_data.py": "ca4bf2c0b6b7455777bb53aaf31ba337cdd2008cf7673dfa04498fb5cd0821fe",
+    "sar_design_20261222/det_cnn_predict.py": "3a75710e4fa783979d943d28eed50fa15e4b18c5c77f0f51bc099ff5a75664f1",
+    "sar_design_20261222/detail_data.py": "004d09c93b531274661e5da8055fb04325a4b278d82edf6243a07ec102b4b88a",
+    "sar_design_20261222/fields.py": "d0f323f0fcb1ee9f8055ac154e2c24df98cfaad4d68ceb09681faae51cd2cc52",
+    "sar_design_20261222/native.py": "ab3afcbe3279f778558204b0b0fdbb8a5712541d9603008c3f810757149b0f22",
+    "sar_design_20261222/phase.py": "018c25af9f634183bac479d3134aaa63346276d87c372ae38ef265c109c0f843",
+    "sar_design_20261222/refined.py": "990a7eb746f8d8ac0da200c9681d4ce4b90d09a72880060e735a5d644cd5cd51",
+    "sar_design_20261222/scale_net.py": "a0e364d5bea1b96163e1662357439b99b00b117c8645c4df8c44029d8a01f8fd",
+    "sar_gain_20261223/detect_locked.py": "0214766f0aa2e0bc759f3b96915f054a1af6f3cd45af10b079d10b146a2fe656",
+    "sar_gain_20261223/lock_recipe.py": "ff5ad6ae660817fb42b0df94e62f21001280d3bfc0fe79b5c35c93dc7cfb390c",
+    "sar_gain_20261223/locked_gain.py": "c75b7b37f9a31762435f593c2bde0793619f692d727d4c2cd3e4bc503e0f9287",
+    "sar_gain_20261223/project.py": "2afd879610111c8d80688ec880e8cb337b3cf4a6fccc878876b98daa31ec25cd",
+    "sar_gain_20261223/proposals.py": "e8c261894591d007aa6175f4eb171c09a944e21a5585d1ebe66d21f37340fbf0",
+    "sar_gain_20261223/raster.py": "3fb34890a1c8ab757a70ce2dad76cf67fd1fc31e60d2af20d58e03f97575ccae",
+    "sar_gain_20261223/scale101.py": "a7ca8bbd4dfb3ba59c304778904b84ab8b5b70e0419768be83f152ddc54e24cf",
+    "sar_gain_20261223/score_locked.py": "c5ca5d4a42a731887148ad8b9ac785ced7df530da54bf242d4be66fba1b504c3",
+    "sar_gain_20261223/shore.py": "b7cee05f6dc125b15403728b4974c30658a9b16439eade991c0b5474d96987ef",
+    "sar_night_20261223/boundary.py": "98022420b5f3d2ae66737aca2a8e47e382427e0013a287ebd603f56549da2e76",
+    "sar_night_20261223/det_experiment.py": "ef5634246e849adf8121a293e69473b1b60a23003ceeecd6ca096ccd29c011b9",
+    "sar_night_20261223/semantic.py": "d8d87ef4373ab85f736d8df8ce0d30a32c74259750f5485da634190ed3fffdca",
+    "sar_night_20261223/ship_head.py": "8da6a8f42d63f743aa282b1f93a44cf916f9ae7ab15147f50d80ab2d1ff61697"
+  },
+  "metric": "COCO segm 0.50:0.95 maxDets 100",
+  "paired_draws": 1000
+}

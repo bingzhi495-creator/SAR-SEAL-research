@@ -2,9 +2,9 @@
 
 ## HRSID 自研模型优化（2026-12-23）
 
-[选型规则与轮廓验证](docs/sar_gain_20261223/SELECTION.md) · [切块与逐船匹配](docs/sar_gain_20261223/DENSITY.md) · [轮廓、采样与排序](docs/sar_gain_20261223/INTERIM.md) · [检测与边界交叉](docs/sar_gain_20261223/CROSS.md) · [误差分解](docs/sar_gain_20261223/DIAGNOSTIC.md) · [计划](docs/sar_gain_20261223/refine-logs/EXPERIMENT_PLAN.md)
+[三组冻结清单](docs/sar_gain_20261223/LOCK.md) · [候选来源对照](docs/sar_gain_20261223/SOURCES.md) · [选型规则与轮廓验证](docs/sar_gain_20261223/SELECTION.md) · [切块与逐船匹配](docs/sar_gain_20261223/DENSITY.md) · [轮廓、采样与排序](docs/sar_gain_20261223/INTERIM.md) · [检测与边界交叉](docs/sar_gain_20261223/CROSS.md) · [误差分解](docs/sar_gain_20261223/DIAGNOSTIC.md) · [计划](docs/sar_gain_20261223/refine-logs/EXPERIMENT_PLAN.md)
 
-固定新分割器的自研单路交叉验证最高 63.490 mask AP，相对旧组合 +0.129，配对区间跨零。保留原框并用切块补漏得到 63.512，增益区间跨零。已准备历史测试代码，尚未执行。
+在同一 552 张验证图上锁定三组方案。主评分下自研单路 63.490、自研组合 63.638、含 RF 的扩展 64.227 mask AP。额外 52 视角补漏为 63.512，仅用作诊断。本阶段历史测试尚无分数。
 
 ## HRSID 舰船分割夜间实验（2026-12-23）
 
