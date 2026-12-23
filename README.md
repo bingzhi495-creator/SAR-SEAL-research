@@ -1,5 +1,9 @@
 # SEAL：公共 SAR 船舶实例分割研究
 
+## 分数据集独立训练的 SAR 舰船实例分割（2026-12-23）
+
+[训练、消融与误差分析](docs/sar_domain_train_20261223/README.md) · [直接迁移对照及开源方法差距](docs/sar_transfer_20261223/README.md)。两套模型分别从 HRSID 初始化，在各自训练集微调检测与掩膜网络。原尺度单路 50.83 M，PSeg-SSDD 测试 Mask AP 65.71、11.28 FPS，Instance-RSDD 71.29、16.48 FPS。相同网络相对直接推理增加 29.03 和 15.07 点。各域仅一个训练种子组合，RSDD 训练与测试共享采集组，未做同预算外部模型重训。
+
 ## HRSID 舰船检测精度、参数量与推理速度（2026-12-23）
 
 [精度与速度](docs/sar_efficiency_20261223/README.md) · [验证消融](docs/sar_efficiency_20261223/VALIDATION.md) · [离线交互表](docs/sar_efficiency_20261223/results/comparison.html) · [复现步骤](docs/sar_efficiency_20261223/REPRODUCE.md)
