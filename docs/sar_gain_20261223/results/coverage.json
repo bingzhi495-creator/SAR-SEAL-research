@@ -1,0 +1,1346 @@
+{
+  "split": "val",
+  "images": 552,
+  "annotations": 1912,
+  "max_dets": 100,
+  "arm": "main_quality",
+  "prefixes": 20,
+  "base": "base_edge",
+  "tiles": "local_pair",
+  "notes": [
+    "AP uses all 1912 annotations. Paired counts exclude one empty GT raster.",
+    "Gained and lost are per-GT transitions from base_edge to local_pair.",
+    "Any-box and any-mask test maximum IoU at the indicated threshold. Only coco_tp uses one-to-one score-ordered mask matching.",
+    "Miss breakdowns always split boxes at 0.50. They describe associations, not causal attribution. Pixel counts use raster mask area.",
+    "Nearest-neighbor distance is the Euclidean gap between annotation boxes. Groups overlap. The image cap applies to detections, not the GT count."
+  ],
+  "base_edge": {
+    "metrics": {
+      "AP": 63.49032077463619,
+      "AP50": 88.45045805833583,
+      "AP75": 76.74030272047544,
+      "AP90": 15.073659715917584,
+      "AP95": 0.2020649535770698,
+      "AR100": 71.17154811715481
+    },
+    "proposals": 5426,
+    "detections": 16958,
+    "images_at_cap": 74,
+    "boxes_sha256": "209ba1f85746d4455d8bfece295b6f9385fb7f4d50c3eadf27c7b963a45484eb",
+    "jsonl_sha256": "b0f52435a4c0a3bb68ca485d5b68b3e24eaee0b73d56d9637f31a35b83cadc4f",
+    "first_1912_fp": {
+      "50": {
+        "count": 298,
+        "below_iou10": 247,
+        "iou10_to_below50": 47,
+        "iou50_to_below_threshold": 0,
+        "already_matched_object": 4
+      },
+      "75": {
+        "count": 446,
+        "below_iou10": 247,
+        "iou10_to_below50": 47,
+        "iou50_to_below_threshold": 152,
+        "already_matched_object": 0
+      },
+      "90": {
+        "count": 1467,
+        "below_iou10": 247,
+        "iou10_to_below50": 47,
+        "iou50_to_below_threshold": 1173,
+        "already_matched_object": 0
+      }
+    }
+  },
+  "local_pair": {
+    "metrics": {
+      "AP": 63.35602291476221,
+      "AP50": 88.05313322005534,
+      "AP75": 76.85086186896505,
+      "AP90": 15.113283951744188,
+      "AP95": 0.3333290341626433,
+      "AR100": 71.00418410041841
+    },
+    "proposals": 4961,
+    "detections": 16953,
+    "images_at_cap": 77,
+    "boxes_sha256": "0c9dd9b8c7985e40092a9e4c3c04b8ec56d4be4908f53024db34a58dc73fb82f",
+    "jsonl_sha256": "2c654b5ec5d196b5e00ba70dbbc583ad07b7da3f327c6b298411aa3bdf8db32b",
+    "first_1912_fp": {
+      "50": {
+        "count": 303,
+        "below_iou10": 251,
+        "iou10_to_below50": 51,
+        "iou50_to_below_threshold": 0,
+        "already_matched_object": 1
+      },
+      "75": {
+        "count": 453,
+        "below_iou10": 251,
+        "iou10_to_below50": 51,
+        "iou50_to_below_threshold": 151,
+        "already_matched_object": 0
+      },
+      "90": {
+        "count": 1470,
+        "below_iou10": 251,
+        "iou10_to_below50": 51,
+        "iou50_to_below_threshold": 1168,
+        "already_matched_object": 0
+      }
+    }
+  },
+  "delta": {
+    "AP": -0.1342978598739819,
+    "AP50": -0.3973248382804826,
+    "AP75": 0.11055914848961379,
+    "AP90": 0.03962423582660435,
+    "AP95": 0.1312640805855735,
+    "AR100": -0.1673640167363999
+  },
+  "groups": {
+    "nonempty": {
+      "count": 1911,
+      "thresholds": {
+        "50": {
+          "any_box": {
+            "base": 1786,
+            "tiles": 1771,
+            "gained": 2,
+            "lost": 17,
+            "net": -15,
+            "missed_both": 123
+          },
+          "any_mask": {
+            "base": 1781,
+            "tiles": 1773,
+            "gained": 4,
+            "lost": 12,
+            "net": -8,
+            "missed_both": 126
+          },
+          "coco_tp": {
+            "base": 1781,
+            "tiles": 1773,
+            "gained": 4,
+            "lost": 12,
+            "net": -8,
+            "missed_both": 126
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 3,
+            "no_mask_box50_up": 1,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 10,
+            "no_mask_box50_up": 2,
+            "mask_present_unmatched": 0
+          }
+        },
+        "75": {
+          "any_box": {
+            "base": 1534,
+            "tiles": 1518,
+            "gained": 9,
+            "lost": 25,
+            "net": -16,
+            "missed_both": 368
+          },
+          "any_mask": {
+            "base": 1599,
+            "tiles": 1603,
+            "gained": 18,
+            "lost": 14,
+            "net": 4,
+            "missed_both": 294
+          },
+          "coco_tp": {
+            "base": 1599,
+            "tiles": 1603,
+            "gained": 18,
+            "lost": 14,
+            "net": 4,
+            "missed_both": 294
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 1,
+            "no_mask_box50_up": 17,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 2,
+            "no_mask_box50_up": 12,
+            "mask_present_unmatched": 0
+          }
+        },
+        "90": {
+          "any_box": {
+            "base": 589,
+            "tiles": 593,
+            "gained": 36,
+            "lost": 32,
+            "net": 4,
+            "missed_both": 1286
+          },
+          "any_mask": {
+            "base": 651,
+            "tiles": 659,
+            "gained": 25,
+            "lost": 17,
+            "net": 8,
+            "missed_both": 1235
+          },
+          "coco_tp": {
+            "base": 651,
+            "tiles": 659,
+            "gained": 25,
+            "lost": 17,
+            "net": 8,
+            "missed_both": 1235
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 25,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 17,
+            "mask_present_unmatched": 0
+          }
+        }
+      }
+    },
+    "pixels_1_99": {
+      "count": 277,
+      "thresholds": {
+        "50": {
+          "any_box": {
+            "base": 233,
+            "tiles": 232,
+            "gained": 1,
+            "lost": 2,
+            "net": -1,
+            "missed_both": 43
+          },
+          "any_mask": {
+            "base": 231,
+            "tiles": 231,
+            "gained": 1,
+            "lost": 1,
+            "net": 0,
+            "missed_both": 45
+          },
+          "coco_tp": {
+            "base": 231,
+            "tiles": 231,
+            "gained": 1,
+            "lost": 1,
+            "net": 0,
+            "missed_both": 45
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 1,
+            "no_mask_box50_up": 0,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 1,
+            "no_mask_box50_up": 0,
+            "mask_present_unmatched": 0
+          }
+        },
+        "75": {
+          "any_box": {
+            "base": 181,
+            "tiles": 183,
+            "gained": 4,
+            "lost": 2,
+            "net": 2,
+            "missed_both": 92
+          },
+          "any_mask": {
+            "base": 199,
+            "tiles": 205,
+            "gained": 7,
+            "lost": 1,
+            "net": 6,
+            "missed_both": 71
+          },
+          "coco_tp": {
+            "base": 199,
+            "tiles": 205,
+            "gained": 7,
+            "lost": 1,
+            "net": 6,
+            "missed_both": 71
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 1,
+            "no_mask_box50_up": 6,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 1,
+            "mask_present_unmatched": 0
+          }
+        },
+        "90": {
+          "any_box": {
+            "base": 25,
+            "tiles": 27,
+            "gained": 4,
+            "lost": 2,
+            "net": 2,
+            "missed_both": 248
+          },
+          "any_mask": {
+            "base": 31,
+            "tiles": 33,
+            "gained": 3,
+            "lost": 1,
+            "net": 2,
+            "missed_both": 243
+          },
+          "coco_tp": {
+            "base": 31,
+            "tiles": 33,
+            "gained": 3,
+            "lost": 1,
+            "net": 2,
+            "missed_both": 243
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 3,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 1,
+            "mask_present_unmatched": 0
+          }
+        }
+      }
+    },
+    "pixels_100_399": {
+      "count": 709,
+      "thresholds": {
+        "50": {
+          "any_box": {
+            "base": 682,
+            "tiles": 676,
+            "gained": 0,
+            "lost": 6,
+            "net": -6,
+            "missed_both": 27
+          },
+          "any_mask": {
+            "base": 677,
+            "tiles": 671,
+            "gained": 1,
+            "lost": 7,
+            "net": -6,
+            "missed_both": 31
+          },
+          "coco_tp": {
+            "base": 677,
+            "tiles": 671,
+            "gained": 1,
+            "lost": 7,
+            "net": -6,
+            "missed_both": 31
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 1,
+            "no_mask_box50_up": 0,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 6,
+            "no_mask_box50_up": 1,
+            "mask_present_unmatched": 0
+          }
+        },
+        "75": {
+          "any_box": {
+            "base": 592,
+            "tiles": 585,
+            "gained": 2,
+            "lost": 9,
+            "net": -7,
+            "missed_both": 115
+          },
+          "any_mask": {
+            "base": 614,
+            "tiles": 612,
+            "gained": 4,
+            "lost": 6,
+            "net": -2,
+            "missed_both": 91
+          },
+          "coco_tp": {
+            "base": 614,
+            "tiles": 612,
+            "gained": 4,
+            "lost": 6,
+            "net": -2,
+            "missed_both": 91
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 4,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 2,
+            "no_mask_box50_up": 4,
+            "mask_present_unmatched": 0
+          }
+        },
+        "90": {
+          "any_box": {
+            "base": 166,
+            "tiles": 177,
+            "gained": 21,
+            "lost": 10,
+            "net": 11,
+            "missed_both": 522
+          },
+          "any_mask": {
+            "base": 182,
+            "tiles": 181,
+            "gained": 7,
+            "lost": 8,
+            "net": -1,
+            "missed_both": 520
+          },
+          "coco_tp": {
+            "base": 182,
+            "tiles": 181,
+            "gained": 7,
+            "lost": 8,
+            "net": -1,
+            "missed_both": 520
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 7,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 8,
+            "mask_present_unmatched": 0
+          }
+        }
+      }
+    },
+    "pixels_400_up": {
+      "count": 925,
+      "thresholds": {
+        "50": {
+          "any_box": {
+            "base": 871,
+            "tiles": 863,
+            "gained": 1,
+            "lost": 9,
+            "net": -8,
+            "missed_both": 53
+          },
+          "any_mask": {
+            "base": 873,
+            "tiles": 871,
+            "gained": 2,
+            "lost": 4,
+            "net": -2,
+            "missed_both": 50
+          },
+          "coco_tp": {
+            "base": 873,
+            "tiles": 871,
+            "gained": 2,
+            "lost": 4,
+            "net": -2,
+            "missed_both": 50
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 1,
+            "no_mask_box50_up": 1,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 3,
+            "no_mask_box50_up": 1,
+            "mask_present_unmatched": 0
+          }
+        },
+        "75": {
+          "any_box": {
+            "base": 761,
+            "tiles": 750,
+            "gained": 3,
+            "lost": 14,
+            "net": -11,
+            "missed_both": 161
+          },
+          "any_mask": {
+            "base": 786,
+            "tiles": 786,
+            "gained": 7,
+            "lost": 7,
+            "net": 0,
+            "missed_both": 132
+          },
+          "coco_tp": {
+            "base": 786,
+            "tiles": 786,
+            "gained": 7,
+            "lost": 7,
+            "net": 0,
+            "missed_both": 132
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 7,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 7,
+            "mask_present_unmatched": 0
+          }
+        },
+        "90": {
+          "any_box": {
+            "base": 398,
+            "tiles": 389,
+            "gained": 11,
+            "lost": 20,
+            "net": -9,
+            "missed_both": 516
+          },
+          "any_mask": {
+            "base": 438,
+            "tiles": 445,
+            "gained": 15,
+            "lost": 8,
+            "net": 7,
+            "missed_both": 472
+          },
+          "coco_tp": {
+            "base": 438,
+            "tiles": 445,
+            "gained": 15,
+            "lost": 8,
+            "net": 7,
+            "missed_both": 472
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 15,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 8,
+            "mask_present_unmatched": 0
+          }
+        }
+      }
+    },
+    "neighbor_within_8px": {
+      "count": 604,
+      "thresholds": {
+        "50": {
+          "any_box": {
+            "base": 514,
+            "tiles": 507,
+            "gained": 1,
+            "lost": 8,
+            "net": -7,
+            "missed_both": 89
+          },
+          "any_mask": {
+            "base": 503,
+            "tiles": 501,
+            "gained": 3,
+            "lost": 5,
+            "net": -2,
+            "missed_both": 98
+          },
+          "coco_tp": {
+            "base": 503,
+            "tiles": 501,
+            "gained": 3,
+            "lost": 5,
+            "net": -2,
+            "missed_both": 98
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 2,
+            "no_mask_box50_up": 1,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 4,
+            "no_mask_box50_up": 1,
+            "mask_present_unmatched": 0
+          }
+        },
+        "75": {
+          "any_box": {
+            "base": 400,
+            "tiles": 389,
+            "gained": 3,
+            "lost": 14,
+            "net": -11,
+            "missed_both": 201
+          },
+          "any_mask": {
+            "base": 421,
+            "tiles": 419,
+            "gained": 6,
+            "lost": 8,
+            "net": -2,
+            "missed_both": 177
+          },
+          "coco_tp": {
+            "base": 421,
+            "tiles": 419,
+            "gained": 6,
+            "lost": 8,
+            "net": -2,
+            "missed_both": 177
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 6,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 8,
+            "mask_present_unmatched": 0
+          }
+        },
+        "90": {
+          "any_box": {
+            "base": 61,
+            "tiles": 67,
+            "gained": 11,
+            "lost": 5,
+            "net": 6,
+            "missed_both": 532
+          },
+          "any_mask": {
+            "base": 89,
+            "tiles": 95,
+            "gained": 8,
+            "lost": 2,
+            "net": 6,
+            "missed_both": 507
+          },
+          "coco_tp": {
+            "base": 89,
+            "tiles": 95,
+            "gained": 8,
+            "lost": 2,
+            "net": 6,
+            "missed_both": 507
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 8,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 2,
+            "mask_present_unmatched": 0
+          }
+        }
+      }
+    },
+    "isolated_over_8px": {
+      "count": 1307,
+      "thresholds": {
+        "50": {
+          "any_box": {
+            "base": 1272,
+            "tiles": 1264,
+            "gained": 1,
+            "lost": 9,
+            "net": -8,
+            "missed_both": 34
+          },
+          "any_mask": {
+            "base": 1278,
+            "tiles": 1272,
+            "gained": 1,
+            "lost": 7,
+            "net": -6,
+            "missed_both": 28
+          },
+          "coco_tp": {
+            "base": 1278,
+            "tiles": 1272,
+            "gained": 1,
+            "lost": 7,
+            "net": -6,
+            "missed_both": 28
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 1,
+            "no_mask_box50_up": 0,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 6,
+            "no_mask_box50_up": 1,
+            "mask_present_unmatched": 0
+          }
+        },
+        "75": {
+          "any_box": {
+            "base": 1134,
+            "tiles": 1129,
+            "gained": 6,
+            "lost": 11,
+            "net": -5,
+            "missed_both": 167
+          },
+          "any_mask": {
+            "base": 1178,
+            "tiles": 1184,
+            "gained": 12,
+            "lost": 6,
+            "net": 6,
+            "missed_both": 117
+          },
+          "coco_tp": {
+            "base": 1178,
+            "tiles": 1184,
+            "gained": 12,
+            "lost": 6,
+            "net": 6,
+            "missed_both": 117
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 1,
+            "no_mask_box50_up": 11,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 2,
+            "no_mask_box50_up": 4,
+            "mask_present_unmatched": 0
+          }
+        },
+        "90": {
+          "any_box": {
+            "base": 528,
+            "tiles": 526,
+            "gained": 25,
+            "lost": 27,
+            "net": -2,
+            "missed_both": 754
+          },
+          "any_mask": {
+            "base": 562,
+            "tiles": 564,
+            "gained": 17,
+            "lost": 15,
+            "net": 2,
+            "missed_both": 728
+          },
+          "coco_tp": {
+            "base": 562,
+            "tiles": 564,
+            "gained": 17,
+            "lost": 15,
+            "net": 2,
+            "missed_both": 728
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 17,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 15,
+            "mask_present_unmatched": 0
+          }
+        }
+      }
+    },
+    "image_over_100_instances": {
+      "count": 127,
+      "thresholds": {
+        "50": {
+          "any_box": {
+            "base": 100,
+            "tiles": 100,
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "missed_both": 27
+          },
+          "any_mask": {
+            "base": 100,
+            "tiles": 100,
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "missed_both": 27
+          },
+          "coco_tp": {
+            "base": 100,
+            "tiles": 100,
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "missed_both": 27
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 0,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 0,
+            "mask_present_unmatched": 0
+          }
+        },
+        "75": {
+          "any_box": {
+            "base": 97,
+            "tiles": 95,
+            "gained": 0,
+            "lost": 2,
+            "net": -2,
+            "missed_both": 30
+          },
+          "any_mask": {
+            "base": 96,
+            "tiles": 96,
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "missed_both": 31
+          },
+          "coco_tp": {
+            "base": 96,
+            "tiles": 96,
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "missed_both": 31
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 0,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 0,
+            "mask_present_unmatched": 0
+          }
+        },
+        "90": {
+          "any_box": {
+            "base": 26,
+            "tiles": 24,
+            "gained": 1,
+            "lost": 3,
+            "net": -2,
+            "missed_both": 100
+          },
+          "any_mask": {
+            "base": 18,
+            "tiles": 18,
+            "gained": 1,
+            "lost": 1,
+            "net": 0,
+            "missed_both": 108
+          },
+          "coco_tp": {
+            "base": 18,
+            "tiles": 18,
+            "gained": 1,
+            "lost": 1,
+            "net": 0,
+            "missed_both": 108
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 1,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 1,
+            "mask_present_unmatched": 0
+          }
+        }
+      }
+    },
+    "neighbor_within_8px_at_most_100_instances": {
+      "count": 489,
+      "thresholds": {
+        "50": {
+          "any_box": {
+            "base": 423,
+            "tiles": 416,
+            "gained": 1,
+            "lost": 8,
+            "net": -7,
+            "missed_both": 65
+          },
+          "any_mask": {
+            "base": 412,
+            "tiles": 410,
+            "gained": 3,
+            "lost": 5,
+            "net": -2,
+            "missed_both": 74
+          },
+          "coco_tp": {
+            "base": 412,
+            "tiles": 410,
+            "gained": 3,
+            "lost": 5,
+            "net": -2,
+            "missed_both": 74
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 2,
+            "no_mask_box50_up": 1,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 4,
+            "no_mask_box50_up": 1,
+            "mask_present_unmatched": 0
+          }
+        },
+        "75": {
+          "any_box": {
+            "base": 312,
+            "tiles": 303,
+            "gained": 3,
+            "lost": 12,
+            "net": -9,
+            "missed_both": 174
+          },
+          "any_mask": {
+            "base": 333,
+            "tiles": 331,
+            "gained": 6,
+            "lost": 8,
+            "net": -2,
+            "missed_both": 150
+          },
+          "coco_tp": {
+            "base": 333,
+            "tiles": 331,
+            "gained": 6,
+            "lost": 8,
+            "net": -2,
+            "missed_both": 150
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 6,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 8,
+            "mask_present_unmatched": 0
+          }
+        },
+        "90": {
+          "any_box": {
+            "base": 40,
+            "tiles": 49,
+            "gained": 11,
+            "lost": 2,
+            "net": 9,
+            "missed_both": 438
+          },
+          "any_mask": {
+            "base": 73,
+            "tiles": 78,
+            "gained": 7,
+            "lost": 2,
+            "net": 5,
+            "missed_both": 409
+          },
+          "coco_tp": {
+            "base": 73,
+            "tiles": 78,
+            "gained": 7,
+            "lost": 2,
+            "net": 5,
+            "missed_both": 409
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 7,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 2,
+            "mask_present_unmatched": 0
+          }
+        }
+      }
+    },
+    "neighbor_within_8px_pixels_1_99": {
+      "count": 185,
+      "thresholds": {
+        "50": {
+          "any_box": {
+            "base": 154,
+            "tiles": 152,
+            "gained": 0,
+            "lost": 2,
+            "net": -2,
+            "missed_both": 31
+          },
+          "any_mask": {
+            "base": 152,
+            "tiles": 151,
+            "gained": 0,
+            "lost": 1,
+            "net": -1,
+            "missed_both": 33
+          },
+          "coco_tp": {
+            "base": 152,
+            "tiles": 151,
+            "gained": 0,
+            "lost": 1,
+            "net": -1,
+            "missed_both": 33
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 0,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 1,
+            "no_mask_box50_up": 0,
+            "mask_present_unmatched": 0
+          }
+        },
+        "75": {
+          "any_box": {
+            "base": 121,
+            "tiles": 121,
+            "gained": 1,
+            "lost": 1,
+            "net": 0,
+            "missed_both": 63
+          },
+          "any_mask": {
+            "base": 134,
+            "tiles": 138,
+            "gained": 4,
+            "lost": 0,
+            "net": 4,
+            "missed_both": 47
+          },
+          "coco_tp": {
+            "base": 134,
+            "tiles": 138,
+            "gained": 4,
+            "lost": 0,
+            "net": 4,
+            "missed_both": 47
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 4,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 0,
+            "mask_present_unmatched": 0
+          }
+        },
+        "90": {
+          "any_box": {
+            "base": 16,
+            "tiles": 18,
+            "gained": 3,
+            "lost": 1,
+            "net": 2,
+            "missed_both": 166
+          },
+          "any_mask": {
+            "base": 24,
+            "tiles": 27,
+            "gained": 3,
+            "lost": 0,
+            "net": 3,
+            "missed_both": 158
+          },
+          "coco_tp": {
+            "base": 24,
+            "tiles": 27,
+            "gained": 3,
+            "lost": 0,
+            "net": 3,
+            "missed_both": 158
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 3,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 0,
+            "mask_present_unmatched": 0
+          }
+        }
+      }
+    },
+    "isolated_over_8px_at_most_100_instances": {
+      "count": 1295,
+      "thresholds": {
+        "50": {
+          "any_box": {
+            "base": 1263,
+            "tiles": 1255,
+            "gained": 1,
+            "lost": 9,
+            "net": -8,
+            "missed_both": 31
+          },
+          "any_mask": {
+            "base": 1269,
+            "tiles": 1263,
+            "gained": 1,
+            "lost": 7,
+            "net": -6,
+            "missed_both": 25
+          },
+          "coco_tp": {
+            "base": 1269,
+            "tiles": 1263,
+            "gained": 1,
+            "lost": 7,
+            "net": -6,
+            "missed_both": 25
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 1,
+            "no_mask_box50_up": 0,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 6,
+            "no_mask_box50_up": 1,
+            "mask_present_unmatched": 0
+          }
+        },
+        "75": {
+          "any_box": {
+            "base": 1125,
+            "tiles": 1120,
+            "gained": 6,
+            "lost": 11,
+            "net": -5,
+            "missed_both": 164
+          },
+          "any_mask": {
+            "base": 1170,
+            "tiles": 1176,
+            "gained": 12,
+            "lost": 6,
+            "net": 6,
+            "missed_both": 113
+          },
+          "coco_tp": {
+            "base": 1170,
+            "tiles": 1176,
+            "gained": 12,
+            "lost": 6,
+            "net": 6,
+            "missed_both": 113
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 1,
+            "no_mask_box50_up": 11,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 2,
+            "no_mask_box50_up": 4,
+            "mask_present_unmatched": 0
+          }
+        },
+        "90": {
+          "any_box": {
+            "base": 523,
+            "tiles": 520,
+            "gained": 24,
+            "lost": 27,
+            "net": -3,
+            "missed_both": 748
+          },
+          "any_mask": {
+            "base": 560,
+            "tiles": 563,
+            "gained": 17,
+            "lost": 14,
+            "net": 3,
+            "missed_both": 718
+          },
+          "coco_tp": {
+            "base": 560,
+            "tiles": 563,
+            "gained": 17,
+            "lost": 14,
+            "net": 3,
+            "missed_both": 718
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 17,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 14,
+            "mask_present_unmatched": 0
+          }
+        }
+      }
+    },
+    "isolated_over_8px_pixels_1_99": {
+      "count": 92,
+      "thresholds": {
+        "50": {
+          "any_box": {
+            "base": 79,
+            "tiles": 80,
+            "gained": 1,
+            "lost": 0,
+            "net": 1,
+            "missed_both": 12
+          },
+          "any_mask": {
+            "base": 79,
+            "tiles": 80,
+            "gained": 1,
+            "lost": 0,
+            "net": 1,
+            "missed_both": 12
+          },
+          "coco_tp": {
+            "base": 79,
+            "tiles": 80,
+            "gained": 1,
+            "lost": 0,
+            "net": 1,
+            "missed_both": 12
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 1,
+            "no_mask_box50_up": 0,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 0,
+            "mask_present_unmatched": 0
+          }
+        },
+        "75": {
+          "any_box": {
+            "base": 60,
+            "tiles": 62,
+            "gained": 3,
+            "lost": 1,
+            "net": 2,
+            "missed_both": 29
+          },
+          "any_mask": {
+            "base": 65,
+            "tiles": 67,
+            "gained": 3,
+            "lost": 1,
+            "net": 2,
+            "missed_both": 24
+          },
+          "coco_tp": {
+            "base": 65,
+            "tiles": 67,
+            "gained": 3,
+            "lost": 1,
+            "net": 2,
+            "missed_both": 24
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 1,
+            "no_mask_box50_up": 2,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 1,
+            "mask_present_unmatched": 0
+          }
+        },
+        "90": {
+          "any_box": {
+            "base": 9,
+            "tiles": 9,
+            "gained": 1,
+            "lost": 1,
+            "net": 0,
+            "missed_both": 82
+          },
+          "any_mask": {
+            "base": 7,
+            "tiles": 6,
+            "gained": 0,
+            "lost": 1,
+            "net": -1,
+            "missed_both": 85
+          },
+          "coco_tp": {
+            "base": 7,
+            "tiles": 6,
+            "gained": 0,
+            "lost": 1,
+            "net": -1,
+            "missed_both": 85
+          },
+          "gained_base_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 0,
+            "mask_present_unmatched": 0
+          },
+          "lost_tiles_miss": {
+            "no_mask_box_below50": 0,
+            "no_mask_box50_up": 1,
+            "mask_present_unmatched": 0
+          }
+        }
+      }
+    }
+  }
+}
