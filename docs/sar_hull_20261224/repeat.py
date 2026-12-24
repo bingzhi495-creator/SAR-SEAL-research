@@ -5,7 +5,9 @@ HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 import vessels as v
 import ssdd as s
+sys.path.insert(0,str(HERE))
 import fusion
+assert Path(fusion.__file__).resolve()==HERE/'fusion.py'
 from data import digest,read,save
 import torch,json
 
