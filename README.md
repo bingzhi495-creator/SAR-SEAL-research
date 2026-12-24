@@ -1,4 +1,8 @@
 # SEAL：公共 SAR 船舶实例分割研究
+## TG-ShipNet 中文注释版网络（2026-12-24）
+
+[独立网络源码、权重清单与单步训练检查](docs/sar_network_zh_20261224/README.md)覆盖通用主路与大船分支。第一组权重在 1962 张历史测试图上的 49401 项输出与原记录一致。公开版不含数据、预测或权重。
+
 ## SAR 舰船实例分割网络结构图册（2026-12-24）
 
 [16 页矢量图册](docs/sar_architecture_20261224/SAR-architecture.pdf) · [分图与可编辑源](docs/sar_architecture_20261224/README.md) · [图注与代码索引](docs/sar_architecture_20261224/CODE_MAP.md)。按推理入口核对 50.83 M 主路、101.47 M speed 与 171.11 M extra，另列 balance 和 PSeg-SSDD 的使用范围。已用 CPU 零输入检查张量与参数量，未新增精度或测速结果。
