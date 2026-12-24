@@ -1,0 +1,48 @@
+\subsection{HRSID 与 PSeg-SSDD 的同图比较}
+各图保留每图前 100 项中分数不低于 0.30 的预测，在原图上以掩膜交并比 0.50 一对一匹配。绿色表示预测与真值的前景交集，红色为缺失，黄色为外溢。重复预测可增加虚警而不改变像素并集。各行依测试标注编号，按面积、检出或虚警差异选出正反例，优先显示目标集中的图像。选例不用于估计总体错误率。
+
+\paragraph{通用实例分割方法。}
+图~\ref{fig:qualgeneral} 中，编号 118 的单船虽被三种方法检出，仍有约四分之一至三分之一的前景缺失。编号 1818 中，Mask R-CNN 和 CAT 各漏 1 艘、虚警 2 次，SOLO 漏 6 艘，本文检出全部 6 艘。编号 1874 中，Mask R-CNN、CAT 和本文的虚警分别为 5、3 和 0 次。编号 881 上，本文仅覆盖约 26.55\% 的真值，CAT 则正确检出。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.92\linewidth]{figures/qual_general.png}
+\caption{HRSID 通用检测与实例分割方法的同图结果。SOLO 来自历史预测，CAT 采用增强版公开权重。本文方法为第一组双旋转加候选筛选配置。各行按真值与各列预测的共同包围范围取正方形窗口，计数在原图上完成。}
+\label{fig:qualgeneral}
+\end{figure}
+
+\clearpage
+\paragraph{前景聚类与级联检测。}
+图~\ref{fig:qualspecial} 的编号 1816 包含 2 艘船，UNet++ 的前景交并比达到 84.57\%，但经连通域划分后仅匹配 1 艘并产生 2 次虚警。编号 1875 中，DFSS-A0 产生 10 次虚警并漏掉两艘船，GCBANet 与本文方法均检出 2 艘，前者另有 2 次虚警。编号 1865 的大船上，GCBANet 的前景缺失率为 72.56\%，本文方法为 26.42\%。相反，编号 881 上 GCBANet 的前景交并比为 81.72\%，本文方法仅为 26.41\%。同一案例跨图重复展示，以便在不同方法间核对。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/qual_special.png}
+\caption{HRSID 前景聚类与级联检测结果。DFSS-A0 为多尺度 OS-CFAR 对照，UNet++ 使用四连通域构造实例，GCBANet 为级联方法。各行的显示范围覆盖所有列的有效前景，色标与图~\ref{fig:qualgeneral} 一致。}
+\label{fig:qualspecial}
+\end{figure}
+
+\paragraph{通用级联模型的公开图例。}
+Luo 等\cite{gcie}在图 8 和图 9 中以相同场景并列 Mask R-CNN、Cascade Mask R-CNN 与多个直接预测模型。作者把背景误报、未检出的船及覆盖不准确分开标记，其中覆盖不准确还包括一船多掩膜。与图~\ref{fig:qualspecial} 的区别在于，重复掩膜可能具有正确的像素并集，却在逐实例匹配中增加虚警。该文的选例未与本文测试图按编号配对，因而仅用于比较错误类型。本文对级联结构的同图观察以 GCBANet 存档为依据。
+
+\clearpage
+\paragraph{SAR 专用网络。}
+图~\ref{fig:qualssdd} 中，PSeg-SSDD 编号 21 的目标被各方法检出，DACF-Net 和 LFG-Net 各增加 1 次虚警。编号 98 上，弱对比采样模型保留了目标，同时加入杂波采样的模型则漏检。编号 129 中，增加杂波采样后，虚警由 3 次减至 1 次，两种配置均检出 2 艘船。编号 92 上，两种采样配置均漏检，DACF-Net 正确检出且无虚警，LFG-Net 检出的同时产生 4 次虚警。上述差异说明，评价近岸杂波抑制时需要同时报告漏警和虚警。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/qual_ssdd.png}
+\caption{PSeg-SSDD 专用网络与采样消融。DACF-Net 和 LFG-Net 为本地训练的单视图配置，后两列为本文第一组本域微调的四旋转配置，掩膜监督相同。每行采用相同窗口，超出图像范围的部分补黑。}
+\label{fig:qualssdd}
+\end{figure}
+
+\clearpage
+\subsection{大船分支与轻量化的定性消融}
+图~\ref{fig:qualablate} 采用第一组模型考察大船信息的来源。编号 1865 中，去掉大船分支和共享掩膜头均漏检，保留独立大船掩膜头的两种方案则检出该船。编号 1876 中，共享头与独立头的前景交并比分别为 71.24\% 和 70.75\%，去掉大船分支后没有预测达到阈值。两例共同表明，独立掩膜头和额外检测路径的作用随目标而异。编号 968 中，逐通道学生漏检 1 艘，整幅图像的前景缺失率由 3.85\% 增至 25.55\%。编号 1783 则呈现额外检测引入的代价。保留大船分支后，检出数保持为 1，虚警由 1 次增至 2 次，外溢率从 6.03\% 上升至 40.18\%。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/qual_ablate.png}
+\caption{HRSID 第一组模型的同图消融。去大船分支仅保留本文双旋转加筛选的通用路径。共享头保留大船检测器并复用通用掩膜头。逐通道学生仅替换通用掩膜头，保留独立大船分支。最右列为完整的双旋转加筛选配置。色标与图~\ref{fig:qualgeneral} 一致。}
+\label{fig:qualablate}
+\end{figure}
