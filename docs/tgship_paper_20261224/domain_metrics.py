@@ -26,6 +26,13 @@ def group(title):
 
 
 def row(name, views, parameters, metrics, n=1, *, fps=None):
+    # 架构出处随方法名重复标注，各行指标由本项目在相应划分复评。
+    sources = {
+        "Mask R-CNN": "exmask", "CAT": "exmask,excat",
+        "CAT 完整遍历": "exmask,excat", "DACF-Net": "exdacf", "LFG-Net": "exlfg",
+    }
+    if not name.startswith(G):
+        name += r"~\cite{" + sources[name] + "}"
     cells = [name, str(views), f"{parameters / 1e6:.2f}"]
     for key in FIELDS:
         x = metrics.get(key)

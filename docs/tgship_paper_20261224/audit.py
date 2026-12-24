@@ -11,6 +11,9 @@ import re
 import sys
 import fitz
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from table_refs import reference_columns, cited
+
 HERE = Path(__file__).resolve().parent
 
 
@@ -28,7 +31,7 @@ def rows(tex, dataset):
         elif line.count("&") == 13 and not line.startswith("方法"):
             values = [x.strip() for x in line.rstrip("%\\").split("&")]
             assert section and len(values) == 14
-            values = [re.sub(r"\\cite\{[^}]+\}", "", t).replace("$", "").replace("^{*}", "*")
+            values = [re.sub(r"\\cite\{[^}]+\}", "", t).replace("~", "").replace("$", "").replace("^{*}", "*")
                       .replace(r"^{\ddagger}", "‡").replace(r"^{\ast}", "*")
                       .replace(r"\pm", "±").replace("--", "") for t in values]
             groups.append([dataset, section] + values)
@@ -98,6 +101,13 @@ def main(work, out):
         ("Instance-RSDD", rsdd, 19, 18, ("55.057", "71.485", "70.519")),
     ]:
         r = rows(s, dataset)
+        citations = reference_columns(s, dataset, {key:n for n,key in enumerate(keys,1)})
+        assert len(citations) == len(r)
+        # 按 PDF 内部目标逐条核对，不能只检查是否存在方括号。
+        expected = cited(s.split(r"\begin{tabular*}")[-1].split(r"\end{tabular*}")[0])
+        found = [link["nameddest"][5:] for link in doc[i-1].get_links()
+                 if link.get("nameddest","").startswith("cite.") and link.get("page",-1) >= 0]
+        assert sorted(found) == sorted(expected), (dataset, found, expected)
         assert len(r) == count, (dataset, len(r))
         assert all(t in doc[i-1].get_text() for t in test), dataset
         assert all(all(v in doc[i-1].get_text() for v in re.findall(r"\d+\.\d+", " ".join(row[4:]))) for row in r)
@@ -105,9 +115,10 @@ def main(work, out):
                 "AP", "AP50", "AP75", "AP_S", "AP_M", "AP_L", "虚警", "漏警", "缺失率_%", "外溢率_%", "FPS"]
         with (out / (dataset + ".csv")).open("w", newline="", encoding="utf-8-sig") as f:
             writer = csv.writer(f)
-            writer.writerow(head)
-            writer.writerows(r)
-        tables[dataset] = dict(rows=count, page=i)
+            writer.writerow(head + ["方法或基础架构文献", "数值来源文献"])
+            writer.writerows(a + b for a, b in zip(r, citations))
+        tables[dataset] = dict(rows=count, page=i, cited_methods=sum(bool(x) for x,_ in citations),
+                               cited_results=sum(bool(y) for _,y in citations))
     result = dict(pages=len(doc), tables=body.count(r"\begin{table}"), figures=body.count(r"\begin{figure}"),
                   references=len(keys), comparisons=tables, vector_pages=sorted(set(colored)),
                   qualitative_pages=panels)
