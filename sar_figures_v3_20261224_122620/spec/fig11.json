@@ -1,0 +1,550 @@
+{
+  "figure": "11",
+  "canvas": {
+    "width": 1800,
+    "height": 1000,
+    "coord": "relative_0_1000",
+    "print_width_mm": 178,
+    "background": "#FFFFFF"
+  },
+  "groups": [
+    {
+      "id": "decode",
+      "label": "(a)   decode",
+      "bbox": [
+        8.888889,
+        17.0,
+        519.444444,
+        749.0
+      ],
+      "label_at": [
+        16.666667,
+        39.0
+      ]
+    },
+    {
+      "id": "score",
+      "label": "(b)   score",
+      "bbox": [
+        530.555556,
+        17.0,
+        991.666667,
+        203.0
+      ],
+      "label_at": [
+        538.333333,
+        39.0
+      ]
+    },
+    {
+      "id": "alternates",
+      "label": "(c)   Mask NMS & alternatives",
+      "bbox": [
+        530.555556,
+        223.0,
+        991.666667,
+        749.0
+      ],
+      "label_at": [
+        538.333333,
+        245.0
+      ]
+    },
+    {
+      "id": "calibration",
+      "label": "(d)   calibration",
+      "bbox": [
+        8.888889,
+        781.0,
+        991.666667,
+        985.0
+      ],
+      "label_at": [
+        16.666667,
+        803.0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "fields",
+      "x": 267.222222,
+      "y": 100.0,
+      "w": 470.0,
+      "h": 76.0,
+      "label": "A, V, Â, V̂ = projected fields after σ; Cₜ(X): X > t →\nouter contours → COCO polygon → re-rasterised",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "certainty",
+      "x": 267.222222,
+      "y": 193.0,
+      "w": 456.111111,
+      "h": 69.0,
+      "label": "U = Σ_{A>0.5} A / max(1, |A>0.5| + Σ_{A≤0.5} A)",
+      "shape": "note",
+      "role": "main_mask"
+    },
+    {
+      "id": "gate",
+      "x": 87.777778,
+      "y": 449.0,
+      "w": 146.111111,
+      "h": 181.0,
+      "label": "4 ≤ L ≤ 108 ?",
+      "shape": "diamond",
+      "role": "rule"
+    },
+    {
+      "id": "blend",
+      "x": 293.888889,
+      "y": 341.0,
+      "w": 245.555556,
+      "h": 160.0,
+      "label": "A′ = 0.35A + 0.65Â\nV′ = 0.30V + 0.70V̂\nH = [C₀.₅₀(V′) + 2·C₀.₄₂(V′)] / 3\nM = 0.55A′ + 0.45H",
+      "shape": "op",
+      "role": "boundary"
+    },
+    {
+      "id": "threshold",
+      "x": 293.888889,
+      "y": 514.0,
+      "w": 245.555556,
+      "h": 116.0,
+      "label": "adapt_diagonal: M > 0.42\nif L < 20, else M > 0.52 ·\nplain: M > 0.50 †",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "outside",
+      "x": 293.888889,
+      "y": 665.0,
+      "w": 245.555556,
+      "h": 117.0,
+      "label": "M = 0.4A + 0.2·C₀.₅₀(V)\n+ 0.4·C₀.₄₂(V)\nM > 0.50 · A′ = A",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "skip",
+      "x": 471.111111,
+      "y": 588.0,
+      "w": 77.222222,
+      "h": 102.0,
+      "label": "empty\nmain mask\n→ skip",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "first",
+      "x": 651.111111,
+      "y": 118.0,
+      "w": 206.666667,
+      "h": 107.0,
+      "label": "s₀ = min(1, d^0.72 · q₀^0.5 ·\nQ^0.15 · U²)",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "adjust",
+      "x": 880.0,
+      "y": 118.0,
+      "w": 198.333333,
+      "h": 107.0,
+      "label": "s = min(1, s₀ ·\n(max(0.001, p) / d)^0.432)",
+      "shape": "op",
+      "role": "query"
+    },
+    {
+      "id": "sort1",
+      "x": 601.666667,
+      "y": 318.0,
+      "w": 101.111111,
+      "h": 69.0,
+      "label": "sort by s ↓",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "nms",
+      "x": 826.666667,
+      "y": 318.0,
+      "w": 301.666667,
+      "h": 82.0,
+      "label": "Mask NMS: main vs kept main,\nIoU > 0.60 → drop",
+      "shape": "merge",
+      "role": "rule"
+    },
+    {
+      "id": "gate_alt",
+      "x": 763.888889,
+      "y": 422.0,
+      "w": 393.333333,
+      "h": 62.0,
+      "label": "if d·U ≥ 0.035: ≤ 6 distinct alternatives per main",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "alt_fork",
+      "x": 763.888889,
+      "y": 476.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "top",
+      "x": 763.888889,
+      "y": 695.0,
+      "w": 324.444444,
+      "h": 62.0,
+      "label": "main + alternatives → top 100",
+      "shape": "merge",
+      "role": "rule"
+    },
+    {
+      "id": "adapt",
+      "x": 649.444444,
+      "y": 570.0,
+      "w": 212.777778,
+      "h": 142.0,
+      "label": "adapt_diagonal\nA′ > 0.15, A′ > 0.85 (×0.05)\nraw A, 4 diagonal half-pixel\noffsets (×0.014)",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "plain",
+      "x": 875.555556,
+      "y": 570.0,
+      "w": 212.777778,
+      "h": 142.0,
+      "label": "plain\nA > 0.20, A > 0.82 (×0.05)\nraw A, 4 axial half-pixel\noffsets (×0.014)",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "f",
+      "x": 276.111111,
+      "y": 897.0,
+      "w": 461.111111,
+      "h": 109.0,
+      "label": "f = [1, z, a, max(a, 0), r, a·z, r·z]\nz = logit(s) · a = ln(√area / 24) · r = |ln(w_box / h_box)|",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "calib",
+      "x": 623.888889,
+      "y": 897.0,
+      "w": 145.0,
+      "h": 83.0,
+      "label": "σ(f · β_recipe)",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "sort",
+      "x": 777.777778,
+      "y": 897.0,
+      "w": 78.333333,
+      "h": 83.0,
+      "label": "sort",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "base",
+      "x": 905.0,
+      "y": 897.0,
+      "w": 98.333333,
+      "h": 83.0,
+      "label": "base",
+      "shape": "tag",
+      "role": "data"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e01",
+      "from": "gate",
+      "to": "blend",
+      "from_port": "N",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          87.777778,
+          284.0
+        ]
+      ],
+      "label": "yes",
+      "label_at": [
+        129.444444,
+        270.0
+      ]
+    },
+    {
+      "id": "e02",
+      "from": "blend",
+      "to": "threshold",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e03",
+      "from": "gate",
+      "to": "outside",
+      "from_port": "S",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          87.777778,
+          687.0
+        ]
+      ],
+      "label": "no",
+      "label_at": [
+        127.777778,
+        671.0
+      ]
+    },
+    {
+      "id": "e04",
+      "from": "threshold",
+      "to": "skip",
+      "from_port": "E",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          471.111111,
+          502.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e05",
+      "from": "outside",
+      "to": "skip",
+      "from_port": "E",
+      "to_port": "S",
+      "style": "data",
+      "via": [
+        [
+          471.111111,
+          675.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e06",
+      "from": "first",
+      "to": "adjust",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e07",
+      "from": "sort1",
+      "to": "nms",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e08",
+      "from": "nms",
+      "to": "gate_alt",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          826.666667,
+          371.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e09",
+      "from": "gate_alt",
+      "to": "alt_fork",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e10",
+      "from": "alt_fork",
+      "to": "adapt",
+      "from_port": "W",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          649.444444,
+          476.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e11",
+      "from": "adapt",
+      "to": "top",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          649.444444,
+          651.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e12",
+      "from": "alt_fork",
+      "to": "plain",
+      "from_port": "E",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          875.555556,
+          476.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e13",
+      "from": "plain",
+      "to": "top",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          875.555556,
+          651.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e14",
+      "from": "top",
+      "to": "f",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          763.888889,
+          764.0
+        ],
+        [
+          276.111111,
+          764.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e15",
+      "from": "f",
+      "to": "calib",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e16",
+      "from": "calib",
+      "to": "sort",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e17",
+      "from": "sort",
+      "to": "base",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    }
+  ],
+  "repeat_brackets": [],
+  "asserts": {},
+  "required_text": [
+    "A, V, Â, V̂ = projected fields after σ; Cₜ(X): X > t → outer contours → COCO polygon → re-rasterised",
+    "U = Σ_{A>0.5} A / max(1, |A>0.5| + Σ_{A≤0.5} A)",
+    "4 ≤ L ≤ 108 ?",
+    "A′ = 0.35A + 0.65Â V′ = 0.30V + 0.70V̂ H = [C₀.₅₀(V′) + 2·C₀.₄₂(V′)] / 3 M = 0.55A′ + 0.45H",
+    "adapt_diagonal: M > 0.42 if L < 20, else M > 0.52 · plain: M > 0.50 †",
+    "M = 0.4A + 0.2·C₀.₅₀(V) + 0.4·C₀.₄₂(V) M > 0.50 · A′ = A",
+    "empty main mask → skip",
+    "s₀ = min(1, d^0.72 · q₀^0.5 · Q^0.15 · U²)",
+    "s = min(1, s₀ · (max(0.001, p) / d)^0.432)",
+    "sort by s ↓",
+    "Mask NMS: main vs kept main, IoU > 0.60 → drop",
+    "if d·U ≥ 0.035: ≤ 6 distinct alternatives per main",
+    "main + alternatives → top 100",
+    "adapt_diagonal A′ > 0.15, A′ > 0.85 (×0.05) raw A, 4 diagonal half-pixel offsets (×0.014)",
+    "plain A > 0.20, A > 0.82 (×0.05) raw A, 4 axial half-pixel offsets (×0.014)",
+    "f = [1, z, a, max(a, 0), r, a·z, r·z] z = logit(s) · a = ln(√area / 24) · r = |ln(w_box / h_box)|",
+    "σ(f · β_recipe)",
+    "sort",
+    "base",
+    "yes",
+    "no",
+    "(a) decode",
+    "(b) score",
+    "(c) Mask NMS & alternatives",
+    "(d) calibration"
+  ],
+  "forbidden_text": [
+    "FPN",
+    "RoIAlign",
+    "Mamba",
+    "FFT",
+    "attention fusion",
+    "SOTA",
+    "state-of-the-art",
+    "novel",
+    "AP",
+    "FPS",
+    "shared backbone",
+    "half_trim",
+    "CUDA Graph",
+    "dual2"
+  ],
+  "narrow": false
+}

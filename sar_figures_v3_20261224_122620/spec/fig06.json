@@ -1,0 +1,896 @@
+{
+  "figure": "06",
+  "canvas": {
+    "width": 1800,
+    "height": 1000,
+    "coord": "relative_0_1000",
+    "print_width_mm": 178,
+    "background": "#FFFFFF"
+  },
+  "groups": [
+    {
+      "id": "heads",
+      "label": "(a)  heads",
+      "bbox": [
+        6.666667,
+        16.0,
+        417.777778,
+        984.0
+      ],
+      "label_at": [
+        14.444444,
+        38.0
+      ]
+    },
+    {
+      "id": "view",
+      "label": "(b)  per-view decode",
+      "bbox": [
+        426.666667,
+        16.0,
+        681.111111,
+        984.0
+      ],
+      "label_at": [
+        434.444444,
+        38.0
+      ]
+    },
+    {
+      "id": "vote",
+      "label": "(c)  per-detector fusion",
+      "bbox": [
+        690.0,
+        16.0,
+        993.333333,
+        547.0
+      ],
+      "label_at": [
+        697.777778,
+        38.0
+      ]
+    },
+    {
+      "id": "pair",
+      "label": "(d)  pair only",
+      "bbox": [
+        690.0,
+        562.0,
+        993.333333,
+        984.0
+      ],
+      "label_at": [
+        697.777778,
+        584.0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Y",
+      "x": 61.666667,
+      "y": 251.0,
+      "w": 90.555556,
+      "h": 113.0,
+      "label": "Y ·\n96×(S/4)²",
+      "shape": "plane",
+      "role": "main_det"
+    },
+    {
+      "id": "Y_split",
+      "x": 115.0,
+      "y": 251.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "foreground",
+      "x": 167.777778,
+      "y": 251.0,
+      "w": 69.444444,
+      "h": 98.0,
+      "label": "3×3→64 ·\n1×1→4",
+      "shape": "op",
+      "role": "main_det"
+    },
+    {
+      "id": "F4",
+      "x": 261.111111,
+      "y": 251.0,
+      "w": 90.0,
+      "h": 103.0,
+      "label": "F₄ logits ·\n4×(S/4)²",
+      "shape": "plane",
+      "role": "main_det"
+    },
+    {
+      "id": "fg_split",
+      "x": 316.666667,
+      "y": 251.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "sigmoid",
+      "x": 342.222222,
+      "y": 251.0,
+      "w": 25.555556,
+      "h": 46.0,
+      "label": "σ",
+      "shape": "mean_circle",
+      "role": "rule"
+    },
+    {
+      "id": "cat",
+      "x": 386.111111,
+      "y": 251.0,
+      "w": 31.666667,
+      "h": 57.0,
+      "label": "ⓒ",
+      "shape": "concat",
+      "role": "main_det"
+    },
+    {
+      "id": "ch100",
+      "x": 349.444444,
+      "y": 312.0,
+      "w": 38.888889,
+      "h": 43.0,
+      "label": "100",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "align",
+      "x": 317.222222,
+      "y": 408.0,
+      "w": 170.555556,
+      "h": 83.0,
+      "label": "3×3→96 · 3×3→80",
+      "shape": "op",
+      "role": "main_det"
+    },
+    {
+      "id": "heads_split",
+      "x": 317.222222,
+      "y": 511.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "centre",
+      "x": 244.444444,
+      "y": 612.0,
+      "w": 88.333333,
+      "h": 90.0,
+      "label": "3×3→64 ·\n1×1→2",
+      "shape": "op",
+      "role": "main_det"
+    },
+    {
+      "id": "centre_out",
+      "x": 244.444444,
+      "y": 785.0,
+      "w": 96.111111,
+      "h": 139.0,
+      "label": "o, q_det ·\n2×(S/4)²",
+      "shape": "plane",
+      "role": "main_det"
+    },
+    {
+      "id": "box",
+      "x": 353.888889,
+      "y": 612.0,
+      "w": 88.333333,
+      "h": 90.0,
+      "label": "3×3→64 ·\n1×1→4",
+      "shape": "op",
+      "role": "main_det"
+    },
+    {
+      "id": "box_out",
+      "x": 353.888889,
+      "y": 785.0,
+      "w": 107.222222,
+      "h": 139.0,
+      "label": "δx, δy,\nt_w, t_h ·\n4×(S/4)²",
+      "shape": "plane",
+      "role": "main_det"
+    },
+    {
+      "id": "shuffle",
+      "x": 98.333333,
+      "y": 407.0,
+      "w": 126.666667,
+      "h": 82.0,
+      "label": "PixelShuffle₂",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "fg_map",
+      "x": 98.333333,
+      "y": 610.0,
+      "w": 120.0,
+      "h": 126.0,
+      "label": "1×(S/2)²",
+      "shape": "plane",
+      "role": "rule"
+    },
+    {
+      "id": "train_note",
+      "x": 98.333333,
+      "y": 785.0,
+      "w": 158.333333,
+      "h": 133.0,
+      "label": "training target only ·\nignored for boxes",
+      "shape": "tag",
+      "role": "rule"
+    },
+    {
+      "id": "stride",
+      "x": 212.222222,
+      "y": 931.0,
+      "w": 322.222222,
+      "h": 63.0,
+      "label": "one detection grid, stride 4",
+      "shape": "plain",
+      "role": "main_det",
+      "primary": true
+    },
+    {
+      "id": "repeat",
+      "x": 553.888889,
+      "y": 105.0,
+      "w": 222.777778,
+      "h": 56.0,
+      "label": "↻ per view (V views)",
+      "shape": "tag",
+      "role": "main_det"
+    },
+    {
+      "id": "max",
+      "x": 553.888889,
+      "y": 201.0,
+      "w": 225.555556,
+      "h": 64.0,
+      "label": "3×3 local max on o",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "top",
+      "x": 553.888889,
+      "y": 310.0,
+      "w": 225.555556,
+      "h": 62.0,
+      "label": "top 192 by σ(2o)·σ(q_det)",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "decode",
+      "x": 553.888889,
+      "y": 440.0,
+      "w": 225.555556,
+      "h": 106.0,
+      "label": "centre = 4(g + 0.5 + δ) ·\nw,h = 28·exp(clip(t, −3, 3.5))",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "vote",
+      "x": 553.888889,
+      "y": 590.0,
+      "w": 225.555556,
+      "h": 106.0,
+      "label": "3×3 neighbour vote: IoU ≥ 0.45,\nweight σ(o)³σ(q_det)²IoU²",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "filter",
+      "x": 553.888889,
+      "y": 718.0,
+      "w": 225.555556,
+      "h": 62.0,
+      "label": "score ≥ 0.005",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "restore",
+      "x": 553.888889,
+      "y": 819.0,
+      "w": 225.555556,
+      "h": 62.0,
+      "label": "inverse rotate / rescale → 800²",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "view_nms",
+      "x": 553.888889,
+      "y": 923.0,
+      "w": 225.555556,
+      "h": 63.0,
+      "label": "view NMS 0.52 · top 100",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "anchors",
+      "x": 841.666667,
+      "y": 95.0,
+      "w": 272.777778,
+      "h": 47.0,
+      "label": "anchors: cross-view NMS 0.48",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "select",
+      "x": 841.666667,
+      "y": 165.0,
+      "w": 272.777778,
+      "h": 47.0,
+      "label": "≤ 1 vote per view per cluster",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "coords",
+      "x": 841.666667,
+      "y": 235.0,
+      "w": 272.777778,
+      "h": 47.0,
+      "label": "coordinates weighted by s^1.5",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "cluster",
+      "x": 841.666667,
+      "y": 318.0,
+      "w": 272.777778,
+      "h": 76.0,
+      "label": "score = (0.8·Σs/V + 0.2·s_anchor)·\n(0.7 + 0.3·IoU_w)",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "clip",
+      "x": 841.666667,
+      "y": 402.0,
+      "w": 272.777778,
+      "h": 47.0,
+      "label": "x₂, y₂ + 1, clip to 800",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "cut",
+      "x": 841.666667,
+      "y": 472.0,
+      "w": 272.777778,
+      "h": 47.0,
+      "label": "score ≥ 0.02",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "note_V",
+      "x": 841.666667,
+      "y": 520.0,
+      "w": 283.333333,
+      "h": 40.0,
+      "label": "V = number of views (16 for ALL×R4)",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "D1_list",
+      "x": 769.444444,
+      "y": 647.0,
+      "w": 112.222222,
+      "h": 64.0,
+      "label": "from D₁",
+      "shape": "box_list",
+      "role": "data"
+    },
+    {
+      "id": "D2_list",
+      "x": 913.888889,
+      "y": 647.0,
+      "w": 112.222222,
+      "h": 64.0,
+      "label": "from D₂",
+      "shape": "box_list",
+      "role": "data"
+    },
+    {
+      "id": "merge",
+      "x": 841.666667,
+      "y": 738.0,
+      "w": 273.888889,
+      "h": 75.0,
+      "label": "box merge: IoU ≥ 0.53 ·\n≤ 1 vote per detector",
+      "shape": "merge",
+      "role": "rule"
+    },
+    {
+      "id": "score",
+      "x": 841.666667,
+      "y": 819.0,
+      "w": 273.888889,
+      "h": 44.0,
+      "label": "score = 0.8·mean + 0.2·max",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "score_filter",
+      "x": 768.333333,
+      "y": 903.0,
+      "w": 121.111111,
+      "h": 59.0,
+      "label": "score ≥ 0.02",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "B",
+      "x": 915.0,
+      "y": 903.0,
+      "w": 132.777778,
+      "h": 68.0,
+      "label": "B [N,5], N ≤ 100",
+      "shape": "box_list",
+      "role": "data"
+    },
+    {
+      "id": "mono",
+      "x": 841.666667,
+      "y": 958.0,
+      "w": 281.111111,
+      "h": 40.0,
+      "label": "mono: single list, same 0.02 filter",
+      "shape": "plain",
+      "role": "rule"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e01",
+      "from": "Y",
+      "to": "Y_split",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e02",
+      "from": "Y_split",
+      "to": "foreground",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e03",
+      "from": "foreground",
+      "to": "F4",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e04",
+      "from": "F4",
+      "to": "fg_split",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e05",
+      "from": "fg_split",
+      "to": "sigmoid",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e06",
+      "from": "sigmoid",
+      "to": "cat",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e07",
+      "from": "Y_split",
+      "to": "cat",
+      "from_port": "N",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          115.0,
+          121.0
+        ],
+        [
+          386.111111,
+          121.0
+        ]
+      ],
+      "label": "Y",
+      "label_at": [
+        250.0,
+        96.0
+      ]
+    },
+    {
+      "id": "e08",
+      "from": "cat",
+      "to": "align",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          386.111111,
+          343.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e09",
+      "from": "align",
+      "to": "heads_split",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e10",
+      "from": "heads_split",
+      "to": "centre",
+      "from_port": "W",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          244.444444,
+          511.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e11",
+      "from": "centre",
+      "to": "centre_out",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e12",
+      "from": "heads_split",
+      "to": "box",
+      "from_port": "E",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          353.888889,
+          511.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e13",
+      "from": "box",
+      "to": "box_out",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e14",
+      "from": "fg_split",
+      "to": "shuffle",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          316.666667,
+          333.0
+        ],
+        [
+          98.333333,
+          333.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e15",
+      "from": "shuffle",
+      "to": "fg_map",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e16",
+      "from": "max",
+      "to": "top",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e17",
+      "from": "top",
+      "to": "decode",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e18",
+      "from": "decode",
+      "to": "vote",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e19",
+      "from": "vote",
+      "to": "filter",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e20",
+      "from": "filter",
+      "to": "restore",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e21",
+      "from": "restore",
+      "to": "view_nms",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e22",
+      "from": "anchors",
+      "to": "select",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e23",
+      "from": "select",
+      "to": "coords",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e24",
+      "from": "coords",
+      "to": "cluster",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e25",
+      "from": "cluster",
+      "to": "clip",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e26",
+      "from": "clip",
+      "to": "cut",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e27",
+      "from": "D1_list",
+      "to": "merge",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          769.444444,
+          690.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e28",
+      "from": "D2_list",
+      "to": "merge",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          913.888889,
+          690.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e29",
+      "from": "merge",
+      "to": "score",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e30",
+      "from": "score",
+      "to": "score_filter",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          768.333333,
+          856.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e31",
+      "from": "score_filter",
+      "to": "B",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    }
+  ],
+  "repeat_brackets": [],
+  "asserts": {},
+  "required_text": [
+    "Y · 96×(S/4)²",
+    "3×3→64 · 1×1→4",
+    "F₄ logits · 4×(S/4)²",
+    "σ",
+    "ⓒ",
+    "100",
+    "3×3→96 · 3×3→80",
+    "3×3→64 · 1×1→2",
+    "o, q_det · 2×(S/4)²",
+    "δx, δy, t_w, t_h · 4×(S/4)²",
+    "PixelShuffle₂",
+    "1×(S/2)²",
+    "training target only · ignored for boxes",
+    "one detection grid, stride 4",
+    "↻ per view (V views)",
+    "3×3 local max on o",
+    "top 192 by σ(2o)·σ(q_det)",
+    "centre = 4(g + 0.5 + δ) · w,h = 28·exp(clip(t, −3, 3.5))",
+    "3×3 neighbour vote: IoU ≥ 0.45, weight σ(o)³σ(q_det)²IoU²",
+    "score ≥ 0.005",
+    "inverse rotate / rescale → 800²",
+    "view NMS 0.52 · top 100",
+    "anchors: cross-view NMS 0.48",
+    "≤ 1 vote per view per cluster",
+    "coordinates weighted by s^1.5",
+    "score = (0.8·Σs/V + 0.2·s_anchor)· (0.7 + 0.3·IoU_w)",
+    "x₂, y₂ + 1, clip to 800",
+    "score ≥ 0.02",
+    "V = number of views (16 for ALL×R4)",
+    "from D₁",
+    "from D₂",
+    "box merge: IoU ≥ 0.53 · ≤ 1 vote per detector",
+    "score = 0.8·mean + 0.2·max",
+    "B [N,5], N ≤ 100",
+    "mono: single list, same 0.02 filter",
+    "Y",
+    "(a) heads",
+    "(b) per-view decode",
+    "(c) per-detector fusion",
+    "(d) pair only"
+  ],
+  "forbidden_text": [
+    "FPN",
+    "RoIAlign",
+    "Mamba",
+    "FFT",
+    "attention fusion",
+    "SOTA",
+    "state-of-the-art",
+    "novel",
+    "AP",
+    "FPS",
+    "shared backbone",
+    "half_trim",
+    "CUDA Graph",
+    "dual2"
+  ],
+  "narrow": false
+}

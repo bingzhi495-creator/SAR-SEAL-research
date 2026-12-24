@@ -1,0 +1,452 @@
+{
+  "figure": "13",
+  "canvas": {
+    "width": 1800,
+    "height": 900,
+    "coord": "relative_0_1000",
+    "print_width_mm": 178,
+    "background": "#FFFFFF"
+  },
+  "groups": [],
+  "nodes": [
+    {
+      "id": "base",
+      "x": 84.444444,
+      "y": 200.0,
+      "w": 143.333333,
+      "h": 171.111111,
+      "label": "base rows ·\ncalibrated main\n+ alternates",
+      "shape": "instance_list",
+      "role": "main_mask"
+    },
+    {
+      "id": "large",
+      "x": 68.333333,
+      "y": 622.222222,
+      "w": 114.444444,
+      "h": 164.444444,
+      "label": "old + low ·\nlarge candidates",
+      "shape": "instance_list",
+      "role": "large"
+    },
+    {
+      "id": "area",
+      "x": 188.888889,
+      "y": 622.222222,
+      "w": 94.444444,
+      "h": 168.888889,
+      "label": "main mask\n(A > 0.28)\narea ≥ 4200",
+      "shape": "op",
+      "role": "large"
+    },
+    {
+      "id": "side",
+      "x": 302.222222,
+      "y": 622.222222,
+      "w": 93.333333,
+      "h": 168.888889,
+      "label": "mask bbox\nlong side\n≥ 110",
+      "shape": "op",
+      "role": "large"
+    },
+    {
+      "id": "agree",
+      "x": 433.333333,
+      "y": 622.222222,
+      "w": 132.222222,
+      "h": 168.888889,
+      "label": "J = IoU(mask bbox,\nprompt box)\n≥ 0.25",
+      "shape": "op",
+      "role": "large"
+    },
+    {
+      "id": "score",
+      "x": 241.111111,
+      "y": 815.555556,
+      "w": 452.222222,
+      "h": 108.888889,
+      "label": "sᴸ = min(0.999, d^0.58·q₀^0.34·U^1.25·(0.35 + 0.65Q)·(0.5 + 0.5J))",
+      "shape": "op",
+      "role": "large"
+    },
+    {
+      "id": "sort",
+      "x": 453.888889,
+      "y": 403.333333,
+      "w": 120.0,
+      "h": 126.666667,
+      "label": "sort all rows\nby score ↓",
+      "shape": "merge",
+      "role": "rule"
+    },
+    {
+      "id": "compare",
+      "x": 545.555556,
+      "y": 403.333333,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "all",
+      "x": 696.666667,
+      "y": 158.888889,
+      "w": 132.222222,
+      "h": 97.777778,
+      "label": "kept (all)",
+      "shape": "instance_list",
+      "role": "data"
+    },
+    {
+      "id": "all_note",
+      "x": 696.666667,
+      "y": 60.0,
+      "w": 235.555556,
+      "h": 84.444444,
+      "label": "new large main → compare with\nkept (all)",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "main",
+      "x": 696.666667,
+      "y": 650.0,
+      "w": 132.222222,
+      "h": 97.777778,
+      "label": "kept large mains",
+      "shape": "instance_list",
+      "role": "data"
+    },
+    {
+      "id": "main_note",
+      "x": 696.666667,
+      "y": 748.888889,
+      "w": 235.555556,
+      "h": 84.444444,
+      "label": "main row → compare with\nkept large mains only",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "rule",
+      "x": 696.666667,
+      "y": 403.333333,
+      "w": 136.111111,
+      "h": 140.0,
+      "label": "max mask IoU\n> 0.60 → drop",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "asym",
+      "x": 293.888889,
+      "y": 140.0,
+      "w": 247.777778,
+      "h": 64.444444,
+      "label": "no second dedup among main rows",
+      "shape": "note",
+      "role": "rule"
+    },
+    {
+      "id": "accepted",
+      "x": 795.555556,
+      "y": 403.333333,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "alt",
+      "x": 903.888889,
+      "y": 651.111111,
+      "w": 172.222222,
+      "h": 171.111111,
+      "label": "kept large main + distinct\nnon-empty 0.50 mask\n→ alt at 0.07·sᴸ",
+      "shape": "op",
+      "role": "large"
+    },
+    {
+      "id": "top",
+      "x": 908.888889,
+      "y": 403.333333,
+      "w": 147.777778,
+      "h": 102.222222,
+      "label": "sort → top 100",
+      "shape": "op",
+      "role": "rule",
+      "primary": true
+    },
+    {
+      "id": "result",
+      "x": 908.888889,
+      "y": 158.888889,
+      "w": 120.0,
+      "h": 122.222222,
+      "label": "merged",
+      "shape": "instance_list",
+      "role": "data",
+      "primary": true
+    },
+    {
+      "id": "level",
+      "x": 500.0,
+      "y": 935.555556,
+      "w": 955.555556,
+      "h": 66.666667,
+      "label": "level = 1 (0.28 main / 0.50 alt) · boost = 0",
+      "shape": "plain",
+      "role": "rule"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e01",
+      "from": "base",
+      "to": "sort",
+      "from_port": "E",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          453.888889,
+          200.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e02",
+      "from": "large",
+      "to": "area",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e03",
+      "from": "area",
+      "to": "side",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e04",
+      "from": "side",
+      "to": "agree",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e05",
+      "from": "agree",
+      "to": "score",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          433.333333,
+          735.555556
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e06",
+      "from": "score",
+      "to": "sort",
+      "from_port": "E",
+      "to_port": "S",
+      "style": "data",
+      "via": [
+        [
+          512.222222,
+          815.555556
+        ],
+        [
+          512.222222,
+          510.0
+        ],
+        [
+          453.888889,
+          510.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e07",
+      "from": "sort",
+      "to": "compare",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e08",
+      "from": "compare",
+      "to": "all",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          545.555556,
+          158.888889
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e09",
+      "from": "compare",
+      "to": "main",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          545.555556,
+          650.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e10",
+      "from": "all",
+      "to": "rule",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e11",
+      "from": "main",
+      "to": "rule",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e12",
+      "from": "rule",
+      "to": "accepted",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e13",
+      "from": "accepted",
+      "to": "top",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e14",
+      "from": "accepted",
+      "to": "alt",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          795.555556,
+          502.222222
+        ],
+        [
+          836.666667,
+          502.222222
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e15",
+      "from": "alt",
+      "to": "top",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "data",
+      "via": [
+        [
+          941.111111,
+          502.222222
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e16",
+      "from": "top",
+      "to": "result",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "data",
+      "via": [],
+      "label": ""
+    }
+  ],
+  "repeat_brackets": [],
+  "asserts": {},
+  "required_text": [
+    "base rows · calibrated main + alternates",
+    "old + low · large candidates",
+    "main mask (A > 0.28) area ≥ 4200",
+    "mask bbox long side ≥ 110",
+    "J = IoU(mask bbox, prompt box) ≥ 0.25",
+    "sᴸ = min(0.999, d^0.58·q₀^0.34·U^1.25·(0.35 + 0.65Q)·(0.5 + 0.5J))",
+    "sort all rows by score ↓",
+    "kept (all)",
+    "new large main → compare with kept (all)",
+    "kept large mains",
+    "main row → compare with kept large mains only",
+    "max mask IoU > 0.60 → drop",
+    "no second dedup among main rows",
+    "kept large main + distinct non-empty 0.50 mask → alt at 0.07·sᴸ",
+    "sort → top 100",
+    "merged",
+    "level = 1 (0.28 main / 0.50 alt) · boost = 0"
+  ],
+  "forbidden_text": [
+    "FPN",
+    "RoIAlign",
+    "Mamba",
+    "FFT",
+    "attention fusion",
+    "SOTA",
+    "state-of-the-art",
+    "novel",
+    "AP",
+    "FPS",
+    "shared backbone",
+    "half_trim",
+    "CUDA Graph",
+    "dual2"
+  ],
+  "narrow": false
+}

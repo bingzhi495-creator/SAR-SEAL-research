@@ -1,0 +1,545 @@
+{
+  "figure": "14",
+  "canvas": {
+    "width": 1800,
+    "height": 900,
+    "coord": "relative_0_1000",
+    "print_width_mm": 178,
+    "background": "#FFFFFF"
+  },
+  "groups": [
+    {
+      "id": "shore",
+      "label": "(a)  shore: combined",
+      "bbox": [
+        6.666667,
+        13.333333,
+        556.666667,
+        986.666667
+      ],
+      "label_at": [
+        14.444444,
+        37.777778
+      ]
+    },
+    {
+      "id": "complete",
+      "label": "(b)  complete: large_rim",
+      "bbox": [
+        566.666667,
+        13.333333,
+        993.333333,
+        986.666667
+      ],
+      "label_at": [
+        574.444444,
+        37.777778
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "rows",
+      "x": 130.555556,
+      "y": 96.666667,
+      "w": 141.111111,
+      "h": 53.333333,
+      "label": "rows sorted by s ↓",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "eligible",
+      "x": 130.555556,
+      "y": 228.888889,
+      "w": 126.666667,
+      "h": 124.444444,
+      "label": "s ≥ 0.20 ?",
+      "shape": "diamond",
+      "role": "rule"
+    },
+    {
+      "id": "skip",
+      "x": 89.444444,
+      "y": 375.555556,
+      "w": 72.222222,
+      "h": 60.0,
+      "label": "keep s",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "tag",
+      "x": 395.0,
+      "y": 106.666667,
+      "w": 183.333333,
+      "h": 55.555556,
+      "label": "coverage, not IoU",
+      "shape": "tag",
+      "role": "large"
+    },
+    {
+      "id": "share",
+      "x": 395.0,
+      "y": 228.888889,
+      "w": 303.333333,
+      "h": 73.333333,
+      "label": "r = max |M ∩ Mₖ| / |M| over comparison set",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "adjust",
+      "x": 395.0,
+      "y": 333.333333,
+      "w": 258.888889,
+      "h": 60.0,
+      "label": "r > 1/3 → s ×= max(0.15, 1 − r)",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "short",
+      "x": 395.0,
+      "y": 497.777778,
+      "w": 297.777778,
+      "h": 195.555556,
+      "label": "0.20 ≤ s < 0.50 and\nbox long side < 110 ?",
+      "shape": "diamond",
+      "role": "rule"
+    },
+    {
+      "id": "local",
+      "x": 395.0,
+      "y": 723.333333,
+      "w": 306.666667,
+      "h": 191.111111,
+      "label": "local gray test\nenough pixels: σ_bg > 60 and\n(μ_fg − μ_bg)/(σ_bg + 8) < 0.90 → ×0.85\notherwise: < 256 px, σ_fg < 40, long+1\n< 2·(short+1) of min-area rect → ×0.80",
+      "shape": "op",
+      "role": "rule",
+      "primary": true
+    },
+    {
+      "id": "qualify",
+      "x": 157.222222,
+      "y": 723.333333,
+      "w": 123.333333,
+      "h": 120.0,
+      "label": "s ≥ 0.30 ?",
+      "shape": "diamond",
+      "role": "rule"
+    },
+    {
+      "id": "add",
+      "x": 211.666667,
+      "y": 856.666667,
+      "w": 172.222222,
+      "h": 51.111111,
+      "label": "add M to comparison set",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "next",
+      "x": 69.444444,
+      "y": 856.666667,
+      "w": 74.444444,
+      "h": 51.111111,
+      "label": "next row",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "done",
+      "x": 113.888889,
+      "y": 944.444444,
+      "w": 179.444444,
+      "h": 53.333333,
+      "label": "re-sort · no row deleted",
+      "shape": "tag",
+      "role": "main_mask"
+    },
+    {
+      "id": "modes",
+      "x": 347.777778,
+      "y": 936.666667,
+      "w": 270.555556,
+      "h": 80.0,
+      "label": "overlap mode: coverage step only\nno coast label or land mask is used",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "continue",
+      "x": 69.444444,
+      "y": 723.333333,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "M",
+      "x": 674.444444,
+      "y": 203.333333,
+      "w": 133.333333,
+      "h": 266.666667,
+      "label": "",
+      "shape": "rim_grid",
+      "role": "main_mask",
+      "variant": "M"
+    },
+    {
+      "id": "M_desc",
+      "x": 674.444444,
+      "y": 408.888889,
+      "w": 201.111111,
+      "h": 86.666667,
+      "label": "M (s ≥ 0.30,\narea a ≥ 4200)",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "W",
+      "x": 884.444444,
+      "y": 203.333333,
+      "w": 133.333333,
+      "h": 266.666667,
+      "label": "",
+      "shape": "rim_grid",
+      "role": "main_mask",
+      "variant": "W"
+    },
+    {
+      "id": "W_desc",
+      "x": 884.444444,
+      "y": 408.888889,
+      "w": 201.111111,
+      "h": 115.555556,
+      "label": "W: s < 0.30 · IoU ≥ 0.68 ·\n0.76a ≤ |W| ≤ 1.45a ·\nlargest · |W| > a",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "D",
+      "x": 674.444444,
+      "y": 617.777778,
+      "w": 133.333333,
+      "h": 266.666667,
+      "label": "",
+      "shape": "rim_grid",
+      "role": "main_mask",
+      "variant": "D"
+    },
+    {
+      "id": "D_desc",
+      "x": 674.444444,
+      "y": 793.333333,
+      "w": 201.111111,
+      "h": 64.444444,
+      "label": "Dilate₃ₓ₃(M)",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "R",
+      "x": 884.444444,
+      "y": 617.777778,
+      "w": 133.333333,
+      "h": 266.666667,
+      "label": "",
+      "shape": "rim_grid",
+      "role": "main_mask",
+      "variant": "R"
+    },
+    {
+      "id": "R_desc",
+      "x": 884.444444,
+      "y": 793.333333,
+      "w": 201.111111,
+      "h": 64.444444,
+      "label": "M′ = M ∪ (W ∩ Dilate₃ₓ₃(M))",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "local_note",
+      "x": 780.0,
+      "y": 866.666667,
+      "w": 405.555556,
+      "h": 53.333333,
+      "label": "local operator schematic — cell counts are not ship areas",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "parent",
+      "x": 780.0,
+      "y": 937.777778,
+      "w": 402.222222,
+      "h": 77.777778,
+      "label": "score and order unchanged;\nW need not share M's parent or branch",
+      "shape": "note",
+      "role": "rule"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e01",
+      "from": "rows",
+      "to": "eligible",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e02",
+      "from": "eligible",
+      "to": "skip",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          130.555556,
+          317.777778
+        ],
+        [
+          89.444444,
+          317.777778
+        ]
+      ],
+      "label": "no",
+      "label_at": [
+        148.333333,
+        314.444444
+      ]
+    },
+    {
+      "id": "e03",
+      "from": "eligible",
+      "to": "share",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": "yes",
+      "label_at": [
+        217.777778,
+        203.333333
+      ]
+    },
+    {
+      "id": "e04",
+      "from": "share",
+      "to": "adjust",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e05",
+      "from": "adjust",
+      "to": "short",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e06",
+      "from": "short",
+      "to": "local",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": "yes",
+      "label_at": [
+        417.777778,
+        606.666667
+      ]
+    },
+    {
+      "id": "e07",
+      "from": "short",
+      "to": "qualify",
+      "from_port": "W",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          157.222222,
+          497.777778
+        ]
+      ],
+      "label": "no",
+      "label_at": [
+        203.333333,
+        477.777778
+      ]
+    },
+    {
+      "id": "e08",
+      "from": "local",
+      "to": "qualify",
+      "from_port": "W",
+      "to_port": "E",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e09",
+      "from": "qualify",
+      "to": "add",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          157.222222,
+          810.0
+        ]
+      ],
+      "label": "yes",
+      "label_at": [
+        181.111111,
+        807.777778
+      ]
+    },
+    {
+      "id": "e10",
+      "from": "qualify",
+      "to": "continue",
+      "from_port": "W",
+      "to_port": "E",
+      "style": "line",
+      "via": [],
+      "label": "no",
+      "label_at": [
+        82.222222,
+        696.666667
+      ]
+    },
+    {
+      "id": "e11",
+      "from": "skip",
+      "to": "continue",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "line",
+      "via": [
+        [
+          69.444444,
+          441.111111
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e12",
+      "from": "continue",
+      "to": "next",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e13",
+      "from": "add",
+      "to": "next",
+      "from_port": "W",
+      "to_port": "E",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e14",
+      "from": "next",
+      "to": "eligible",
+      "from_port": "W",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          18.888889,
+          856.666667
+        ],
+        [
+          18.888889,
+          228.888889
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e15",
+      "from": "next",
+      "to": "done",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          69.444444,
+          903.333333
+        ]
+      ],
+      "label": ""
+    }
+  ],
+  "repeat_brackets": [],
+  "asserts": {},
+  "required_text": [
+    "rows sorted by s ↓",
+    "s ≥ 0.20 ?",
+    "keep s",
+    "coverage, not IoU",
+    "r = max |M ∩ Mₖ| / |M| over comparison set",
+    "r > 1/3 → s ×= max(0.15, 1 − r)",
+    "0.20 ≤ s < 0.50 and box long side < 110 ?",
+    "local gray test enough pixels: σ_bg > 60 and (μ_fg − μ_bg)/(σ_bg + 8) < 0.90 → ×0.85 otherwise: < 256 px, σ_fg < 40, long+1 < 2·(short+1) of min-area rect → ×0.80",
+    "s ≥ 0.30 ?",
+    "add M to comparison set",
+    "next row",
+    "re-sort · no row deleted",
+    "overlap mode: coverage step only no coast label or land mask is used",
+    "M (s ≥ 0.30, area a ≥ 4200)",
+    "W: s < 0.30 · IoU ≥ 0.68 · 0.76a ≤ |W| ≤ 1.45a · largest · |W| > a",
+    "Dilate₃ₓ₃(M)",
+    "M′ = M ∪ (W ∩ Dilate₃ₓ₃(M))",
+    "local operator schematic — cell counts are not ship areas",
+    "score and order unchanged; W need not share M's parent or branch",
+    "no",
+    "yes",
+    "(a) shore: combined",
+    "(b) complete: large_rim"
+  ],
+  "forbidden_text": [
+    "FPN",
+    "RoIAlign",
+    "Mamba",
+    "FFT",
+    "attention fusion",
+    "SOTA",
+    "state-of-the-art",
+    "novel",
+    "AP",
+    "FPS",
+    "shared backbone",
+    "half_trim",
+    "CUDA Graph",
+    "dual2"
+  ],
+  "narrow": false
+}

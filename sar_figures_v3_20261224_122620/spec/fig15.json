@@ -1,0 +1,464 @@
+{
+  "figure": "15",
+  "canvas": {
+    "width": 1800,
+    "height": 1000,
+    "coord": "relative_0_1000",
+    "print_width_mm": 178,
+    "background": "#FFFFFF"
+  },
+  "groups": [
+    {
+      "id": "scalenet",
+      "label": "",
+      "bbox": [
+        10.0,
+        96.0,
+        346.666667,
+        544.0
+      ],
+      "label_at": [
+        17.777778,
+        118.0
+      ]
+    },
+    {
+      "id": "candidate",
+      "label": "",
+      "bbox": [
+        357.777778,
+        96.0,
+        623.333333,
+        544.0
+      ],
+      "label_at": [
+        365.555556,
+        118.0
+      ]
+    },
+    {
+      "id": "support",
+      "label": "",
+      "bbox": [
+        634.444444,
+        96.0,
+        990.0,
+        544.0
+      ],
+      "label_at": [
+        642.222222,
+        118.0
+      ]
+    },
+    {
+      "id": "boundary",
+      "label": "",
+      "bbox": [
+        10.0,
+        564.0,
+        346.666667,
+        982.0
+      ],
+      "label_at": [
+        17.777778,
+        586.0
+      ]
+    },
+    {
+      "id": "branch",
+      "label": "Large branch",
+      "bbox": [
+        357.777778,
+        564.0,
+        990.0,
+        982.0
+      ],
+      "label_at": [
+        365.555556,
+        586.0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "only",
+      "x": 500.0,
+      "y": 44.0,
+      "w": 980.0,
+      "h": 58.0,
+      "label": "training only — not part of online inference",
+      "shape": "tag",
+      "role": "rule",
+      "primary": true
+    },
+    {
+      "id": "D",
+      "x": 178.333333,
+      "y": 162.0,
+      "w": 200.0,
+      "h": 86.0,
+      "label": "ScaleNet (D₁, D₂)",
+      "shape": "detector",
+      "role": "main_det",
+      "primary": true
+    },
+    {
+      "id": "d_loss",
+      "x": 178.333333,
+      "y": 298.0,
+      "w": 310.0,
+      "h": 106.0,
+      "label": "centre focal + box loc + 0.5·quality BCE\n+ 0.5·(Dice + 5·BCE) [foreground map]",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "loc",
+      "x": 119.444444,
+      "y": 448.0,
+      "w": 193.333333,
+      "h": 132.0,
+      "label": "loc = 2(1 − IoU)\n+ 0.7·SmoothL1(offset)\n+ 0.8·SmoothL1(log size)",
+      "shape": "tag",
+      "role": "rule"
+    },
+    {
+      "id": "quality",
+      "x": 278.888889,
+      "y": 448.0,
+      "w": 111.111111,
+      "h": 132.0,
+      "label": "quality target\n= stopgrad(IoU)",
+      "shape": "tag",
+      "role": "rule"
+    },
+    {
+      "id": "Q",
+      "x": 490.555556,
+      "y": 162.0,
+      "w": 187.777778,
+      "h": 86.0,
+      "label": "CandidateQuery",
+      "shape": "small_net",
+      "role": "query",
+      "primary": true
+    },
+    {
+      "id": "q_loss",
+      "x": 490.555556,
+      "y": 298.0,
+      "w": 138.888889,
+      "h": 106.0,
+      "label": "BCE, soft label",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "soft_target",
+      "x": 490.555556,
+      "y": 448.0,
+      "w": 238.888889,
+      "h": 132.0,
+      "label": "clip((max GT IoU − 0.40)\n/ 0.50, 0, 1)",
+      "shape": "tag",
+      "role": "rule"
+    },
+    {
+      "id": "M",
+      "x": 812.222222,
+      "y": 162.0,
+      "w": 237.777778,
+      "h": 86.0,
+      "label": "Support (M₁, M₂)",
+      "shape": "mask_net",
+      "role": "main_mask",
+      "primary": true
+    },
+    {
+      "id": "m_loss",
+      "x": 812.222222,
+      "y": 298.0,
+      "w": 331.111111,
+      "h": 106.0,
+      "label": "0.58·L_area + 0.42·L_vertex\n+ 0.12·quality BCE + 0.12·presence BCE",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "grid",
+      "x": 736.666667,
+      "y": 448.0,
+      "w": 180.0,
+      "h": 132.0,
+      "label": "per grid: 4·BCE\n+ Dice (positives)\n+ 0.42·boundary-band BCE",
+      "shape": "tag",
+      "role": "rule"
+    },
+    {
+      "id": "bins",
+      "x": 906.666667,
+      "y": 448.0,
+      "w": 142.222222,
+      "h": 132.0,
+      "label": "quality bins:\nσ((IoU − cut)/0.038),\ncut = 0.50 … 0.95",
+      "shape": "tag",
+      "role": "rule"
+    },
+    {
+      "id": "E",
+      "x": 178.333333,
+      "y": 684.0,
+      "w": 180.0,
+      "h": 88.0,
+      "label": "Boundary (E)",
+      "shape": "small_net",
+      "role": "boundary",
+      "primary": true
+    },
+    {
+      "id": "e_loss",
+      "x": 178.333333,
+      "y": 852.0,
+      "w": 304.444444,
+      "h": 132.0,
+      "label": "Dice + 5·BCE + 0.60·band BCE\n+ 0.32·squared Hellinger\n(edge distribution)",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "wide",
+      "x": 515.0,
+      "y": 666.0,
+      "w": 152.222222,
+      "h": 84.0,
+      "label": "wide: from D₁",
+      "shape": "detector",
+      "role": "large_det",
+      "primary": true
+    },
+    {
+      "id": "d_recipe",
+      "x": 515.0,
+      "y": 850.0,
+      "w": 284.444444,
+      "h": 206.0,
+      "label": "1600 steps · batch 8 ·\nsampling large 23% / long 17% /\nwhole image 20% / regular 40%",
+      "shape": "op",
+      "role": "large"
+    },
+    {
+      "id": "longmask",
+      "x": 825.555556,
+      "y": 663.0,
+      "w": 226.666667,
+      "h": 112.0,
+      "label": "longmask: from M₁",
+      "shape": "mask_net",
+      "role": "large_mask",
+      "primary": true
+    },
+    {
+      "id": "m_recipe",
+      "x": 825.555556,
+      "y": 771.0,
+      "w": 304.444444,
+      "h": 72.0,
+      "label": "1000 steps · batch 16 ·\nrepeated long positives",
+      "shape": "op",
+      "role": "large"
+    },
+    {
+      "id": "extra",
+      "x": 825.555556,
+      "y": 896.0,
+      "w": 304.444444,
+      "h": 122.0,
+      "label": "extra positive loss: 0.64·asymmetric Tversky\n(miss 0.72 / spill 0.28) + 0.075·two-axis\nmax-projection (under 1 / over 0.42)",
+      "shape": "tag",
+      "role": "rule"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e01",
+      "from": "D",
+      "to": "d_loss",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "train",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e02",
+      "from": "Q",
+      "to": "q_loss",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "train",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e03",
+      "from": "M",
+      "to": "m_loss",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "train",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e04",
+      "from": "E",
+      "to": "e_loss",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "train",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e05",
+      "from": "q_loss",
+      "to": "soft_target",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "train",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e06",
+      "from": "wide",
+      "to": "d_recipe",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "train",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e07",
+      "from": "longmask",
+      "to": "m_recipe",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "train",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e08",
+      "from": "m_recipe",
+      "to": "extra",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "train",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e09",
+      "from": "d_loss",
+      "to": "loc",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "train",
+      "via": [
+        [
+          119.444444,
+          367.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e10",
+      "from": "d_loss",
+      "to": "quality",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "train",
+      "via": [
+        [
+          278.888889,
+          367.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e11",
+      "from": "m_loss",
+      "to": "grid",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "train",
+      "via": [
+        [
+          736.666667,
+          367.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e12",
+      "from": "m_loss",
+      "to": "bins",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "train",
+      "via": [
+        [
+          906.666667,
+          367.0
+        ]
+      ],
+      "label": ""
+    }
+  ],
+  "repeat_brackets": [],
+  "asserts": {},
+  "required_text": [
+    "training only — not part of online inference",
+    "ScaleNet (D₁, D₂)",
+    "centre focal + box loc + 0.5·quality BCE + 0.5·(Dice + 5·BCE) [foreground map]",
+    "loc = 2(1 − IoU) + 0.7·SmoothL1(offset) + 0.8·SmoothL1(log size)",
+    "quality target = stopgrad(IoU)",
+    "CandidateQuery",
+    "BCE, soft label",
+    "clip((max GT IoU − 0.40) / 0.50, 0, 1)",
+    "Support (M₁, M₂)",
+    "0.58·L_area + 0.42·L_vertex + 0.12·quality BCE + 0.12·presence BCE",
+    "per grid: 4·BCE + Dice (positives) + 0.42·boundary-band BCE",
+    "quality bins: σ((IoU − cut)/0.038), cut = 0.50 … 0.95",
+    "Boundary (E)",
+    "Dice + 5·BCE + 0.60·band BCE + 0.32·squared Hellinger (edge distribution)",
+    "wide: from D₁",
+    "1600 steps · batch 8 · sampling large 23% / long 17% / whole image 20% / regular 40%",
+    "longmask: from M₁",
+    "1000 steps · batch 16 · repeated long positives",
+    "extra positive loss: 0.64·asymmetric Tversky (miss 0.72 / spill 0.28) + 0.075·two-axis max-projection (under 1 / over 0.42)",
+    "Large branch"
+  ],
+  "forbidden_text": [
+    "FPN",
+    "RoIAlign",
+    "Mamba",
+    "FFT",
+    "attention fusion",
+    "SOTA",
+    "state-of-the-art",
+    "novel",
+    "AP",
+    "FPS",
+    "shared backbone",
+    "half_trim",
+    "CUDA Graph",
+    "dual2"
+  ],
+  "narrow": false
+}

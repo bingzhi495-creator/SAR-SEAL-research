@@ -1,0 +1,183 @@
+{
+  "models": {
+    "D1": 24831154,
+    "D2": 43823282,
+    "M1": 25812231,
+    "M2": 25812231,
+    "Q1": 40817,
+    "Q2": 40817,
+    "Q3": 40817,
+    "E": 64900,
+    "DL": 24831154,
+    "ML": 25812231
+  },
+  "weights": {
+    "D1": "d_base_8201",
+    "D2": "deep8201",
+    "M1": "m_iso_8113",
+    "M2": "m_iso_8112",
+    "Q1": "9101",
+    "Q2": "9102",
+    "Q3": "9103",
+    "E": "b_edge_8302",
+    "DL": "wide",
+    "ML": "longmask"
+  },
+  "totals": {
+    "mono": 50830736,
+    "pair": 120466249,
+    "large": 50643385,
+    "speed": 101474121,
+    "extra": 171109634,
+    "delta": 69635513,
+    "queries": 122451
+  },
+  "views": {
+    "ALL": [
+      800,
+      1024,
+      1280,
+      640
+    ],
+    "R4": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "OLD": [
+      384,
+      512
+    ],
+    "LOW": [
+      256,
+      320
+    ]
+  },
+  "runs": [
+    [
+      "speed",
+      "mono",
+      "ALL×R4",
+      "adapt_diagonal",
+      "OLD+LOW",
+      "combined",
+      "large_rim",
+      "101.47 M"
+    ],
+    [
+      "native",
+      "native (internally mono)",
+      "800×R4",
+      "plain",
+      "OLD+LOW",
+      "combined",
+      "large_rim",
+      "101.47 M"
+    ],
+    [
+      "extra",
+      "pair",
+      "ALL×R4",
+      "adapt_diagonal",
+      "OLD+LOW",
+      "off",
+      "off",
+      "171.11 M"
+    ],
+    [
+      "full",
+      "pair",
+      "ALL×R4",
+      "adapt_diagonal",
+      "OLD+LOW",
+      "combined",
+      "large_rim",
+      "171.11 M"
+    ],
+    [
+      "ref",
+      "pair",
+      "ALL×R4",
+      "adapt_diagonal",
+      "OLD only",
+      "off",
+      "off",
+      "171.11 M"
+    ],
+    [
+      "overlap",
+      "pair",
+      "ALL×R4",
+      "adapt_diagonal",
+      "OLD+LOW",
+      "overlap",
+      "off",
+      "171.11 M"
+    ],
+    [
+      "filtered",
+      "pair",
+      "ALL×R4",
+      "adapt_diagonal",
+      "OLD+LOW",
+      "combined",
+      "off",
+      "171.11 M"
+    ]
+  ],
+  "labels": {
+    "Main path": "主路",
+    "Large-ship branch": "大船分支",
+    "views": "视图",
+    "vote": "框投票",
+    "box merge": "框合并",
+    "crop / chip / window": "按框重采样 / 提示裁片 / 原生窗口",
+    "decode by L": "按长边选择解码",
+    "rank": "评分·去重·校准",
+    "Mask NMS": "主掩膜去重",
+    "alternates": "备选掩膜",
+    "list concat": "列表拼接",
+    "cross-branch mask dedup": "跨分支掩膜去重",
+    "shore: combined": "近岸抑制",
+    "complete: large_rim": "轮廓补全",
+    "calls ≠ parameters": "调用次数≠参数量",
+    "same weights": "同一权重",
+    "independent weights": "独立权重",
+    "schematic": "示意",
+    "training only": "仅训练"
+  },
+  "definitions": [
+    "System. An already implemented, stage-wise trained, multi-model SAR ship instance-segmentation system (dataset HRSID, JPG; entry sar_priority_20261224/infer.py). It is NOT presented as a new or superior method; never draw or write performance claims.",
+    "I/O. Input I = one 800×800 uint8 grayscale image; x = I/255. Output = at most 100 single-class COCO instances per image with fields image_id, category_id = 1, score, segmentation (RLE in original-image coordinates). Low-score alternatives may be kept; 0.30 is NOT an output cutoff. HRSID splits: train 3090 / val 552 / test 1962 images. \"Large object\" (evaluation only, not an inference rule) = annotated area ≥ 9216 px².",
+    "Independence. Only the input image is shared. The main path and the large-ship branch have separate detector weights and separate mask weights; there is NO shared backbone and NO cropping from detector features. Every detector and every mask network runs its own ResNet encoder. Dᴸ and Mᴸ are deep copies of the D₁ and M₁ structures loaded with independent EMA weights (wide, longmask). A model reuses its own weights across its scales/rotations: more calls never add parameters. Execution order: main path → OLD → LOW (if enabled) → fusion → optional shore → optional complete. Vertical stacking in a figure expresses data dependency only.",
+    "ID\tmodule\tweight name\tparameters\nD₁\tScaleNet / ResNet-50\td_base_8201\t24,831,154\nD₂\tScaleNet / ResNet-101\tdeep8201\t43,823,282\nM₁\tSupport(iso) / DualGrid\tm_iso_8113\t25,812,231\nM₂\tSupport(iso) / DualGrid\tm_iso_8112\t25,812,231\nQ₁, Q₂, Q₃\tCandidateQuery('11')\t9101, 9102, 9103\t40,817 each (122,451)\nE\tBoundary(edge)\tb_edge_8302\t64,900\nDᴸ\tlarge-ship detector (structure = D₁)\twide\t24,831,154\nMᴸ\tlarge-ship mask net (structure = M₁)\tlongmask\t25,812,231\nmono main path = D₁ + M₁ + Q₁₋₃ + E = 50,830,736 (50.83 M)\npair main path = mono + D₂ + M₂ = 120,466,249 (120.47 M); still ONE set of 3 queries and ONE boundary head\nlarge-ship branch = Dᴸ + Mᴸ = 50,643,385 (50.64 M)\nspeed = native = 101,474,121 (101.47 M); extra = full = ref = overlap = filtered = 171,109,634 (171.11 M); difference 69,635,513 (69.64 M) = D₂ + M₂ (main path only, not large-ship scales)\nCountable models incl. large branch: speed = 2 detectors (D₁, Dᴸ) + 2 mask nets (M₁, Mᴸ); extra = 3 detectors (D₁, D₂, Dᴸ) + 3 mask nets (M₁, M₂, Mᴸ); both = 3 queries + 1 boundary head.",
+    "View sets. ALL = [800, 1024, 1280, 640]; R4 = [0°, 90°, 180°, 270°] (ALL×R4 = 16 views). Large OLD = [384, 512], LOW = [256, 320], each ×R4 (8 views per group).",
+    "All seven: main-path calibration ON (Predictor builds Inference(a, recipe, True)); large fusion level = 1, boost = 0 (no odds boost). Internal route = 'extra' for six configs, 'ref' for ref. The config NAMED extra is a different level from the internal route 'extra'. Main masks always use R4.",
+    "Data-flow rules. M₁/M₂ read the same merged box list B (they are not paired with D₁/D₂). p feeds ONLY scoring (never crops, mask nets or boundary). E never consumes q. A, V, q bypass E to decoding/scoring. Large-ship detection starts from I; it never starts from the main box list. Every crop/window is re-sampled from the original image I (show as a small port tag \"I\").",
+    "PSeg-SSDD (separate evaluation entry; never chained after HRSID). 742 / 160 / 232 images (deduplicated split). Initialised from HRSID, fine-tuned inside SSDD; validation-selected weak_base (detector 2200 steps, mask 1800 steps). Image downscaled only if needed to fit 800², centred zero padding; native-scale 800×R4 detection, plain decode, reuses Q₁–Q₃ and E; calibration on the canvas; masks mapped back to the original size. Single main path 50.83 M; no large-ship branch.",
+    "balance entry (balance/settings.py, separate from the 7 configs): four main recipes pair / mono / dual2 / native, all with route 'extra', shore off, complete off (Fig. 16 only).",
+    "Symbols. C×n² = C×n×n (batch omitted). I raw gray; x normalised intensity; S current detection side; L long side of the box in original-image pixels; N main box count; d detection score; p mean of the three query probabilities (after sigmoid); P (or b) soft-box prompt channel; A, V = area / vertex logits at network output — write σ(A), σ(V) when probabilities are meant; q = [q₀, q₁…q₁₀]; q₀ presence; Q = mean(q₁…q₁₀); U certainty of the original projected area field; J = IoU(large main-mask bounding box, prompt box); Â, V̂ = boundary-corrected fields.",
+    "Glyph conventions. Circled ⓒ = channel concatenation only; ⊕ add; ⊗ element-wise multiply; μ = probability mean. \"box merge\", \"list concat (old + low)\", \"Mask NMS\" and \"cross-branch mask dedup\" are named boxes and must NEVER use the ⓒ glyph."
+  ],
+  "zooms": [
+    "1×1",
+    "1×1(T)",
+    "Σ (0.8α+0.05)Z",
+    "Z₁…Z₄",
+    "↻ 2 groups × 4 rot = 8 calls",
+    "3 models: 3 × 40,817 = 122,451",
+    "2 mask nets: 2 × 25,812,231",
+    "5×5",
+    "R50",
+    "R101",
+    "D₁",
+    "D₂",
+    "Dᴸ",
+    "M₁",
+    "M₂",
+    "Mᴸ",
+    "OLD",
+    "LOW"
+  ]
+}

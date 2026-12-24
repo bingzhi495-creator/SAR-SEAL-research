@@ -1,0 +1,1400 @@
+{
+  "figure": "05",
+  "canvas": {
+    "width": 1800,
+    "height": 1000,
+    "coord": "relative_0_1000",
+    "print_width_mm": 178,
+    "background": "#FFFFFF"
+  },
+  "groups": [
+    {
+      "id": "mix",
+      "label": "Mix(c)",
+      "bbox": [
+        452.222222,
+        795.0,
+        992.222222,
+        985.0
+      ],
+      "label_at": [
+        460.0,
+        817.0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "x",
+      "x": 60.0,
+      "y": 440.0,
+      "w": 100.0,
+      "h": 115.0,
+      "label": "x = I/255 ·\n1×S²",
+      "shape": "plane",
+      "role": "main_det"
+    },
+    {
+      "id": "input_fork",
+      "x": 125.0,
+      "y": 440.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "norm",
+      "x": 60.0,
+      "y": 263.0,
+      "w": 106.666667,
+      "h": 119.0,
+      "label": "3 × (x−mₖ)/sₖ\nImageNet\nmean/std",
+      "shape": "op",
+      "role": "main_det"
+    },
+    {
+      "id": "stem",
+      "x": 60.0,
+      "y": 74.0,
+      "w": 106.666667,
+      "h": 113.0,
+      "label": "7×7/s2 · BN ·\nReLU ·\nmaxpool/s2",
+      "shape": "op",
+      "role": "main_det"
+    },
+    {
+      "id": "C1",
+      "x": 186.111111,
+      "y": 74.0,
+      "w": 101.111111,
+      "h": 110.0,
+      "label": "C₂\n256×200²",
+      "shape": "plane",
+      "role": "main_det"
+    },
+    {
+      "id": "C1_fork",
+      "x": 248.333333,
+      "y": 74.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "project1",
+      "x": 308.333333,
+      "y": 74.0,
+      "w": 69.444444,
+      "h": 79.0,
+      "label": "1×1→96 ·\n3×3→96",
+      "shape": "op",
+      "role": "main_det"
+    },
+    {
+      "id": "align1",
+      "x": 393.333333,
+      "y": 74.0,
+      "w": 68.888889,
+      "h": 79.0,
+      "label": "identity",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "Z1",
+      "x": 483.888889,
+      "y": 74.0,
+      "w": 81.111111,
+      "h": 89.0,
+      "label": "Z₁\n96×200²",
+      "shape": "plane",
+      "role": "main_det"
+    },
+    {
+      "id": "Z_fork1",
+      "x": 608.888889,
+      "y": 74.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "gate1",
+      "x": 608.888889,
+      "y": 146.0,
+      "w": 56.666667,
+      "h": 50.0,
+      "label": "1×1→1",
+      "shape": "op",
+      "role": "main_det"
+    },
+    {
+      "id": "C2",
+      "x": 196.111111,
+      "y": 217.0,
+      "w": 96.666667,
+      "h": 96.0,
+      "label": "C₃\n512×100²",
+      "shape": "plane",
+      "role": "main_det"
+    },
+    {
+      "id": "C2_fork",
+      "x": 253.333333,
+      "y": 217.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "project2",
+      "x": 308.333333,
+      "y": 217.0,
+      "w": 69.444444,
+      "h": 79.0,
+      "label": "1×1→96 ·\n3×3→96",
+      "shape": "op",
+      "role": "main_det"
+    },
+    {
+      "id": "align2",
+      "x": 393.333333,
+      "y": 217.0,
+      "w": 68.888889,
+      "h": 79.0,
+      "label": "bilinear\n→ S/4",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "Z2",
+      "x": 483.888889,
+      "y": 217.0,
+      "w": 81.111111,
+      "h": 89.0,
+      "label": "Z₂\n96×200²",
+      "shape": "plane",
+      "role": "main_det"
+    },
+    {
+      "id": "Z_fork2",
+      "x": 558.888889,
+      "y": 217.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "gate2",
+      "x": 558.888889,
+      "y": 277.0,
+      "w": 56.666667,
+      "h": 50.0,
+      "label": "1×1→1",
+      "shape": "op",
+      "role": "main_det"
+    },
+    {
+      "id": "C3",
+      "x": 206.111111,
+      "y": 438.0,
+      "w": 92.222222,
+      "h": 86.0,
+      "label": "C₄\n1024×50²",
+      "shape": "plane",
+      "role": "main_det"
+    },
+    {
+      "id": "C3_fork",
+      "x": 258.333333,
+      "y": 438.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "project3",
+      "x": 308.333333,
+      "y": 438.0,
+      "w": 69.444444,
+      "h": 79.0,
+      "label": "1×1→96 ·\n3×3→96",
+      "shape": "op",
+      "role": "main_det"
+    },
+    {
+      "id": "align3",
+      "x": 393.333333,
+      "y": 438.0,
+      "w": 68.888889,
+      "h": 79.0,
+      "label": "bilinear\n→ S/4",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "Z3",
+      "x": 483.888889,
+      "y": 438.0,
+      "w": 81.111111,
+      "h": 89.0,
+      "label": "Z₃\n96×200²",
+      "shape": "plane",
+      "role": "main_det"
+    },
+    {
+      "id": "Z_fork3",
+      "x": 558.888889,
+      "y": 438.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "gate3",
+      "x": 558.888889,
+      "y": 381.0,
+      "w": 56.666667,
+      "h": 50.0,
+      "label": "1×1→1",
+      "shape": "op",
+      "role": "main_det"
+    },
+    {
+      "id": "C4",
+      "x": 216.111111,
+      "y": 576.0,
+      "w": 87.777778,
+      "h": 79.0,
+      "label": "C₅\n2048×25²",
+      "shape": "plane",
+      "role": "main_det"
+    },
+    {
+      "id": "project4",
+      "x": 308.333333,
+      "y": 576.0,
+      "w": 69.444444,
+      "h": 79.0,
+      "label": "1×1→96 ·\n3×3→96",
+      "shape": "op",
+      "role": "main_det"
+    },
+    {
+      "id": "align4",
+      "x": 393.333333,
+      "y": 576.0,
+      "w": 68.888889,
+      "h": 79.0,
+      "label": "bilinear\n→ S/4",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "Z4",
+      "x": 483.888889,
+      "y": 576.0,
+      "w": 81.111111,
+      "h": 89.0,
+      "label": "Z₄\n96×200²",
+      "shape": "plane",
+      "role": "main_det"
+    },
+    {
+      "id": "Z_fork4",
+      "x": 608.888889,
+      "y": 576.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "gate4",
+      "x": 608.888889,
+      "y": 507.0,
+      "w": 56.666667,
+      "h": 50.0,
+      "label": "1×1→1",
+      "shape": "op",
+      "role": "main_det"
+    },
+    {
+      "id": "backbones",
+      "x": 353.888889,
+      "y": 653.0,
+      "w": 330.0,
+      "h": 41.0,
+      "label": "R50 [3,4,6,3] (D₁, Dᴸ) · R101 [3,4,23,3] (D₂)",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "gates",
+      "x": 608.888889,
+      "y": 329.0,
+      "w": 30.0,
+      "h": 75.0,
+      "label": "ⓒ\n4",
+      "shape": "concat",
+      "role": "main_det"
+    },
+    {
+      "id": "bias_add",
+      "x": 658.333333,
+      "y": 329.0,
+      "w": 28.888889,
+      "h": 52.0,
+      "label": "⊕",
+      "shape": "mean_circle",
+      "role": "main_det"
+    },
+    {
+      "id": "softmax",
+      "x": 722.222222,
+      "y": 329.0,
+      "w": 71.111111,
+      "h": 108.0,
+      "label": "softmax\nover 4\nscales",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "alpha",
+      "x": 811.111111,
+      "y": 329.0,
+      "w": 81.111111,
+      "h": 82.0,
+      "label": "α ·\n4×200²",
+      "shape": "plane",
+      "role": "main_det"
+    },
+    {
+      "id": "sum",
+      "x": 832.777778,
+      "y": 145.0,
+      "w": 110.0,
+      "h": 234.0,
+      "label": "F = Σⱼ(0.8αⱼ\n+ 0.05)·Zⱼ",
+      "shape": "op",
+      "role": "main_det"
+    },
+    {
+      "id": "F",
+      "x": 942.222222,
+      "y": 145.0,
+      "w": 85.555556,
+      "h": 90.0,
+      "label": "F ·\n96×200²",
+      "shape": "plane",
+      "role": "main_det"
+    },
+    {
+      "id": "TF",
+      "x": 942.222222,
+      "y": 329.0,
+      "w": 88.888889,
+      "h": 90.0,
+      "label": "ⓒ\n[T, F] · 144",
+      "shape": "op",
+      "role": "main_det"
+    },
+    {
+      "id": "projection",
+      "x": 948.888889,
+      "y": 532.0,
+      "w": 82.222222,
+      "h": 135.0,
+      "label": "3×3→112 ·\nMix ·\n3×3→96",
+      "shape": "op",
+      "role": "main_det"
+    },
+    {
+      "id": "Y",
+      "x": 948.888889,
+      "y": 692.0,
+      "w": 87.777778,
+      "h": 108.0,
+      "label": "Y ·\n96×200²",
+      "shape": "plane",
+      "role": "main_det"
+    },
+    {
+      "id": "texture",
+      "x": 91.666667,
+      "y": 721.0,
+      "w": 166.111111,
+      "h": 105.0,
+      "label": "[x, l, l−a, l−b, bright,\n|a−b|]\n6×S²",
+      "shape": "op",
+      "role": "main_det"
+    },
+    {
+      "id": "texture_conv",
+      "x": 286.111111,
+      "y": 721.0,
+      "w": 193.888889,
+      "h": 80.0,
+      "label": "3×3/s2→32 · 3×3→32 ·\n3×3/s2→48 · Mix",
+      "shape": "op",
+      "role": "main_det"
+    },
+    {
+      "id": "T",
+      "x": 451.111111,
+      "y": 721.0,
+      "w": 107.222222,
+      "h": 85.0,
+      "label": "T ·\n48×200²",
+      "shape": "plane",
+      "role": "main_det"
+    },
+    {
+      "id": "T_fork",
+      "x": 533.888889,
+      "y": 721.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "bias",
+      "x": 658.333333,
+      "y": 647.0,
+      "w": 77.777778,
+      "h": 49.0,
+      "label": "T · 1×1→4",
+      "shape": "tag",
+      "role": "main_det"
+    },
+    {
+      "id": "bias_port",
+      "x": 658.333333,
+      "y": 405.0,
+      "w": 77.777778,
+      "h": 42.0,
+      "label": "T · 1×1→4",
+      "shape": "tag",
+      "role": "main_det"
+    },
+    {
+      "id": "formula",
+      "x": 225.555556,
+      "y": 889.0,
+      "w": 425.555556,
+      "h": 142.0,
+      "label": "l = ln(1+8x) · a = Avg₁ₓ₉(l) · b = Avg₉ₓ₁(l) ·\nbright = Avg₃(σ(2(l−1)))",
+      "shape": "note",
+      "role": "rule"
+    },
+    {
+      "id": "mix_input",
+      "x": 478.333333,
+      "y": 931.0,
+      "w": 41.666667,
+      "h": 49.0,
+      "label": "input",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "mix_fork",
+      "x": 508.333333,
+      "y": 931.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "mix_reduce",
+      "x": 563.333333,
+      "y": 931.0,
+      "w": 75.0,
+      "h": 54.0,
+      "label": "1×1→c/2",
+      "shape": "op",
+      "role": "main_det"
+    },
+    {
+      "id": "mix_local",
+      "x": 635.0,
+      "y": 931.0,
+      "w": 40.555556,
+      "h": 54.0,
+      "label": "3×3",
+      "shape": "op",
+      "role": "main_det"
+    },
+    {
+      "id": "mix_expand",
+      "x": 694.444444,
+      "y": 931.0,
+      "w": 54.444444,
+      "h": 54.0,
+      "label": "1×1→c",
+      "shape": "op",
+      "role": "main_det"
+    },
+    {
+      "id": "mix_bn",
+      "x": 752.777778,
+      "y": 931.0,
+      "w": 33.888889,
+      "h": 54.0,
+      "label": "BN",
+      "shape": "op",
+      "role": "main_det"
+    },
+    {
+      "id": "mix_shuffle",
+      "x": 814.444444,
+      "y": 931.0,
+      "w": 61.666667,
+      "h": 54.0,
+      "label": "Shuffle₂",
+      "shape": "op",
+      "role": "main_det"
+    },
+    {
+      "id": "mix_res",
+      "x": 878.888889,
+      "y": 931.0,
+      "w": 30.0,
+      "h": 54.0,
+      "label": "⊕",
+      "shape": "mean_circle",
+      "role": "main_det"
+    },
+    {
+      "id": "mix_act",
+      "x": 941.111111,
+      "y": 931.0,
+      "w": 53.888889,
+      "h": 54.0,
+      "label": "SiLU",
+      "shape": "op",
+      "role": "main_det"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e01",
+      "from": "x",
+      "to": "input_fork",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e02",
+      "from": "input_fork",
+      "to": "norm",
+      "from_port": "N",
+      "to_port": "E",
+      "style": "data",
+      "via": [
+        [
+          125.0,
+          263.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e03",
+      "from": "norm",
+      "to": "stem",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e04",
+      "from": "stem",
+      "to": "C1",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e05",
+      "from": "C1",
+      "to": "C1_fork",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e06",
+      "from": "C1_fork",
+      "to": "C2",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          248.333333,
+          145.5
+        ],
+        [
+          196.111111,
+          145.5
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e07",
+      "from": "C1_fork",
+      "to": "project1",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e08",
+      "from": "project1",
+      "to": "align1",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e09",
+      "from": "align1",
+      "to": "Z1",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e10",
+      "from": "Z1",
+      "to": "Z_fork1",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e11",
+      "from": "Z_fork1",
+      "to": "gate1",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e12",
+      "from": "gate1",
+      "to": "gates",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e13",
+      "from": "Z_fork1",
+      "to": "sum",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          760.0,
+          74.0
+        ]
+      ],
+      "label": "Zⱼ bypass",
+      "label_at": [
+        701.666667,
+        51.0
+      ]
+    },
+    {
+      "id": "e14",
+      "from": "C2",
+      "to": "C2_fork",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e15",
+      "from": "C2_fork",
+      "to": "C3",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          253.333333,
+          327.5
+        ],
+        [
+          206.111111,
+          327.5
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e16",
+      "from": "C2_fork",
+      "to": "project2",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e17",
+      "from": "project2",
+      "to": "align2",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e18",
+      "from": "align2",
+      "to": "Z2",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e19",
+      "from": "Z2",
+      "to": "Z_fork2",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e20",
+      "from": "Z_fork2",
+      "to": "gate2",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e21",
+      "from": "gate2",
+      "to": "gates",
+      "from_port": "S",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          558.888889,
+          316.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e22",
+      "from": "Z_fork2",
+      "to": "sum",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          760.0,
+          217.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e23",
+      "from": "C3",
+      "to": "C3_fork",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e24",
+      "from": "C3_fork",
+      "to": "C4",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          258.333333,
+          507.0
+        ],
+        [
+          216.111111,
+          507.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e25",
+      "from": "C3_fork",
+      "to": "project3",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e26",
+      "from": "project3",
+      "to": "align3",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e27",
+      "from": "align3",
+      "to": "Z3",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e28",
+      "from": "Z3",
+      "to": "Z_fork3",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e29",
+      "from": "Z_fork3",
+      "to": "gate3",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e30",
+      "from": "gate3",
+      "to": "gates",
+      "from_port": "N",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          558.888889,
+          342.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e31",
+      "from": "Z_fork3",
+      "to": "sum",
+      "from_port": "E",
+      "to_port": "S",
+      "style": "data",
+      "via": [
+        [
+          862.222222,
+          438.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e32",
+      "from": "C4",
+      "to": "project4",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e33",
+      "from": "project4",
+      "to": "align4",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e34",
+      "from": "align4",
+      "to": "Z4",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e35",
+      "from": "Z4",
+      "to": "Z_fork4",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e36",
+      "from": "Z_fork4",
+      "to": "gate4",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e37",
+      "from": "gate4",
+      "to": "gates",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e38",
+      "from": "Z_fork4",
+      "to": "sum",
+      "from_port": "E",
+      "to_port": "S",
+      "style": "data",
+      "via": [
+        [
+          879.444444,
+          576.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e39",
+      "from": "gates",
+      "to": "bias_add",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e40",
+      "from": "bias_add",
+      "to": "softmax",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e41",
+      "from": "softmax",
+      "to": "alpha",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e42",
+      "from": "alpha",
+      "to": "sum",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "data",
+      "via": [
+        [
+          811.111111,
+          275.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e43",
+      "from": "sum",
+      "to": "F",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e44",
+      "from": "F",
+      "to": "TF",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e45",
+      "from": "TF",
+      "to": "projection",
+      "from_port": "E",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          994.444444,
+          329.0
+        ],
+        [
+          994.444444,
+          432.0
+        ],
+        [
+          948.888889,
+          432.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e46",
+      "from": "projection",
+      "to": "Y",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e47",
+      "from": "input_fork",
+      "to": "texture",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          125.0,
+          640.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e48",
+      "from": "texture",
+      "to": "texture_conv",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e49",
+      "from": "texture_conv",
+      "to": "T",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e50",
+      "from": "T",
+      "to": "T_fork",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e51",
+      "from": "T_fork",
+      "to": "bias",
+      "from_port": "N",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          533.888889,
+          647.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e52",
+      "from": "bias_port",
+      "to": "bias_add",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e53",
+      "from": "T_fork",
+      "to": "TF",
+      "from_port": "S",
+      "to_port": "S",
+      "style": "data",
+      "via": [
+        [
+          533.888889,
+          763.0
+        ],
+        [
+          895.0,
+          763.0
+        ],
+        [
+          895.0,
+          411.0
+        ],
+        [
+          942.222222,
+          411.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e54",
+      "from": "mix_input",
+      "to": "mix_fork",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e55",
+      "from": "mix_fork",
+      "to": "mix_reduce",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e56",
+      "from": "mix_reduce",
+      "to": "mix_local",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e57",
+      "from": "mix_local",
+      "to": "mix_expand",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e58",
+      "from": "mix_expand",
+      "to": "mix_bn",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e59",
+      "from": "mix_bn",
+      "to": "mix_shuffle",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e60",
+      "from": "mix_shuffle",
+      "to": "mix_res",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e61",
+      "from": "mix_res",
+      "to": "mix_act",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e62",
+      "from": "mix_fork",
+      "to": "mix_res",
+      "from_port": "N",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          508.333333,
+          862.0
+        ],
+        [
+          878.888889,
+          862.0
+        ]
+      ],
+      "label": ""
+    }
+  ],
+  "repeat_brackets": [],
+  "asserts": {},
+  "required_text": [
+    "x = I/255 · 1×S²",
+    "3 × (x−mₖ)/sₖ ImageNet mean/std",
+    "7×7/s2 · BN · ReLU · maxpool/s2",
+    "C₂ 256×200²",
+    "1×1→96 · 3×3→96",
+    "identity",
+    "Z₁ 96×200²",
+    "1×1→1",
+    "C₃ 512×100²",
+    "bilinear → S/4",
+    "Z₂ 96×200²",
+    "C₄ 1024×50²",
+    "Z₃ 96×200²",
+    "C₅ 2048×25²",
+    "Z₄ 96×200²",
+    "R50 [3,4,6,3] (D₁, Dᴸ) · R101 [3,4,23,3] (D₂)",
+    "ⓒ 4",
+    "⊕",
+    "softmax over 4 scales",
+    "α · 4×200²",
+    "F = Σⱼ(0.8αⱼ + 0.05)·Zⱼ",
+    "F · 96×200²",
+    "ⓒ [T, F] · 144",
+    "3×3→112 · Mix · 3×3→96",
+    "Y · 96×200²",
+    "[x, l, l−a, l−b, bright, |a−b|] 6×S²",
+    "3×3/s2→32 · 3×3→32 · 3×3/s2→48 · Mix",
+    "T · 48×200²",
+    "T · 1×1→4",
+    "l = ln(1+8x) · a = Avg₁ₓ₉(l) · b = Avg₉ₓ₁(l) · bright = Avg₃(σ(2(l−1)))",
+    "input",
+    "1×1→c/2",
+    "3×3",
+    "1×1→c",
+    "BN",
+    "Shuffle₂",
+    "SiLU",
+    "Zⱼ bypass",
+    "Mix(c)"
+  ],
+  "forbidden_text": [
+    "FPN",
+    "RoIAlign",
+    "Mamba",
+    "FFT",
+    "attention fusion",
+    "SOTA",
+    "state-of-the-art",
+    "novel",
+    "AP",
+    "FPS",
+    "shared backbone",
+    "half_trim",
+    "CUDA Graph",
+    "dual2"
+  ],
+  "narrow": false
+}

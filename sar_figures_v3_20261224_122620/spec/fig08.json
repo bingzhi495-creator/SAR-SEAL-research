@@ -1,0 +1,1274 @@
+{
+  "figure": "08",
+  "canvas": {
+    "width": 1800,
+    "height": 1100,
+    "coord": "relative_0_1000",
+    "print_width_mm": 178,
+    "background": "#FFFFFF"
+  },
+  "groups": [
+    {
+      "id": "merge",
+      "label": "Merge(n, skip, m)",
+      "bbox": [
+        727.777778,
+        16.363636,
+        990.0,
+        443.636364
+      ],
+      "label_at": [
+        735.555556,
+        36.363636
+      ]
+    },
+    {
+      "id": "axial",
+      "label": "Axial(c)",
+      "bbox": [
+        727.777778,
+        460.909091,
+        990.0,
+        982.727273
+      ],
+      "label_at": [
+        735.555556,
+        480.909091
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "I",
+      "x": 16.111111,
+      "y": 102.727273,
+      "w": 21.111111,
+      "h": 35.454545,
+      "label": "I",
+      "shape": "port_tag",
+      "role": "data"
+    },
+    {
+      "id": "box",
+      "x": 57.777778,
+      "y": 24.545455,
+      "w": 78.888889,
+      "h": 30.909091,
+      "label": "I + box",
+      "shape": "plain",
+      "role": "data"
+    },
+    {
+      "id": "square",
+      "x": 131.111111,
+      "y": 102.727273,
+      "w": 183.888889,
+      "h": 107.272727,
+      "label": "square window\n0.93·max(80, 1.75L+8)\n→ bilinear 160²",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "prompt",
+      "x": 131.111111,
+      "y": 230.0,
+      "w": 197.222222,
+      "h": 85.454545,
+      "label": "5×160²: g, P (soft box),\ndx, dy, centre",
+      "shape": "plane",
+      "role": "main_mask"
+    },
+    {
+      "id": "rot",
+      "x": 118.888889,
+      "y": 302.727273,
+      "w": 224.444444,
+      "h": 60.0,
+      "label": "odd 90° turns swap dx↔dy ·\n↻×4 rot",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "input_fork",
+      "x": 239.444444,
+      "y": 230.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "features",
+      "x": 316.111111,
+      "y": 100.909091,
+      "w": 123.333333,
+      "h": 80.909091,
+      "label": "[g, l, high, P, dx,\ndy, centre, P·g]",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "formula",
+      "x": 311.111111,
+      "y": 205.454545,
+      "w": 126.666667,
+      "h": 97.272727,
+      "label": "l = 0.5·ln(1+7g) ·\nhigh = l − Avg₅(l)",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "conv",
+      "x": 442.222222,
+      "y": 100.909091,
+      "w": 91.666667,
+      "h": 80.909091,
+      "label": "3×3→24 ·\n3×3→24",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "raw",
+      "x": 442.222222,
+      "y": 210.909091,
+      "w": 98.333333,
+      "h": 87.272727,
+      "label": "raw ·\n24×160²",
+      "shape": "plane",
+      "role": "main_mask"
+    },
+    {
+      "id": "raw_fork",
+      "x": 512.222222,
+      "y": 210.909091,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "context",
+      "x": 440.555556,
+      "y": 306.363636,
+      "w": 185.0,
+      "h": 58.181818,
+      "label": "3×3/s2→32 · 1×1→64",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "gray",
+      "x": 27.222222,
+      "y": 402.727273,
+      "w": 29.444444,
+      "h": 48.181818,
+      "label": "g",
+      "shape": "plane",
+      "role": "main_mask"
+    },
+    {
+      "id": "norm",
+      "x": 96.666667,
+      "y": 402.727273,
+      "w": 77.222222,
+      "h": 101.818182,
+      "label": "3 ×\nImageNet\nnorm",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "stem_conv",
+      "x": 203.888889,
+      "y": 402.727273,
+      "w": 103.333333,
+      "h": 101.818182,
+      "label": "R50 stem\n7×7/s2 · BN ·\nReLU",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "add",
+      "x": 290.0,
+      "y": 402.727273,
+      "w": 33.333333,
+      "h": 54.545455,
+      "label": "⊕",
+      "shape": "mean_circle",
+      "role": "main_mask"
+    },
+    {
+      "id": "stem",
+      "x": 378.888889,
+      "y": 402.727273,
+      "w": 107.777778,
+      "h": 85.454545,
+      "label": "stem ·\n64×80²",
+      "shape": "plane",
+      "role": "main_mask"
+    },
+    {
+      "id": "stem_fork",
+      "x": 449.444444,
+      "y": 402.727273,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "pre",
+      "x": 513.888889,
+      "y": 402.727273,
+      "w": 92.222222,
+      "h": 52.727273,
+      "label": "1×1 (pre)",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "pool",
+      "x": 449.444444,
+      "y": 490.0,
+      "w": 90.555556,
+      "h": 50.909091,
+      "label": "maxpool",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "C2",
+      "x": 95.555556,
+      "y": 563.636364,
+      "w": 123.888889,
+      "h": 89.090909,
+      "label": "C₂ 256×40²",
+      "shape": "plane",
+      "role": "main_mask"
+    },
+    {
+      "id": "C2_fork",
+      "x": 180.0,
+      "y": 563.636364,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "C3",
+      "x": 160.0,
+      "y": 682.727273,
+      "w": 117.222222,
+      "h": 81.818182,
+      "label": "C₃ 512×20²",
+      "shape": "plane",
+      "role": "main_mask"
+    },
+    {
+      "id": "C3_fork",
+      "x": 244.444444,
+      "y": 682.727273,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "C4",
+      "x": 224.444444,
+      "y": 801.818182,
+      "w": 111.666667,
+      "h": 76.363636,
+      "label": "C₄ 1024×10²",
+      "shape": "plane",
+      "role": "main_mask"
+    },
+    {
+      "id": "C4_fork",
+      "x": 308.888889,
+      "y": 801.818182,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "C5",
+      "x": 288.888889,
+      "y": 920.909091,
+      "w": 105.555556,
+      "h": 70.0,
+      "label": "C₅ 2048×5²",
+      "shape": "plane",
+      "role": "main_mask"
+    },
+    {
+      "id": "project",
+      "x": 398.333333,
+      "y": 920.909091,
+      "w": 80.555556,
+      "h": 52.727273,
+      "label": "1×1→256",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "seed",
+      "x": 507.222222,
+      "y": 920.909091,
+      "w": 100.0,
+      "h": 78.181818,
+      "label": "seed ·\n256×5²",
+      "shape": "plane",
+      "role": "main_mask"
+    },
+    {
+      "id": "U1",
+      "x": 507.222222,
+      "y": 801.818182,
+      "w": 120.0,
+      "h": 76.363636,
+      "label": "U₁ · 160×10²",
+      "shape": "plane",
+      "role": "main_mask"
+    },
+    {
+      "id": "U2",
+      "x": 552.777778,
+      "y": 682.727273,
+      "w": 131.111111,
+      "h": 81.818182,
+      "label": "U₂ · 112×20² ·\nAxial",
+      "shape": "plane",
+      "role": "main_mask"
+    },
+    {
+      "id": "U3",
+      "x": 598.333333,
+      "y": 563.636364,
+      "w": 136.111111,
+      "h": 89.090909,
+      "label": "U₃ = mid ·\n80×40² · Axial",
+      "shape": "plane",
+      "role": "main_mask"
+    },
+    {
+      "id": "U4",
+      "x": 643.888889,
+      "y": 402.727273,
+      "w": 128.888889,
+      "h": 91.818182,
+      "label": "U₄ · 48×80²",
+      "shape": "plane",
+      "role": "main_mask"
+    },
+    {
+      "id": "U5",
+      "x": 655.555556,
+      "y": 166.363636,
+      "w": 116.111111,
+      "h": 107.272727,
+      "label": "U₅ = Ymask ·\n32×160²",
+      "shape": "plane",
+      "role": "main_mask"
+    },
+    {
+      "id": "deep",
+      "x": 793.333333,
+      "y": 85.454545,
+      "w": 66.666667,
+      "h": 40.0,
+      "label": "deep",
+      "shape": "tag",
+      "role": "data"
+    },
+    {
+      "id": "deep_project",
+      "x": 793.333333,
+      "y": 158.181818,
+      "w": 85.0,
+      "h": 43.636364,
+      "label": "1×1→m",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "skip",
+      "x": 923.333333,
+      "y": 85.454545,
+      "w": 66.666667,
+      "h": 40.0,
+      "label": "skip",
+      "shape": "tag",
+      "role": "data"
+    },
+    {
+      "id": "skip_project",
+      "x": 923.333333,
+      "y": 158.181818,
+      "w": 85.0,
+      "h": 43.636364,
+      "label": "1×1→m",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "interpolate",
+      "x": 793.333333,
+      "y": 245.454545,
+      "w": 105.555556,
+      "h": 70.909091,
+      "label": "bilinear ↑ to\nskip size",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "join",
+      "x": 858.333333,
+      "y": 321.818182,
+      "w": 31.111111,
+      "h": 50.909091,
+      "label": "ⓒ",
+      "shape": "concat",
+      "role": "main_mask"
+    },
+    {
+      "id": "post",
+      "x": 858.333333,
+      "y": 399.090909,
+      "w": 238.333333,
+      "h": 50.909091,
+      "label": "3×3→m → [Axial] → 3×3→m",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "input",
+      "x": 850.0,
+      "y": 535.454545,
+      "w": 65.555556,
+      "h": 40.0,
+      "label": "input",
+      "shape": "tag",
+      "role": "data"
+    },
+    {
+      "id": "input_split",
+      "x": 850.0,
+      "y": 569.090909,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "squeeze",
+      "x": 850.0,
+      "y": 620.0,
+      "w": 88.888889,
+      "h": 50.0,
+      "label": "1×1→c/2",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "squeezed",
+      "x": 850.0,
+      "y": 663.636364,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "hor",
+      "x": 791.111111,
+      "y": 730.0,
+      "w": 93.888889,
+      "h": 71.818182,
+      "label": "(1×7,\ngroups 2)",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "ver",
+      "x": 908.888889,
+      "y": 730.0,
+      "w": 93.888889,
+      "h": 71.818182,
+      "label": "(7×1,\ngroups 2)",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "lerp",
+      "x": 850.0,
+      "y": 827.272727,
+      "w": 167.777778,
+      "h": 45.454545,
+      "label": "lerp by σ(1×1)",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "bn",
+      "x": 821.111111,
+      "y": 918.181818,
+      "w": 158.888889,
+      "h": 78.181818,
+      "label": "BN · SiLU · 1×1→c ·\nShuffle₂",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "resadd",
+      "x": 933.888889,
+      "y": 918.181818,
+      "w": 31.111111,
+      "h": 50.909091,
+      "label": "⊕",
+      "shape": "mean_circle",
+      "role": "main_mask"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e01",
+      "from": "I",
+      "to": "square",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "port",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e02",
+      "from": "square",
+      "to": "prompt",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e03",
+      "from": "prompt",
+      "to": "input_fork",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e04",
+      "from": "input_fork",
+      "to": "features",
+      "from_port": "N",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          239.444444,
+          100.909091
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e05",
+      "from": "features",
+      "to": "conv",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e06",
+      "from": "conv",
+      "to": "raw",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e07",
+      "from": "raw",
+      "to": "raw_fork",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e08",
+      "from": "raw_fork",
+      "to": "context",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          512.222222,
+          266.363636
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e09",
+      "from": "input_fork",
+      "to": "gray",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          239.444444,
+          339.090909
+        ],
+        [
+          27.222222,
+          339.090909
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e10",
+      "from": "gray",
+      "to": "norm",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e11",
+      "from": "norm",
+      "to": "stem_conv",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e12",
+      "from": "stem_conv",
+      "to": "add",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e13",
+      "from": "context",
+      "to": "add",
+      "from_port": "W",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          290.0,
+          306.363636
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e14",
+      "from": "add",
+      "to": "stem",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e15",
+      "from": "stem",
+      "to": "stem_fork",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e16",
+      "from": "stem_fork",
+      "to": "pre",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e17",
+      "from": "stem_fork",
+      "to": "pool",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e18",
+      "from": "C2",
+      "to": "C2_fork",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e19",
+      "from": "pool",
+      "to": "C2",
+      "from_port": "W",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          95.555556,
+          490.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e20",
+      "from": "C3",
+      "to": "C3_fork",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e21",
+      "from": "C2_fork",
+      "to": "C3",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          180.0,
+          630.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e22",
+      "from": "C4",
+      "to": "C4_fork",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e23",
+      "from": "C3_fork",
+      "to": "C4",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          244.444444,
+          749.090909
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e24",
+      "from": "C4_fork",
+      "to": "C5",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          308.888889,
+          868.181818
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e25",
+      "from": "C5",
+      "to": "project",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e26",
+      "from": "project",
+      "to": "seed",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e27",
+      "from": "seed",
+      "to": "U1",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e28",
+      "from": "C4_fork",
+      "to": "U1",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e29",
+      "from": "U1",
+      "to": "U2",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "data",
+      "via": [
+        [
+          507.222222,
+          747.727273
+        ],
+        [
+          552.777778,
+          747.727273
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e30",
+      "from": "C3_fork",
+      "to": "U2",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e31",
+      "from": "U2",
+      "to": "U3",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "data",
+      "via": [
+        [
+          552.777778,
+          628.636364
+        ],
+        [
+          598.333333,
+          628.636364
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e32",
+      "from": "C2_fork",
+      "to": "U3",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e33",
+      "from": "U3",
+      "to": "U4",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "data",
+      "via": [
+        [
+          598.333333,
+          488.636364
+        ],
+        [
+          643.888889,
+          488.636364
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e34",
+      "from": "U4",
+      "to": "U5",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "data",
+      "via": [
+        [
+          643.888889,
+          290.0
+        ],
+        [
+          655.555556,
+          290.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e35",
+      "from": "pre",
+      "to": "U4",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e36",
+      "from": "raw_fork",
+      "to": "U5",
+      "from_port": "N",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          512.222222,
+          34.545455
+        ],
+        [
+          570.0,
+          34.545455
+        ],
+        [
+          570.0,
+          166.363636
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e37",
+      "from": "deep",
+      "to": "deep_project",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e38",
+      "from": "skip",
+      "to": "skip_project",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e39",
+      "from": "deep_project",
+      "to": "interpolate",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e40",
+      "from": "interpolate",
+      "to": "join",
+      "from_port": "S",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          793.333333,
+          321.818182
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e41",
+      "from": "skip_project",
+      "to": "join",
+      "from_port": "S",
+      "to_port": "E",
+      "style": "data",
+      "via": [
+        [
+          923.333333,
+          321.818182
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e42",
+      "from": "join",
+      "to": "post",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e43",
+      "from": "input",
+      "to": "input_split",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e44",
+      "from": "input_split",
+      "to": "squeeze",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e45",
+      "from": "squeeze",
+      "to": "squeezed",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e46",
+      "from": "squeezed",
+      "to": "hor",
+      "from_port": "W",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          791.111111,
+          663.636364
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e47",
+      "from": "squeezed",
+      "to": "ver",
+      "from_port": "E",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          908.888889,
+          663.636364
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e48",
+      "from": "hor",
+      "to": "lerp",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          791.111111,
+          784.545455
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e49",
+      "from": "ver",
+      "to": "lerp",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          908.888889,
+          784.545455
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e50",
+      "from": "squeezed",
+      "to": "lerp",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e51",
+      "from": "lerp",
+      "to": "bn",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          850.0,
+          865.454545
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e52",
+      "from": "bn",
+      "to": "resadd",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e53",
+      "from": "input_split",
+      "to": "resadd",
+      "from_port": "E",
+      "to_port": "E",
+      "style": "data",
+      "via": [
+        [
+          973.333333,
+          569.090909
+        ],
+        [
+          973.333333,
+          918.181818
+        ]
+      ],
+      "label": ""
+    }
+  ],
+  "repeat_brackets": [],
+  "asserts": {},
+  "required_text": [
+    "I",
+    "I + box",
+    "square window 0.93·max(80, 1.75L+8) → bilinear 160²",
+    "5×160²: g, P (soft box), dx, dy, centre",
+    "odd 90° turns swap dx↔dy · ↻×4 rot",
+    "[g, l, high, P, dx, dy, centre, P·g]",
+    "l = 0.5·ln(1+7g) · high = l − Avg₅(l)",
+    "3×3→24 · 3×3→24",
+    "raw · 24×160²",
+    "3×3/s2→32 · 1×1→64",
+    "g",
+    "3 × ImageNet norm",
+    "R50 stem 7×7/s2 · BN · ReLU",
+    "⊕",
+    "stem · 64×80²",
+    "1×1 (pre)",
+    "maxpool",
+    "C₂ 256×40²",
+    "C₃ 512×20²",
+    "C₄ 1024×10²",
+    "C₅ 2048×5²",
+    "1×1→256",
+    "seed · 256×5²",
+    "U₁ · 160×10²",
+    "U₂ · 112×20² · Axial",
+    "U₃ = mid · 80×40² · Axial",
+    "U₄ · 48×80²",
+    "U₅ = Ymask · 32×160²",
+    "deep",
+    "1×1→m",
+    "skip",
+    "bilinear ↑ to skip size",
+    "ⓒ",
+    "3×3→m → [Axial] → 3×3→m",
+    "input",
+    "1×1→c/2",
+    "(1×7, groups 2)",
+    "(7×1, groups 2)",
+    "lerp by σ(1×1)",
+    "BN · SiLU · 1×1→c · Shuffle₂",
+    "Merge(n, skip, m)",
+    "Axial(c)"
+  ],
+  "forbidden_text": [
+    "FPN",
+    "RoIAlign",
+    "Mamba",
+    "FFT",
+    "attention fusion",
+    "SOTA",
+    "state-of-the-art",
+    "novel",
+    "AP",
+    "FPS",
+    "shared backbone",
+    "half_trim",
+    "CUDA Graph",
+    "dual2"
+  ],
+  "narrow": false
+}

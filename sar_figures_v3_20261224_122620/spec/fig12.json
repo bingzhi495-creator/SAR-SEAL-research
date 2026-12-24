@@ -1,0 +1,775 @@
+{
+  "figure": "12",
+  "canvas": {
+    "width": 1800,
+    "height": 900,
+    "coord": "relative_0_1000",
+    "print_width_mm": 178,
+    "background": "#FFFFFF"
+  },
+  "groups": [],
+  "nodes": [
+    {
+      "id": "I",
+      "x": 32.222222,
+      "y": 444.444444,
+      "w": 47.777778,
+      "h": 122.222222,
+      "label": "I",
+      "shape": "image_tile",
+      "role": "input",
+      "primary": true
+    },
+    {
+      "id": "split",
+      "x": 67.222222,
+      "y": 444.444444,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "DL_note",
+      "x": 236.111111,
+      "y": 46.666667,
+      "w": 293.333333,
+      "h": 46.666667,
+      "label": "wide · structure = D₁ · own EMA weights",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "ML_note",
+      "x": 641.666667,
+      "y": 46.666667,
+      "w": 338.888889,
+      "h": 46.666667,
+      "label": "longmask · structure = M₁ · own EMA weights",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "DL",
+      "x": 230.555556,
+      "y": 444.444444,
+      "w": 100.0,
+      "h": 648.888889,
+      "label": "Dᴸ\n24,831,154",
+      "shape": "detector",
+      "role": "large_det",
+      "primary": true,
+      "repeat": "↻ 8 views per group"
+    },
+    {
+      "id": "ML",
+      "x": 641.666667,
+      "y": 444.444444,
+      "w": 102.222222,
+      "h": 648.888889,
+      "label": "Mᴸ\n25,812,231",
+      "shape": "mask_net",
+      "role": "large_mask",
+      "primary": true,
+      "repeat": "↻×4 rot"
+    },
+    {
+      "id": "cat",
+      "x": 917.777778,
+      "y": 444.444444,
+      "w": 145.555556,
+      "h": 73.333333,
+      "label": "old + low (list concat)",
+      "shape": "list_concat",
+      "role": "rule"
+    },
+    {
+      "id": "views_old",
+      "x": 123.888889,
+      "y": 226.666667,
+      "w": 81.111111,
+      "h": 166.666667,
+      "label": "OLD ·\n384, 512\n× R4",
+      "shape": "view_stack",
+      "role": "large"
+    },
+    {
+      "id": "vote_old",
+      "x": 338.888889,
+      "y": 226.666667,
+      "w": 87.777778,
+      "h": 128.888889,
+      "label": "lattice +\ncross-view\nvote → 800²",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "filter_old",
+      "x": 440.555556,
+      "y": 226.666667,
+      "w": 85.555556,
+      "h": 193.333333,
+      "label": "long box:\nL ≥ 110 and\nbox area\n≥ 5500 ·\ntop 16",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "I_old",
+      "x": 537.222222,
+      "y": 132.222222,
+      "w": 27.777778,
+      "h": 44.444444,
+      "label": "I",
+      "shape": "port_tag",
+      "role": "input"
+    },
+    {
+      "id": "chip_old",
+      "x": 537.222222,
+      "y": 226.666667,
+      "w": 72.222222,
+      "h": 91.111111,
+      "label": "5×160²\nchip",
+      "shape": "resample",
+      "role": "large"
+    },
+    {
+      "id": "proj_old",
+      "x": 753.333333,
+      "y": 226.666667,
+      "w": 85.555556,
+      "h": 171.111111,
+      "label": "σ(A)\nprojected at\n(−½, −½) ·\nU ≥ 0.12",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "split_old",
+      "x": 807.222222,
+      "y": 226.666667,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "masks_old",
+      "x": 953.333333,
+      "y": 226.666667,
+      "w": 75.555556,
+      "h": 142.222222,
+      "label": "d, box, U,\nq₀, Q,\n2 masks",
+      "shape": "tag",
+      "role": "large"
+    },
+    {
+      "id": "main_old",
+      "x": 858.333333,
+      "y": 133.333333,
+      "w": 71.111111,
+      "h": 124.444444,
+      "label": "A > 0.28\n→ main\n≥ 2800 px",
+      "shape": "op",
+      "role": "large"
+    },
+    {
+      "id": "alt_old",
+      "x": 858.333333,
+      "y": 320.0,
+      "w": 71.111111,
+      "h": 124.444444,
+      "label": "A > 0.50\n→ alt\n≥ 2800 px",
+      "shape": "op",
+      "role": "large"
+    },
+    {
+      "id": "views_low",
+      "x": 123.888889,
+      "y": 662.222222,
+      "w": 81.111111,
+      "h": 166.666667,
+      "label": "LOW ·\n256, 320\n× R4",
+      "shape": "view_stack",
+      "role": "large"
+    },
+    {
+      "id": "vote_low",
+      "x": 338.888889,
+      "y": 662.222222,
+      "w": 87.777778,
+      "h": 128.888889,
+      "label": "lattice +\ncross-view\nvote → 800²",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "filter_low",
+      "x": 440.555556,
+      "y": 662.222222,
+      "w": 85.555556,
+      "h": 193.333333,
+      "label": "long box:\nL ≥ 110 and\nbox area\n≥ 5500 ·\ntop 16",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "I_low",
+      "x": 537.222222,
+      "y": 756.666667,
+      "w": 27.777778,
+      "h": 44.444444,
+      "label": "I",
+      "shape": "port_tag",
+      "role": "input"
+    },
+    {
+      "id": "chip_low",
+      "x": 537.222222,
+      "y": 662.222222,
+      "w": 72.222222,
+      "h": 91.111111,
+      "label": "5×160²\nchip",
+      "shape": "resample",
+      "role": "large"
+    },
+    {
+      "id": "proj_low",
+      "x": 753.333333,
+      "y": 662.222222,
+      "w": 85.555556,
+      "h": 171.111111,
+      "label": "σ(A)\nprojected at\n(−½, −½) ·\nU ≥ 0.12",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "split_low",
+      "x": 807.222222,
+      "y": 662.222222,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "masks_low",
+      "x": 953.333333,
+      "y": 662.222222,
+      "w": 75.555556,
+      "h": 142.222222,
+      "label": "d, box, U,\nq₀, Q,\n2 masks",
+      "shape": "tag",
+      "role": "large"
+    },
+    {
+      "id": "main_low",
+      "x": 858.333333,
+      "y": 568.888889,
+      "w": 71.111111,
+      "h": 124.444444,
+      "label": "A > 0.28\n→ main\n≥ 2800 px",
+      "shape": "op",
+      "role": "large"
+    },
+    {
+      "id": "alt_low",
+      "x": 858.333333,
+      "y": 755.555556,
+      "w": 71.111111,
+      "h": 124.444444,
+      "label": "A > 0.50\n→ alt\n≥ 2800 px",
+      "shape": "op",
+      "role": "large"
+    },
+    {
+      "id": "isolation",
+      "x": 500.0,
+      "y": 873.333333,
+      "w": 955.555556,
+      "h": 51.111111,
+      "label": "no CandidateQuery · no Boundary head · no input from main boxes",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "replicates",
+      "x": 500.0,
+      "y": 938.888889,
+      "w": 955.555556,
+      "h": 60.0,
+      "label": "repeat runs r1–r3 use separate weights and are evaluated separately (not an ensemble)",
+      "shape": "note",
+      "role": "rule"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e01",
+      "from": "I",
+      "to": "split",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e02",
+      "from": "split",
+      "to": "views_old",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          67.222222,
+          226.666667
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e03",
+      "from": "views_old",
+      "to": "DL",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          171.666667,
+          226.666667
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e04",
+      "from": "DL",
+      "to": "vote_old",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          288.333333,
+          226.666667
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e05",
+      "from": "vote_old",
+      "to": "filter_old",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e06",
+      "from": "filter_old",
+      "to": "chip_old",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e07",
+      "from": "I_old",
+      "to": "chip_old",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "port",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e08",
+      "from": "chip_old",
+      "to": "ML",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          582.222222,
+          226.666667
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e09",
+      "from": "ML",
+      "to": "proj_old",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          701.111111,
+          226.666667
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e10",
+      "from": "proj_old",
+      "to": "split_old",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e11",
+      "from": "split_old",
+      "to": "main_old",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          807.222222,
+          133.333333
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e12",
+      "from": "main_old",
+      "to": "masks_old",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          903.333333,
+          133.333333
+        ],
+        [
+          903.333333,
+          180.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e13",
+      "from": "split_old",
+      "to": "alt_old",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          807.222222,
+          320.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e14",
+      "from": "alt_old",
+      "to": "masks_old",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          903.333333,
+          320.0
+        ],
+        [
+          903.333333,
+          273.333333
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e15",
+      "from": "masks_old",
+      "to": "cat",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          953.333333,
+          335.555556
+        ]
+      ],
+      "label": "old",
+      "label_at": [
+        972.222222,
+        350.0
+      ]
+    },
+    {
+      "id": "e16",
+      "from": "split",
+      "to": "views_low",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          67.222222,
+          662.222222
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e17",
+      "from": "views_low",
+      "to": "DL",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          171.666667,
+          662.222222
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e18",
+      "from": "DL",
+      "to": "vote_low",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          288.333333,
+          662.222222
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e19",
+      "from": "vote_low",
+      "to": "filter_low",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e20",
+      "from": "filter_low",
+      "to": "chip_low",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e21",
+      "from": "I_low",
+      "to": "chip_low",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "port",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e22",
+      "from": "chip_low",
+      "to": "ML",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          582.222222,
+          662.222222
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e23",
+      "from": "ML",
+      "to": "proj_low",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          701.111111,
+          662.222222
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e24",
+      "from": "proj_low",
+      "to": "split_low",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e25",
+      "from": "split_low",
+      "to": "main_low",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          807.222222,
+          568.888889
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e26",
+      "from": "main_low",
+      "to": "masks_low",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          903.333333,
+          568.888889
+        ],
+        [
+          903.333333,
+          615.555556
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e27",
+      "from": "split_low",
+      "to": "alt_low",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          807.222222,
+          755.555556
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e28",
+      "from": "alt_low",
+      "to": "masks_low",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          903.333333,
+          755.555556
+        ],
+        [
+          903.333333,
+          708.888889
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e29",
+      "from": "masks_low",
+      "to": "cat",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "data",
+      "via": [
+        [
+          953.333333,
+          553.333333
+        ]
+      ],
+      "label": "low",
+      "label_at": [
+        972.222222,
+        538.888889
+      ]
+    }
+  ],
+  "repeat_brackets": [
+    {
+      "node": "DL",
+      "text": "↻ 8 views per group"
+    },
+    {
+      "node": "ML",
+      "text": "↻×4 rot"
+    }
+  ],
+  "asserts": {},
+  "required_text": [
+    "I",
+    "wide · structure = D₁ · own EMA weights",
+    "longmask · structure = M₁ · own EMA weights",
+    "Dᴸ 24,831,154",
+    "↻ 8 views per group",
+    "Mᴸ 25,812,231",
+    "↻×4 rot",
+    "old + low (list concat)",
+    "OLD · 384, 512 × R4",
+    "lattice + cross-view vote → 800²",
+    "long box: L ≥ 110 and box area ≥ 5500 · top 16",
+    "5×160² chip",
+    "σ(A) projected at (−½, −½) · U ≥ 0.12",
+    "d, box, U, q₀, Q, 2 masks",
+    "A > 0.28 → main ≥ 2800 px",
+    "A > 0.50 → alt ≥ 2800 px",
+    "LOW · 256, 320 × R4",
+    "no CandidateQuery · no Boundary head · no input from main boxes",
+    "repeat runs r1–r3 use separate weights and are evaluated separately (not an ensemble)",
+    "old",
+    "low"
+  ],
+  "forbidden_text": [
+    "FPN",
+    "RoIAlign",
+    "Mamba",
+    "FFT",
+    "attention fusion",
+    "SOTA",
+    "state-of-the-art",
+    "novel",
+    "AP",
+    "FPS",
+    "shared backbone",
+    "half_trim",
+    "CUDA Graph",
+    "dual2"
+  ],
+  "narrow": false
+}

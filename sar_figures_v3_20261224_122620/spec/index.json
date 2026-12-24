@@ -1,0 +1,114 @@
+{
+  "01": {
+    "title": "speed 完整网络 · 101.47 M",
+    "bookmark": "01 speed overview",
+    "height": 1000,
+    "narrow": false,
+    "question": "How does one SAR image produce two independent instance sources (main path and large-ship branch), where exactly do they meet, and how many independent networks does the speed version contain?"
+  },
+  "02": {
+    "title": "extra 完整网络 · 171.11 M",
+    "bookmark": "02 extra overview",
+    "height": 1000,
+    "narrow": false,
+    "question": "Same image, same lanes and same merge point as the speed figure — which additional networks does extra (the default entry) contain, and which optional post-processing is switched off?"
+  },
+  "03": {
+    "title": "基础主路与 PSeg-SSDD 复用",
+    "bookmark": "03 mono and PSeg-SSDD",
+    "height": 900,
+    "narrow": false,
+    "question": "Which networks and tensors form the 50.83 M mono main path, and how is the same structure reused for the separate PSeg-SSDD entry?"
+  },
+  "04": {
+    "title": "参数构成与七档推理配置",
+    "bookmark": "04 configurations",
+    "height": 1000,
+    "narrow": false,
+    "question": "Where do 101.47 M and 171.11 M come from, and which switches distinguish the seven configurations?"
+  },
+  "05": {
+    "title": "ScaleNet 编码与四尺度竞争",
+    "bookmark": "05 ScaleNet",
+    "height": 1000,
+    "narrow": false,
+    "question": "How does one detection view become the 96-channel map Y, and how do the four encoder scales and the texture stream compete?"
+  },
+  "06": {
+    "title": "前景回接、检测头与三级框投票",
+    "bookmark": "06 box voting",
+    "height": 1000,
+    "narrow": false,
+    "question": "How does Y become boxes, and how are boxes voted within a view, across views and (pair only) across detectors?"
+  },
+  "07": {
+    "title": "候选框查询与三模型平均",
+    "bookmark": "07 CandidateQuery",
+    "height": 1000,
+    "narrow": false,
+    "question": "How does each query model score one box from image evidence and neighbour geometry, and how are the three models combined?"
+  },
+  "08": {
+    "title": "双网格提示与 U 形编解码",
+    "bookmark": "08 DualGrid",
+    "height": 1100,
+    "narrow": false,
+    "question": "How is the 5-channel box prompt encoded, and where exactly do the five skip connections enter the decoder?"
+  },
+  "09": {
+    "title": "面积格、顶点格与质量向量",
+    "bookmark": "09 Support",
+    "height": 1000,
+    "narrow": false,
+    "question": "How are A, V and q produced, what does the iso residual correct, and how are rotations and mask nets averaged?"
+  },
+  "10": {
+    "title": "原生窗口与法线方向边界校正",
+    "bookmark": "10 Boundary",
+    "height": 1000,
+    "narrow": false,
+    "question": "How does E correct the area and vertex fields using a 128² native-resolution window, and which projections serve as anchors?"
+  },
+  "11": {
+    "title": "主路轮廓解码、评分与校准",
+    "bookmark": "11 decoding and scoring",
+    "height": 1000,
+    "narrow": false,
+    "question": "How are main masks and alternatives formed from the fields, and how is each row scored and calibrated?"
+  },
+  "12": {
+    "title": "独立大船整图分支",
+    "bookmark": "12 large ships",
+    "height": 900,
+    "narrow": false,
+    "question": "How do OLD and LOW produce large-ship candidates from the original image with one Dᴸ and one Mᴸ?"
+  },
+  "13": {
+    "title": "掩膜级跨分支非对称去重",
+    "bookmark": "13 mask dedup",
+    "height": 900,
+    "narrow": false,
+    "question": "Which rows are compared with which when large candidates join the main rows?"
+  },
+  "14": {
+    "title": "近岸分数调整与轮廓补全",
+    "bookmark": "14 shore and completion",
+    "height": 900,
+    "narrow": false,
+    "question": "What exactly do the two optional rules change — scores only, or masks only?"
+  },
+  "15": {
+    "title": "仅训练阶段的分模块监督",
+    "bookmark": "15 training only",
+    "height": 1000,
+    "narrow": false,
+    "question": "Which losses and schedules trained each module (none of this runs online)?"
+  },
+  "16": {
+    "title": "独立 balance 入口与四种主路配方",
+    "bookmark": "16 balance entry",
+    "height": 900,
+    "narrow": false,
+    "question": "What do the four balance recipes change, and how do they differ from speed and infer.py native?"
+  }
+}

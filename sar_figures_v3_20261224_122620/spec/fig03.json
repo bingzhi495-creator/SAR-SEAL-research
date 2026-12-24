@@ -1,0 +1,1129 @@
+{
+  "figure": "03",
+  "canvas": {
+    "width": 1800,
+    "height": 900,
+    "coord": "relative_0_1000",
+    "print_width_mm": 178,
+    "background": "#FFFFFF"
+  },
+  "groups": [
+    {
+      "id": "hrsid",
+      "label": "(a)  HRSID · mono main path",
+      "bbox": [
+        7.777778,
+        14.444444,
+        680.555556,
+        762.222222
+      ],
+      "label_at": [
+        15.555556,
+        38.888889
+      ]
+    },
+    {
+      "id": "ssdd",
+      "label": "(b)  PSeg-SSDD · in-domain fine-tune",
+      "bbox": [
+        695.555556,
+        14.444444,
+        992.777778,
+        986.666667
+      ],
+      "label_at": [
+        703.333333,
+        38.888889
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bar",
+      "x": 344.444444,
+      "y": 885.555556,
+      "w": 666.666667,
+      "h": 200.0,
+      "label": "",
+      "shape": "bar",
+      "role": "rule"
+    },
+    {
+      "id": "I",
+      "x": 61.111111,
+      "y": 557.777778,
+      "w": 94.444444,
+      "h": 128.888889,
+      "label": "I · 800×800",
+      "shape": "image_tile",
+      "role": "data"
+    },
+    {
+      "id": "schematic",
+      "x": 61.111111,
+      "y": 660.0,
+      "w": 96.111111,
+      "h": 47.777778,
+      "label": "schematic",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "views",
+      "x": 50.555556,
+      "y": 334.444444,
+      "w": 72.777778,
+      "h": 106.666667,
+      "label": "16 views",
+      "shape": "view_stack",
+      "role": "data"
+    },
+    {
+      "id": "sizes",
+      "x": 104.444444,
+      "y": 162.222222,
+      "w": 173.333333,
+      "h": 67.777778,
+      "label": "800·1024·1280·640 × R4",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "D1",
+      "x": 143.333333,
+      "y": 334.444444,
+      "w": 89.444444,
+      "h": 141.111111,
+      "label": "D₁",
+      "shape": "detector",
+      "role": "main_det",
+      "primary": true,
+      "label2": "24,831,154",
+      "repeat": "↻×16"
+    },
+    {
+      "id": "det_id",
+      "x": 147.222222,
+      "y": 443.333333,
+      "w": 99.444444,
+      "h": 52.222222,
+      "label": "ScaleNet-R50",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "vote",
+      "x": 236.111111,
+      "y": 334.444444,
+      "w": 72.777778,
+      "h": 92.222222,
+      "label": "cross-view\nvote",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "B",
+      "x": 301.111111,
+      "y": 334.444444,
+      "w": 33.888889,
+      "h": 83.333333,
+      "label": "B",
+      "shape": "box_list",
+      "role": "data"
+    },
+    {
+      "id": "box_size",
+      "x": 272.222222,
+      "y": 443.333333,
+      "w": 102.222222,
+      "h": 51.111111,
+      "label": "N×5, N≤100",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "boxes",
+      "x": 330.0,
+      "y": 334.444444,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "boxes_low",
+      "x": 330.0,
+      "y": 557.777778,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "Iq",
+      "x": 381.111111,
+      "y": 56.666667,
+      "w": 21.111111,
+      "h": 43.333333,
+      "label": "I",
+      "shape": "port_tag",
+      "role": "data"
+    },
+    {
+      "id": "crop_q",
+      "x": 381.111111,
+      "y": 136.666667,
+      "w": 75.0,
+      "h": 73.333333,
+      "label": "32² crop",
+      "shape": "resample",
+      "role": "query"
+    },
+    {
+      "id": "Q",
+      "x": 475.0,
+      "y": 136.666667,
+      "w": 86.666667,
+      "h": 90.0,
+      "label": "",
+      "shape": "stack3",
+      "role": "query",
+      "cards": [
+        "Q₁",
+        "Q₂",
+        "Q₃"
+      ]
+    },
+    {
+      "id": "Q_params",
+      "x": 475.0,
+      "y": 54.444444,
+      "w": 110.555556,
+      "h": 46.666667,
+      "label": "3 × 40,817",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "mean_q",
+      "x": 545.555556,
+      "y": 136.666667,
+      "w": 29.444444,
+      "h": 58.888889,
+      "label": "μ",
+      "shape": "mean_circle",
+      "role": "query"
+    },
+    {
+      "id": "p",
+      "x": 609.444444,
+      "y": 136.666667,
+      "w": 72.777778,
+      "h": 94.444444,
+      "label": "p [N]",
+      "shape": "vector",
+      "role": "query"
+    },
+    {
+      "id": "Im",
+      "x": 379.444444,
+      "y": 245.555556,
+      "w": 21.111111,
+      "h": 43.333333,
+      "label": "I",
+      "shape": "port_tag",
+      "role": "data"
+    },
+    {
+      "id": "crop_m",
+      "x": 379.444444,
+      "y": 334.444444,
+      "w": 75.0,
+      "h": 91.111111,
+      "label": "160² chip ·\n5 ch",
+      "shape": "resample",
+      "role": "main_mask"
+    },
+    {
+      "id": "M1",
+      "x": 471.111111,
+      "y": 334.444444,
+      "w": 86.666667,
+      "h": 166.666667,
+      "label": "M₁",
+      "shape": "mask_net",
+      "role": "main_mask",
+      "primary": true,
+      "label2": "25,812,231",
+      "repeat": "↻×4 rot"
+    },
+    {
+      "id": "mask_id",
+      "x": 475.0,
+      "y": 443.333333,
+      "w": 170.555556,
+      "h": 41.111111,
+      "label": "DualGrid + Support(iso)",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "mean_m",
+      "x": 538.333333,
+      "y": 334.444444,
+      "w": 26.666667,
+      "h": 53.333333,
+      "label": "μ",
+      "shape": "mean_circle",
+      "role": "main_mask"
+    },
+    {
+      "id": "AV",
+      "x": 612.222222,
+      "y": 365.555556,
+      "w": 75.0,
+      "h": 125.555556,
+      "label": "σ(A), σ(V)\nN×2×160²",
+      "shape": "dual_field",
+      "role": "data"
+    },
+    {
+      "id": "q",
+      "x": 612.222222,
+      "y": 240.0,
+      "w": 75.0,
+      "h": 74.444444,
+      "label": "q · N×11",
+      "shape": "vector",
+      "role": "main_mask"
+    },
+    {
+      "id": "uvq",
+      "x": 557.777778,
+      "y": 334.444444,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "fields",
+      "x": 653.888889,
+      "y": 481.111111,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "Ie",
+      "x": 392.222222,
+      "y": 635.555556,
+      "w": 21.111111,
+      "h": 43.333333,
+      "label": "I",
+      "shape": "port_tag",
+      "role": "data"
+    },
+    {
+      "id": "window",
+      "x": 392.222222,
+      "y": 557.777778,
+      "w": 99.444444,
+      "h": 68.888889,
+      "label": "128² window",
+      "shape": "resample",
+      "role": "main_mask"
+    },
+    {
+      "id": "E",
+      "x": 489.444444,
+      "y": 557.777778,
+      "w": 68.888889,
+      "h": 114.444444,
+      "label": "E",
+      "shape": "small_net",
+      "role": "boundary",
+      "primary": true,
+      "label2": "64,900"
+    },
+    {
+      "id": "edge_id",
+      "x": 471.111111,
+      "y": 638.888889,
+      "w": 115.555556,
+      "h": 44.444444,
+      "label": "Boundary(edge)",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "corrected",
+      "x": 579.444444,
+      "y": 555.555556,
+      "w": 88.888889,
+      "h": 106.666667,
+      "label": "Â, V̂\nN×2×128²",
+      "shape": "dual_field",
+      "role": "data"
+    },
+    {
+      "id": "decode",
+      "x": 495.555556,
+      "y": 718.888889,
+      "w": 178.333333,
+      "h": 61.111111,
+      "label": "decode · score · calibrate",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "base",
+      "x": 633.888889,
+      "y": 718.888889,
+      "w": 76.111111,
+      "h": 72.222222,
+      "label": "base ≤100",
+      "shape": "instance_list",
+      "role": "data"
+    },
+    {
+      "id": "ss_image",
+      "x": 843.888889,
+      "y": 112.222222,
+      "w": 222.222222,
+      "h": 82.222222,
+      "label": "SSDD image · H×W",
+      "shape": "image_tile",
+      "role": "data"
+    },
+    {
+      "id": "pad",
+      "x": 843.888889,
+      "y": 217.777778,
+      "w": 254.444444,
+      "h": 84.444444,
+      "label": "fit into 800² · downscale only if\nneeded · centre zero-pad",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "weak",
+      "x": 843.888889,
+      "y": 364.444444,
+      "w": 203.888889,
+      "h": 98.888889,
+      "label": "D (weak)",
+      "shape": "detector",
+      "role": "main_det",
+      "label2": "init D₁ · 2200 steps",
+      "repeat": "↻×4 rot · 800 only"
+    },
+    {
+      "id": "ss_boxes",
+      "x": 843.888889,
+      "y": 462.222222,
+      "w": 87.777778,
+      "h": 61.111111,
+      "label": "B",
+      "shape": "box_list",
+      "role": "data"
+    },
+    {
+      "id": "ss_split",
+      "x": 843.888889,
+      "y": 508.888889,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "ss_mask",
+      "x": 776.666667,
+      "y": 594.444444,
+      "w": 144.444444,
+      "h": 151.111111,
+      "label": "M (base)",
+      "shape": "mask_net",
+      "role": "main_mask",
+      "label2": "init M₁ · 1800 steps"
+    },
+    {
+      "id": "ss_query",
+      "x": 915.555556,
+      "y": 571.111111,
+      "w": 102.222222,
+      "h": 68.888889,
+      "label": "",
+      "shape": "stack3",
+      "role": "query",
+      "cards": [
+        "Q₁",
+        "Q₂",
+        "Q₃"
+      ]
+    },
+    {
+      "id": "ss_reuse",
+      "x": 915.555556,
+      "y": 627.777778,
+      "w": 124.444444,
+      "h": 37.777778,
+      "label": "Q₁₋₃ + E (reused)",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "ss_plain",
+      "x": 843.888889,
+      "y": 704.444444,
+      "w": 257.222222,
+      "h": 60.0,
+      "label": "plain decode · calibrate on canvas",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "ss_map",
+      "x": 843.888889,
+      "y": 781.111111,
+      "w": 194.444444,
+      "h": 45.555556,
+      "label": "map masks to H×W",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "ss_out",
+      "x": 843.888889,
+      "y": 850.0,
+      "w": 133.333333,
+      "h": 44.444444,
+      "label": "COCO RLE",
+      "shape": "tag",
+      "role": "data"
+    },
+    {
+      "id": "ss_splitnote",
+      "x": 843.888889,
+      "y": 931.111111,
+      "w": 278.888889,
+      "h": 100.0,
+      "label": "742 / 160 / 232 images (dedup) ·\nval-selected weak_base · 50.83 M ·\nno large-ship branch",
+      "shape": "note",
+      "role": "rule"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e01",
+      "from": "I",
+      "to": "views",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "data",
+      "via": [
+        [
+          50.555556,
+          424.444444
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e02",
+      "from": "views",
+      "to": "D1",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e03",
+      "from": "D1",
+      "to": "vote",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e04",
+      "from": "vote",
+      "to": "B",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e05",
+      "from": "B",
+      "to": "boxes",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e06",
+      "from": "boxes",
+      "to": "boxes_low",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e07",
+      "from": "Iq",
+      "to": "crop_q",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "port",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e08",
+      "from": "boxes",
+      "to": "crop_q",
+      "from_port": "N",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          330.0,
+          136.666667
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e09",
+      "from": "crop_q",
+      "to": "Q",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e10",
+      "from": "Q",
+      "to": "mean_q",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e11",
+      "from": "mean_q",
+      "to": "p",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e12",
+      "from": "Im",
+      "to": "crop_m",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "port",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e13",
+      "from": "boxes",
+      "to": "crop_m",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e14",
+      "from": "crop_m",
+      "to": "M1",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e15",
+      "from": "M1",
+      "to": "mean_m",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e16",
+      "from": "mean_m",
+      "to": "uvq",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e17",
+      "from": "uvq",
+      "to": "AV",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          565.0,
+          334.444444
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e18",
+      "from": "uvq",
+      "to": "q",
+      "from_port": "N",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          557.777778,
+          240.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e19",
+      "from": "AV",
+      "to": "fields",
+      "from_port": "E",
+      "to_port": "S",
+      "style": "line",
+      "via": [
+        [
+          653.888889,
+          334.444444
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e20",
+      "from": "Ie",
+      "to": "window",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "port",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e21",
+      "from": "boxes_low",
+      "to": "window",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e22",
+      "from": "fields",
+      "to": "window",
+      "from_port": "W",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          392.222222,
+          481.111111
+        ]
+      ],
+      "label": "A, V",
+      "label_at": [
+        368.888889,
+        478.888889
+      ]
+    },
+    {
+      "id": "e23",
+      "from": "window",
+      "to": "E",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e24",
+      "from": "E",
+      "to": "corrected",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e25",
+      "from": "boxes_low",
+      "to": "decode",
+      "from_port": "S",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          330.0,
+          718.888889
+        ]
+      ],
+      "label": "B, d",
+      "label_at": [
+        363.888889,
+        691.111111
+      ]
+    },
+    {
+      "id": "e26",
+      "from": "fields",
+      "to": "decode",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          653.888889,
+          626.666667
+        ],
+        [
+          553.333333,
+          626.666667
+        ]
+      ],
+      "label": "A, V, q",
+      "label_at": [
+        617.777778,
+        628.888889
+      ]
+    },
+    {
+      "id": "e27",
+      "from": "corrected",
+      "to": "decode",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          542.222222,
+          646.666667
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e28",
+      "from": "q",
+      "to": "decode",
+      "from_port": "E",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          662.777778,
+          240.0
+        ],
+        [
+          662.777778,
+          652.222222
+        ],
+        [
+          565.555556,
+          652.222222
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e29",
+      "from": "p",
+      "to": "decode",
+      "from_port": "E",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          671.666667,
+          136.666667
+        ],
+        [
+          671.666667,
+          666.666667
+        ],
+        [
+          577.777778,
+          666.666667
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e30",
+      "from": "decode",
+      "to": "base",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e31",
+      "from": "ss_image",
+      "to": "pad",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e32",
+      "from": "pad",
+      "to": "weak",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          925.555556,
+          291.111111
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e33",
+      "from": "weak",
+      "to": "ss_boxes",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e34",
+      "from": "ss_boxes",
+      "to": "ss_split",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e35",
+      "from": "ss_split",
+      "to": "ss_mask",
+      "from_port": "W",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          776.666667,
+          508.888889
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e36",
+      "from": "ss_split",
+      "to": "ss_query",
+      "from_port": "E",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          915.555556,
+          508.888889
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e37",
+      "from": "ss_mask",
+      "to": "ss_plain",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          776.666667,
+          658.888889
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e38",
+      "from": "ss_query",
+      "to": "ss_plain",
+      "from_port": "E",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          983.333333,
+          571.111111
+        ],
+        [
+          983.333333,
+          652.222222
+        ],
+        [
+          947.777778,
+          652.222222
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e39",
+      "from": "ss_plain",
+      "to": "ss_map",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e40",
+      "from": "ss_map",
+      "to": "ss_out",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    }
+  ],
+  "repeat_brackets": [
+    {
+      "node": "D1",
+      "text": "↻×16"
+    },
+    {
+      "node": "M1",
+      "text": "↻×4 rot"
+    },
+    {
+      "node": "weak",
+      "text": "↻×4 rot · 800 only"
+    }
+  ],
+  "asserts": {},
+  "required_text": [
+    "I · 800×800",
+    "schematic",
+    "16 views",
+    "800·1024·1280·640 × R4",
+    "D₁",
+    "24,831,154",
+    "↻×16",
+    "ScaleNet-R50",
+    "cross-view vote",
+    "B",
+    "N×5, N≤100",
+    "I",
+    "32² crop",
+    "3 × 40,817",
+    "μ",
+    "p [N]",
+    "160² chip · 5 ch",
+    "M₁",
+    "25,812,231",
+    "↻×4 rot",
+    "DualGrid + Support(iso)",
+    "σ(A), σ(V) N×2×160²",
+    "q · N×11",
+    "128² window",
+    "E",
+    "64,900",
+    "Boundary(edge)",
+    "Â, V̂ N×2×128²",
+    "decode · score · calibrate",
+    "base ≤100",
+    "SSDD image · H×W",
+    "fit into 800² · downscale only if needed · centre zero-pad",
+    "D (weak)",
+    "init D₁ · 2200 steps",
+    "↻×4 rot · 800 only",
+    "M (base)",
+    "init M₁ · 1800 steps",
+    "Q₁₋₃ + E (reused)",
+    "plain decode · calibrate on canvas",
+    "map masks to H×W",
+    "COCO RLE",
+    "742 / 160 / 232 images (dedup) · val-selected weak_base · 50.83 M · no large-ship branch",
+    "A, V",
+    "B, d",
+    "A, V, q",
+    "(a) HRSID · mono main path",
+    "(b) PSeg-SSDD · in-domain fine-tune",
+    "Q₁",
+    "Q₂",
+    "Q₃"
+  ],
+  "forbidden_text": [
+    "FPN",
+    "RoIAlign",
+    "Mamba",
+    "FFT",
+    "attention fusion",
+    "SOTA",
+    "state-of-the-art",
+    "novel",
+    "AP",
+    "FPS",
+    "shared backbone",
+    "half_trim",
+    "CUDA Graph",
+    "dual2"
+  ],
+  "narrow": false
+}

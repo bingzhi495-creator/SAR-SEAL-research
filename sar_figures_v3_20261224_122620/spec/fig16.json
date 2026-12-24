@@ -1,0 +1,605 @@
+{
+  "figure": "16",
+  "canvas": {
+    "width": 1800,
+    "height": 900,
+    "coord": "relative_0_1000",
+    "print_width_mm": 178,
+    "background": "#FFFFFF"
+  },
+  "groups": [
+    {
+      "id": "row_pair",
+      "label": "",
+      "bbox": [
+        10.0,
+        50.0,
+        641.111111,
+        196.666667
+      ],
+      "label_at": [
+        17.777778,
+        74.444444
+      ]
+    },
+    {
+      "id": "row_mono",
+      "label": "",
+      "bbox": [
+        10.0,
+        217.777778,
+        641.111111,
+        364.444444
+      ],
+      "label_at": [
+        17.777778,
+        242.222222
+      ]
+    },
+    {
+      "id": "row_dual2",
+      "label": "",
+      "bbox": [
+        10.0,
+        385.555556,
+        641.111111,
+        532.222222
+      ],
+      "label_at": [
+        17.777778,
+        410.0
+      ]
+    },
+    {
+      "id": "row_native",
+      "label": "",
+      "bbox": [
+        10.0,
+        553.333333,
+        641.111111,
+        700.0
+      ],
+      "label_at": [
+        17.777778,
+        577.777778
+      ]
+    },
+    {
+      "id": "contrasts",
+      "label": "",
+      "bbox": [
+        10.0,
+        831.111111,
+        990.0,
+        983.333333
+      ],
+      "label_at": [
+        17.777778,
+        855.555556
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "pair",
+      "x": 57.777778,
+      "y": 86.666667,
+      "w": 78.888889,
+      "h": 46.666667,
+      "label": "pair",
+      "shape": "plain",
+      "role": "rule",
+      "primary": true
+    },
+    {
+      "id": "pair_ref",
+      "x": 57.777778,
+      "y": 151.111111,
+      "w": 77.777778,
+      "h": 73.333333,
+      "label": "= extra\nmain path",
+      "shape": "tag",
+      "role": "rule"
+    },
+    {
+      "id": "pair_detect1",
+      "x": 117.777778,
+      "y": 123.333333,
+      "w": 33.333333,
+      "h": 97.777778,
+      "label": "D₁",
+      "shape": "detector",
+      "role": "main_det",
+      "primary": true
+    },
+    {
+      "id": "pair_detectplus",
+      "x": 143.333333,
+      "y": 123.333333,
+      "w": 14.444444,
+      "h": 48.888889,
+      "label": "+",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "pair_detect2",
+      "x": 168.888889,
+      "y": 123.333333,
+      "w": 33.333333,
+      "h": 97.777778,
+      "label": "D₂",
+      "shape": "detector",
+      "role": "main_det",
+      "primary": true
+    },
+    {
+      "id": "pair_mask1",
+      "x": 322.222222,
+      "y": 123.333333,
+      "w": 33.333333,
+      "h": 97.777778,
+      "label": "M₁",
+      "shape": "mask_net",
+      "role": "main_mask",
+      "primary": true
+    },
+    {
+      "id": "pair_maskplus",
+      "x": 347.777778,
+      "y": 123.333333,
+      "w": 14.444444,
+      "h": 48.888889,
+      "label": "+",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "pair_mask2",
+      "x": 373.333333,
+      "y": 123.333333,
+      "w": 33.333333,
+      "h": 97.777778,
+      "label": "M₂",
+      "shape": "mask_net",
+      "role": "main_mask",
+      "primary": true
+    },
+    {
+      "id": "pair_views",
+      "x": 246.666667,
+      "y": 123.333333,
+      "w": 113.333333,
+      "h": 66.666667,
+      "label": "ALL×R4",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "pair_decode",
+      "x": 453.333333,
+      "y": 123.333333,
+      "w": 112.222222,
+      "h": 84.444444,
+      "label": "adapt_diagonal",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "pair_qe",
+      "x": 573.333333,
+      "y": 96.666667,
+      "w": 108.888889,
+      "h": 55.555556,
+      "label": "Q₁₋₃ + E",
+      "shape": "tag",
+      "role": "query"
+    },
+    {
+      "id": "pair_params",
+      "x": 573.333333,
+      "y": 157.777778,
+      "w": 108.888889,
+      "h": 53.333333,
+      "label": "171.11 M",
+      "shape": "plain",
+      "role": "rule",
+      "primary": true
+    },
+    {
+      "id": "mono",
+      "x": 57.777778,
+      "y": 291.111111,
+      "w": 78.888889,
+      "h": 71.111111,
+      "label": "mono",
+      "shape": "plain",
+      "role": "rule",
+      "primary": true
+    },
+    {
+      "id": "mono_detect",
+      "x": 143.333333,
+      "y": 291.111111,
+      "w": 70.0,
+      "h": 97.777778,
+      "label": "D₁",
+      "shape": "detector",
+      "role": "main_det",
+      "primary": true
+    },
+    {
+      "id": "mono_mask",
+      "x": 347.777778,
+      "y": 291.111111,
+      "w": 70.0,
+      "h": 97.777778,
+      "label": "M₁",
+      "shape": "mask_net",
+      "role": "main_mask",
+      "primary": true
+    },
+    {
+      "id": "mono_views",
+      "x": 246.666667,
+      "y": 291.111111,
+      "w": 113.333333,
+      "h": 66.666667,
+      "label": "ALL×R4",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "mono_decode",
+      "x": 453.333333,
+      "y": 291.111111,
+      "w": 112.222222,
+      "h": 84.444444,
+      "label": "adapt_diagonal",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "mono_qe",
+      "x": 573.333333,
+      "y": 264.444444,
+      "w": 108.888889,
+      "h": 55.555556,
+      "label": "Q₁₋₃ + E",
+      "shape": "tag",
+      "role": "query"
+    },
+    {
+      "id": "mono_params",
+      "x": 573.333333,
+      "y": 325.555556,
+      "w": 108.888889,
+      "h": 53.333333,
+      "label": "101.47 M",
+      "shape": "plain",
+      "role": "rule",
+      "primary": true
+    },
+    {
+      "id": "dual2",
+      "x": 57.777778,
+      "y": 458.888889,
+      "w": 78.888889,
+      "h": 71.111111,
+      "label": "dual2",
+      "shape": "plain",
+      "role": "rule",
+      "primary": true
+    },
+    {
+      "id": "dual2_detect",
+      "x": 143.333333,
+      "y": 458.888889,
+      "w": 70.0,
+      "h": 97.777778,
+      "label": "D₁",
+      "shape": "detector",
+      "role": "main_det",
+      "primary": true
+    },
+    {
+      "id": "dual2_mask",
+      "x": 347.777778,
+      "y": 458.888889,
+      "w": 70.0,
+      "h": 97.777778,
+      "label": "M₁",
+      "shape": "mask_net",
+      "role": "main_mask",
+      "primary": true
+    },
+    {
+      "id": "dual2_views",
+      "x": 246.666667,
+      "y": 458.888889,
+      "w": 113.333333,
+      "h": 66.666667,
+      "label": "ALL × {0°, 90°}",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "dual2_decode",
+      "x": 453.333333,
+      "y": 458.888889,
+      "w": 112.222222,
+      "h": 84.444444,
+      "label": "plain",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "dual2_qe",
+      "x": 573.333333,
+      "y": 432.222222,
+      "w": 108.888889,
+      "h": 55.555556,
+      "label": "Q₁₋₃ + E",
+      "shape": "tag",
+      "role": "query"
+    },
+    {
+      "id": "dual2_params",
+      "x": 573.333333,
+      "y": 493.333333,
+      "w": 108.888889,
+      "h": 53.333333,
+      "label": "101.47 M",
+      "shape": "plain",
+      "role": "rule",
+      "primary": true
+    },
+    {
+      "id": "native",
+      "x": 57.777778,
+      "y": 626.666667,
+      "w": 78.888889,
+      "h": 71.111111,
+      "label": "native",
+      "shape": "plain",
+      "role": "rule",
+      "primary": true
+    },
+    {
+      "id": "native_detect",
+      "x": 143.333333,
+      "y": 626.666667,
+      "w": 70.0,
+      "h": 97.777778,
+      "label": "D₁",
+      "shape": "detector",
+      "role": "main_det",
+      "primary": true
+    },
+    {
+      "id": "native_mask",
+      "x": 347.777778,
+      "y": 626.666667,
+      "w": 70.0,
+      "h": 97.777778,
+      "label": "M₁",
+      "shape": "mask_net",
+      "role": "main_mask",
+      "primary": true
+    },
+    {
+      "id": "native_views",
+      "x": 246.666667,
+      "y": 626.666667,
+      "w": 113.333333,
+      "h": 66.666667,
+      "label": "800×R4",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "native_decode",
+      "x": 453.333333,
+      "y": 626.666667,
+      "w": 112.222222,
+      "h": 84.444444,
+      "label": "plain",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "native_qe",
+      "x": 573.333333,
+      "y": 600.0,
+      "w": 108.888889,
+      "h": 55.555556,
+      "label": "Q₁₋₃ + E",
+      "shape": "tag",
+      "role": "query"
+    },
+    {
+      "id": "native_params",
+      "x": 573.333333,
+      "y": 661.111111,
+      "w": 108.888889,
+      "h": 53.333333,
+      "label": "101.47 M",
+      "shape": "plain",
+      "role": "rule",
+      "primary": true
+    },
+    {
+      "id": "shared",
+      "x": 321.666667,
+      "y": 754.444444,
+      "w": 533.333333,
+      "h": 60.0,
+      "label": "main masks ×R4 · route 'extra'",
+      "shape": "plain",
+      "role": "rule",
+      "primary": true
+    },
+    {
+      "id": "selector",
+      "x": 733.333333,
+      "y": 170.0,
+      "w": 137.777778,
+      "h": 144.444444,
+      "label": "main recipe\n(1 of 4)",
+      "shape": "op",
+      "role": "rule",
+      "primary": true
+    },
+    {
+      "id": "large",
+      "x": 906.666667,
+      "y": 170.0,
+      "w": 157.777778,
+      "h": 144.444444,
+      "label": "large branch\nOLD+LOW (Dᴸ, Mᴸ)",
+      "shape": "op",
+      "role": "large",
+      "primary": true
+    },
+    {
+      "id": "combine",
+      "x": 820.555556,
+      "y": 386.666667,
+      "w": 242.222222,
+      "h": 126.666667,
+      "label": "same fusion\n(level 1, boost 0)",
+      "shape": "merge",
+      "role": "rule",
+      "primary": true
+    },
+    {
+      "id": "out",
+      "x": 820.555556,
+      "y": 601.111111,
+      "w": 145.555556,
+      "h": 124.444444,
+      "label": "COCO RLE",
+      "shape": "output_doc",
+      "role": "output",
+      "primary": true
+    },
+    {
+      "id": "off",
+      "x": 820.555556,
+      "y": 754.444444,
+      "w": 317.777778,
+      "h": 66.666667,
+      "label": "shore: off · complete: off (all four)",
+      "shape": "note",
+      "role": "rule"
+    },
+    {
+      "id": "mono_compare",
+      "x": 500.0,
+      "y": 875.555556,
+      "w": 944.444444,
+      "h": 57.777778,
+      "label": "balance/mono vs speed: same parameters; speed adds combined + large_rim",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "native_compare",
+      "x": 500.0,
+      "y": 938.888889,
+      "w": 944.444444,
+      "h": 57.777778,
+      "label": "balance/native vs infer.py native: same parameters; infer.py native adds combined + large_rim",
+      "shape": "plain",
+      "role": "rule"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e01",
+      "from": "selector",
+      "to": "combine",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          733.333333,
+          275.555556
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e02",
+      "from": "large",
+      "to": "combine",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          906.666667,
+          275.555556
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e03",
+      "from": "combine",
+      "to": "out",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    }
+  ],
+  "repeat_brackets": [],
+  "asserts": {},
+  "required_text": [
+    "pair",
+    "= extra main path",
+    "D₁",
+    "+",
+    "D₂",
+    "M₁",
+    "M₂",
+    "ALL×R4",
+    "adapt_diagonal",
+    "Q₁₋₃ + E",
+    "171.11 M",
+    "mono",
+    "101.47 M",
+    "dual2",
+    "ALL × {0°, 90°}",
+    "plain",
+    "native",
+    "800×R4",
+    "main masks ×R4 · route 'extra'",
+    "main recipe (1 of 4)",
+    "large branch OLD+LOW (Dᴸ, Mᴸ)",
+    "same fusion (level 1, boost 0)",
+    "COCO RLE",
+    "shore: off · complete: off (all four)",
+    "balance/mono vs speed: same parameters; speed adds combined + large_rim",
+    "balance/native vs infer.py native: same parameters; infer.py native adds combined + large_rim"
+  ],
+  "forbidden_text": [
+    "FPN",
+    "RoIAlign",
+    "Mamba",
+    "FFT",
+    "attention fusion",
+    "SOTA",
+    "state-of-the-art",
+    "novel",
+    "AP",
+    "FPS",
+    "shared backbone",
+    "half_trim",
+    "CUDA Graph"
+  ],
+  "narrow": false
+}

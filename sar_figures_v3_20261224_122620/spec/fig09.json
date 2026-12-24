@@ -1,0 +1,1424 @@
+{
+  "figure": "09",
+  "canvas": {
+    "width": 1800,
+    "height": 1000,
+    "coord": "relative_0_1000",
+    "print_width_mm": 178,
+    "background": "#FFFFFF"
+  },
+  "groups": [
+    {
+      "id": "heads",
+      "label": "(a)",
+      "bbox": [
+        8.333333,
+        15.0,
+        441.666667,
+        726.0
+      ],
+      "label_at": [
+        16.111111,
+        37.0
+      ]
+    },
+    {
+      "id": "grid",
+      "label": "(b)",
+      "bbox": [
+        8.333333,
+        746.0,
+        441.666667,
+        986.0
+      ],
+      "label_at": [
+        16.111111,
+        768.0
+      ]
+    },
+    {
+      "id": "support",
+      "label": "(c)",
+      "bbox": [
+        460.555556,
+        132.0,
+        845.555556,
+        894.0
+      ],
+      "label_at": [
+        468.333333,
+        154.0
+      ]
+    },
+    {
+      "id": "means",
+      "label": "(d)",
+      "bbox": [
+        856.666667,
+        15.0,
+        991.666667,
+        985.0
+      ],
+      "label_at": [
+        864.444444,
+        37.0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ym",
+      "x": 66.111111,
+      "y": 137.0,
+      "w": 87.222222,
+      "h": 91.0,
+      "label": "Ymask\n32×160²",
+      "shape": "plane",
+      "role": "main_mask"
+    },
+    {
+      "id": "ym_fork",
+      "x": 123.888889,
+      "y": 137.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "vertex",
+      "x": 171.111111,
+      "y": 137.0,
+      "w": 63.333333,
+      "h": 57.0,
+      "label": "1×1→1",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "vlogit",
+      "x": 236.666667,
+      "y": 137.0,
+      "w": 36.111111,
+      "h": 62.0,
+      "label": "V",
+      "shape": "plane",
+      "role": "main_mask"
+    },
+    {
+      "id": "v_fork",
+      "x": 267.222222,
+      "y": 137.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "sigmoid",
+      "x": 298.333333,
+      "y": 137.0,
+      "w": 30.555556,
+      "h": 55.0,
+      "label": "σ",
+      "shape": "mean_circle",
+      "role": "main_mask"
+    },
+    {
+      "id": "v",
+      "x": 343.888889,
+      "y": 148.0,
+      "w": 30.555556,
+      "h": 55.0,
+      "label": "v",
+      "shape": "plane",
+      "role": "main_mask"
+    },
+    {
+      "id": "mean_fork",
+      "x": 343.888889,
+      "y": 196.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "c36",
+      "x": 228.888889,
+      "y": 338.0,
+      "w": 68.333333,
+      "h": 54.0,
+      "label": "ⓒ 36",
+      "shape": "concat",
+      "role": "main_mask"
+    },
+    {
+      "id": "Max_in",
+      "x": 305.0,
+      "y": 196.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "Max",
+      "x": 305.0,
+      "y": 248.0,
+      "w": 61.111111,
+      "h": 50.0,
+      "label": "Max₃ v",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "Min_in",
+      "x": 228.888889,
+      "y": 196.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "Min",
+      "x": 228.888889,
+      "y": 248.0,
+      "w": 61.111111,
+      "h": 50.0,
+      "label": "Min₃ v",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "Avg_in",
+      "x": 161.666667,
+      "y": 196.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "Avg",
+      "x": 161.666667,
+      "y": 248.0,
+      "w": 61.111111,
+      "h": 50.0,
+      "label": "Avg₃ v",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "area",
+      "x": 228.888889,
+      "y": 427.0,
+      "w": 160.555556,
+      "h": 54.0,
+      "label": "3×3→24 · 1×1→1",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "alogit",
+      "x": 391.111111,
+      "y": 427.0,
+      "w": 40.0,
+      "h": 64.0,
+      "label": "A",
+      "shape": "plane",
+      "role": "main_mask"
+    },
+    {
+      "id": "logits",
+      "x": 375.555556,
+      "y": 66.0,
+      "w": 114.444444,
+      "h": 79.0,
+      "label": "[A, V] logits ·\n2×160²",
+      "shape": "plane",
+      "role": "main_mask"
+    },
+    {
+      "id": "quality_seed",
+      "x": 103.333333,
+      "y": 505.0,
+      "w": 166.666667,
+      "h": 48.0,
+      "label": "GAP(seed) 256",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "quality_mid",
+      "x": 103.333333,
+      "y": 566.0,
+      "w": 166.666667,
+      "h": 48.0,
+      "label": "GAP(mid) 80",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "quality_fine",
+      "x": 106.111111,
+      "y": 627.0,
+      "w": 178.333333,
+      "h": 48.0,
+      "label": "weighted mean(Ymask) 32",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "c368",
+      "x": 237.222222,
+      "y": 566.0,
+      "w": 62.222222,
+      "h": 54.0,
+      "label": "ⓒ 368",
+      "shape": "concat",
+      "role": "main_mask"
+    },
+    {
+      "id": "w",
+      "x": 129.444444,
+      "y": 688.0,
+      "w": 228.888889,
+      "h": 48.0,
+      "label": "w = stopgrad(0.1 + P + 4v(1−v))",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "mlp",
+      "x": 331.111111,
+      "y": 566.0,
+      "w": 100.0,
+      "h": 79.0,
+      "label": "MLP\n368→128→11",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "q",
+      "x": 413.333333,
+      "y": 566.0,
+      "w": 36.111111,
+      "h": 81.0,
+      "label": "q",
+      "shape": "vector",
+      "role": "main_mask"
+    },
+    {
+      "id": "qnote",
+      "x": 342.222222,
+      "y": 664.0,
+      "w": 182.777778,
+      "h": 85.0,
+      "label": "q₀ presence ·\nq₁…q₁₀ IoU bins 0.50…0.95",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "cells",
+      "x": 75.0,
+      "y": 867.0,
+      "w": 98.888889,
+      "h": 178.0,
+      "label": "",
+      "shape": "grid_cells",
+      "role": "main_mask",
+      "k": 5
+    },
+    {
+      "id": "cells_caption",
+      "x": 179.444444,
+      "y": 867.0,
+      "w": 96.666667,
+      "h": 58.0,
+      "label": "A: per cell",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "vertices",
+      "x": 281.111111,
+      "y": 867.0,
+      "w": 98.888889,
+      "h": 178.0,
+      "label": "",
+      "shape": "grid_vertices",
+      "role": "main_mask",
+      "k": 5
+    },
+    {
+      "id": "vertices_caption",
+      "x": 385.555556,
+      "y": 867.0,
+      "w": 96.666667,
+      "h": 58.0,
+      "label": "V: per vertex",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "fields",
+      "x": 477.222222,
+      "y": 66.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "add",
+      "x": 770.555556,
+      "y": 66.0,
+      "w": 34.444444,
+      "h": 62.0,
+      "label": "⊕",
+      "shape": "mean_circle",
+      "role": "main_mask"
+    },
+    {
+      "id": "support_name",
+      "x": 665.0,
+      "y": 156.0,
+      "w": 135.555556,
+      "h": 37.0,
+      "label": "Support(iso)",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "avgpool",
+      "x": 545.555556,
+      "y": 238.0,
+      "w": 154.444444,
+      "h": 100.0,
+      "label": "Z = AvgPool₂[0.5·ln(1+8g),\nσ(A), σ(V)]",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "z",
+      "x": 666.666667,
+      "y": 238.0,
+      "w": 68.333333,
+      "h": 88.0,
+      "label": "Z ·\n3×80²",
+      "shape": "plane",
+      "role": "main_mask"
+    },
+    {
+      "id": "z_fork",
+      "x": 666.666667,
+      "y": 310.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "r1",
+      "x": 528.888889,
+      "y": 387.0,
+      "w": 112.222222,
+      "h": 99.0,
+      "label": "line means r = 1\n(4 dir × 5 pts)",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "r2",
+      "x": 647.777778,
+      "y": 387.0,
+      "w": 100.555556,
+      "h": 99.0,
+      "label": "line means\nr = 2",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "iso",
+      "x": 585.0,
+      "y": 511.0,
+      "w": 222.222222,
+      "h": 82.0,
+      "label": "iso: mean over directions,\nbroadcast",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "minus",
+      "x": 585.0,
+      "y": 605.0,
+      "w": 60.555556,
+      "h": 49.0,
+      "label": "− Z",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "deltas",
+      "x": 585.0,
+      "y": 649.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "cat30",
+      "x": 585.0,
+      "y": 825.0,
+      "w": 226.666667,
+      "h": 95.0,
+      "label": "ⓒ [Z, Δ₁, Δ₂, AvgPool₂(P, dx, dy)]\n· 30×80²",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "delta1",
+      "x": 527.777778,
+      "y": 714.0,
+      "w": 103.888889,
+      "h": 67.0,
+      "label": "Δ₁ 12×80²",
+      "shape": "plane",
+      "role": "main_mask"
+    },
+    {
+      "id": "delta2",
+      "x": 642.222222,
+      "y": 714.0,
+      "w": 103.888889,
+      "h": 67.0,
+      "label": "Δ₂ 12×80²",
+      "shape": "plane",
+      "role": "main_mask"
+    },
+    {
+      "id": "projection",
+      "x": 770.555556,
+      "y": 814.0,
+      "w": 117.222222,
+      "h": 130.0,
+      "label": "1×1→40 ·\n3×3→32 ·\nShuffle₂ ·\n3×3→32",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "resize",
+      "x": 770.555556,
+      "y": 690.0,
+      "w": 117.222222,
+      "h": 61.0,
+      "label": "↑×2 bilinear",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "cat38",
+      "x": 770.555556,
+      "y": 545.0,
+      "w": 117.222222,
+      "h": 162.0,
+      "label": "ⓒ [·, g, high,\nσ(A), σ(V),\n4σ(1−σ) ×2]\n· 38×160²",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "mask",
+      "x": 770.555556,
+      "y": 389.0,
+      "w": 117.222222,
+      "h": 84.0,
+      "label": "3×3→24 ·\n1×1→2",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "residual",
+      "x": 770.555556,
+      "y": 238.0,
+      "w": 117.222222,
+      "h": 100.0,
+      "label": "residual ·\n2×160²",
+      "shape": "plane",
+      "role": "main_mask"
+    },
+    {
+      "id": "sig_fields",
+      "x": 923.888889,
+      "y": 66.0,
+      "w": 31.111111,
+      "h": 56.0,
+      "label": "σ",
+      "shape": "mean_circle",
+      "role": "main_mask"
+    },
+    {
+      "id": "undo",
+      "x": 923.888889,
+      "y": 162.0,
+      "w": 112.222222,
+      "h": 64.0,
+      "label": "inverse rotation",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "rotmean",
+      "x": 923.888889,
+      "y": 259.0,
+      "w": 112.222222,
+      "h": 64.0,
+      "label": "μ over 4 rot",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "netmean",
+      "x": 923.888889,
+      "y": 373.0,
+      "w": 120.0,
+      "h": 101.0,
+      "label": "μ over mask nets\n(M₁, M₂ in pair)",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "av_out",
+      "x": 923.888889,
+      "y": 491.0,
+      "w": 112.222222,
+      "h": 77.0,
+      "label": "N×2×160²",
+      "shape": "plane",
+      "role": "main_mask"
+    },
+    {
+      "id": "sig_q",
+      "x": 923.888889,
+      "y": 936.0,
+      "w": 31.111111,
+      "h": 56.0,
+      "label": "σ",
+      "shape": "mean_circle",
+      "role": "main_mask"
+    },
+    {
+      "id": "q_rot",
+      "x": 923.888889,
+      "y": 839.0,
+      "w": 112.222222,
+      "h": 62.0,
+      "label": "μ over rot",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "q_nets",
+      "x": 923.888889,
+      "y": 738.0,
+      "w": 112.222222,
+      "h": 62.0,
+      "label": "μ over nets",
+      "shape": "op",
+      "role": "main_mask"
+    },
+    {
+      "id": "q_out",
+      "x": 923.888889,
+      "y": 628.0,
+      "w": 112.222222,
+      "h": 79.0,
+      "label": "N×11",
+      "shape": "vector",
+      "role": "main_mask"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e01",
+      "from": "ym",
+      "to": "ym_fork",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e02",
+      "from": "ym_fork",
+      "to": "vertex",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e03",
+      "from": "vertex",
+      "to": "vlogit",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e04",
+      "from": "vlogit",
+      "to": "v_fork",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e05",
+      "from": "v_fork",
+      "to": "sigmoid",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e06",
+      "from": "sigmoid",
+      "to": "v",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          321.666667,
+          137.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e07",
+      "from": "v",
+      "to": "mean_fork",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e08",
+      "from": "ym_fork",
+      "to": "c36",
+      "from_port": "S",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          123.888889,
+          338.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e09",
+      "from": "mean_fork",
+      "to": "c36",
+      "from_port": "S",
+      "to_port": "E",
+      "style": "data",
+      "via": [
+        [
+          343.888889,
+          338.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e10",
+      "from": "mean_fork",
+      "to": "Max_in",
+      "from_port": "W",
+      "to_port": "E",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e11",
+      "from": "Max_in",
+      "to": "Max",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e12",
+      "from": "Max",
+      "to": "c36",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          305.0,
+          291.0
+        ],
+        [
+          250.0,
+          291.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e13",
+      "from": "Max_in",
+      "to": "Min_in",
+      "from_port": "W",
+      "to_port": "E",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e14",
+      "from": "Min_in",
+      "to": "Min",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e15",
+      "from": "Min",
+      "to": "c36",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          228.888889,
+          291.0
+        ],
+        [
+          228.888889,
+          291.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e16",
+      "from": "Min_in",
+      "to": "Avg_in",
+      "from_port": "W",
+      "to_port": "E",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e17",
+      "from": "Avg_in",
+      "to": "Avg",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e18",
+      "from": "Avg",
+      "to": "c36",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          161.666667,
+          291.0
+        ],
+        [
+          207.777778,
+          291.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e19",
+      "from": "c36",
+      "to": "area",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e20",
+      "from": "area",
+      "to": "alogit",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e21",
+      "from": "alogit",
+      "to": "logits",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "data",
+      "via": [
+        [
+          391.111111,
+          300.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e22",
+      "from": "v_fork",
+      "to": "logits",
+      "from_port": "N",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          267.222222,
+          66.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e23",
+      "from": "quality_seed",
+      "to": "c368",
+      "from_port": "E",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          237.222222,
+          505.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e24",
+      "from": "quality_mid",
+      "to": "c368",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e25",
+      "from": "quality_fine",
+      "to": "c368",
+      "from_port": "E",
+      "to_port": "S",
+      "style": "data",
+      "via": [
+        [
+          237.222222,
+          627.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e26",
+      "from": "c368",
+      "to": "mlp",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e27",
+      "from": "mlp",
+      "to": "q",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e28",
+      "from": "logits",
+      "to": "fields",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e29",
+      "from": "fields",
+      "to": "add",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e30",
+      "from": "fields",
+      "to": "avgpool",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          477.222222,
+          108.0
+        ],
+        [
+          545.555556,
+          108.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e31",
+      "from": "avgpool",
+      "to": "z",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e32",
+      "from": "z",
+      "to": "z_fork",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e33",
+      "from": "z_fork",
+      "to": "r1",
+      "from_port": "W",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          528.888889,
+          310.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e34",
+      "from": "z_fork",
+      "to": "r2",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          666.666667,
+          319.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e35",
+      "from": "r1",
+      "to": "iso",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          528.888889,
+          452.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e36",
+      "from": "r2",
+      "to": "iso",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          647.777778,
+          452.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e37",
+      "from": "iso",
+      "to": "minus",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e38",
+      "from": "minus",
+      "to": "deltas",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e39",
+      "from": "deltas",
+      "to": "delta1",
+      "from_port": "W",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          527.777778,
+          649.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e40",
+      "from": "delta1",
+      "to": "cat30",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          527.777778,
+          762.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e41",
+      "from": "deltas",
+      "to": "delta2",
+      "from_port": "E",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          642.222222,
+          649.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e42",
+      "from": "delta2",
+      "to": "cat30",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          642.222222,
+          762.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e43",
+      "from": "cat30",
+      "to": "projection",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          704.444444,
+          825.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e44",
+      "from": "projection",
+      "to": "resize",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e45",
+      "from": "resize",
+      "to": "cat38",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e46",
+      "from": "cat38",
+      "to": "mask",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e47",
+      "from": "mask",
+      "to": "residual",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e48",
+      "from": "residual",
+      "to": "add",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e49",
+      "from": "add",
+      "to": "sig_fields",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e50",
+      "from": "sig_fields",
+      "to": "undo",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e51",
+      "from": "undo",
+      "to": "rotmean",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e52",
+      "from": "rotmean",
+      "to": "netmean",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e53",
+      "from": "netmean",
+      "to": "av_out",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e54",
+      "from": "q",
+      "to": "sig_q",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          450.555556,
+          566.0
+        ],
+        [
+          450.555556,
+          936.0
+        ]
+      ],
+      "label": "q unchanged by residual",
+      "label_at": [
+        650.0,
+        929.0
+      ]
+    },
+    {
+      "id": "e55",
+      "from": "sig_q",
+      "to": "q_rot",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e56",
+      "from": "q_rot",
+      "to": "q_nets",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e57",
+      "from": "q_nets",
+      "to": "q_out",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "data",
+      "via": [],
+      "label": ""
+    }
+  ],
+  "repeat_brackets": [],
+  "asserts": {},
+  "required_text": [
+    "Ymask 32×160²",
+    "1×1→1",
+    "V",
+    "σ",
+    "v",
+    "ⓒ 36",
+    "Max₃ v",
+    "Min₃ v",
+    "Avg₃ v",
+    "3×3→24 · 1×1→1",
+    "A",
+    "[A, V] logits · 2×160²",
+    "GAP(seed) 256",
+    "GAP(mid) 80",
+    "weighted mean(Ymask) 32",
+    "ⓒ 368",
+    "w = stopgrad(0.1 + P + 4v(1−v))",
+    "MLP 368→128→11",
+    "q",
+    "q₀ presence · q₁…q₁₀ IoU bins 0.50…0.95",
+    "A: per cell",
+    "V: per vertex",
+    "⊕",
+    "Support(iso)",
+    "Z = AvgPool₂[0.5·ln(1+8g), σ(A), σ(V)]",
+    "Z · 3×80²",
+    "line means r = 1 (4 dir × 5 pts)",
+    "line means r = 2",
+    "iso: mean over directions, broadcast",
+    "− Z",
+    "ⓒ [Z, Δ₁, Δ₂, AvgPool₂(P, dx, dy)] · 30×80²",
+    "Δ₁ 12×80²",
+    "Δ₂ 12×80²",
+    "1×1→40 · 3×3→32 · Shuffle₂ · 3×3→32",
+    "↑×2 bilinear",
+    "ⓒ [·, g, high, σ(A), σ(V), 4σ(1−σ) ×2] · 38×160²",
+    "3×3→24 · 1×1→2",
+    "residual · 2×160²",
+    "inverse rotation",
+    "μ over 4 rot",
+    "μ over mask nets (M₁, M₂ in pair)",
+    "N×2×160²",
+    "μ over rot",
+    "μ over nets",
+    "N×11",
+    "q unchanged by residual",
+    "(a)",
+    "(b)",
+    "(c)",
+    "(d)"
+  ],
+  "forbidden_text": [
+    "FPN",
+    "RoIAlign",
+    "Mamba",
+    "FFT",
+    "attention fusion",
+    "SOTA",
+    "state-of-the-art",
+    "novel",
+    "AP",
+    "FPS",
+    "shared backbone",
+    "half_trim",
+    "CUDA Graph",
+    "dual2"
+  ],
+  "narrow": false
+}

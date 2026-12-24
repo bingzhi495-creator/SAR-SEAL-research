@@ -1,4 +1,9 @@
 # SEAL：公共 SAR 船舶实例分割研究
+## SAR 舰船结构图 V3（2026-12-24）
+
+[论文版](sar_figures_v3_20261224_122620/out/atlas_paper.pdf) · [组会版](sar_figures_v3_20261224_122620/out/atlas_deck.pdf) · [矢量图源与构建说明](sar_figures_v3_20261224_122620/README.md) · [逐图检查](sar_figures_v3_20261224_122620/out/checks/report.md)。16 张结构示意图覆盖 speed、extra、七档配置和分模块数据流。图 11 的 plain 阈值按实际分派复核为 0.50。未新增实验或性能结论。
+
+
 ## TG-ShipNet 中文注释版网络（2026-12-24）
 
 [独立网络源码、权重清单与单步训练检查](docs/sar_network_zh_20261224/README.md)覆盖通用主路与大船分支。第一组权重在 1962 张历史测试图上的 49401 项输出与原记录一致。公开版不含数据、预测或权重。

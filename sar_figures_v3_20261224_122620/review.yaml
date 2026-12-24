@@ -1,0 +1,34 @@
+contract_version: "1.0"
+expert_skill: sci-skills-scientific-figures
+project_id: null
+paper_family: null
+stage_id: null
+task_id: null
+task_status: COMPLETE
+inputs_reviewed:
+  - "用户给定的 16 张图规格和项目事实"
+  - "out/code_table.md 的代码索引，图 11 分派及阈值另行核实"
+outputs:
+  - "out/atlas_paper.pdf"
+  - "out/atlas_deck.pdf"
+  - "out/paper, out/deck"
+  - "spec, src"
+  - "out/captions_zh_en.md, out/code_table.md, out/label_map_zh.md"
+  - "out/checks/report.md, out/checks/measurements.json"
+evidence_status:
+  - "EXPLANATORY — implemented system schematic with no measured performance"
+  - "EXECUTED_LOCAL — SVG and PDF rendering, automated checks and visual review"
+  - "NOT_EXECUTED — model training, inference, manuscript insertion or hard-copy proofing"
+assumptions:
+  - "No narrow flags were given. The smaller PNGs are reduction proofs only."
+author_input_needed: []
+manual_actions: []
+quality_checks:
+  - "16 diagrams inspected in paper/deck and proof variants"
+  - "Readable labels, grouped vector elements, model count and routing, ordered bookmarks"
+conflicts:
+  - "The prompt flags conflicting thresholds for the plain decoder."
+conflict_resolution_status: "Resolved from deploy.assemble, ranking.generate and refined.build, using 0.50."
+merge_permission: orchestrator_only
+recommended_next_action: "Use the 178 mm paper figures and the corresponding bilingual captions."
+stage_acceptance_recommendation: NOT_ASSESSED

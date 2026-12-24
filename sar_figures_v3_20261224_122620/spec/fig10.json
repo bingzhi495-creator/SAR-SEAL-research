@@ -1,0 +1,1069 @@
+{
+  "figure": "10",
+  "canvas": {
+    "width": 1800,
+    "height": 1000,
+    "coord": "relative_0_1000",
+    "print_width_mm": 178,
+    "background": "#FFFFFF"
+  },
+  "groups": [
+    {
+      "id": "projected",
+      "label": "projected, not resized",
+      "bbox": [
+        8.888889,
+        210.0,
+        167.777778,
+        691.0
+      ],
+      "label_at": [
+        16.666667,
+        232.0
+      ]
+    },
+    {
+      "id": "crossscale",
+      "label": "CrossScale(c)",
+      "bbox": [
+        183.888889,
+        777.0,
+        817.222222,
+        993.0
+      ],
+      "label_at": [
+        191.666667,
+        799.0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "I",
+      "x": 18.888889,
+      "y": 105.0,
+      "w": 22.222222,
+      "h": 41.0,
+      "label": "I",
+      "shape": "port_tag",
+      "role": "data"
+    },
+    {
+      "id": "window",
+      "x": 126.111111,
+      "y": 105.0,
+      "w": 167.222222,
+      "h": 127.0,
+      "label": "128² native window ·\ncentred on box centre ·\nzero pad",
+      "shape": "op",
+      "role": "boundary"
+    },
+    {
+      "id": "image",
+      "x": 260.555556,
+      "y": 105.0,
+      "w": 72.777778,
+      "h": 74.0,
+      "label": "1×128²",
+      "shape": "plane",
+      "role": "boundary"
+    },
+    {
+      "id": "features",
+      "x": 223.333333,
+      "y": 458.0,
+      "w": 95.555556,
+      "h": 405.0,
+      "label": "24 ch =\n12 gray/prior\n+ 4\ntwo-radius\nmeans\n+ 8\nimage×mask\ndirectional\nproducts",
+      "shape": "op",
+      "role": "boundary"
+    },
+    {
+      "id": "P1",
+      "x": 89.444444,
+      "y": 324.0,
+      "w": 126.666667,
+      "h": 91.0,
+      "label": "P₁ = A(−½, −½)\n1×128²",
+      "shape": "plane",
+      "role": "boundary"
+    },
+    {
+      "id": "P1_fork",
+      "x": 159.444444,
+      "y": 324.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "P2",
+      "x": 89.444444,
+      "y": 458.0,
+      "w": 126.666667,
+      "h": 91.0,
+      "label": "P₂ = A(0, 0)\n1×128²",
+      "shape": "plane",
+      "role": "boundary"
+    },
+    {
+      "id": "P3",
+      "x": 89.444444,
+      "y": 592.0,
+      "w": 126.666667,
+      "h": 91.0,
+      "label": "P₃ = V(0, 0)\n1×128²",
+      "shape": "plane",
+      "role": "boundary"
+    },
+    {
+      "id": "P3_fork",
+      "x": 159.444444,
+      "y": 592.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "entry",
+      "x": 330.0,
+      "y": 319.0,
+      "w": 81.111111,
+      "h": 94.0,
+      "label": "3×3→32 ·\nCrossScale",
+      "shape": "op",
+      "role": "boundary"
+    },
+    {
+      "id": "here",
+      "x": 423.333333,
+      "y": 319.0,
+      "w": 76.666667,
+      "h": 91.0,
+      "label": "here ·\n32×128²",
+      "shape": "plane",
+      "role": "boundary"
+    },
+    {
+      "id": "here_fork",
+      "x": 475.0,
+      "y": 319.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "cat",
+      "x": 532.222222,
+      "y": 319.0,
+      "w": 85.0,
+      "h": 90.0,
+      "label": "ⓒ\n64×128²",
+      "shape": "op",
+      "role": "boundary"
+    },
+    {
+      "id": "decode",
+      "x": 635.0,
+      "y": 319.0,
+      "w": 93.888889,
+      "h": 123.0,
+      "label": "3×3→32 ·\nCrossScale ·\n1×1→4",
+      "shape": "op",
+      "role": "boundary"
+    },
+    {
+      "id": "readout",
+      "x": 698.333333,
+      "y": 319.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "unshuffle",
+      "x": 368.888889,
+      "y": 484.0,
+      "w": 147.777778,
+      "h": 94.0,
+      "label": "PixelUnshuffle₂ →\n128×64²",
+      "shape": "op",
+      "role": "boundary"
+    },
+    {
+      "id": "reduce",
+      "x": 368.888889,
+      "y": 641.0,
+      "w": 82.777778,
+      "h": 61.0,
+      "label": "1×1→64",
+      "shape": "op",
+      "role": "boundary"
+    },
+    {
+      "id": "twice",
+      "x": 477.777778,
+      "y": 641.0,
+      "w": 98.333333,
+      "h": 89.0,
+      "label": "CrossScale ×2",
+      "shape": "op",
+      "role": "boundary"
+    },
+    {
+      "id": "expand",
+      "x": 584.444444,
+      "y": 641.0,
+      "w": 78.888889,
+      "h": 61.0,
+      "label": "1×1→128",
+      "shape": "op",
+      "role": "boundary"
+    },
+    {
+      "id": "shuffle",
+      "x": 534.444444,
+      "y": 484.0,
+      "w": 105.555556,
+      "h": 94.0,
+      "label": "PixelShuffle₂ →\n32×128²",
+      "shape": "op",
+      "role": "boundary"
+    },
+    {
+      "id": "usage",
+      "x": 462.777778,
+      "y": 103.0,
+      "w": 296.111111,
+      "h": 154.0,
+      "label": "computed for all boxes · used in\ndecoding only if 4 ≤ L ≤ 108,\ninside the window intersection",
+      "shape": "note",
+      "role": "rule"
+    },
+    {
+      "id": "displacement",
+      "x": 698.333333,
+      "y": 128.0,
+      "w": 128.888889,
+      "h": 99.0,
+      "label": "displacement ·\n2×128²",
+      "shape": "plane",
+      "role": "boundary"
+    },
+    {
+      "id": "residual",
+      "x": 698.333333,
+      "y": 493.0,
+      "w": 119.444444,
+      "h": 102.0,
+      "label": "residual ·\n2×128²",
+      "shape": "plane",
+      "role": "boundary"
+    },
+    {
+      "id": "shift",
+      "x": 773.888889,
+      "y": 128.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "sample_A",
+      "x": 862.222222,
+      "y": 128.0,
+      "w": 140.0,
+      "h": 157.0,
+      "label": "resample logit(P₁)\nalong local normal ·\n|shift| ≤ 1.35 px",
+      "shape": "op",
+      "role": "boundary"
+    },
+    {
+      "id": "sample_V",
+      "x": 862.222222,
+      "y": 339.0,
+      "w": 140.0,
+      "h": 157.0,
+      "label": "resample logit(P₃)\nalong local normal ·\n|shift| ≤ 1.35 px",
+      "shape": "op",
+      "role": "boundary"
+    },
+    {
+      "id": "sum",
+      "x": 862.222222,
+      "y": 493.0,
+      "w": 30.555556,
+      "h": 55.0,
+      "label": "⊕",
+      "shape": "mean_circle",
+      "role": "boundary"
+    },
+    {
+      "id": "sigmoid",
+      "x": 862.222222,
+      "y": 574.0,
+      "w": 30.0,
+      "h": 54.0,
+      "label": "σ",
+      "shape": "mean_circle",
+      "role": "boundary"
+    },
+    {
+      "id": "out",
+      "x": 862.222222,
+      "y": 658.0,
+      "w": 141.666667,
+      "h": 62.0,
+      "label": "Â, V̂ · 2×128²",
+      "shape": "plane",
+      "role": "boundary"
+    },
+    {
+      "id": "input",
+      "x": 225.555556,
+      "y": 911.0,
+      "w": 51.666667,
+      "h": 48.0,
+      "label": "input",
+      "shape": "tag",
+      "role": "data"
+    },
+    {
+      "id": "fork",
+      "x": 265.0,
+      "y": 911.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "split",
+      "x": 330.0,
+      "y": 911.0,
+      "w": 98.333333,
+      "h": 50.0,
+      "label": "split halves",
+      "shape": "op",
+      "role": "boundary"
+    },
+    {
+      "id": "halves",
+      "x": 396.666667,
+      "y": 911.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "join",
+      "x": 551.666667,
+      "y": 907.0,
+      "w": 27.222222,
+      "h": 49.0,
+      "label": "ⓒ",
+      "shape": "concat",
+      "role": "boundary"
+    },
+    {
+      "id": "d1",
+      "x": 467.777778,
+      "y": 858.0,
+      "w": 92.222222,
+      "h": 51.0,
+      "label": "3×3 g4 d1",
+      "shape": "op",
+      "role": "boundary"
+    },
+    {
+      "id": "d2",
+      "x": 467.777778,
+      "y": 958.0,
+      "w": 92.222222,
+      "h": 51.0,
+      "label": "3×3 g4 d2",
+      "shape": "op",
+      "role": "boundary"
+    },
+    {
+      "id": "exchange",
+      "x": 623.888889,
+      "y": 907.0,
+      "w": 76.666667,
+      "h": 58.0,
+      "label": "Shuffle₂",
+      "shape": "op",
+      "role": "boundary"
+    },
+    {
+      "id": "project",
+      "x": 710.555556,
+      "y": 907.0,
+      "w": 55.0,
+      "h": 58.0,
+      "label": "1×1",
+      "shape": "op",
+      "role": "boundary"
+    },
+    {
+      "id": "crossadd",
+      "x": 780.0,
+      "y": 907.0,
+      "w": 31.666667,
+      "h": 57.0,
+      "label": "⊕",
+      "shape": "mean_circle",
+      "role": "boundary"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e01",
+      "from": "I",
+      "to": "window",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "port",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e02",
+      "from": "window",
+      "to": "image",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e03",
+      "from": "image",
+      "to": "features",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          260.555556,
+          204.0
+        ],
+        [
+          223.333333,
+          204.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e04",
+      "from": "P1",
+      "to": "P1_fork",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e05",
+      "from": "P1_fork",
+      "to": "features",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          167.222222,
+          324.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e06",
+      "from": "P2",
+      "to": "features",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e07",
+      "from": "P3",
+      "to": "P3_fork",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e08",
+      "from": "P3_fork",
+      "to": "features",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          167.222222,
+          592.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e09",
+      "from": "features",
+      "to": "entry",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          279.444444,
+          319.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e10",
+      "from": "entry",
+      "to": "here",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e11",
+      "from": "here",
+      "to": "here_fork",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e12",
+      "from": "here_fork",
+      "to": "cat",
+      "from_port": "N",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          475.0,
+          222.0
+        ],
+        [
+          532.222222,
+          222.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e13",
+      "from": "cat",
+      "to": "decode",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e14",
+      "from": "decode",
+      "to": "readout",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e15",
+      "from": "here_fork",
+      "to": "unshuffle",
+      "from_port": "S",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          475.0,
+          408.0
+        ],
+        [
+          281.666667,
+          408.0
+        ],
+        [
+          281.666667,
+          484.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e16",
+      "from": "unshuffle",
+      "to": "reduce",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e17",
+      "from": "reduce",
+      "to": "twice",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e18",
+      "from": "twice",
+      "to": "expand",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e19",
+      "from": "expand",
+      "to": "shuffle",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "data",
+      "via": [
+        [
+          584.444444,
+          570.0
+        ],
+        [
+          534.444444,
+          570.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e20",
+      "from": "shuffle",
+      "to": "cat",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "data",
+      "via": [
+        [
+          532.222222,
+          406.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e21",
+      "from": "readout",
+      "to": "displacement",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e22",
+      "from": "readout",
+      "to": "residual",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e23",
+      "from": "displacement",
+      "to": "shift",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e24",
+      "from": "shift",
+      "to": "sample_A",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e25",
+      "from": "shift",
+      "to": "sample_V",
+      "from_port": "S",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          773.888889,
+          339.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e26",
+      "from": "P1_fork",
+      "to": "sample_A",
+      "from_port": "N",
+      "to_port": "E",
+      "style": "data",
+      "via": [
+        [
+          159.444444,
+          261.0
+        ],
+        [
+          16.111111,
+          261.0
+        ],
+        [
+          16.111111,
+          763.0
+        ],
+        [
+          987.777778,
+          763.0
+        ],
+        [
+          987.777778,
+          128.0
+        ]
+      ],
+      "label": "P₁",
+      "label_at": [
+        285.0,
+        754.0
+      ]
+    },
+    {
+      "id": "e27",
+      "from": "P3_fork",
+      "to": "sample_V",
+      "from_port": "S",
+      "to_port": "E",
+      "style": "data",
+      "via": [
+        [
+          159.444444,
+          717.0
+        ],
+        [
+          970.555556,
+          717.0
+        ],
+        [
+          970.555556,
+          339.0
+        ]
+      ],
+      "label": "P₃",
+      "label_at": [
+        285.0,
+        708.0
+      ]
+    },
+    {
+      "id": "e28",
+      "from": "sample_A",
+      "to": "sum",
+      "from_port": "S",
+      "to_port": "E",
+      "style": "data",
+      "via": [
+        [
+          862.222222,
+          238.0
+        ],
+        [
+          949.444444,
+          238.0
+        ],
+        [
+          949.444444,
+          493.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e29",
+      "from": "sample_V",
+      "to": "sum",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e30",
+      "from": "residual",
+      "to": "sum",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e31",
+      "from": "sum",
+      "to": "sigmoid",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e32",
+      "from": "sigmoid",
+      "to": "out",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e33",
+      "from": "input",
+      "to": "fork",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e34",
+      "from": "fork",
+      "to": "split",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e35",
+      "from": "split",
+      "to": "halves",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e36",
+      "from": "halves",
+      "to": "d1",
+      "from_port": "N",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          396.666667,
+          858.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e37",
+      "from": "d1",
+      "to": "join",
+      "from_port": "E",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          551.666667,
+          858.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e38",
+      "from": "halves",
+      "to": "d2",
+      "from_port": "S",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          396.666667,
+          958.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e39",
+      "from": "d2",
+      "to": "join",
+      "from_port": "E",
+      "to_port": "S",
+      "style": "data",
+      "via": [
+        [
+          551.666667,
+          958.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e40",
+      "from": "join",
+      "to": "exchange",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e41",
+      "from": "exchange",
+      "to": "project",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e42",
+      "from": "project",
+      "to": "crossadd",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e43",
+      "from": "fork",
+      "to": "crossadd",
+      "from_port": "N",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          265.0,
+          822.0
+        ],
+        [
+          780.0,
+          822.0
+        ]
+      ],
+      "label": ""
+    }
+  ],
+  "repeat_brackets": [],
+  "asserts": {},
+  "required_text": [
+    "I",
+    "128² native window · centred on box centre · zero pad",
+    "1×128²",
+    "24 ch = 12 gray/prior + 4 two-radius means + 8 image×mask directional products",
+    "P₁ = A(−½, −½) 1×128²",
+    "P₂ = A(0, 0) 1×128²",
+    "P₃ = V(0, 0) 1×128²",
+    "3×3→32 · CrossScale",
+    "here · 32×128²",
+    "ⓒ 64×128²",
+    "3×3→32 · CrossScale · 1×1→4",
+    "PixelUnshuffle₂ → 128×64²",
+    "1×1→64",
+    "CrossScale ×2",
+    "1×1→128",
+    "PixelShuffle₂ → 32×128²",
+    "computed for all boxes · used in decoding only if 4 ≤ L ≤ 108, inside the window intersection",
+    "displacement · 2×128²",
+    "residual · 2×128²",
+    "resample logit(P₁) along local normal · |shift| ≤ 1.35 px",
+    "resample logit(P₃) along local normal · |shift| ≤ 1.35 px",
+    "⊕",
+    "σ",
+    "Â, V̂ · 2×128²",
+    "input",
+    "split halves",
+    "ⓒ",
+    "3×3 g4 d1",
+    "3×3 g4 d2",
+    "Shuffle₂",
+    "1×1",
+    "P₁",
+    "P₃",
+    "projected, not resized",
+    "CrossScale(c)"
+  ],
+  "forbidden_text": [
+    "FPN",
+    "RoIAlign",
+    "Mamba",
+    "FFT",
+    "attention fusion",
+    "SOTA",
+    "state-of-the-art",
+    "novel",
+    "AP",
+    "FPS",
+    "shared backbone",
+    "half_trim",
+    "CUDA Graph",
+    "dual2"
+  ],
+  "narrow": false
+}

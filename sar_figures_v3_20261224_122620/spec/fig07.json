@@ -1,0 +1,923 @@
+{
+  "figure": "07",
+  "canvas": {
+    "width": 1800,
+    "height": 1000,
+    "coord": "relative_0_1000",
+    "print_width_mm": 178,
+    "background": "#FFFFFF"
+  },
+  "groups": [
+    {
+      "id": "image",
+      "label": "(a)  image branch",
+      "bbox": [
+        6.111111,
+        13.0,
+        871.111111,
+        394.0
+      ],
+      "label_at": [
+        13.888889,
+        35.0
+      ]
+    },
+    {
+      "id": "memory",
+      "label": "(b)  neighbour attention",
+      "bbox": [
+        6.111111,
+        409.0,
+        871.111111,
+        983.0
+      ],
+      "label_at": [
+        13.888889,
+        431.0
+      ]
+    },
+    {
+      "id": "ensemble",
+      "label": "(c)",
+      "bbox": [
+        878.888889,
+        13.0,
+        993.333333,
+        983.0
+      ],
+      "label_at": [
+        886.666667,
+        35.0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "input",
+      "x": 79.444444,
+      "y": 81.0,
+      "w": 132.222222,
+      "h": 43.0,
+      "label": "I + box (w, h, d)",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "I",
+      "x": 22.777778,
+      "y": 173.0,
+      "w": 21.111111,
+      "h": 44.0,
+      "label": "I",
+      "shape": "port_tag",
+      "role": "data"
+    },
+    {
+      "id": "crop",
+      "x": 100.555556,
+      "y": 173.0,
+      "w": 113.888889,
+      "h": 137.0,
+      "label": "crop 2.8w ×\n2.8h · w,h ≥ 2 ·\nbilinear ·\nreflect border",
+      "shape": "op",
+      "role": "query"
+    },
+    {
+      "id": "image",
+      "x": 204.444444,
+      "y": 173.0,
+      "w": 67.222222,
+      "h": 126.0,
+      "label": "3×32²",
+      "shape": "plane",
+      "role": "query"
+    },
+    {
+      "id": "ring",
+      "x": 60.0,
+      "y": 314.0,
+      "w": 60.0,
+      "h": 108.0,
+      "label": "",
+      "shape": "ring",
+      "role": "query"
+    },
+    {
+      "id": "ring_fields",
+      "x": 238.333333,
+      "y": 307.0,
+      "w": 272.777778,
+      "h": 127.0,
+      "label": "x · ln(1+8x) · ring-normalised\n0.76 ≤ r∞ ≤ 1.30 · σ = √(var + 0.04)",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "block",
+      "x": 397.222222,
+      "y": 64.0,
+      "w": 263.333333,
+      "h": 55.0,
+      "label": "3×3/s2 · GN4 · SiLU",
+      "shape": "plain",
+      "role": "query",
+      "primary": true
+    },
+    {
+      "id": "cnn1",
+      "x": 287.222222,
+      "y": 173.0,
+      "w": 72.222222,
+      "h": 119.0,
+      "label": "16×16²",
+      "shape": "plane",
+      "role": "query"
+    },
+    {
+      "id": "cnn2",
+      "x": 370.0,
+      "y": 173.0,
+      "w": 66.666667,
+      "h": 103.0,
+      "label": "24×8²",
+      "shape": "plane",
+      "role": "query"
+    },
+    {
+      "id": "cnn3",
+      "x": 447.222222,
+      "y": 173.0,
+      "w": 61.666667,
+      "h": 87.0,
+      "label": "32×4²",
+      "shape": "plane",
+      "role": "query"
+    },
+    {
+      "id": "cnn4",
+      "x": 521.666667,
+      "y": 173.0,
+      "w": 60.555556,
+      "h": 70.0,
+      "label": "40×2²",
+      "shape": "plane",
+      "role": "query"
+    },
+    {
+      "id": "flatten",
+      "x": 592.222222,
+      "y": 173.0,
+      "w": 55.0,
+      "h": 82.0,
+      "label": "flatten\n160",
+      "shape": "op",
+      "role": "query"
+    },
+    {
+      "id": "g",
+      "x": 529.444444,
+      "y": 280.0,
+      "w": 256.666667,
+      "h": 59.0,
+      "label": "g = [ln(w/28), ln(h/28), logit(d)/3]",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "cat",
+      "x": 649.444444,
+      "y": 173.0,
+      "w": 30.555556,
+      "h": 55.0,
+      "label": "ⓒ",
+      "shape": "concat",
+      "role": "query"
+    },
+    {
+      "id": "channels",
+      "x": 649.444444,
+      "y": 98.0,
+      "w": 43.333333,
+      "h": 44.0,
+      "label": "163",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "query",
+      "x": 718.888889,
+      "y": 173.0,
+      "w": 85.0,
+      "h": 95.0,
+      "label": "Linear→64 ·\nLN · SiLU",
+      "shape": "op",
+      "role": "query"
+    },
+    {
+      "id": "h",
+      "x": 797.777778,
+      "y": 173.0,
+      "w": 51.111111,
+      "h": 94.0,
+      "label": "h · 64",
+      "shape": "vector",
+      "role": "query"
+    },
+    {
+      "id": "h_split",
+      "x": 834.444444,
+      "y": 173.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "tokens",
+      "x": 101.111111,
+      "y": 636.0,
+      "w": 140.555556,
+      "h": 197.0,
+      "label": "",
+      "shape": "tokens",
+      "role": "query"
+    },
+    {
+      "id": "token_size",
+      "x": 101.111111,
+      "y": 493.0,
+      "w": 155.0,
+      "h": 55.0,
+      "label": "7×9 tokens",
+      "shape": "plain",
+      "role": "query",
+      "primary": true
+    },
+    {
+      "id": "token_meta",
+      "x": 148.888889,
+      "y": 801.0,
+      "w": 260.555556,
+      "h": 91.0,
+      "label": "self + ≤6 neighbours,\nnormalised centre distance < 4",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "token_layout",
+      "x": 437.777778,
+      "y": 913.0,
+      "w": 828.888889,
+      "h": 104.0,
+      "label": "geometry 3 + relation 6: |Δx|, |Δy|, ln(w_j/w_i), ln(h_j/h_i), IoU, Δd ·\nself relation = 0 · invalid masked",
+      "shape": "note",
+      "role": "rule"
+    },
+    {
+      "id": "mlp",
+      "x": 235.555556,
+      "y": 636.0,
+      "w": 92.222222,
+      "h": 104.0,
+      "label": "MLP\n9→32→48",
+      "shape": "op",
+      "role": "query"
+    },
+    {
+      "id": "kv_split",
+      "x": 298.888889,
+      "y": 636.0,
+      "w": 0.0,
+      "h": 0.0,
+      "label": "",
+      "shape": "dot",
+      "role": "data"
+    },
+    {
+      "id": "K",
+      "x": 371.666667,
+      "y": 578.0,
+      "w": 91.666667,
+      "h": 82.0,
+      "label": "K · 7×16",
+      "shape": "vector",
+      "role": "query"
+    },
+    {
+      "id": "V",
+      "x": 371.666667,
+      "y": 758.0,
+      "w": 91.666667,
+      "h": 82.0,
+      "label": "V · 7×32",
+      "shape": "vector",
+      "role": "query"
+    },
+    {
+      "id": "project",
+      "x": 476.666667,
+      "y": 480.0,
+      "w": 89.444444,
+      "h": 65.0,
+      "label": "Linear→16",
+      "shape": "op",
+      "role": "query"
+    },
+    {
+      "id": "dot",
+      "x": 476.666667,
+      "y": 578.0,
+      "w": 71.666667,
+      "h": 63.0,
+      "label": "dot / 4",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "softmax",
+      "x": 582.222222,
+      "y": 578.0,
+      "w": 113.888889,
+      "h": 65.0,
+      "label": "masked softmax",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "weights",
+      "x": 698.888889,
+      "y": 578.0,
+      "w": 92.777778,
+      "h": 81.0,
+      "label": "weights · 7",
+      "shape": "vector",
+      "role": "query"
+    },
+    {
+      "id": "mul",
+      "x": 698.888889,
+      "y": 691.0,
+      "w": 31.111111,
+      "h": 56.0,
+      "label": "⊗",
+      "shape": "mean_circle",
+      "role": "query"
+    },
+    {
+      "id": "sum",
+      "x": 758.888889,
+      "y": 691.0,
+      "w": 59.444444,
+      "h": 84.0,
+      "label": "Σ over\ntokens",
+      "shape": "op",
+      "role": "rule"
+    },
+    {
+      "id": "context",
+      "x": 831.666667,
+      "y": 691.0,
+      "w": 61.666667,
+      "h": 107.0,
+      "label": "context\n· 32",
+      "shape": "vector",
+      "role": "query"
+    },
+    {
+      "id": "cat_head",
+      "x": 848.888889,
+      "y": 480.0,
+      "w": 30.0,
+      "h": 54.0,
+      "label": "ⓒ",
+      "shape": "concat",
+      "role": "query"
+    },
+    {
+      "id": "head_ch",
+      "x": 766.666667,
+      "y": 435.0,
+      "w": 125.0,
+      "h": 40.0,
+      "label": "[h, context] · 96",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "head",
+      "x": 735.0,
+      "y": 489.0,
+      "w": 170.0,
+      "h": 66.0,
+      "label": "Linear→48 · SiLU ·\nLinear→1",
+      "shape": "op",
+      "role": "query"
+    },
+    {
+      "id": "sigmoid",
+      "x": 606.666667,
+      "y": 489.0,
+      "w": 30.555556,
+      "h": 55.0,
+      "label": "σ",
+      "shape": "mean_circle",
+      "role": "rule"
+    },
+    {
+      "id": "per_model",
+      "x": 553.888889,
+      "y": 489.0,
+      "w": 43.333333,
+      "h": 51.0,
+      "label": "p_k",
+      "shape": "tag",
+      "role": "data"
+    },
+    {
+      "id": "independent",
+      "x": 936.111111,
+      "y": 120.0,
+      "w": 102.222222,
+      "h": 91.0,
+      "label": "independent\nweights",
+      "shape": "plain",
+      "role": "rule"
+    },
+    {
+      "id": "Q",
+      "x": 936.111111,
+      "y": 279.0,
+      "w": 97.222222,
+      "h": 180.0,
+      "label": "",
+      "shape": "stack3",
+      "role": "query",
+      "cards": [
+        "Q₁ 9101",
+        "Q₂ 9102",
+        "Q₃ 9103"
+      ]
+    },
+    {
+      "id": "mean",
+      "x": 936.111111,
+      "y": 502.0,
+      "w": 44.444444,
+      "h": 80.0,
+      "label": "μ",
+      "shape": "mean_circle",
+      "role": "query"
+    },
+    {
+      "id": "p",
+      "x": 936.111111,
+      "y": 691.0,
+      "w": 79.444444,
+      "h": 103.0,
+      "label": "p [N]",
+      "shape": "vector",
+      "role": "data"
+    },
+    {
+      "id": "scoring",
+      "x": 936.111111,
+      "y": 863.0,
+      "w": 93.333333,
+      "h": 145.0,
+      "label": "p →\nscoring only",
+      "shape": "note",
+      "role": "rule"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e01",
+      "from": "I",
+      "to": "crop",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "port",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e02",
+      "from": "crop",
+      "to": "image",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e03",
+      "from": "image",
+      "to": "cnn1",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e04",
+      "from": "cnn1",
+      "to": "cnn2",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e05",
+      "from": "cnn2",
+      "to": "cnn3",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e06",
+      "from": "cnn3",
+      "to": "cnn4",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e07",
+      "from": "cnn4",
+      "to": "flatten",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e08",
+      "from": "g",
+      "to": "cat",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "data",
+      "via": [
+        [
+          649.444444,
+          224.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e09",
+      "from": "flatten",
+      "to": "cat",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e10",
+      "from": "cat",
+      "to": "query",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e11",
+      "from": "query",
+      "to": "h",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e12",
+      "from": "h",
+      "to": "h_split",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e13",
+      "from": "tokens",
+      "to": "mlp",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e14",
+      "from": "mlp",
+      "to": "kv_split",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "line",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e15",
+      "from": "kv_split",
+      "to": "K",
+      "from_port": "N",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          298.888889,
+          578.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e16",
+      "from": "kv_split",
+      "to": "V",
+      "from_port": "S",
+      "to_port": "W",
+      "style": "data",
+      "via": [
+        [
+          298.888889,
+          758.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e17",
+      "from": "h_split",
+      "to": "project",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          834.444444,
+          354.0
+        ],
+        [
+          476.666667,
+          354.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e18",
+      "from": "project",
+      "to": "dot",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e19",
+      "from": "K",
+      "to": "dot",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e20",
+      "from": "dot",
+      "to": "softmax",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e21",
+      "from": "softmax",
+      "to": "weights",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e22",
+      "from": "weights",
+      "to": "mul",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e23",
+      "from": "V",
+      "to": "mul",
+      "from_port": "E",
+      "to_port": "S",
+      "style": "data",
+      "via": [
+        [
+          698.888889,
+          758.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e24",
+      "from": "mul",
+      "to": "sum",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e25",
+      "from": "sum",
+      "to": "context",
+      "from_port": "E",
+      "to_port": "W",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e26",
+      "from": "h_split",
+      "to": "cat_head",
+      "from_port": "E",
+      "to_port": "N",
+      "style": "data",
+      "via": [
+        [
+          848.888889,
+          173.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e27",
+      "from": "context",
+      "to": "cat_head",
+      "from_port": "N",
+      "to_port": "S",
+      "style": "data",
+      "via": [
+        [
+          848.888889,
+          552.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e28",
+      "from": "cat_head",
+      "to": "head",
+      "from_port": "W",
+      "to_port": "E",
+      "style": "data",
+      "via": [
+        [
+          822.777778,
+          480.0
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "id": "e29",
+      "from": "head",
+      "to": "sigmoid",
+      "from_port": "W",
+      "to_port": "E",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e30",
+      "from": "sigmoid",
+      "to": "per_model",
+      "from_port": "W",
+      "to_port": "E",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e31",
+      "from": "Q",
+      "to": "mean",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    },
+    {
+      "id": "e32",
+      "from": "mean",
+      "to": "p",
+      "from_port": "S",
+      "to_port": "N",
+      "style": "data",
+      "via": [],
+      "label": ""
+    }
+  ],
+  "repeat_brackets": [],
+  "asserts": {},
+  "required_text": [
+    "I + box (w, h, d)",
+    "I",
+    "crop 2.8w × 2.8h · w,h ≥ 2 · bilinear · reflect border",
+    "3×32²",
+    "x · ln(1+8x) · ring-normalised 0.76 ≤ r∞ ≤ 1.30 · σ = √(var + 0.04)",
+    "3×3/s2 · GN4 · SiLU",
+    "16×16²",
+    "24×8²",
+    "32×4²",
+    "40×2²",
+    "flatten 160",
+    "g = [ln(w/28), ln(h/28), logit(d)/3]",
+    "ⓒ",
+    "163",
+    "Linear→64 · LN · SiLU",
+    "h · 64",
+    "7×9 tokens",
+    "self + ≤6 neighbours, normalised centre distance < 4",
+    "geometry 3 + relation 6: |Δx|, |Δy|, ln(w_j/w_i), ln(h_j/h_i), IoU, Δd · self relation = 0 · invalid masked",
+    "MLP 9→32→48",
+    "K · 7×16",
+    "V · 7×32",
+    "Linear→16",
+    "dot / 4",
+    "masked softmax",
+    "weights · 7",
+    "⊗",
+    "Σ over tokens",
+    "context · 32",
+    "[h, context] · 96",
+    "Linear→48 · SiLU · Linear→1",
+    "σ",
+    "p_k",
+    "independent weights",
+    "μ",
+    "p [N]",
+    "p → scoring only",
+    "(a) image branch",
+    "(b) neighbour attention",
+    "(c)",
+    "Q₁ 9101",
+    "Q₂ 9102",
+    "Q₃ 9103"
+  ],
+  "forbidden_text": [
+    "FPN",
+    "RoIAlign",
+    "Mamba",
+    "FFT",
+    "attention fusion",
+    "SOTA",
+    "state-of-the-art",
+    "novel",
+    "AP",
+    "FPS",
+    "shared backbone",
+    "half_trim",
+    "CUDA Graph",
+    "dual2"
+  ],
+  "narrow": false
+}
