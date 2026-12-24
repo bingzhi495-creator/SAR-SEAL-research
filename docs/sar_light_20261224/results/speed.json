@@ -1,0 +1,177 @@
+{
+  "source": "d752bb0fe03fd6e81a3dfa4158997ad75682dac86619fbda6f7b24db43a331da",
+  "engine": "009d6408aac1ec234923c85e13596f9b700fbfaef0d0d6b01a1b419a33a3a889",
+  "validation": "1c51d0f04eb90ba738df364006d81dc36c8fa859856ff934884f9fba7b3b6b96",
+  "train": "2aa81fa8dfcef2de7d52ff1ed05da83e2e07ac5643ab439a6c630505ff9e4135",
+  "timing": "0460680ad490f72cf76c15ed85f0eb372f606c20dbf4f44a9d9d4fdacce5de00",
+  "specs": {
+    "base": [
+      "dual2",
+      "teacher",
+      4,
+      0.0,
+      false
+    ],
+    "graph": [
+      "dual2",
+      "teacher",
+      4,
+      0.0,
+      true
+    ],
+    "half": [
+      "dual2",
+      "teacher",
+      2,
+      0.0,
+      true
+    ],
+    "trim": [
+      "dual2",
+      "teacher",
+      4,
+      0.07,
+      true
+    ],
+    "half_trim": [
+      "dual2",
+      "teacher",
+      2,
+      0.07,
+      true
+    ],
+    "single": [
+      "dual2",
+      "teacher",
+      1,
+      0.07,
+      true
+    ],
+    "dw": [
+      "dual2",
+      "dw",
+      2,
+      0.07,
+      true
+    ],
+    "dense": [
+      "dual2",
+      "dense",
+      2,
+      0.07,
+      true
+    ],
+    "partial": [
+      "dual2",
+      "partial",
+      2,
+      0.07,
+      true
+    ],
+    "native": [
+      "native",
+      "teacher",
+      4,
+      0.0,
+      false
+    ],
+    "quick": [
+      "native",
+      "teacher",
+      2,
+      0.07,
+      true
+    ]
+  },
+  "batch": 1,
+  "device": "NVIDIA GeForce RTX 3090 Ti",
+  "torch": "2.10.0+cu130",
+  "warmup": 8,
+  "images": 64,
+  "graph_init_all_seconds": 6.259090900188312,
+  "comparison_72": {
+    "ref": 2314,
+    "graph": 2314,
+    "identical": 2314,
+    "max_ordered_score_delta": 0.0
+  },
+  "results": {
+    "base": {
+      "fps": 4.643058561314133,
+      "params": 101474121,
+      "median_ms": 176.53525003697723,
+      "mean_ms": 215.37527188047534,
+      "p95_ms": 421.23709508450685
+    },
+    "graph": {
+      "fps": 5.220551028199678,
+      "params": 101474121,
+      "median_ms": 153.90375012066215,
+      "mean_ms": 191.55066095481743,
+      "p95_ms": 396.68631498934684
+    },
+    "half": {
+      "fps": 5.5510835123010605,
+      "params": 101474121,
+      "median_ms": 151.60560002550483,
+      "mean_ms": 180.14501093057333,
+      "p95_ms": 328.8360250764526
+    },
+    "trim": {
+      "fps": 5.566758318256396,
+      "params": 101474121,
+      "median_ms": 152.98564999829978,
+      "mean_ms": 179.637760942569,
+      "p95_ms": 302.56964011350635
+    },
+    "half_trim": {
+      "fps": 5.872714402639599,
+      "params": 101474121,
+      "median_ms": 149.05159990303218,
+      "mean_ms": 170.27901093752007,
+      "p95_ms": 282.93976493878284
+    },
+    "single": {
+      "fps": 5.877850928434303,
+      "params": 101474121,
+      "median_ms": 149.80024995747954,
+      "mean_ms": 170.130207821785,
+      "p95_ms": 265.35287495935336
+    },
+    "dw": {
+      "fps": 4.053982655696888,
+      "params": 76185253,
+      "median_ms": 144.53355001751333,
+      "mean_ms": 246.6710109365522,
+      "p95_ms": 723.0331998551263
+    },
+    "dense": {
+      "fps": 6.309292500298991,
+      "params": 76752757,
+      "median_ms": 146.16239990573376,
+      "mean_ms": 158.49637656720006,
+      "p95_ms": 214.3557950737886
+    },
+    "partial": {
+      "fps": 6.302798431656121,
+      "params": 76213885,
+      "median_ms": 145.2966999495402,
+      "mean_ms": 158.6596828128677,
+      "p95_ms": 208.81596507970244
+    },
+    "native": {
+      "fps": 6.856204732427047,
+      "params": 101474121,
+      "median_ms": 107.72034991532564,
+      "mean_ms": 145.85328750035842,
+      "p95_ms": 301.5648899716323
+    },
+    "quick": {
+      "fps": 9.449353261702488,
+      "params": 101474121,
+      "median_ms": 88.51564989890903,
+      "mean_ms": 105.82734842319041,
+      "p95_ms": 169.36846512835467
+    }
+  }
+}
