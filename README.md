@@ -3,6 +3,10 @@
 
 [16 页矢量图册](docs/sar_architecture_20261224/SAR-architecture.pdf) · [分图与可编辑源](docs/sar_architecture_20261224/README.md) · [图注与代码索引](docs/sar_architecture_20261224/CODE_MAP.md)。按推理入口核对 50.83 M 主路、101.47 M speed 与 171.11 M extra，另列 balance 和 PSeg-SSDD 的使用范围。已用 CPU 零输入检查张量与参数量，未新增精度或测速结果。
 
+## SAR 舰船实例分割中文论文工作稿（2026-12-24）
+
+[稿件与复核说明](docs/sar_paper_20261224/README.md) · [算法推导](docs/sar_paper_20261224/methods.tex) · [外部对照](docs/sar_paper_20261224/external.tex) · [分支和效率消融](docs/sar_paper_20261224/ablation.tex)。本机带图稿共 28 页、14 张表、11 幅图。新增 HRSID 主配置首组去大船分支复评及三组固定预测的配对区间。已核对本机源码包重编译后的逐页文本与渲染。含数据集像素的结果图与完整版 PDF 仅在本机交付。
+
 ## HRSID 轻量卷积与推理加速（2026-12-24）
 
 [实验与适用范围](docs/sar_light_20261224/README.md) · [192 图在线复测](docs/sar_light_20261224/results/stream.json) · [推理与复核](docs/sar_light_20261224/REPLAY.md)。同轮 dual2 从 4.72 提升到 5.34 FPS，三组历史测试汇总指标保持一致。保留独立大船掩膜头，双旋转加筛选为 5.96 FPS、64.818 AP，按纹理切换为 6.31 FPS、64.742 AP。三种短预算轻量学生未达到预设验证精度要求。
