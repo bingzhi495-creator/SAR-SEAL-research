@@ -1,0 +1,236 @@
+\section{纹理引导的多尺度检测与双栅格实例分割}
+\label{sec:sarmethod}
+\subsection{问题定义与总体框架}
+
+设灰度图像为 $I\in[0,1]^{H\times W}$，目标是预测数量可变的集合
+$\{(M_i,s_i)\}_{i=1}^{N}$，其中 $M_i$ 为原图坐标下的二值实例掩膜，$s_i$ 为排序分数。
+在近岸区域，强散射点可能来自同一船体的不同部位，也可能来自相邻舰船或岸线设施。单凭局部亮度难以判断实例归属。另一方面，固定大小的局部窗口能够保留小船边缘，却可能只覆盖大船的局部。为分别处理这两类误差，本文采用先检测、再按框分割的主路径，另设独立的大船分支。前者利用周围背景和邻框关系评价候选，再回到原始像素网格修正轮廓。后者在缩小的整图上寻找完整长框，再从原图提取船体。两条路径最终在原图掩膜上竞争。
+图~\ref{fig:overall} 给出两条路径的处理顺序及参数分配。
+\input{overview}
+
+主路径包含一套检测器、三个独立训练的候选评分器、一套框提示分割网络和一个边界校正头，共 $50.83$\,M 个参数。大船分支复用检测器与分割网络的结构，分别加载专用权重，增加 $50.64$\,M 个参数。本文以包含两条路径的 $101.47$\,M 配置为主要研究对象，用 \texttt{half\_trim} 标识采用候选筛选和两个旋转视图的版本。作为容量对照，$171.11$\,M 版本在主路径增加一个以 ResNet-101 为骨干的检测器和第二个分割网络。两个检测器先合并候选框，两个分割网络再对同一组框的预测概率求均值，共用一个边界校正头。各组件分阶段学习。下面的损失分别对应各自的训练阶段。
+
+\subsection{灰度纹理引导的尺度选择}
+
+\subsubsection{局部纹理与层间融合}
+图像灰度由原始八位像素除以 $255$ 得到。令 $\ell=\log(1+8I)$，$m_x$ 和 $m_y$ 分别表示沿水平和垂直方向对 $\ell$ 作长度为 $9$ 的滑动平均，$\mathcal A_k$ 表示边长为 $k$ 的局部平均，$\sigma$ 表示 Sigmoid 函数，方括号表示通道拼接。纹理分支输入为
+\begin{equation}
+ X_t=\left[I,\ell,\ell-m_x,\ell-m_y,
+ \mathcal A_3\!\left(\sigma(2(\ell-1))\right), |m_x-m_y|\right].
+\end{equation}
+对数压缩减小极亮散射点在数值上的支配作用。两个方向的差分保留点状响应与局部背景的对比，均值之差表征方向不均匀性。两次步长为 $2$ 的卷积配合局部特征混合得到 $48$ 通道纹理图 $T$。
+
+主编码器将同一灰度图按三组通道统计量分别标准化，输入以 ImageNet 权重初始化的 ResNet-50\cite{resnet}。四级特征 $C_2,\dots,C_5$ 的步长分别为 $4,8,16,32$，通道数依次为 $256,512,1024,2048$。各级通过 $1\times1$ 通道投影和 $3\times3$ 卷积得到 $96$ 通道特征，再经双线性插值对齐至 $T$ 的空间尺寸，记为 $Z_l$。标准特征金字塔\cite{fpn}通过自顶向下的路径逐级传递语义信息，保留多个分辨率的输出。本文在同一位置直接比较不同层的响应，最终只在步长为 $4$ 的网格上预测目标框。
+
+令 $g_l$ 为第 $l$ 层的标量映射，$h_l$ 为由纹理特征映射得到的第 $l$ 个通道。省略位置下标，定义
+\begin{align}
+ r_l &= g_l(Z_l)+h_l(T),\qquad
+ \pi_l=\frac{\exp(r_l)}{\sum_{j=2}^{5}\exp(r_j)},\\
+ F &=\sum_{l=2}^{5}\alpha_l Z_l,\qquad \alpha_l=0.8\pi_l+0.05 .
+ \label{eq:sar_weight}
+\end{align}
+该修正可写为 $F=0.8\bar Z_{\pi}+0.2\bar Z$，其中 $\bar Z_{\pi}=\sum_l\pi_l Z_l$，$\bar Z$ 为四层算术均值。因此 $\sum_l\alpha_l=1$，单层权重处于 $[0.05,0.85]$ 内。由 $\partial\pi_l/\partial r_k=\pi_l(\mathbf 1_{l=k}-\pi_k)$ 得到
+\begin{equation}
+ \frac{\partial F}{\partial r_k}=0.8\pi_k(Z_k-\bar Z_{\pi}),\qquad
+ \left.\frac{\partial F}{\partial Z_k}\right|_{\pi}=\alpha_k\mathbf I .
+\end{equation}
+前式表明尺度间的特征差异决定门控分数改变时的响应。后式给出了固定门控权重时的直接传播项，即使某一层的 $\pi_k$ 很小，仍有该层特征参与融合。该下界只作用于直接项，不能保证总梯度的大小。
+图~\ref{fig:scale} 展示各级响应的空间对齐及其与纹理支路之间的联系。
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/05_scalenet.pdf}
+\caption{逐位置尺度权重与灰度纹理融合。以 $800\times800$ 输入为例，特征尺寸省略批次维。图中 $\alpha_j$ 表示式~\eqref{eq:sar_weight} 修正前的归一化权重 $\pi_j$。}
+\label{fig:scale}\end{figure}
+
+\subsubsection{中心定位与训练目标}
+将 $F$ 与 $T$ 拼接成 $144$ 通道特征，经混合后压缩至 $96$ 通道。前景支路生成四个通道的响应，经 Sigmoid 后回接检测头，同时用像素重排得到步长为 $2$ 的辅助前景图。检测头输出中心与定位质量的未归一化分数 $o_j,u_j$，以及中心偏移 $\boldsymbol\delta_j$ 和对数尺寸 $\mathbf t_j$。设 $\mathbf j$ 为网格坐标，预测中心与宽高为
+\begin{equation}
+ \widehat{\mathbf c}_j=4(\mathbf j+0.5+\boldsymbol\delta_j),\qquad
+ \widehat{\mathbf w}_j=28\exp\bigl(\operatorname{clip}(\mathbf t_j,-3,3.5)\bigr).
+\end{equation}
+向量运算按分量执行。记真值框中心与宽高为 $\mathbf c,\mathbf w$。以网格为单位，
+$\boldsymbol\delta_j^*=\mathbf c/4-(\mathbf j+0.5)$，
+$\boldsymbol\rho=\operatorname{clip}(\mathbf w/20,0.64,1.6)$。
+对中心所在网格的 $5\times5$ 邻域内满足 $D_j=\|\boldsymbol\delta_j^*/\boldsymbol\rho\|_2^2\le 2.45$ 的位置，取软标签 $y_j=\exp(-D_j/2)$。多框重叠时选择 $y_j$ 最大的实例，其余背景位置取零。令 $P_j=\sigma(o_j)$，$Z=\max(1,\sum_j y_j)$，中心损失采用带软标签的焦点加权形式\cite{focal}，
+\begin{equation}
+ \mathcal L_c=-\frac{1}{Z}\sum_j\left[y_j(1-P_j)^2\log P_j+
+ (1-y_j)^4P_j^2\log(1-P_j)\right].
+\end{equation}
+令 $J_j$ 为预测框与匹配真值框的交并比，$S_\beta$ 为分量求和的平滑 $L_1$ 损失，$B$ 为二元交叉熵，$\langle f\rangle_y=\sum_{j:y_j>0}y_j f_j/Z$。用 $\widetilde{\mathbf t}_j$ 表示截断后的对数尺寸，则
+\begin{align}
+ \mathcal L_{\rm loc}&=\left\langle 2(1-J_j)+0.7S_{0.25}(\boldsymbol\delta_j-\boldsymbol\delta_j^*)
+ +0.8S_{0.12}\bigl(\widetilde{\mathbf t}_j-\log(\mathbf w/28)\bigr)\right\rangle_y,\\
+ \mathcal L_{\rm det}&=\mathcal L_c+\mathcal L_{\rm loc}
+ +0.5\langle B(\sigma(u_j),\operatorname{sg}(J_j))\rangle_y
+ +0.5(\mathcal D_{\rm fg}+5B_{\rm fg}) .
+\end{align}
+$\operatorname{sg}$ 表示停止梯度，$\mathcal D_{\rm fg}$ 与 $B_{\rm fg}$ 分别为前景图的软 Dice 损失\cite{dice}和平均交叉熵。定位质量分支以当前框的交并比为监督，使中心响应与框拟合程度可以分别估计。
+
+\subsubsection{邻域框回归与跨视图投票}
+每个视图在中心响应的 $3\times3$ 局部极大值中，按 $d_j^{(0)}=\sigma(2o_j)\sigma(u_j)$ 选取前 $192$ 个位置。设峰值为 $j$，邻域位置 $k$ 的预测框为 $\mathbf b_k$，$J_{kj}$ 为两预测框的交并比。以
+\begin{equation}
+ w_{kj}=\mathbf 1_{\{J_{kj}\ge 0.45\}}\sigma(o_k)^3\sigma(u_k)^2J_{kj}^2,\qquad
+ \overline{\mathbf b}_j=\frac{\sum_k w_{kj}\mathbf b_k}{\sum_k w_{kj}}
+\end{equation}
+修正峰值框。分母在实现中下限为 $10^{-12}$。考虑加权平方差 $\sum_k w_{kj}\|\mathbf b-\mathbf b_k\|_2^2$，其对 $\mathbf b$ 的导数为 $2\sum_k w_{kj}(\mathbf b-\mathbf b_k)$。当总权重大于零时，令导数为零即得上述唯一极小解。截断低重叠邻框可限制相邻目标对坐标平均的影响。
+
+将得分至少为 $0.005$ 的框逆变换回原图，视图内和跨视图的非极大值抑制阈值分别为 $0.52$ 和 $0.48$。每个框归入交并比最大的跨视图代表框。每组中每个视图只保留得分与交并比乘积最大且交并比至少为 $0.48$ 的框。记其分数为 $s_v$，相对代表框的交并比为 $a_v$，代表框原分为 $s_*$，视图总数为 $V$。以 $s_v^{1.5}$ 加权平均坐标，组分数为
+\begin{equation}
+ d=\left(0.8\frac{\sum_v s_v}{V}+0.2s_*\right)
+ \left(0.7+0.3\frac{\sum_v s_v^{1.5}a_v}{\sum_v s_v^{1.5}}\right).
+\end{equation}
+第一项对缺失视图按零分计入，第二项衡量空间一致性。框的右、下边界各加一个像素并裁至图像范围，保留 $d\ge0.02$ 的前 $100$ 个候选。
+\subsection{环形背景参照与邻域候选评分}
+
+对候选 $i$，按其宽高的 $2.8$ 倍截取灰度区域并采样为 $32\times32$。在以宽、高分别归一化的局部坐标 $(x,y)$ 中，取 $0.76\le\max(|x|,|y|)\le1.30$ 为背景环。设对数灰度在该环内的均值与方差为 $\mu_i,\nu_i$，将原灰度、对数灰度以及 $(\ell-\mu_i)/\sqrt{\nu_i+0.04}$ 一并编码。环带也可能覆盖邻船，因此再显式引入相邻候选的信息。
+
+设几何特征为 $\mathbf g_i=[\log(\mathbf w_i/28),\operatorname{logit}(d_i)/3]$，其中框宽高下限为 $2$，计算对数几率前将分数截断至 $[0.001,0.999]$。将图像编码与 $\mathbf g_i$ 合并形成 $64$ 维查询。按归一化中心距离 $\|(\mathbf c_j-\mathbf c_i)/\mathbf w_i\|_2$ 从小到大选取距离小于 $4$ 的至多六个邻框。每个邻框的几何特征与两轴相对距离绝对值、对数宽高比、框交并比及分数差共同构成九维向量。加入关系项为零的自身向量后，按缩放点积注意力\cite{attention}聚合，
+\begin{equation}
+ \mathbf e_i=\sum_{j\in\mathcal N_i\cup\{i\}}
+ \frac{\exp(\mathbf q_i^\top\mathbf k_j/4)}
+ {\sum_{k\in\mathcal N_i\cup\{i\}}\exp(\mathbf q_i^\top\mathbf k_k/4)}\,\mathbf v_j .
+\end{equation}
+查询投影与键均为 $16$ 维，值为 $32$ 维。将 $\mathbf e_i$ 与原 $64$ 维查询拼接输出概率。设候选与所有真值框的最大交并比为 $J_i^*$，以 $\operatorname{clip}((J_i^*-0.40)/0.50,0,1)$ 为软目标训练二元交叉熵。推理时对三个评分器的概率取均值 $p_i$。
+
+图~\ref{fig:query} 概括灰度窗口与几何关系的两条信息路径。邻域评分保留原有候选框的坐标。
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/07_query.pdf}
+\caption{候选评分器。示例方框表示采样范围，矩形块标出通道和空间尺寸。每个候选保留自身和至多六个有效近邻。}
+\label{fig:query}\end{figure}
+\subsection{双栅格船体轮廓恢复}
+
+\subsubsection{几何提示与双栅格解码}
+设提示框的长边为 $L$。在原图中以其中心为锚点，截取边长 $0.93\max(80,1.75L+8)$ 的方窗，双线性采样至 $160\times160$。对横纵轴 $k\in\{x,y\}$，令 $r_k$ 表示采样位置至框中心的轴向绝对距离，$w_k$ 为该轴的框长，定义
+\begin{equation}
+ b_k=\frac{w_k/2-r_k}{0.06w_k+1.1},\quad
+ P=\sigma(b_x)\sigma(b_y),\quad
+ G=\exp\left[-\frac12\sum_k\left(\frac{r_k}{\max(2,0.53w_k)}\right)^2\right].
+\end{equation}
+灰度、软框 $P$、两个距离通道 $\tanh(0.28b_k)$ 及中心提示 $G$ 构成五通道输入。旋转奇数个直角时交换两轴距离通道。训练中对框中心、宽高和裁窗随机扰动，以覆盖定位误差。
+
+分割网络通过浅层灰度及提示特征为残差编码器注入局部信息，并采用逐级上采样和跳跃连接\cite{unet}。最深层特征压缩为 $256\times5\times5$，逐步融合第四、第三、第二级特征、初始卷积特征及浅层细节，空间边长依次为 $10,20,40,80,160$，通道数为 $160,112,80,48,32$。在 $20$ 和 $40$ 两级，压缩特征 $Y$ 经过 $1\times7$ 和 $7\times1$ 分组卷积，以 $\gamma=\sigma(WY)$ 融合为 $(1-\gamma)K_xY+\gamma K_yY$，再投影并残差相加，用于选择轴向上下文。
+
+训练时，同一多边形经 COCO 栅格化得到面积标签，经顶点坐标取整、填充得到顶点格标签。后者监督整块填充区域。两种采样约定在细窄轮廓处可能相差一个像素。解码末层特征 $Y_f$ 先产生顶点格概率 $V$，再利用其局部统计量估计面积格概率 $A$，
+\begin{equation}
+ V=\sigma(f_v(Y_f)),\qquad
+ A=\sigma\bigl(f_a([Y_f,V,\mathcal A_3V,\min_{3\times3}V,\max_{3\times3}V])\bigr).
+\end{equation}
+令 $\omega=0.1+P+4V(1-V)$。质量支路使用 $\sum\omega Y_f/\sum\omega$ 汇集细节，并与深层及中层的均值特征拼接，经 $368\to128\to11$ 的映射得到存在概率 $q_0$ 和十档质量概率 $q_1,\ldots,q_{10}$。训练时对 $\omega$ 停止梯度。因 $4V(1-V)=1-(2V-1)^2$，边界附近接近 $0.5$ 的预测在该项中获得较大权重。
+图~\ref{fig:grid} 给出五级跳连和方向卷积的位置。
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/08_dualgrid.pdf}
+\caption{框提示分割器的编码与解码。紫色模块采用轴向卷积。左侧模块编号 09 对应图~\ref{fig:support} 的双栅格读出。}
+\label{fig:grid}\end{figure}
+
+\subsubsection{局部结构残差与监督}
+将半幅对数灰度 $\ell/2$ 和两格概率池化到 $80\times80$，记三个通道之一为 $z$。在水平、垂直和两条对角方向组成的集合 $\mathcal U$ 上，以 $r=1,2$ 两种间距计算五点线均值。本文采用方向平均的结构残差，
+\begin{equation}
+ R_r(z,\mathbf x)=\frac{1}{20}\sum_{\mathbf u\in\mathcal U}
+ \sum_{j=-2}^{2}z(\mathbf x+jr\mathbf u)-z(\mathbf x).
+\end{equation}
+每个均值差在四个方向槽位上复制，以保持方向对照组与当前组的输入通道一致。两种间距产生 $24$ 通道，与池化的三通道输入及软框、双轴提示合并为 $30$ 通道。投影后上采样，与灰度、高通响应、双格概率及其不确定性拼接，将两个学习残差分别加回原双格的对数几率，质量分支保持原输出。对旋转视图的预测逆旋转后在概率域求平均。
+
+对任一栅格预测 $p$ 及标签 $t$，定义
+\begin{align}
+ \mathcal D(p,t)&=1-\frac{2\sum pt+1}{\sum p+\sum t+1},\quad
+ b(t)=\max_{5\times5}t-\min_{5\times5}t,\\
+ \mathcal B_{\partial}(p,t)&=\frac{\sum b(t) B(p,t)}{\max(1,\sum b(t))},\qquad
+ \mathcal R=4\overline{B}+o\mathcal D+0.42\mathcal B_{\partial},
+\end{align}
+其中 $o$ 表示裁窗是否为正样本，横线表示像素均值。设 $J_A$ 为面积格预测与标签均按 $0.5$ 二值化后的交并比，$\tau_k=0.50+0.05(k-1)$。停止梯度后生成质量软标签 $t_k^q=o\,\sigma((J_A-\tau_k)/0.038)$。对下式在批内取均值，
+\begin{equation}
+ \mathcal L_{\rm mask}=0.58\mathcal R_A+0.42\mathcal R_V+
+ 0.12 B(q_0,o)+\frac{0.12}{10}\sum_{k=1}^{10}B(q_k,t_k^q).
+\end{equation}
+该监督区分了背景候选和轮廓不准确的真船候选。下文以 $Q=\sum_{k=1}^{10}q_k/10$ 表示多阈值质量评分。
+
+图~\ref{fig:support} 将栅格解码、质量读出和两个采样半径的局部残差对应到同一候选。
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/09_support.pdf}
+\caption{顶点格、面积格与结构残差。彩色网格仅示意采样位置。图底为四视图设置，主方案的通用分割只对前两个旋转视图作相同的逆变换与平均。}
+\label{fig:support}\end{figure}
+\subsection{原图网格上的法向边界校正}
+
+在框中心截取 $128\times128$ 的原图灰度窗。对面积格分别以两轴均偏移 $-0.5$ 像素及零偏移回投，顶点格以零偏移回投，得到三张先验。四个方向、两个半径的灰度和掩膜差分响应按方向配对相乘，与灰度、局部对比、先验及不确定性共同构成 $24$ 通道输入。边界头保留原分辨率跳连，用像素逆重排建立半分辨率上下文，在两组通道中分别采用膨胀率为 $1$ 和 $2$ 的分组卷积，拼接并交错通道后恢复原分辨率。输出为两张标量位移图和两张残差图。
+
+以半像素偏移的面积格或零偏移的顶点格为参照 $P_0$，用相隔两个像素的中心差分构造向量 $\mathbf g$。设位移和残差预测分别为 $u,r$，则
+\begin{align}
+ \boldsymbol\Delta &=1.35\tanh(u)\frac{\mathbf g}{\sqrt{\|\mathbf g\|_2^2+0.04}},\\
+ P_b(\mathbf x)&=\sigma\!\left(\mathcal S\left[
+ \operatorname{logit}(\operatorname{clip}(P_0,0.002,0.998)),
+ \mathbf x+\boldsymbol\Delta\right]+r(\mathbf x)\right),
+\end{align}
+其中 $\mathcal S$ 表示双线性采样。由于 $\|\boldsymbol\Delta\|_2\le 1.35$ 且在弱梯度区趋于零，采样位移集中于有局部过渡的区域。该约束只限制坐标位移，附加残差仍可改变像素类别。
+
+令 $\mathbf m(p)$ 为所有水平和垂直相邻像素的绝对一阶差分拼接而成的向量，$\widehat{\mathbf m}$ 为其归一化分布。对二值真值，边界分布的平方 Hellinger 距离满足
+\begin{equation}
+ \mathcal H^2=\tfrac12\left\|\sqrt{\widehat{\mathbf m}(p)}-\sqrt{\widehat{\mathbf m}(t)}\right\|_2^2
+ =1-\sum_j\sqrt{\widehat m_j(p)\widehat m_j(t)} .
+\end{equation}
+第二个等号来自两个分布的质量和均为 $1$。实现中对分母和开方作数值保护，无真值边缘时该项置零。边界损失为两格上 $\mathcal D+5\overline B+0.60\mathcal B_{\partial}+0.32\mathcal H^2$ 的平均值。
+图~\ref{fig:boundary} 展示边缘残差与位移的并行读出。
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/10_boundary.pdf}
+\caption{原图边界校正。扩张卷积和通道交换组成双尺度块，局部法向决定采样方向，残差用于校正两类栅格的响应。}
+\label{fig:boundary}\end{figure}
+\subsection{轮廓解码、候选筛选与尺度校准}
+
+在原图坐标中令 $A,V$ 表示已对齐的双格概率，$A_b,V_b$ 表示边界头在原图窗内的校正结果，窗外仍取原值。对 $4\le L\le108$ 的框，取 $A'=0.35A+0.65A_b$、$V'=0.30V+0.70V_b$。令 $C_\tau(V)$ 表示对 $V>\tau$ 提取外轮廓并重新栅格化的结果。掩膜由 $\mathbf 1_{\{F_m>0.50\}}$ 给出，其中
+\begin{equation}
+ F_m=
+ \begin{cases}
+ 0.55A'+0.15C_{0.50}(V')+0.30C_{0.42}(V'),&4\le L\le108,\\
+ 0.40A+0.20C_{0.50}(V)+0.40C_{0.42}(V),&\text{其余情形}.
+ \end{cases}
+\end{equation}
+主路径对所有送入分割器的候选运行边界头，只有上述区间内的实例采用校正场。
+
+取 $D=\{\mathbf x:A(\mathbf x)>0.5\}$，以面积格的原始概率衡量掩膜确定性，
+\begin{equation}
+ U=\frac{\sum_{\mathbf x\in D}A(\mathbf x)}
+ {\max(1,|D|+\sum_{\mathbf x\notin D}A(\mathbf x))}.
+\end{equation}
+在固定 $D$ 下，分子是软交集，分母是软并集的下限保护形式。将候选评分器输出截断为 $p^+=\max(0.001,p_i)$。用检测分和查询分的几何加权 $d^{0.4}(p^+)^{0.6}$ 替代原检测置信度，并将其以 $0.72$ 次幂纳入主分，可将分割前后两类信息因式分解为
+\begin{equation}
+ s=\underbrace{d^{0.288}(p^+)^{0.432}}_{s_{\rm pre}}
+ \underbrace{q_0^{0.5}Q^{0.15}U^2}_{s_{\rm mask}} .
+ \label{eq:sar_bound}
+\end{equation}
+因 $0\le s_{\rm mask}\le1$，有 $s\le s_{\rm pre}$。由此可在完成全部候选的邻域评分后、运行逐框分割前，保留 $s_{\rm pre}\ge0.07$ 的框，并额外保留按该分数排序的前两项。该上界针对校准前原分。后续校准可能改变相对次序，低分候选也会影响平均精度，故筛选的代价仍需测量。
+
+按主分降序对掩膜进行交并比阈值为 $0.60$ 的非极大值抑制。若 $dU\ge0.035$，还从原面积格产生 $0.20$ 和 $0.82$ 两档阈值备选，以及沿两轴分别平移 $\pm0.5$ 像素的四个备选。其分数分别为 $0.05s$ 和 $0.014s$。删除同一候选内的空掩膜和重复掩膜后，将主结果与备选合排取前 $100$ 项。
+
+以 $s'$ 表示各项原分，$S$ 表示二值掩膜面积，$w_m,h_m$ 表示掩膜外接框宽高。定义 $x=\operatorname{logit}(\operatorname{clip}(s',10^{-7},1-10^{-7}))$、$a=\log(\sqrt S/24)$、$z=|\log(w_m/h_m)|$，校准形式为
+\begin{equation}
+ s_{\rm cal}=\sigma\left(\boldsymbol\beta^\top
+ [1,x,a,\max(0,a),z,ax,zx]^\top\right).
+\end{equation}
+尺度和形状可同时调整分数的截距与斜率。主配置沿用已拟合的七项系数，依次约为 $0.3030,1.3396,-0.3135,0.6368,0.0913,-0.0770,0.0266$。原尺度快速配置使用其单独拟合的系数。
+
+\subsection{大船分支与跨分支融合}
+
+\subsubsection{定向采样与船体完整性约束}
+为减少长船被局部裁窗截断的情况，大船检测器从主路径检测权重继续训练。以 $0.23,0.17,0.20,0.40$ 的概率分别抽取覆盖大目标的裁窗、长框裁窗、缩小的全图和常规裁窗。大目标按标注面积至少 $9216$ 像素选取，长框按长边至少 $110$ 像素选取，两种条件可以重叠。训练大船分割器时提高长框正样本的抽取频率。
+
+对每个正样本的每个栅格，记 $T=\sum pt$、$M=\sum(1-p)t$ 和 $E=\sum p(1-t)$ 分别为软交集、缺失量和外溢量。采用非对称 Tversky 损失\cite{tversky}及双轴投影约束。设 $p_k,t_k$ 为预测和真值沿轴 $k$ 取最大值所得的一维投影，$[v]_+=\max(v,0)$，定义
+\begin{align}
+ \mathcal L_T&=1-\frac{T+1}{T+0.72M+0.28E+1},\\
+ \mathcal L_{\rm proj}&=\sum_{k\in\{x,y\}}
+ \frac{\sum_j\bigl([t_{kj}-p_{kj}]_++0.42[p_{kj}-t_{kj}]_+\bigr)}{\sum_j t_{kj}+2}.
+\end{align}
+在 $\mathcal L_{\rm mask}$ 上加上 $0.64\mathcal L_T+0.075\mathcal L_{\rm proj}$ 在两格及正样本上的均值。前者对相同软交集下的缺失赋予更高代价，后者检查船体在图像两轴上的覆盖范围。相同投影可以对应不同轮廓，因而保留逐像素监督。
+
+\subsubsection{低分辨率候选与原图掩膜竞争}
+在边长为 $\{384,512\}$ 和 $\{256,320\}$ 的两组整图上分别执行四个直角旋转视图。每组保留映射回原图后 $L\ge110$ 且框面积至少为 $5500$ 像素的前 $16$ 个候选。专用分割器仍读取原图裁窗，按四个旋转视图平均，只用面积格解码，跳过候选评分器和原图边界头。保留 $U\ge0.12$ 的候选，分别在 $0.28$ 与 $0.50$ 两个阈值下生成掩膜，面积小于 $2800$ 像素者丢弃。
+
+采用 $0.28$ 阈值掩膜参与主竞争，要求面积至少为 $4200$ 像素，外接框长边至少为 $110$ 像素，与提示框的框交并比 $J_b\ge0.25$。大船分数为
+\begin{equation}
+ s_{\rm L}=\min\left\{0.999,\ d^{0.58}q_0^{0.34}U^{1.25}
+ (0.35+0.65Q)(0.5+0.5J_b)\right\}.
+\end{equation}
+该分数与主路径校准分共同降序排列。大船候选与所有已保留结果比较，主路径候选只与已保留的大船主掩膜比较。任一相关掩膜的交并比超过 $0.60$ 即抑制当前候选，以保留主路径自身的低分备选。若入选大船还存在不同的 $0.50$ 阈值掩膜，则以 $0.07s_{\rm L}$ 计分追加。最终每图输出前 $100$ 项。本文主配置关闭可选的近岸再抑制与额外轮廓补全。
+
+\subsection{精度与吞吐量的联合考察}
+
+主路径基准在 $800,1024,1280,640$ 四个边长上各执行 $0^\circ$ 和 $90^\circ$ 两个检测视图，通用分割器使用四个直角旋转视图。执行优化版（\texttt{graph}）对固定形状的检测和部分分割计算采用 CUDA 图重放，合并查询结果回传，省去只供离线分析的特征导出。主配置在此基础上按式~\eqref{eq:sar_bound} 筛选候选，并将通用分割视图减至 $0^\circ$ 和 $90^\circ$。快速版（\texttt{quick}）进一步将主路径检测改为 $800$ 单尺度、四旋转。以上设置均保留独立大船分支。
+
+自适应版（\texttt{adaptive}）先把原始 $800\times800$ 八位灰度图划成 $2500$ 个互不重叠的 $16\times16$ 图块。计算各块像素标准差，以其第 $90$ 百分位为图像纹理统计量。统计量不高于验证集第 $25$ 百分位（约 $5.387$ 灰度级）时执行快速版，否则执行主配置。每幅图只选择一条主路径。该规则利用纹理强弱近似多尺度检测的需求，其适用性取决于场景与传感器的灰度分布。

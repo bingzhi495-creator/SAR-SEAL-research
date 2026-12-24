@@ -1,0 +1,21 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},arr/.style={-{Stealth[length=2mm]},line width=.55pt},cell/.style={draw, rounded corners=1.25pt,inner xsep=4pt,align=center,minimum height=1.02cm,line width=.48pt}]
+\node[cell,minimum width=2.25cm] (in) at (0,0) {输入灰度图\\$800\times 800$};
+\node[cell,minimum width=2.95cm] (det) at (3.13,1.44) {多尺度检测\\四尺度、两旋转};
+\node[cell,minimum width=3cm] (q) at (6.55,1.44) {邻域评分\\阈值筛选与保底};
+\node[cell,minimum width=3.75cm] (m) at (10.35,1.44) {双栅格分割与边界校正\\两旋转、尺度校准};
+\node[cell,minimum width=2.95cm] (w) at (3.13,-1.44) {大船检测\\两组尺度、四旋转};
+\node[cell,minimum width=3cm] (b) at (6.55,-1.44) {长框与面积筛选\\每组至多 16 框};
+\node[cell,minimum width=3.75cm] (h) at (10.35,-1.44) {独立船体分割\\四旋转、面积格解码};
+\node[cell,minimum width=2.17cm] (out) at (12.85,0) {掩膜合并\\至多 100 项};
+\draw[arr] (in.north) |- (det.west);\draw[arr] (in.south) |- (w.west);
+\draw[arr] (det)--(q);\draw[arr] (q)--(m);\draw[arr] (m.east)-|(out.north);
+\draw[arr] (w)--(b);\draw[arr] (b)--(h);\draw[arr] (h.east)-|(out.south);
+\node[font=\small\heiti] at (3.3,0.23) {通用主路径（50.83 M）};
+\node[font=\small\heiti] at (3.3,-0.26) {大船分支（50.64 M）};
+\node[align=center,font=\small] at (8.44,0) {两路均由原图裁取提示窗口\\两组检测器与分割器独立加载权重};
+\end{tikzpicture}
+\caption{主方案的单图推理流程。箭头表示执行顺序，框内的视图数指同一网络重复推理的次数。原图采样不经过检测特征图。}
+\label{fig:overall}
+\end{figure}
