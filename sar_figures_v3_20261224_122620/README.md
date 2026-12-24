@@ -2,6 +2,8 @@
 
 [论文版 16 页](out/atlas_paper.pdf) · [组会版 16 页](out/atlas_deck.pdf) · [缩略总览](out/checks/contact_sheet.png) · [中英图注](out/captions_zh_en.md) · [代码索引](out/code_table.md) · [术语](out/label_map_zh.md) · [逐页检查](out/checks/report.md)
 
+另有[实景图解与模块配色说明](ILLUSTRATED.md)。实景版的图注和构建脚本可独立阅读。下文说明纯矢量技术版。
+
 ## 建议阅读顺序
 
 把 [speed](out/paper/fig01.svg) 与 [extra](out/paper/fig02.svg) 切换查看，再对照 [七档推理配置](out/paper/fig04.svg)。两个版本共用画布。主路和大船分支各自读取原图，各有独立的检测与掩膜权重。单个模型在不同视图重复调用时只计一次参数。图中叠放的查询卡片表示独立模型。主路与整图大船候选只在掩膜去重处汇合。
