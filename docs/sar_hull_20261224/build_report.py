@@ -205,27 +205,27 @@ def make(out):
     with fitz.open(str(out/'results.pdf')) as z:
         assert z.page_count==5
         doc.insert_pdf(z)
-    for d in ['hrs','ssdd']:
-        p=out/(d+'.pdf');rec=read(out/(d+'.json'))
+    for d,src in [('hrs',out),('ssdd',out/'Native'),('ssdd',out)]:
+        p=src/(d+'.pdf');rec=read(src/(d+'.json'))
         assert not rec['preview'] and rec['pdf']==digest(p) and rec['source']==digest(HERE/'panels.py')
-        assert rec['png']==digest(out/(d+'.png'))
+        assert rec['png']==digest(src/(d+'.png'))
         assert rec['predictions']['base']==get(d+'_test')['hashes']['base']
         assert rec['predictions']['selected']==get(d+'_test')['hashes']['chosen' if d=='hrs' else 'weak_base']
         if d=='ssdd':
-            for k in ('dacf','lfg'):assert rec['predictions'][k]==get(k)['receipt']['outputs'][k+'4']
+            for k in ('dacf','lfg'):assert rec['predictions'][k]==get(k)['receipt']['outputs'][k+('4' if src==out else '')]
         with fitz.open(str(p)) as z:
             assert z.page_count==1
             doc.insert_pdf(z)
-    doc.set_toc([[1,label,i+1] for i,label in enumerate(['结果总览','大船消融','三项组合','外部模型','参数与速度','HRSID 大船案例','SSDD 多模型案例'])])
+    doc.set_toc([[1,label,i+1] for i,label in enumerate(['结果总览','大船消融','三项组合','外部模型','参数与速度','HRSID 大船案例','SSDD 外部单视图','SSDD 外部四旋转'])])
     final=out/'SAR_Hull.pdf'
     doc.save(str(final),garbage=3,deflate=True);doc.close()
     with fitz.open(str(final)) as z:
-        assert len(z.get_toc())==z.page_count==7
-        for i in range(7):
-            with fitz.open(str(out/('results.pdf' if i<5 else ('hrs.pdf' if i==5 else 'ssdd.pdf')))) as a:
+        assert len(z.get_toc())==z.page_count==8
+        for i in range(8):
+            with fitz.open(str(out/('results.pdf' if i<5 else ['hrs.pdf','Native/ssdd.pdf','ssdd.pdf'][i-5]))) as a:
                 assert a[i if i<5 else 0].get_pixmap().samples==z[i].get_pixmap().samples
     csvs(out)
-    print('Checked seven pages, image identity and method selection')
+    print('Checked eight pages, image identity and method selection')
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True)
     make(p.parse_args().out)
