@@ -1,5 +1,9 @@
 # SEAL：公共 SAR 船舶实例分割研究
 
+## 大船分支、三种子消融与 SAR 专项复训（2026-12-24）
+
+[结果与限制](docs/sar_hull_20261224/README.md) · [大船复测](docs/sar_hull_20261224/HRSID.md) · [第一组消融](docs/sar_hull_20261224/INITIAL.md) · [DACF-Net](docs/sar_hull_20261224/DACF_RESULT.md) · [LFG-Net](docs/sar_hull_20261224/LFG_RESULT.md) · [复现说明](docs/sar_hull_20261224/REPRODUCE.md)。HRSID 固定双路并重复训练新增分支后，大目标 AP 从 18.755 升到 40.984 ± 0.343，整体 AP 增加 0.314，近岸虚警和外溢增加。SSDD 验证选定的弱对比模型为 66.143 ± 0.084，三项组合消融为 66.385 ± 0.140。两套开源模型在 SSDD 跑完 12 轮，预训练与训练成本不同。
+
 ## 三种子复训、采集景隔离与开源对照（2026-12-24）
 
 [训练结果与分组误差](docs/sar_repeat_20261223/README.md) · [隔离方案](docs/sar_repeat_20261223/SCENES.md) · [同图等量复训](docs/sar_repeat_20261223/SIZE_RESULT.md) · [执行审查](docs/sar_repeat_20261223/EXPERIMENT_AUDIT.md)。PSeg-SSDD、Instance-RSDD 公开名单、RSDD 按景隔离分别获得 65.79 ± 0.07、71.48 ± 0.18、70.52 ± 0.11 Mask AP。目标域优化时间逐组匹配，四视图相对 CAT 分别高 11.71、5.43、6.24 点。另列标准 Mask R-CNN 单组及 CAT 完整遍历检查。按景隔离后同图等量对照平均下降 0.83 点，区间含零。各模型训练量和预训练不同，排名只适用于本轮预算。

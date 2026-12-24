@@ -8,12 +8,12 @@ from tables import layout,fitz,page,txt,note,row,box,read,text,end,PdfPages,M,C,
 RES=HERE/'results'
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def get(k):return read(RES/(k+'.json'))
-def pm(x,n=2):
+def pm(x,n=3):
     if not x:return '—'
     return text(x['mean'],n)+(' ± '+text(x['sd'],n) if x['sd']!=None else '')
 def dif(d):
     a,b=d['interval95']
-    return '%+.2f  [%+.2f, %+.2f]'%(d['delta'],a,b)
+    return '%+.3f  [%+.3f, %+.3f]'%(d['delta'],a,b)
 def mean(z,k,n=2):return text(z[k]['mean'],n) if z[k] else '—'
 def open_rows():
     for key,name in [('dacf','DACF-Net R50'),('lfg','LFG-Net R50')]:
@@ -34,7 +34,7 @@ def front(pdf):
     row(189,x,['模型','Mask AP','AP75','AP 大','虚警 / 漏警','缺失 %','外溢 %','弱对比检出率 %'],True)
     for i,(label,t,k) in enumerate(dat):
         z=t['results'][k]
-        row(232+43*i,x,[label,pm(z['AP']),mean(z,'AP75'),mean(z,'APl'),
+        row(232+43*i,x,[label,pm(z['AP']),mean(z,'AP75'),mean(z,'APl',3),
              mean(z,'FP',1)+' / '+mean(z,'FN',1),mean(z,'omission'),mean(z,'spill'),mean(z,'weak_pd')],em=i%2==1)
     txt(37,434,'HRSID   /   原始大船标注 76 艘，分布于 45 张图',16,C,True)
     z=a['results'];start=z['base'];after=z['chosen']
@@ -86,7 +86,7 @@ def factors(pdf):
     trials=get('repeat_ssdd');data=trials['results']
     txt(36,134,'原尺度四旋转   /   每组检测 2,200 步，掩膜 1,800 步',16,C,True)
     x=[48,442,616,761,894,1052,1209,1361,1525]
-    row(183,x,['采样与监督','AP ± SD','AP75','弱船命中','虚警','漏警','缺失 %','外溢 %','已检缺失 %'],True)
+    row(183,x,['采样与监督','AP ± SD','AP75','弱对比命中','虚警','漏警','缺失 %','外溢 %','已检缺失 %'],True)
     for i,(k,label) in enumerate(SLABEL.items()):
         z=data[k]
         row(226+43*i,x,[label,pm(z['AP']),mean(z,'AP75'),*[mean(z,j,1) for j in ('weak','FP','FN')],*[mean(z,j) for j in ('omission','spill','tp_miss')]],em=k=='weak_base',size=11)
