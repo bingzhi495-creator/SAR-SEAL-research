@@ -1,0 +1,132 @@
+<svg width="1536" height="688" viewBox="32 148 1536 688" xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>Boundary    /    原图像素级边界校正</title><desc>将两张概率场按不同偏移投影到框中心的 128² 原图窗口。网络预测两张法向位移和两张残差，分别调整面积场与顶点场。</desc>
+<rect x="48" y="159" width="1504" height="333" fill="#FCFDFD" rx="13" stroke="#BBCEDA" stroke-width="1.8" stroke-dasharray="10 7"/>
+<text x="68" y="194" fill="#A12C29" font-weight="700" font-size="22" text-anchor="start" data-w="0">(a)</text>
+<text x="111" y="194" fill="#14212C" font-weight="700" font-size="22" text-anchor="start" data-w="0">同向梯度特征与双尺度编码</text>
+<text x="1532" y="194" fill="#344351" font-weight="400" font-size="18" text-anchor="end" data-w="0">每个候选框均计算校正结果。仅当原图框长边在 [4, 108] 像素内时，主解码才使用校正场。</text>
+<polygon points="77.5,268.5 85.5,260.5 222.5,260.5 214.5,268.5" stroke="#529ACA" stroke-width="2" fill="#FFFFFF" stroke-linejoin="round"/>
+<polygon points="214.5,268.5 222.5,260.5 222.5,329.5 214.5,337.5" stroke="#529ACA" stroke-width="2" fill="#529ACA" stroke-linejoin="round"/>
+<rect x="77.5" y="268.5" width="137" height="69" fill="#DDF1FA" rx="0" stroke="#529ACA" stroke-width="2" stroke-dasharray="none"/>
+<text x="146" y="309.3" fill="#14212C" font-weight="700" font-size="18" text-anchor="middle" data-w="133">灰度 1 通道</text>
+<polygon points="77.5,382.5 85.5,374.5 222.5,374.5 214.5,382.5" stroke="#53A784" stroke-width="2" fill="#FFFFFF" stroke-linejoin="round"/>
+<polygon points="214.5,382.5 222.5,374.5 222.5,443.5 214.5,451.5" stroke="#53A784" stroke-width="2" fill="#53A784" stroke-linejoin="round"/>
+<rect x="77.5" y="382.5" width="137" height="69" fill="#DCF4E5" rx="0" stroke="#53A784" stroke-width="2" stroke-dasharray="none"/>
+<text x="146" y="423.3" fill="#14212C" font-weight="700" font-size="18" text-anchor="middle" data-w="133">投影 3 通道</text>
+<polyline points="223,303 246,303 246,331 265,331" stroke="#145E89" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M272 331 l-11 -5.5 l-0 11 Z" fill="#145E89"/>
+<polyline points="223,417 246,417 246,374 265,374" stroke="#13644F" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M272 374 l-11 -5.5 l-0 11 Z" fill="#13644F"/>
+<g id="g28" inkscape:label="特征 24 × 128²">
+<rect x="272" y="268" width="249" height="163" fill="#DCF4E5" rx="2" stroke="#53A784" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="396.5" y="317.85" fill="#14212C" font-weight="700" font-size="21" text-anchor="middle" data-w="235">特征 24 × 128²</text>
+<text x="396.5" y="343.85" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="235">灰度与掩膜相关量 12</text>
+<text x="396.5" y="369.85" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="235">两种径向均值共 4</text>
+<text x="396.5" y="395.85" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="235">同向差分乘积 8</text>
+</g>
+<polyline points="521,350 554,350" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M561 350 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<g id="g37" inkscape:label="entry">
+<rect x="561" y="295" width="192" height="110" fill="#DDF1FA" rx="2" stroke="#529ACA" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="657.0" y="331.7" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="178">entry</text>
+<text x="657.0" y="357.7" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="178">3×3 → 32</text>
+<text x="657.0" y="383.7" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="178">CrossScale</text>
+</g>
+<polyline points="753,350 783,350" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M790 350 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<g id="g45" inkscape:label="context">
+<rect x="790" y="268" width="279" height="163" fill="#DDF1FA" rx="2" stroke="#529ACA" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="929.5" y="318.2" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="265">context</text>
+<text x="929.5" y="344.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="265">反重排 ×2 → 128 × 64²</text>
+<text x="929.5" y="370.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="265">1×1 → 64，CrossScale ×2</text>
+<text x="929.5" y="396.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="265">1×1 → 128，重排 ×2</text>
+</g>
+<polyline points="657,295 657,237 1120,237 1120,323" stroke="#774897" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1120 330 l5.5 -11 l-11 6.73556e-16 Z" fill="#774897"/>
+<text x="889" y="228" fill="#774897" font-weight="700" font-size="18" text-anchor="middle" data-w="0">浅层跳连  32 × 128²</text>
+<polyline points="1069,350 1093,350" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1100 350 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<circle cx="1120" cy="350" r="19" fill="white" stroke="#14212C" stroke-width="2.5"/>
+<text x="1120" y="357" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="0">C</text>
+<polyline points="1140,350 1166,350" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1173 350 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<g id="g61" inkscape:label="decode">
+<rect x="1173" y="280" width="182" height="140" fill="#DDF1FA" rx="2" stroke="#529ACA" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="1264.0" y="318.7" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="168">decode</text>
+<text x="1264.0" y="344.7" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="168">64 → 32</text>
+<text x="1264.0" y="370.7" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="168">CrossScale</text>
+<text x="1264.0" y="396.7" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="168">1×1 → 4</text>
+</g>
+<polyline points="1355,350 1384,350" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1391 350 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<polygon points="1391,317 1399,309 1537,309 1529,317" stroke="#D88A48" stroke-width="2" fill="#FFFFFF" stroke-linejoin="round"/>
+<polygon points="1529,317 1537,309 1537,375 1529,383" stroke="#D88A48" stroke-width="2" fill="#D88A48" stroke-linejoin="round"/>
+<rect x="1391.0" y="317.0" width="138" height="66" fill="#FFE3C8" rx="0" stroke="#D88A48" stroke-width="2" stroke-dasharray="none"/>
+<text x="1460" y="357.0" fill="#14212C" font-weight="700" font-size="20" text-anchor="middle" data-w="134">4 × 128²</text>
+<text x="1115" y="468" fill="#344351" font-weight="400" font-size="19" text-anchor="middle" data-w="0">投影顺序   A(−0.5, −0.5)、A(0, 0)、V(0, 0)     ·     差分使用 4 方向 × 2 半径</text>
+<polyline points="561,405 514,521" stroke="#145E89" stroke-width="1.8" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
+<polyline points="753,405 649,521" stroke="#145E89" stroke-width="1.8" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
+<rect x="48" y="521" width="626" height="299" fill="#EFF8FD" rx="13" stroke="#529ACA" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="68" y="557" fill="#A12C29" font-weight="700" font-size="21" text-anchor="start" data-w="0">(b)</text>
+<text x="111" y="557" fill="#14212C" font-weight="700" font-size="21" text-anchor="start" data-w="0">CrossScale    /    通道对半拆分</text>
+<rect x="68" y="642" width="107" height="45" fill="#DDF1FA" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="121.5" y="670.62" fill="#14212C" font-weight="700" font-size="18" text-anchor="middle" data-w="99">输入</text>
+<polyline points="175,665 202,665 202,627 225,627" stroke="#145E89" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M232 627 l-11 -5.5 l-0 11 Z" fill="#145E89"/>
+<rect x="232" y="604" width="161" height="46" fill="#DDF1FA" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="312.5" y="633.12" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="153">3×3，膨胀率 1</text>
+<polyline points="393,627 408,627 408,665 416,665" stroke="#145E89" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M423 665 l-11 -5.5 l-0 11 Z" fill="#145E89"/>
+<polyline points="175,665 202,665 202,707 225,707" stroke="#145E89" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M232 707 l-11 -5.5 l-0 11 Z" fill="#145E89"/>
+<rect x="232" y="684" width="161" height="46" fill="#DDF1FA" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="312.5" y="713.12" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="153">3×3，膨胀率 2</text>
+<polyline points="393,707 408,707 408,665 416,665" stroke="#145E89" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M423 665 l-11 -5.5 l-0 11 Z" fill="#145E89"/>
+<circle cx="443" cy="665" r="19" fill="white" stroke="#14212C" stroke-width="2.5"/>
+<text x="443" y="672" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="0">C</text>
+<polyline points="463,665 490,665" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M497 665 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<rect x="497" y="643" width="92" height="44" fill="#ECEFEB" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="543.0" y="671.12" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="84">洗牌</text>
+<polyline points="589,665 605,665" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M612 665 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<circle cx="632" cy="665" r="19" fill="white" stroke="#14212C" stroke-width="2.5"/>
+<text x="632" y="672" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="0">+</text>
+<polyline points="121,642 121,583 632,583 632,638" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M632 645 l5.5 -11 l-11 6.73556e-16 Z" fill="#14212C"/>
+<text x="357" y="786" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="589">两支均分 4 组卷积。拼接后 Shuffle₂、1×1，再残差相加。</text>
+<rect x="694" y="521" width="858" height="299" fill="#EFF8F3" rx="13" stroke="#53A784" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="714" y="557" fill="#A12C29" font-weight="700" font-size="21" text-anchor="start" data-w="0">(c)</text>
+<text x="757" y="557" fill="#14212C" font-weight="700" font-size="21" text-anchor="start" data-w="0">位移采样与残差</text>
+<rect x="718" y="602" width="179" height="48" fill="#FFE3C8" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="807.5" y="632.12" fill="#14212C" font-weight="700" font-size="18" text-anchor="middle" data-w="171">位移  2 × 128²</text>
+<rect x="718" y="687" width="179" height="48" fill="#DCF4E5" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="807.5" y="717.12" fill="#14212C" font-weight="700" font-size="18" text-anchor="middle" data-w="171">锚点 A 与 V</text>
+<polyline points="897,626 922,626 922,642 939,642" stroke="#AF5015" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M946 642 l-11 -5.5 l-0 11 Z" fill="#AF5015"/>
+<polyline points="897,711 922,711 922,684 939,684" stroke="#13644F" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M946 684 l-11 -5.5 l-0 11 Z" fill="#13644F"/>
+<g id="g118" inkscape:label="沿局部法线采样">
+<rect x="946" y="605" width="263" height="115" fill="#DCF4E5" rx="2" stroke="#53A784" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="1077.5" y="643.5" fill="#14212C" font-weight="700" font-size="20" text-anchor="middle" data-w="249">沿局部法线采样</text>
+<text x="1077.5" y="669.5" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="249">位移幅值 ≤ 1.35 px</text>
+<text x="1077.5" y="695.5" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="249">双线性采样 logit</text>
+</g>
+<polyline points="1209,662 1241,662" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1248 662 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<circle cx="1268" cy="662" r="19" fill="white" stroke="#14212C" stroke-width="2.5"/>
+<text x="1268" y="669" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="0">+</text>
+<polyline points="1268,603 1268,635" stroke="#AF5015" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1268 642 l5.5 -11 l-11 6.73556e-16 Z" fill="#AF5015"/>
+<text x="1268" y="593" fill="#AF5015" font-weight="700" font-size="18" text-anchor="middle" data-w="0">残差 2 通道</text>
+<polyline points="1288,662 1307,662" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1314 662 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<rect x="1314" y="640" width="57" height="44" fill="#ECEFEB" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="1342.5" y="668.8" fill="#14212C" font-weight="700" font-size="20" text-anchor="middle" data-w="49">σ</text>
+<polyline points="1371,662 1400,662" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1407 662 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<polygon points="1407,632 1414,625 1526,625 1519,632" stroke="#53A784" stroke-width="2" fill="#FFFFFF" stroke-linejoin="round"/>
+<polygon points="1519,632 1526,625 1526,685 1519,692" stroke="#53A784" stroke-width="2" fill="#53A784" stroke-linejoin="round"/>
+<rect x="1407.0" y="632.0" width="112" height="60" fill="#DCF4E5" rx="0" stroke="#53A784" stroke-width="2" stroke-dasharray="none"/>
+<text x="1463" y="668.65" fill="#14212C" font-weight="700" font-size="19" text-anchor="middle" data-w="108">2 × 128²</text>
+<text x="717" y="781" fill="#14212C" font-weight="400" font-size="18" text-anchor="start" data-w="805">锚点取第 1、3 个投影。平坦区域的位移随梯度衰减，边界外沿用最近像素。</text>
+</svg>

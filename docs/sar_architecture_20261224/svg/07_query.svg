@@ -1,0 +1,144 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>CandidateQuery    /    局部图像与邻框注意力</title><desc>每个候选框产生一个查询向量。三个独立模型分别计算概率后取均值，结果 p 仅参与主掩膜评分，不裁减分割输入。</desc>
+<rect x="0" y="0" width="1600" height="900" fill="#FFFFFF" rx="0" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<g id="g2" inkscape:label="图题与图注">
+<text x="48" y="72" fill="#14212C" font-weight="700" font-size="37" text-anchor="start" data-w="1150">CandidateQuery    /    局部图像与邻框注意力</text>
+<text x="1552" y="67" fill="#145E89" font-weight="700" font-size="20" text-anchor="end" data-w="310">主路    /    候选评分</text>
+<text x="50" y="116" fill="#344351" font-weight="400" font-size="22" text-anchor="start" data-w="1500">每个候选框产生一个查询向量。三个独立模型分别计算概率后取均值，结果 p 仅参与主掩膜评分，不裁减分割输入。</text>
+<polyline points="48,142 1552,142" stroke="#CDDCE5" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="48,842 1552,842" stroke="#CDDCE5" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="48" y="875" fill="#14212C" font-weight="700" font-size="17" text-anchor="start" data-w="0">SAR   /   舰船实例分割</text>
+<text x="278" y="875" fill="#344351" font-weight="400" font-size="17" text-anchor="start" data-w="1110">query_data.py · features   /   query_net.py · CandidateQuery(&quot;11&quot;), infer   /   network.py · extract</text>
+<text x="1552" y="875" fill="#145E89" font-weight="700" font-size="18" text-anchor="end" data-w="0">07   /   16</text>
+</g>
+<text x="48" y="187" fill="#A12C29" font-weight="700" font-size="22" text-anchor="start" data-w="0">(a)</text>
+<text x="91" y="187" fill="#14212C" font-weight="700" font-size="22" text-anchor="start" data-w="0">从原图采样 2.8w × 2.8h 区域</text>
+<rect x="48" y="224" width="160" height="160" fill="#EBF3F9" rx="8" stroke="#CDDCE5" stroke-width="1.6" stroke-dasharray="none"/>
+<rect x="54" y="230" width="148" height="148" fill="#9DC8E5" rx="2" stroke="#145E89" stroke-width="1" stroke-dasharray="none"/>
+<rect x="85" y="261" width="86" height="86" fill="#EBF3F9" rx="1" stroke="#145E89" stroke-width="1" stroke-dasharray="none"/>
+<rect x="100" y="276" width="56" height="56" fill="none" rx="0" stroke="#14212C" stroke-width="1.8" stroke-dasharray="5 3"/>
+<path transform="translate(128 304) rotate(-52) scale(0.58 0.4666666666666667)" d="M-50 -12 L-40 -15 H27 Q41 -13 50 0 Q41 13 27 15 H-40 L-50 12Z" fill="#145E89"/>
+<text x="128" y="415" fill="#344351" font-weight="400" font-size="18" text-anchor="middle" data-w="0">方环背景示意</text>
+<polyline points="208,304 237,304" stroke="#145E89" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M244 304 l-11 -5.5 l-0 11 Z" fill="#145E89"/>
+<g id="g22" inkscape:label="3 × 32²">
+<rect x="244" y="234" width="236" height="140" fill="#DDF1FA" rx="2" stroke="#529ACA" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="362.0" y="272.7" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="222">3 × 32²</text>
+<text x="362.0" y="298.7" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="222">x，L = ln(1+8x)</text>
+<text x="362.0" y="324.7" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="222">(L−μ) / √(方差 + 0.04)</text>
+<text x="362.0" y="350.7" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="222">μ 和方差取自方环</text>
+</g>
+<polyline points="480,304 514,304" stroke="#145E89" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M521 304 l-11 -5.5 l-0 11 Z" fill="#145E89"/>
+<polygon points="541.5,256.5 549.5,248.5 610.5,248.5 602.5,256.5" stroke="#529ACA" stroke-width="2" fill="#FFFFFF" stroke-linejoin="round"/>
+<polygon points="602.5,256.5 610.5,248.5 610.5,309.5 602.5,317.5" stroke="#529ACA" stroke-width="2" fill="#529ACA" stroke-linejoin="round"/>
+<rect x="541.5" y="256.5" width="61" height="61" fill="#DDF1FA" rx="0" stroke="#529ACA" stroke-width="2" stroke-dasharray="none"/>
+<text x="572" y="366" fill="#14212C" font-weight="700" font-size="18" text-anchor="middle" data-w="0">16 × 16²</text>
+<polyline points="611,287 636,287" stroke="#145E89" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M643 287 l-11 -5.5 l-0 11 Z" fill="#145E89"/>
+<polygon points="655.5,261.5 665.5,251.5 716.5,251.5 706.5,261.5" stroke="#529ACA" stroke-width="2" fill="#FFFFFF" stroke-linejoin="round"/>
+<polygon points="706.5,261.5 716.5,251.5 716.5,302.5 706.5,312.5" stroke="#529ACA" stroke-width="2" fill="#529ACA" stroke-linejoin="round"/>
+<rect x="655.5" y="261.5" width="51" height="51" fill="#DDF1FA" rx="0" stroke="#529ACA" stroke-width="2" stroke-dasharray="none"/>
+<text x="681" y="366" fill="#14212C" font-weight="700" font-size="18" text-anchor="middle" data-w="0">24 × 8²</text>
+<polyline points="720,287 745,287" stroke="#145E89" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M752 287 l-11 -5.5 l-0 11 Z" fill="#145E89"/>
+<polygon points="769.5,266.5 781.5,254.5 822.5,254.5 810.5,266.5" stroke="#529ACA" stroke-width="2" fill="#FFFFFF" stroke-linejoin="round"/>
+<polygon points="810.5,266.5 822.5,254.5 822.5,295.5 810.5,307.5" stroke="#529ACA" stroke-width="2" fill="#529ACA" stroke-linejoin="round"/>
+<rect x="769.5" y="266.5" width="41" height="41" fill="#DDF1FA" rx="0" stroke="#529ACA" stroke-width="2" stroke-dasharray="none"/>
+<text x="790" y="366" fill="#14212C" font-weight="700" font-size="18" text-anchor="middle" data-w="0">32 × 4²</text>
+<polyline points="829,287 854,287" stroke="#145E89" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M861 287 l-11 -5.5 l-0 11 Z" fill="#145E89"/>
+<polygon points="883.5,271.5 897.5,257.5 928.5,257.5 914.5,271.5" stroke="#529ACA" stroke-width="2" fill="#FFFFFF" stroke-linejoin="round"/>
+<polygon points="914.5,271.5 928.5,257.5 928.5,288.5 914.5,302.5" stroke="#529ACA" stroke-width="2" fill="#529ACA" stroke-linejoin="round"/>
+<rect x="883.5" y="271.5" width="31" height="31" fill="#DDF1FA" rx="0" stroke="#529ACA" stroke-width="2" stroke-dasharray="none"/>
+<text x="899" y="366" fill="#14212C" font-weight="700" font-size="18" text-anchor="middle" data-w="0">40 × 2²</text>
+<text x="738" y="223" fill="#145E89" font-weight="700" font-size="20" text-anchor="middle" data-w="0">4 层 3×3 / 2 + GN₄ + SiLU</text>
+<text x="738" y="407" fill="#344351" font-weight="400" font-size="19" text-anchor="middle" data-w="0">展平为 160 维，再拼接几何向量 g</text>
+<polyline points="923,304 949,304" stroke="#145E89" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M956 304 l-11 -5.5 l-0 11 Z" fill="#145E89"/>
+<circle cx="956" cy="304" r="15" fill="white" stroke="#14212C" stroke-width="2.5"/>
+<text x="956" y="311" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="0">C</text>
+<polyline points="971,304 976,304" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M983 304 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<g id="g61" inkscape:label="查询向量 Q">
+<rect x="983" y="234" width="221" height="140" fill="#DDF1FA" rx="2" stroke="#14212C" stroke-width="2.2" stroke-dasharray="none"/>
+<text x="1093.5" y="285.7" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="207">查询向量 Q</text>
+<text x="1093.5" y="311.7" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="207">163 → 64</text>
+<text x="1093.5" y="337.7" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="207">LayerNorm + SiLU</text>
+</g>
+<polyline points="1204,304 1245,304" stroke="#145E89" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1252 304 l-11 -5.5 l-0 11 Z" fill="#145E89"/>
+<g id="g69" inkscape:label="查询与上下文拼接">
+<rect x="1252" y="234" width="300" height="140" fill="#ECEFEB" rx="2" stroke="#869690" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="1402.0" y="285.35" fill="#14212C" font-weight="700" font-size="21" text-anchor="middle" data-w="286">查询与上下文拼接</text>
+<text x="1402.0" y="311.35" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="286">64 + 32 → 48 → 1</text>
+<text x="1402.0" y="337.35" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="286">SiLU 后线性输出，取 σ</text>
+</g>
+<polyline points="48,448 407,448" stroke="#CDDCE5" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="48" y="491" fill="#A12C29" font-weight="700" font-size="22" text-anchor="start" data-w="0">(b)</text>
+<text x="91" y="491" fill="#14212C" font-weight="700" font-size="22" text-anchor="start" data-w="0">邻框与自身组成 7 个位置</text>
+<g id="g78" inkscape:label="几何向量 g  ·  3 维">
+<rect x="48" y="527" width="264" height="145" fill="#DCF4E5" rx="2" stroke="#53A784" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="180.0" y="581.2" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="250">几何向量 g  ·  3 维</text>
+<text x="180.0" y="607.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="250">ln(w/28)，ln(h/28)</text>
+<text x="180.0" y="633.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="250">logit(检测分数) / 3</text>
+</g>
+<g id="g84" inkscape:label="7 × 9">
+<rect x="353" y="527" width="269" height="145" fill="#DCF4E5" rx="2" stroke="#53A784" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="487.5" y="568.2" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="255">7 × 9</text>
+<text x="487.5" y="594.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="255">几何 3 + 关系 6</text>
+<text x="487.5" y="620.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="255">自身关系置零</text>
+<text x="487.5" y="646.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="255">最多 6 个有效邻框</text>
+</g>
+<polyline points="312,599 346,599" stroke="#13644F" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M353 599 l-11 -5.5 l-0 11 Z" fill="#13644F"/>
+<polyline points="622,599 658,599" stroke="#13644F" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M665 599 l-11 -5.5 l-0 11 Z" fill="#13644F"/>
+<g id="g95" inkscape:label="记忆映射">
+<rect x="665" y="527" width="194" height="145" fill="#DCF4E5" rx="2" stroke="#53A784" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="762.0" y="581.2" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="180">记忆映射</text>
+<text x="762.0" y="607.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="180">9 → 32 → 48</text>
+<text x="762.0" y="633.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="180">拆为 K 和 V</text>
+</g>
+<polyline points="859,599 889,599 889,538 917,538" stroke="#13644F" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M924 538 l-11 -5.5 l-0 11 Z" fill="#13644F"/>
+<polyline points="889,599 889,660 917,660" stroke="#13644F" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M924 660 l-11 -5.5 l-0 11 Z" fill="#13644F"/>
+<g id="g105" inkscape:label="K   7 × 16">
+<rect x="924" y="497" width="167" height="82" fill="#DCF4E5" rx="2" stroke="#53A784" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="1007.5" y="545.7" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="153">K   7 × 16</text>
+</g>
+<g id="g109" inkscape:label="V   7 × 32">
+<rect x="924" y="619" width="167" height="82" fill="#DCF4E5" rx="2" stroke="#53A784" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="1007.5" y="667.7" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="153">V   7 × 32</text>
+</g>
+<polyline points="1092,374 1092,437 1204,437 1204,477" stroke="#145E89" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1204 484 l5.5 -11 l-11 6.73556e-16 Z" fill="#145E89"/>
+<text x="1198" y="427" fill="#145E89" font-weight="700" font-size="18" text-anchor="middle" data-w="0">线性 64 → 16</text>
+<polyline points="1091,538 1133,538" stroke="#13644F" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1140 538 l-11 -5.5 l-0 11 Z" fill="#13644F"/>
+<g id="g118" inkscape:label="注意力">
+<rect x="1140" y="484" width="192" height="108" fill="#DCF4E5" rx="2" stroke="#53A784" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="1236.0" y="520.35" fill="#14212C" font-weight="700" font-size="21" text-anchor="middle" data-w="178">注意力</text>
+<text x="1236.0" y="545.35" fill="#14212C" font-weight="400" font-size="17" text-anchor="middle" data-w="178">Q 投影与 K 点积</text>
+<text x="1236.0" y="570.35" fill="#14212C" font-weight="400" font-size="17" text-anchor="middle" data-w="178">÷ 4，掩码 softmax</text>
+</g>
+<polyline points="1091,660 1300,660 1300,610 1461,610 1461,599" stroke="#13644F" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1461 592 l-5.5 11 l11 6.73556e-16 Z" fill="#13644F"/>
+<polyline points="1332,538 1363,538" stroke="#13644F" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1370 538 l-11 -5.5 l-0 11 Z" fill="#13644F"/>
+<g id="g128" inkscape:label="上下文">
+<rect x="1370" y="484" width="182" height="108" fill="#DCF4E5" rx="2" stroke="#14212C" stroke-width="2.2" stroke-dasharray="none"/>
+<text x="1461.0" y="519.35" fill="#14212C" font-weight="700" font-size="21" text-anchor="middle" data-w="168">上下文</text>
+<text x="1461.0" y="545.35" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="168">加权求和 V</text>
+<text x="1461.0" y="571.35" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="168">32 维</text>
+</g>
+<polyline points="1461,484 1461,381" stroke="#13644F" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1461 374 l-5.5 11 l11 6.73556e-16 Z" fill="#13644F"/>
+<polyline points="180,527 180,507 434,507 434,435 956,435 956,327" stroke="#13644F" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M956 320 l-5.5 11 l11 6.73556e-16 Z" fill="#13644F"/>
+<text x="1552" y="649" fill="#14212C" font-weight="700" font-size="20" text-anchor="end" data-w="0">9101 / 9102 / 9103</text>
+<text x="1552" y="684" fill="#145E89" font-weight="700" font-size="20" text-anchor="end" data-w="0">三组概率均值 → p</text>
+<rect x="48" y="735" width="1504" height="84" fill="#F3F6F9" rx="10" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="68" y="769" fill="#14212C" font-weight="400" font-size="19" text-anchor="start" data-w="0">方环范围为 0.76 ≤ r∞ ≤ 1.30。邻框按归一化中心距排序，距离须小于 4。无效位置在 softmax 前屏蔽，自身始终保留。</text>
+<text x="68" y="801" fill="#14212C" font-weight="400" font-size="19" text-anchor="start" data-w="0">关系向量包含横纵中心偏移绝对值、相对宽度和相对高度的对数、框 IoU 和分数差，共 6 维。每个模型有 40,817 个参数。</text>
+</svg>

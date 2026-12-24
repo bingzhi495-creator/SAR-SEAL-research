@@ -1,0 +1,82 @@
+<svg width="1536" height="688" viewBox="32 148 1536 688" xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>主路解码、实例评分与尺寸校准</title><desc>几何解码决定掩膜形状，查询和质量概率决定排序。先在主掩膜之间去重，再加入低分备选，最后对保留行做尺寸校准。</desc>
+<rect x="48" y="161" width="1504" height="316" fill="#EFF8F3" rx="13" stroke="#53A784" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="68" y="198" fill="#A12C29" font-weight="700" font-size="22" text-anchor="start" data-w="0">(a)</text>
+<text x="111" y="198" fill="#14212C" font-weight="700" font-size="22" text-anchor="start" data-w="0">逐框合成主掩膜</text>
+<text x="1530" y="198" fill="#14212C" font-weight="400" font-size="18" text-anchor="end" data-w="0">A、V 为回投原图的面积场与顶点场。Cₜ(X) 表示提取 X &gt; t 的外轮廓，再按 COCO 多边形栅格化。</text>
+<polygon points="74.5,284.5 82.5,276.5 225.5,276.5 217.5,284.5" stroke="#53A784" stroke-width="2" fill="#FFFFFF" stroke-linejoin="round"/>
+<polygon points="217.5,284.5 225.5,276.5 225.5,343.5 217.5,351.5" stroke="#53A784" stroke-width="2" fill="#53A784" stroke-linejoin="round"/>
+<rect x="74.5" y="284.5" width="143" height="67" fill="#DCF4E5" rx="0" stroke="#53A784" stroke-width="2" stroke-dasharray="none"/>
+<text x="146" y="325.0" fill="#14212C" font-weight="700" font-size="20" text-anchor="middle" data-w="139">框长边 L</text>
+<polyline points="226,318 254,318 254,270 282,270" stroke="#13644F" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M289 270 l-11 -5.5 l-0 11 Z" fill="#13644F"/>
+<polyline points="254,318 254,399 282,399" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M289 399 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<g id="g24" inkscape:label="4 ≤ L ≤ 108">
+<rect x="289" y="218" width="345" height="104" fill="#DCF4E5" rx="2" stroke="#53A784" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="461.5" y="251.0" fill="#14212C" font-weight="700" font-size="20" text-anchor="middle" data-w="331">4 ≤ L ≤ 108</text>
+<text x="461.5" y="277.0" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="331">A′ = 0.35 A + 0.65 A校</text>
+<text x="461.5" y="303.0" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="331">V′ = 0.30 V + 0.70 V校</text>
+</g>
+<polyline points="634,270 666,270" stroke="#13644F" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M673 270 l-11 -5.5 l-0 11 Z" fill="#13644F"/>
+<g id="g32" inkscape:label="轮廓投票与面积场混合">
+<rect x="673" y="218" width="441" height="104" fill="#DCF4E5" rx="2" stroke="#53A784" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="893.5" y="251.0" fill="#14212C" font-weight="700" font-size="20" text-anchor="middle" data-w="427">轮廓投票与面积场混合</text>
+<text x="893.5" y="277.0" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="427">H = [C₀.₅₀(V′) + 2 C₀.₄₂(V′)] / 3</text>
+<text x="893.5" y="303.0" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="427">M = 0.55 A′ + 0.45 H</text>
+</g>
+<polyline points="1114,270 1148,270" stroke="#13644F" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1155 270 l-11 -5.5 l-0 11 Z" fill="#13644F"/>
+<g id="g40" inkscape:label="adapt_diagonal">
+<rect x="1155" y="218" width="366" height="104" fill="#ECEFEB" rx="2" stroke="#869690" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="1338.0" y="251.0" fill="#14212C" font-weight="700" font-size="20" text-anchor="middle" data-w="352">adapt_diagonal</text>
+<text x="1338.0" y="277.0" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="352">L &lt; 20 取 0.42，其余取 0.52</text>
+<text x="1338.0" y="303.0" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="352">plain 统一取 0.50</text>
+</g>
+<rect x="289" y="369" width="345" height="60" fill="#ECEFEB" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="461.5" y="405.46" fill="#14212C" font-weight="700" font-size="19" text-anchor="middle" data-w="337">其余尺寸直接用 A、V</text>
+<polyline points="634,399 666,399" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M673 399 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<rect x="673" y="369" width="441" height="60" fill="#ECEFEB" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="893.5" y="405.8" fill="#14212C" font-weight="400" font-size="20" text-anchor="middle" data-w="433">M = 0.4 A + 0.2 C₀.₅₀(V) + 0.4 C₀.₄₂(V)</text>
+<polyline points="1114,399 1148,399" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1155 399 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<rect x="1155" y="369" width="366" height="60" fill="#ECEFEB" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="1338.0" y="405.8" fill="#14212C" font-weight="700" font-size="20" text-anchor="middle" data-w="358">两种解码均取 M &gt; 0.50</text>
+<text x="48" y="531" fill="#A12C29" font-weight="700" font-size="22" text-anchor="start" data-w="0">(b)</text>
+<text x="91" y="531" fill="#14212C" font-weight="700" font-size="22" text-anchor="start" data-w="0">候选评分与低分备选</text>
+<text x="1552" y="531" fill="#344351" font-weight="400" font-size="18" text-anchor="end" data-w="0">d 为检测分数，p 为查询概率，q₀ 为存在性，Q 为其余 10 项质量均值，U 为原面积场确定性。</text>
+<g id="g59" inkscape:label="主掩膜得分">
+<rect x="48" y="567" width="425" height="133" fill="#DDF1FA" rx="2" stroke="#529ACA" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="260.5" y="613.85" fill="#14212C" font-weight="700" font-size="21" text-anchor="middle" data-w="411">主掩膜得分</text>
+<text x="260.5" y="640.85" fill="#14212C" font-weight="400" font-size="19" text-anchor="middle" data-w="411">s₀ = min(1, d<tspan dy="-6" font-size="15.2">0.72</tspan><tspan dy="6"> </tspan>× q₀<tspan dy="-6" font-size="15.2">0.5</tspan><tspan dy="6"> </tspan>× Q<tspan dy="-6" font-size="15.2">0.15</tspan><tspan dy="6"> </tspan>× U²)</text>
+<text x="260.5" y="667.85" fill="#14212C" font-weight="400" font-size="19" text-anchor="middle" data-w="411">s = min(1, s₀ × (max(0.001,p) / d)<tspan dy="-6" font-size="15.2">0.432</tspan><tspan dy="6">)</tspan></text>
+</g>
+<polyline points="473,633 505,633" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M512 633 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<g id="g67" inkscape:label="主掩膜去重">
+<rect x="512" y="567" width="238" height="133" fill="#ECEFEB" rx="2" stroke="#869690" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="631.0" y="615.2" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="224">主掩膜去重</text>
+<text x="631.0" y="641.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="224">按 s 降序</text>
+<text x="631.0" y="667.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="224">IoU &gt; 0.60 丢弃</text>
+</g>
+<polyline points="750,633 782,633" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M789 633 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<g id="g75" inkscape:label="每例最多 6 个备选">
+<rect x="789" y="567" width="353" height="133" fill="#EDE4F4" rx="2" stroke="#986FB3" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="965.5" y="614.85" fill="#14212C" font-weight="700" font-size="21" text-anchor="middle" data-w="339">每例最多 6 个备选</text>
+<text x="965.5" y="640.85" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="339">d U ≥ 0.035 才启用</text>
+<text x="965.5" y="666.85" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="339">两阈值 × 0.05，四平移 × 0.014</text>
+</g>
+<polyline points="1142,633 1174,633" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1181 633 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<g id="g83" inkscape:label="主备合排取前 100">
+<rect x="1181" y="567" width="371" height="133" fill="#ECEFEB" rx="2" stroke="#14212C" stroke-width="2.2" stroke-dasharray="none"/>
+<text x="1366.5" y="615.2" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="357">主备合排取前 100</text>
+<text x="1366.5" y="641.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="357">七项逻辑校准后重新排序</text>
+<text x="1366.5" y="667.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="357">保留低分行，输出原图 RLE</text>
+</g>
+<rect x="48" y="732" width="1504" height="86" fill="#F3F6F9" rx="10" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="69" y="767" fill="#14212C" font-weight="400" font-size="18" text-anchor="start" data-w="0">adapt_diagonal 取 A′ 的 0.15 / 0.85 阈值与四个对角偏移，未校正时 A′ = A。plain 取 A 的 0.20 / 0.82 与四个轴向偏移。</text>
+<text x="69" y="799" fill="#14212C" font-weight="400" font-size="18" text-anchor="start" data-w="0">校准向量为 [1, x, a, max(a,0), z, ax, zx]，其中 x = logit(行分数)，a = ln(√掩膜面积 / 24)，z = |ln(掩膜框宽 / 高)|。</text>
+</svg>

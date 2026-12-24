@@ -1,0 +1,140 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>大船分支    /    整图检测与长框分割</title><desc>从原图独立生成缩小视图。OLD 和 LOW 分两次调用同一对 wide、longmask 权重，各自投票并截取前 16 个合格长框。</desc>
+<rect x="0" y="0" width="1600" height="900" fill="#FFFFFF" rx="0" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<g id="g2" inkscape:label="图题与图注">
+<text x="48" y="72" fill="#14212C" font-weight="700" font-size="37" text-anchor="start" data-w="1150">大船分支    /    整图检测与长框分割</text>
+<text x="1552" y="67" fill="#AF5015" font-weight="700" font-size="20" text-anchor="end" data-w="310">独立权重    /    50.64 M</text>
+<text x="50" y="116" fill="#344351" font-weight="400" font-size="22" text-anchor="start" data-w="1500">从原图独立生成缩小视图。OLD 和 LOW 分两次调用同一对 wide、longmask 权重，各自投票并截取前 16 个合格长框。</text>
+<polyline points="48,142 1552,142" stroke="#CDDCE5" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="48,842 1552,842" stroke="#CDDCE5" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="48" y="875" fill="#14212C" font-weight="700" font-size="17" text-anchor="start" data-w="0">SAR   /   舰船实例分割</text>
+<text x="278" y="875" fill="#344351" font-weight="400" font-size="17" text-anchor="start" data-w="1110">views.py · Scale.get   /   vessels.py · weights, decode   /   fast_masks.py · _rotated_batch, _infer     ·     船形和窗框为示意</text>
+<text x="1552" y="875" fill="#AF5015" font-weight="700" font-size="18" text-anchor="end" data-w="0">12   /   16</text>
+</g>
+<rect x="48" y="159" width="1504" height="318" fill="#FCFDFD" rx="13" stroke="#BBCEDA" stroke-width="1.8" stroke-dasharray="10 7"/>
+<text x="68" y="194" fill="#A12C29" font-weight="700" font-size="22" text-anchor="start" data-w="0">(a)</text>
+<text x="111" y="194" fill="#14212C" font-weight="700" font-size="22" text-anchor="start" data-w="0">每组两档尺度，每档旋转 0°、90°、180°、270°</text>
+<text x="1530" y="194" fill="#344351" font-weight="400" font-size="19" text-anchor="end" data-w="0">ref 仅用 OLD。其余六档均用 OLD 和 LOW。</text>
+<g id="g16" inkscape:label="灰度输入示意">
+<rect x="72" y="266" width="133" height="133" fill="#30465B" rx="5" stroke="#CDDCE5" stroke-width="1.4" stroke-dasharray="none"/>
+<polyline points="72,288.167 205,288.167" stroke="#415A6F" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="94.1667,266 94.1667,399" stroke="#415A6F" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="72,310.333 205,310.333" stroke="#415A6F" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="116.333,266 116.333,399" stroke="#415A6F" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="72,332.5 205,332.5" stroke="#415A6F" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="138.5,266 138.5,399" stroke="#415A6F" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="72,354.667 205,354.667" stroke="#415A6F" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="160.667,266 160.667,399" stroke="#415A6F" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="72,376.833 205,376.833" stroke="#415A6F" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="182.833,266 182.833,399" stroke="#415A6F" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path transform="translate(113.22999999999999 304.57) rotate(-42) scale(0.3724 0.33516000000000007)" d="M-50 -12 L-40 -15 H27 Q41 -13 50 0 Q41 13 27 15 H-40 L-50 12Z" fill="#F2F7FA"/>
+<path transform="translate(113.22999999999999 304.57) rotate(-42) scale(0.20482000000000003 0.14896)" d="M-50 -12 L-40 -15 H27 Q41 -13 50 0 Q41 13 27 15 H-40 L-50 12Z" fill="#9EADBD"/>
+<path transform="translate(162.44 357.77) rotate(-58) scale(0.6916 0.62244)" d="M-50 -12 L-40 -15 H27 Q41 -13 50 0 Q41 13 27 15 H-40 L-50 12Z" fill="#F2F7FA"/>
+<path transform="translate(162.44 357.77) rotate(-58) scale(0.38038000000000005 0.27663999999999994)" d="M-50 -12 L-40 -15 H27 Q41 -13 50 0 Q41 13 27 15 H-40 L-50 12Z" fill="#9EADBD"/>
+<path transform="translate(106.58 357.77) rotate(19) scale(0.2793 0.25137)" d="M-50 -12 L-40 -15 H27 Q41 -13 50 0 Q41 13 27 15 H-40 L-50 12Z" fill="#F2F7FA"/>
+<path transform="translate(106.58 357.77) rotate(19) scale(0.153615 0.11172)" d="M-50 -12 L-40 -15 H27 Q41 -13 50 0 Q41 13 27 15 H-40 L-50 12Z" fill="#9EADBD"/>
+</g>
+<text x="138" y="437" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="0">800 × 800</text>
+<polyline points="205,332 233,332 233,278 260,278" stroke="#AF5015" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M267 278 l-11 -5.5 l-0 11 Z" fill="#AF5015"/>
+<polygon points="275.76,271.44 359.76,271.44 359.76,278.44 275.76,278.44" stroke="#D88A48" stroke-width="2" fill="#FFFFFF" stroke-linejoin="round"/>
+<polygon points="359.76,271.44 378.24,244.56 378.24,251.56 359.76,278.44" stroke="#D88A48" stroke-width="2" fill="#D88A48" stroke-linejoin="round"/>
+<polygon points="275.76,271.44 294.24,244.56 378.24,244.56 359.76,271.44" stroke="#D88A48" stroke-width="2" fill="#FFE3C8" stroke-linejoin="round"/>
+<text x="327" y="263.95" fill="#14212C" font-weight="700" font-size="17" text-anchor="middle" data-w="0">OLD</text>
+<text x="327" y="312" fill="#AF5015" font-weight="700" font-size="19" text-anchor="middle" data-w="0">384 / 512</text>
+<polyline points="381,278 419,278" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M426 278 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<polygon points="426,234 563,251.6 563,304.4 426,322" stroke="#14212C" stroke-width="1.8" fill="#FFE3C8" stroke-linejoin="round"/>
+<text x="491.76" y="285.0" fill="#14212C" font-weight="700" font-size="20" text-anchor="middle" data-w="0">wide · R50</text>
+<polyline points="563,278 593,278" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M600 278 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<rect x="600" y="252" width="169" height="52" fill="#FFE3C8" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="684.5" y="284.46" fill="#14212C" font-weight="700" font-size="19" text-anchor="middle" data-w="161">组内检测框投票</text>
+<polyline points="769,278 802,278" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M809 278 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<rect x="809" y="252" width="177" height="52" fill="#ECEFEB" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="897.5" y="284.46" fill="#14212C" font-weight="700" font-size="19" text-anchor="middle" data-w="169">长框筛选 ≤ 16</text>
+<polyline points="986,278 1015,278" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1022 278 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<rect x="1022" y="252" width="207" height="52" fill="#DCF4E5" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="1125.5" y="284.12" fill="#14212C" font-weight="700" font-size="18" text-anchor="middle" data-w="199">原图裁片  5 × 160²</text>
+<polyline points="1229,278 1259,278" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1266 278 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<rect x="1266" y="252" width="247" height="52" fill="#FFE3C8" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="1389.5" y="284.46" fill="#14212C" font-weight="700" font-size="19" text-anchor="middle" data-w="239">longmask  ·  四旋转</text>
+<polyline points="205,332 233,332 233,399 260,399" stroke="#AF5015" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M267 399 l-11 -5.5 l-0 11 Z" fill="#AF5015"/>
+<polygon points="281.86,390.84 355.86,390.84 355.86,397.84 281.86,397.84" stroke="#D88A48" stroke-width="2" fill="#FFFFFF" stroke-linejoin="round"/>
+<polygon points="355.86,390.84 372.14,367.16 372.14,374.16 355.86,397.84" stroke="#D88A48" stroke-width="2" fill="#D88A48" stroke-linejoin="round"/>
+<polygon points="281.86,390.84 298.14,367.16 372.14,367.16 355.86,390.84" stroke="#D88A48" stroke-width="2" fill="#FFE3C8" stroke-linejoin="round"/>
+<text x="327" y="384.95" fill="#14212C" font-weight="700" font-size="17" text-anchor="middle" data-w="0">LOW</text>
+<text x="327" y="433" fill="#AF5015" font-weight="700" font-size="19" text-anchor="middle" data-w="0">256 / 320</text>
+<polyline points="381,399 419,399" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M426 399 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<polygon points="426,355 563,372.6 563,425.4 426,443" stroke="#14212C" stroke-width="1.8" fill="#FFE3C8" stroke-linejoin="round"/>
+<text x="491.76" y="406.0" fill="#14212C" font-weight="700" font-size="20" text-anchor="middle" data-w="0">wide · R50</text>
+<polyline points="563,399 593,399" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M600 399 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<rect x="600" y="373" width="169" height="52" fill="#FFE3C8" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="684.5" y="405.46" fill="#14212C" font-weight="700" font-size="19" text-anchor="middle" data-w="161">组内检测框投票</text>
+<polyline points="769,399 802,399" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M809 399 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<rect x="809" y="373" width="177" height="52" fill="#ECEFEB" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="897.5" y="405.46" fill="#14212C" font-weight="700" font-size="19" text-anchor="middle" data-w="169">长框筛选 ≤ 16</text>
+<polyline points="986,399 1015,399" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1022 399 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<rect x="1022" y="373" width="207" height="52" fill="#DCF4E5" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="1125.5" y="405.12" fill="#14212C" font-weight="700" font-size="18" text-anchor="middle" data-w="199">原图裁片  5 × 160²</text>
+<polyline points="1229,399 1259,399" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1266 399 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<rect x="1266" y="373" width="247" height="52" fill="#FFE3C8" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="1389.5" y="405.46" fill="#14212C" font-weight="700" font-size="19" text-anchor="middle" data-w="239">longmask  ·  四旋转</text>
+<polyline points="494,315 494,361" stroke="#AF5015" stroke-width="1.8" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
+<polyline points="1389,304 1389,373" stroke="#AF5015" stroke-width="1.8" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
+<text x="671" y="345" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="0">框长边 ≥ 110 px，框面积 ≥ 5,500 px²</text>
+<text x="1131" y="345" fill="#13644F" font-weight="400" font-size="18" text-anchor="middle" data-w="0">按原图坐标采样</text>
+<text x="48" y="528" fill="#A12C29" font-weight="700" font-size="22" text-anchor="start" data-w="0">(b)</text>
+<text x="91" y="528" fill="#14212C" font-weight="700" font-size="22" text-anchor="start" data-w="0">长框只解码面积场，汇总后送入跨分支融合</text>
+<text x="1552" y="528" fill="#344351" font-weight="400" font-size="19" text-anchor="end" data-w="0">独立分支不调用 CandidateQuery 和 Boundary。</text>
+<polygon points="63,597 72,588 256,588 247,597" stroke="#53A784" stroke-width="2" fill="#FFFFFF" stroke-linejoin="round"/>
+<polygon points="247,597 256,588 256,662 247,671" stroke="#53A784" stroke-width="2" fill="#53A784" stroke-linejoin="round"/>
+<rect x="63.0" y="597.0" width="184" height="74" fill="#DCF4E5" rx="0" stroke="#53A784" stroke-width="2" stroke-dasharray="none"/>
+<text x="155" y="641.7" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="180">2 × 160²</text>
+<text x="155" y="719" fill="#344351" font-weight="400" font-size="18" text-anchor="middle" data-w="0">逆旋转后取均值</text>
+<polyline points="256,634 288,634" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M295 634 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<g id="g104" inkscape:label="面积场 A">
+<rect x="295" y="571" width="262" height="126" fill="#FFE3C8" rx="2" stroke="#D88A48" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="426.0" y="615.35" fill="#14212C" font-weight="700" font-size="21" text-anchor="middle" data-w="248">面积场 A</text>
+<text x="426.0" y="641.35" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="248">回投偏移 (−0.5, −0.5)</text>
+<text x="426.0" y="667.35" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="248">计算确定性 U ≥ 0.12</text>
+</g>
+<polyline points="557,634 583,634" stroke="#AF5015" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="583,634 583,591 611,591" stroke="#AF5015" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M618 591 l-11 -5.5 l-0 11 Z" fill="#AF5015"/>
+<rect x="618" y="563" width="268" height="56" fill="#FFE3C8" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="752.0" y="597.8" fill="#14212C" font-weight="700" font-size="20" text-anchor="middle" data-w="260">A &gt; 0.28    主掩膜</text>
+<polyline points="886,591 920,591 920,634 948,634" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M955 634 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<polyline points="583,634 583,679 611,679" stroke="#AF5015" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M618 679 l-11 -5.5 l-0 11 Z" fill="#AF5015"/>
+<rect x="618" y="651" width="268" height="56" fill="#FFE3C8" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="752.0" y="685.8" fill="#14212C" font-weight="700" font-size="20" text-anchor="middle" data-w="260">A &gt; 0.50    备选掩膜</text>
+<polyline points="886,679 920,679 920,634 948,634" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M955 634 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<g id="g123" inkscape:label="各层独立编码">
+<rect x="955" y="565" width="283" height="138" fill="#ECEFEB" rx="2" stroke="#869690" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="1096.5" y="615.35" fill="#14212C" font-weight="700" font-size="21" text-anchor="middle" data-w="269">各层独立编码</text>
+<text x="1096.5" y="641.35" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="269">各自至少 2,800 px</text>
+<text x="1096.5" y="667.35" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="269">主掩膜须通过下一页筛选</text>
+</g>
+<polyline points="1238,634 1267,634" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1274 634 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<g id="g131" inkscape:label="合入候选池">
+<rect x="1274" y="565" width="278" height="138" fill="#FFE3C8" rx="2" stroke="#14212C" stroke-width="2.2" stroke-dasharray="none"/>
+<text x="1413.0" y="615.35" fill="#14212C" font-weight="700" font-size="21" text-anchor="middle" data-w="264">合入候选池</text>
+<text x="1413.0" y="641.35" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="264">检测分数 d、U、框</text>
+<text x="1413.0" y="667.35" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="264">q₀ 与质量均值 Q</text>
+</g>
+<rect x="48" y="755" width="1504" height="63" fill="#FFE3C8" rx="10" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="67" y="795" fill="#14212C" font-weight="400" font-size="19" text-anchor="start" data-w="0">确定性 U = Σ(A &gt; 0.5 区域内的 A) / max(1, 该区域像素数 + Σ(其余区域的 A))。质量 q 为 11 维，两组候选在掩膜层面合并。</text>
+</svg>

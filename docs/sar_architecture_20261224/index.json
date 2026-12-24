@@ -1,0 +1,98 @@
+[
+  {
+    "file": "01_speed",
+    "title": "速度版  speed    /    101.47 M",
+    "note": "主路使用一套检测器和一套掩膜网络。独立大船分支保留四档整图尺度，融合后依次调整分数与轮廓。",
+    "src": "infer.py   /   predictor.py   /   network.py   /   views.py   /   route.py     ·     舰船与特征块均为示意"
+  },
+  {
+    "file": "02_extra",
+    "title": "精度版  extra    /    171.11 M",
+    "note": "主路融合两套检测器和两套掩膜网络。大船候选合入后直接输出，联合抑制和轮廓补全均关闭。",
+    "src": "infer.py   /   predictor.py   /   network.py   /   views.py   /   route.py     ·     舰船与特征块均为示意"
+  },
+  {
+    "file": "03_base",
+    "title": "基础模型    /    50.83 M",
+    "note": "一个检测器提供候选框。查询器估计候选可信度，分割头与边界头从灰度图提取掩膜，两个结果在实例评分时汇合。",
+    "src": "network.py   /   deploy.py   /   deployment.py · Domain   /   ssdd.py   /   transfer.py     ·     图标为示意"
+  },
+  {
+    "file": "04_recipes",
+    "title": "参数构成与推理配置",
+    "note": "参数量按实际加载的网络累加。同一组权重重复执行多尺度、旋转或规则后处理时，参数量保持不变。",
+    "src": "results/plan.json · models   /   results/followup.json · runs   /   results/speed.json   /   results/extra_speed.json"
+  },
+  {
+    "file": "05_scalenet",
+    "title": "ScaleNet    /    四尺度特征与纹理门控",
+    "note": "以 800 × 800 单通道输入为例。各级特征对齐至步长 4，逐像素计算四个权重。不同输入边长 S 使用同一套层。",
+    "src": "scale_net.py · ScaleNet.forward   /   det_cnn.py · conv, Mix   /   scale101.py · build"
+  },
+  {
+    "file": "06_detection",
+    "title": "前景回接、检测头与多视图框投票",
+    "note": "检测器只在步长 4 的网格输出中心和回归量。前景分支同时为检测提供特征，并在训练时接受独立监督。",
+    "src": "scale_net.py · fill, align   /   fast_detector.py · _lattice, boxes_for   /   det_cnn_predict.py · _invert, fuse   /   assemble.py · merge"
+  },
+  {
+    "file": "07_query",
+    "title": "CandidateQuery    /    局部图像与邻框注意力",
+    "note": "每个候选框产生一个查询向量。三个独立模型分别计算概率后取均值，结果 p 仅参与主掩膜评分，不裁减分割输入。",
+    "src": "query_data.py · features   /   query_net.py · CandidateQuery(\"11\"), infer   /   network.py · extract"
+  },
+  {
+    "file": "08_dualgrid",
+    "title": "DualGrid    /    框提示编码与五级跳连",
+    "note": "在原灰度图上按候选框中心截取方窗，边长为 0.93 × max(80, 1.75L + 8)。双线性采样至 160²，L 为原图框长边。",
+    "src": "crops.py · width, rect   /   fields.py · examples   /   phase.py · features, DualGrid, Merge, Axial   /   fast_masks.py · _rotated_batch"
+  },
+  {
+    "file": "09_support",
+    "title": "双网格读出与各向同性残差",
+    "note": "顶点格描述轮廓，面积格估计像素占据。Support 在两张原始输出上叠加残差，质量预测沿旁路保留。",
+    "src": "phase.py · DualGrid.forward   /   ship_head.py · Support.forward   /   fast_masks.py · _infer     ·     左上为采样位置示意"
+  },
+  {
+    "file": "10_boundary",
+    "title": "Boundary    /    原图像素级边界校正",
+    "note": "将两张概率场按不同偏移投影到框中心的 128² 原图窗口。网络预测两张法向位移和两张残差，分别调整面积场与顶点场。",
+    "src": "native.py · sample_fields   /   boundary.py · Boundary, CrossScale, predict   /   fast_masks.py · fields_for"
+  },
+  {
+    "file": "11_decode",
+    "title": "主路解码、实例评分与尺寸校准",
+    "note": "几何解码决定掩膜形状，查询和质量概率决定排序。先在主掩膜之间去重，再加入低分备选，最后对保留行做尺寸校准。",
+    "src": "outline.py · restored   /   refined.py · build   /   ranking.py · generate   /   deploy.py · Inference   /   online.py · calibrate"
+  },
+  {
+    "file": "12_large",
+    "title": "大船分支    /    整图检测与长框分割",
+    "note": "从原图独立生成缩小视图。OLD 和 LOW 分两次调用同一对 wide、longmask 权重，各自投票并截取前 16 个合格长框。",
+    "src": "views.py · Scale.get   /   vessels.py · weights, decode   /   fast_masks.py · _rotated_batch, _infer     ·     船形和窗框为示意"
+  },
+  {
+    "file": "13_fusion",
+    "title": "跨分支融合    /    掩膜级去重",
+    "note": "主路已经完成内部去重。合并时，大船主掩膜与所有已保留项竞争，主路行只与已保留的大船主掩膜竞争。",
+    "src": "route.py · merge   /   fusion.py · combine(level=1, boost=0)     ·     船形仅示意比较对象，不代表观测结果"
+  },
+  {
+    "file": "14_shore",
+    "title": "近岸抑制与轮廓补全",
+    "note": "speed、native、full 先执行 combined 再执行 large_rim。filtered 仅执行 combined，overlap 仅执行重叠抑制，extra 和 ref 均跳过。",
+    "src": "shore.py · adjust, _local   /   complete.py · adjust   /   predictor.py · Predictor.__call__     ·     网格仅演示局部形态学运算"
+  },
+  {
+    "file": "15_training",
+    "title": "分阶段训练与监督信号",
+    "note": "检测器、候选查询器、掩膜网络和边界头分别训练。新增大船分支从主路权重初始化后独立更新。以下损失均不在单图推理时计算。",
+    "src": "det_cnn.py · objective   /   query_net.py · train   /   phase.py · loss   /   boundary.py · objective   /   detector.py   /   completion.py"
+  },
+  {
+    "file": "16_balance",
+    "title": "同名配置的入口差异",
+    "note": "balance 固定大船分支与跨分支融合，关闭联合抑制和补全。主路的四种配方用于隔离检测视图和主路网络数量的影响。",
+    "src": "balance/settings.py · config   /   balance/online_cost.py · build   /   results/plan.json   /   fast_detector.py · PROFILES"
+  }
+]

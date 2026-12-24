@@ -1,4 +1,7 @@
 # SEAL：公共 SAR 船舶实例分割研究
+## SAR 舰船实例分割网络结构图册（2026-12-24）
+
+[16 页矢量图册](docs/sar_architecture_20261224/SAR-architecture.pdf) · [分图与可编辑源](docs/sar_architecture_20261224/README.md) · [图注与代码索引](docs/sar_architecture_20261224/CODE_MAP.md)。按推理入口核对 50.83 M 主路、101.47 M speed 与 171.11 M extra，另列 balance 和 PSeg-SSDD 的使用范围。已用 CPU 零输入检查张量与参数量，未新增精度或测速结果。
 
 ## HRSID 精度与效率的取舍（2026-12-24）
 

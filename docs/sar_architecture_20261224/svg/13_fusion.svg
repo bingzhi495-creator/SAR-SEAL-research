@@ -1,0 +1,88 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>跨分支融合    /    掩膜级去重</title><desc>主路已经完成内部去重。合并时，大船主掩膜与所有已保留项竞争，主路行只与已保留的大船主掩膜竞争。</desc>
+<rect x="0" y="0" width="1600" height="900" fill="#FFFFFF" rx="0" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<g id="g2" inkscape:label="图题与图注">
+<text x="48" y="72" fill="#14212C" font-weight="700" font-size="37" text-anchor="start" data-w="1150">跨分支融合    /    掩膜级去重</text>
+<text x="1552" y="67" fill="#AF5015" font-weight="700" font-size="20" text-anchor="end" data-w="310">推理    /    route.merge</text>
+<text x="50" y="116" fill="#344351" font-weight="400" font-size="22" text-anchor="start" data-w="1500">主路已经完成内部去重。合并时，大船主掩膜与所有已保留项竞争，主路行只与已保留的大船主掩膜竞争。</text>
+<polyline points="48,142 1552,142" stroke="#CDDCE5" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="48,842 1552,842" stroke="#CDDCE5" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="48" y="875" fill="#14212C" font-weight="700" font-size="17" text-anchor="start" data-w="0">SAR   /   舰船实例分割</text>
+<text x="278" y="875" fill="#344351" font-weight="400" font-size="17" text-anchor="start" data-w="1110">route.py · merge   /   fusion.py · combine(level=1, boost=0)     ·     船形仅示意比较对象，不代表观测结果</text>
+<text x="1552" y="875" fill="#AF5015" font-weight="700" font-size="18" text-anchor="end" data-w="0">13   /   16</text>
+</g>
+<rect x="48" y="160" width="1504" height="255" fill="#FFF5E9" rx="13" stroke="#D88A48" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="68" y="195" fill="#A12C29" font-weight="700" font-size="22" text-anchor="start" data-w="0">(a)</text>
+<text x="111" y="195" fill="#14212C" font-weight="700" font-size="22" text-anchor="start" data-w="0">大船二次筛选与置信度</text>
+<text x="1527" y="195" fill="#14212C" font-weight="400" font-size="18" text-anchor="end" data-w="0">B 为提示框与主掩膜外接框的 IoU。U 由原面积场计算，Q 为 10 项质量均值。</text>
+<rect x="76" y="231" width="178" height="140" fill="#FFFFFF" rx="1" stroke="#CDDCE5" stroke-width="1.8" stroke-dasharray="none"/>
+<path transform="translate(162 303) rotate(-38) scale(1.48 1.2)" d="M-50 -12 L-40 -15 H27 Q41 -13 50 0 Q41 13 27 15 H-40 L-50 12Z" fill="#AF5015"/>
+<rect x="96" y="248" width="129" height="109" fill="none" rx="1" stroke="#145E89" stroke-width="2.6" stroke-dasharray="6 4"/>
+<rect x="87" y="257" width="153" height="96" fill="none" rx="1" stroke="#AF5015" stroke-width="2.5" stroke-dasharray="none"/>
+<polyline points="254,303 285,303" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M292 303 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<g id="g22" inkscape:label="主掩膜有效">
+<rect x="292" y="235" width="301" height="136" fill="#FFE3C8" rx="2" stroke="#D88A48" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="442.5" y="284.35" fill="#14212C" font-weight="700" font-size="21" text-anchor="middle" data-w="287">主掩膜有效</text>
+<text x="442.5" y="310.35" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="287">A &gt; 0.28，面积 ≥ 4,200</text>
+<text x="442.5" y="336.35" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="287">外接框长边 ≥ 110，B ≥ 0.25</text>
+</g>
+<polyline points="593,303 623,303" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M630 303 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<g id="g30" inkscape:label="大船分数 sᴸ">
+<rect x="630" y="235" width="600" height="136" fill="#FFE3C8" rx="2" stroke="#D88A48" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="930.0" y="283.7" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="586">大船分数 sᴸ</text>
+<text x="930.0" y="310.7" fill="#14212C" font-weight="400" font-size="19" text-anchor="middle" data-w="586">d<tspan dy="-6" font-size="15.2">0.58</tspan><tspan dy="6"> </tspan>× q₀<tspan dy="-6" font-size="15.2">0.34</tspan><tspan dy="6"> </tspan>× U<tspan dy="-6" font-size="15.2">1.25</tspan><tspan dy="6"> </tspan>× (0.35 + 0.65Q) × (0.5 + 0.5B)</text>
+<text x="930.0" y="337.7" fill="#14212C" font-weight="400" font-size="19" text-anchor="middle" data-w="586">上限 0.999，保留检测置信度 d</text>
+</g>
+<polyline points="1230,303 1261,303" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1268 303 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<g id="g38" inkscape:label="大船主掩膜">
+<rect x="1268" y="235" width="259" height="136" fill="#FFE3C8" rx="2" stroke="#14212C" stroke-width="2.2" stroke-dasharray="none"/>
+<text x="1397.5" y="284.35" fill="#14212C" font-weight="700" font-size="21" text-anchor="middle" data-w="245">大船主掩膜</text>
+<text x="1397.5" y="310.35" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="245">携带异形备选引用</text>
+<text x="1397.5" y="336.35" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="245">不额外放大分数</text>
+</g>
+<text x="48" y="467" fill="#A12C29" font-weight="700" font-size="22" text-anchor="start" data-w="0">(b)</text>
+<text x="91" y="467" fill="#14212C" font-weight="700" font-size="22" text-anchor="start" data-w="0">全部候选按分数降序逐行处理</text>
+<text x="1552" y="467" fill="#344351" font-weight="400" font-size="19" text-anchor="end" data-w="0">比较时使用普通掩膜 IoU。空比较集直接放行。</text>
+<rect x="48" y="508" width="190" height="60" fill="#DDF1FA" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="143.0" y="545.14" fill="#14212C" font-weight="700" font-size="21" text-anchor="middle" data-w="182">主路行</text>
+<polyline points="238,538 274,538" stroke="#145E89" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M281 538 l-11 -5.5 l-0 11 Z" fill="#145E89"/>
+<rect x="281" y="508" width="326" height="60" fill="#DDF1FA" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="444.0" y="544.46" fill="#14212C" font-weight="400" font-size="19" text-anchor="middle" data-w="318">仅对已保留的大船主掩膜</text>
+<polyline points="607,538 642,538 642,591 674,591" stroke="#145E89" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M681 591 l-11 -5.5 l-0 11 Z" fill="#145E89"/>
+<rect x="48" y="613" width="190" height="60" fill="#FFE3C8" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="143.0" y="650.14" fill="#14212C" font-weight="700" font-size="21" text-anchor="middle" data-w="182">大船主掩膜</text>
+<polyline points="238,643 274,643" stroke="#AF5015" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M281 643 l-11 -5.5 l-0 11 Z" fill="#AF5015"/>
+<rect x="281" y="613" width="326" height="60" fill="#FFE3C8" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="444.0" y="649.46" fill="#14212C" font-weight="400" font-size="19" text-anchor="middle" data-w="318">对全部已保留掩膜</text>
+<polyline points="607,643 642,643 642,591 674,591" stroke="#AF5015" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M681 591 l-11 -5.5 l-0 11 Z" fill="#AF5015"/>
+<polygon points="682,591 838,513 994,591 838,669" stroke="#14212C" stroke-width="2" fill="#F0EFF4" stroke-linejoin="round"/>
+<text x="838" y="585" fill="#14212C" font-weight="700" font-size="19" text-anchor="middle" data-w="0">最大掩膜 IoU</text>
+<text x="838" y="615" fill="#14212C" font-weight="700" font-size="20" text-anchor="middle" data-w="0">&gt; 0.60 ？</text>
+<polyline points="994,591 1083,591" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1090 591 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<text x="1042" y="578" fill="#344351" font-weight="700" font-size="18" text-anchor="middle" data-w="0">否</text>
+<rect x="1090" y="557" width="183" height="68" fill="#DCF4E5" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="1181.5" y="597.8" fill="#14212C" font-weight="700" font-size="20" text-anchor="middle" data-w="175">加入保留集</text>
+<polyline points="838,669 838,694" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M838 701 l5.5 -11 l-11 6.73556e-16 Z" fill="#14212C"/>
+<text x="855" y="691" fill="#344351" font-weight="700" font-size="18" text-anchor="start" data-w="0">是</text>
+<rect x="764" y="701" width="148" height="44" fill="#ECEFEB" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="838.0" y="729.12" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="140">丢弃当前行</text>
+<polyline points="1273,591 1304,591" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1311 591 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<g id="g78" inkscape:label="完成遍历后">
+<rect x="1311" y="516" width="241" height="150" fill="#ECEFEB" rx="2" stroke="#14212C" stroke-width="2.2" stroke-dasharray="none"/>
+<text x="1431.5" y="559.7" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="227">完成遍历后</text>
+<text x="1431.5" y="585.7" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="227">追加大船备选</text>
+<text x="1431.5" y="611.7" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="227">全体重排</text>
+<text x="1431.5" y="637.7" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="227">最多 100 条</text>
+</g>
+<rect x="48" y="765" width="1504" height="53" fill="#F3F6F9" rx="10" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="68" y="799" fill="#14212C" font-weight="400" font-size="19" text-anchor="start" data-w="0">仅给保留的大船主掩膜追加备选。备选须非空且与主掩膜编码不同，分数为 0.07 × sᴸ。主路原有低分行随主路一起参与比较。</text>
+</svg>

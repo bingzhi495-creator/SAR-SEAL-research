@@ -1,0 +1,131 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>前景回接、检测头与多视图框投票</title><desc>检测器只在步长 4 的网格输出中心和回归量。前景分支同时为检测提供特征，并在训练时接受独立监督。</desc>
+<rect x="0" y="0" width="1600" height="900" fill="#FFFFFF" rx="0" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<g id="g2" inkscape:label="图题与图注">
+<text x="48" y="72" fill="#14212C" font-weight="700" font-size="37" text-anchor="start" data-w="1150">前景回接、检测头与多视图框投票</text>
+<text x="1552" y="67" fill="#145E89" font-weight="700" font-size="20" text-anchor="end" data-w="310">检测器    /    预测与解码</text>
+<text x="50" y="116" fill="#344351" font-weight="400" font-size="22" text-anchor="start" data-w="1500">检测器只在步长 4 的网格输出中心和回归量。前景分支同时为检测提供特征，并在训练时接受独立监督。</text>
+<polyline points="48,142 1552,142" stroke="#CDDCE5" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="48,842 1552,842" stroke="#CDDCE5" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="48" y="875" fill="#14212C" font-weight="700" font-size="17" text-anchor="start" data-w="0">SAR   /   舰船实例分割</text>
+<text x="278" y="875" fill="#344351" font-weight="400" font-size="17" text-anchor="start" data-w="1110">scale_net.py · fill, align   /   fast_detector.py · _lattice, boxes_for   /   det_cnn_predict.py · _invert, fuse   /   assemble.py · merge</text>
+<text x="1552" y="875" fill="#145E89" font-weight="700" font-size="18" text-anchor="end" data-w="0">06   /   16</text>
+</g>
+<text x="48" y="186" fill="#A12C29" font-weight="700" font-size="22" text-anchor="start" data-w="0">(a)</text>
+<text x="91" y="186" fill="#14212C" font-weight="700" font-size="22" text-anchor="start" data-w="0">检测头    ·    以 S = 800 为例</text>
+<g id="g14" inkscape:label="融合特征 Y">
+<rect x="48" y="246" width="169" height="107" fill="#DDF1FA" rx="2" stroke="#14212C" stroke-width="2.2" stroke-dasharray="none"/>
+<text x="132.5" y="294.2" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="155">融合特征 Y</text>
+<text x="132.5" y="320.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="155">96 × 200²</text>
+</g>
+<polyline points="217,299 267,299" stroke="#145E89" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M274 299 l-11 -5.5 l-0 11 Z" fill="#145E89"/>
+<g id="g21" inkscape:label="fill">
+<rect x="274" y="246" width="200" height="107" fill="#DCF4E5" rx="2" stroke="#53A784" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="374.0" y="281.2" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="186">fill</text>
+<text x="374.0" y="307.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="186">3×3 → 64</text>
+<text x="374.0" y="333.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="186">1×1 → 4</text>
+</g>
+<polyline points="474,299 512,299" stroke="#13644F" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M519 299 l-11 -5.5 l-0 11 Z" fill="#13644F"/>
+<g id="g29" inkscape:label="前景 F">
+<rect x="519" y="246" width="169" height="107" fill="#DCF4E5" rx="2" stroke="#53A784" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="603.5" y="294.2" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="155">前景 F</text>
+<text x="603.5" y="320.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="155">4 × 200²</text>
+</g>
+<polyline points="688,299 722,299" stroke="#13644F" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M729 299 l-11 -5.5 l-0 11 Z" fill="#13644F"/>
+<g id="g36" inkscape:label="σ(F)">
+<rect x="729" y="256" width="102" height="86" fill="#DCF4E5" rx="2" stroke="#53A784" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="780.0" y="306.7" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="88">σ(F)</text>
+</g>
+<polyline points="831,299 868,299" stroke="#13644F" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M875 299 l-11 -5.5 l-0 11 Z" fill="#13644F"/>
+<circle cx="895" cy="299" r="19" fill="white" stroke="#145E89" stroke-width="2.5"/>
+<text x="895" y="306" fill="#145E89" font-weight="700" font-size="22" text-anchor="middle" data-w="0">C</text>
+<polyline points="131,246 131,212 895,212 895,273" stroke="#145E89" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M895 280 l5.5 -11 l-11 6.73556e-16 Z" fill="#145E89"/>
+<text x="475" y="205" fill="#145E89" font-weight="700" font-size="18" text-anchor="middle" data-w="0">Y 直接跳连</text>
+<polyline points="914,299 951,299" stroke="#145E89" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M958 299 l-11 -5.5 l-0 11 Z" fill="#145E89"/>
+<g id="g49" inkscape:label="align   ·   100 通道">
+<rect x="958" y="246" width="245" height="107" fill="#DDF1FA" rx="2" stroke="#529ACA" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="1080.5" y="293.85" fill="#14212C" font-weight="700" font-size="21" text-anchor="middle" data-w="231">align   ·   100 通道</text>
+<text x="1080.5" y="319.85" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="231">3×3 → 96 → 3×3 → 80</text>
+</g>
+<polyline points="1203,299 1241,299" stroke="#145E89" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<circle cx="1241" cy="299" r="4.5" fill="#145E89"/>
+<polyline points="1241,299 1241,242 1274,242" stroke="#145E89" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1281 242 l-11 -5.5 l-0 11 Z" fill="#145E89"/>
+<g id="g58" inkscape:label="centers   2 × 200²">
+<rect x="1281" y="197" width="271" height="90" fill="#DDF1FA" rx="2" stroke="#529ACA" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="1416.5" y="236.35" fill="#14212C" font-weight="700" font-size="21" text-anchor="middle" data-w="257">centers   2 × 200²</text>
+<text x="1416.5" y="262.35" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="257">中心 o，质量 q</text>
+</g>
+<polyline points="1241,299 1241,356 1274,356" stroke="#145E89" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1281 356 l-11 -5.5 l-0 11 Z" fill="#145E89"/>
+<g id="g65" inkscape:label="bounds   4 × 200²">
+<rect x="1281" y="311" width="271" height="90" fill="#DDF1FA" rx="2" stroke="#529ACA" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="1416.5" y="350.35" fill="#14212C" font-weight="700" font-size="21" text-anchor="middle" data-w="257">bounds   4 × 200²</text>
+<text x="1416.5" y="376.35" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="257">偏移 δ，宽高对数 t</text>
+</g>
+<polyline points="605,353 605,408 639,408" stroke="#774897" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="7 5"/>
+<path d="M646 408 l-11 -5.5 l-0 11 Z" fill="#774897"/>
+<g id="g72" inkscape:label="PixelShuffle ×2  →  1 × 400²">
+<rect x="646" y="375" width="408" height="66" fill="#EDE4F4" rx="2" stroke="#986FB3" stroke-width="1.8" stroke-dasharray="8 5"/>
+<text x="850.0" y="402.15" fill="#14212C" font-weight="700" font-size="19" text-anchor="middle" data-w="394">PixelShuffle ×2  →  1 × 400²</text>
+<text x="850.0" y="427.15" fill="#14212C" font-weight="400" font-size="17" text-anchor="middle" data-w="394">训练监督，推理忽略此返回值</text>
+</g>
+<text x="48" y="399" fill="#344351" font-weight="400" font-size="18" text-anchor="start" data-w="0">C 表示按通道拼接。两个输出头均先用</text>
+<text x="48" y="426" fill="#344351" font-weight="400" font-size="18" text-anchor="start" data-w="0">3×3 得 64 通道，再用 1×1 输出。</text>
+<polyline points="48,467 1552,467" stroke="#CDDCE5" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="48" y="507" fill="#A12C29" font-weight="700" font-size="22" text-anchor="start" data-w="0">(b)</text>
+<text x="91" y="507" fill="#14212C" font-weight="700" font-size="22" text-anchor="start" data-w="0">从旋转视图还原到原图坐标</text>
+<g id="g82" inkscape:label="单视图峰值">
+<rect x="48" y="539" width="263" height="159" fill="#ECEFEB" rx="2" stroke="#869690" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="179.5" y="587.2" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="249">单视图峰值</text>
+<text x="179.5" y="613.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="249">o 的 3×3 局部极大值</text>
+<text x="179.5" y="639.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="249">按 σ(2o) σ(q)</text>
+<text x="179.5" y="665.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="249">取前 192 个位置</text>
+</g>
+<g id="g89" inkscape:label="3×3 邻域投票">
+<rect x="348" y="539" width="279" height="159" fill="#ECEFEB" rx="2" stroke="#869690" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="487.5" y="587.2" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="265">3×3 邻域投票</text>
+<text x="487.5" y="613.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="265">中心 = 4 (格点 + 0.5 + δ)</text>
+<text x="487.5" y="639.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="265">宽高 = 28 exp(裁剪后的 t)</text>
+<text x="487.5" y="665.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="265">邻框 IoU ≥ 0.45</text>
+</g>
+<g id="g96" inkscape:label="原图还原">
+<rect x="666" y="539" width="258" height="159" fill="#ECEFEB" rx="2" stroke="#869690" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="795.0" y="587.2" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="244">原图还原</text>
+<text x="795.0" y="613.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="244">分数 ≥ 0.005</text>
+<text x="795.0" y="639.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="244">逆缩放和逆旋转</text>
+<text x="795.0" y="665.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="244">框 NMS 0.52，≤ 100</text>
+</g>
+<g id="g103" inkscape:label="同检测器跨视图">
+<rect x="963" y="539" width="272" height="159" fill="#ECEFEB" rx="2" stroke="#869690" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="1099.0" y="587.2" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="258">同检测器跨视图</text>
+<text x="1099.0" y="613.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="258">框 NMS 0.48 定锚</text>
+<text x="1099.0" y="639.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="258">每视图每簇至多一票</text>
+<text x="1099.0" y="665.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="258">按分数的 1.5 次方加权</text>
+</g>
+<g id="g110" inkscape:label="汇总候选框">
+<rect x="1274" y="539" width="278" height="159" fill="#DDF1FA" rx="2" stroke="#14212C" stroke-width="2.2" stroke-dasharray="none"/>
+<text x="1413.0" y="587.2" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="264">汇总候选框</text>
+<text x="1413.0" y="613.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="264">右下角 +1，截到 800</text>
+<text x="1413.0" y="639.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="264">分数 ≥ 0.02</text>
+<text x="1413.0" y="665.2" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="264">N × 5，N ≤ 100</text>
+</g>
+<polyline points="311,619 341,619" stroke="#344351" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M348 619 l-11 -5.5 l-0 11 Z" fill="#344351"/>
+<polyline points="627,619 659,619" stroke="#344351" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M666 619 l-11 -5.5 l-0 11 Z" fill="#344351"/>
+<polyline points="924,619 956,619" stroke="#344351" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M963 619 l-11 -5.5 l-0 11 Z" fill="#344351"/>
+<polyline points="1235,619 1267,619" stroke="#344351" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1274 619 l-11 -5.5 l-0 11 Z" fill="#344351"/>
+<rect x="48" y="724" width="1504" height="93" fill="#F3F6F9" rx="10" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="69" y="759" fill="#145E89" font-weight="700" font-size="19" text-anchor="start" data-w="0">局部坐标权重</text>
+<text x="233" y="759" fill="#14212C" font-weight="400" font-size="19" text-anchor="start" data-w="0">σ(o)³ σ(q)² IoU²，归一化后求坐标均值。宽高对数 t 截至 [−3, 3.5]，局部投票保留中心峰值分数。</text>
+<text x="69" y="794" fill="#145E89" font-weight="700" font-size="19" text-anchor="start" data-w="0">pair 额外合框</text>
+<text x="233" y="794" fill="#14212C" font-weight="400" font-size="19" text-anchor="start" data-w="0">按 IoU ≥ 0.53 聚类，每个检测器每簇最多一票。坐标按分数加权，得分为 0.8 × 均值 + 0.2 × 峰值，再筛至 0.02。</text>
+</svg>

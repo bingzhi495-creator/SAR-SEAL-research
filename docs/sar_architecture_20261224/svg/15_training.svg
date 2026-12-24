@@ -1,0 +1,94 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>分阶段训练与监督信号</title><desc>检测器、候选查询器、掩膜网络和边界头分别训练。新增大船分支从主路权重初始化后独立更新。以下损失均不在单图推理时计算。</desc>
+<rect x="0" y="0" width="1600" height="900" fill="#FFFFFF" rx="0" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<g id="g2" inkscape:label="图题与图注">
+<text x="48" y="72" fill="#14212C" font-weight="700" font-size="37" text-anchor="start" data-w="1150">分阶段训练与监督信号</text>
+<text x="1552" y="67" fill="#774897" font-weight="700" font-size="20" text-anchor="end" data-w="310">训练专用    /    损失函数</text>
+<text x="50" y="116" fill="#344351" font-weight="400" font-size="22" text-anchor="start" data-w="1500">检测器、候选查询器、掩膜网络和边界头分别训练。新增大船分支从主路权重初始化后独立更新。以下损失均不在单图推理时计算。</text>
+<polyline points="48,142 1552,142" stroke="#CDDCE5" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="48,842 1552,842" stroke="#CDDCE5" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="48" y="875" fill="#14212C" font-weight="700" font-size="17" text-anchor="start" data-w="0">SAR   /   舰船实例分割</text>
+<text x="278" y="875" fill="#344351" font-weight="400" font-size="17" text-anchor="start" data-w="1110">det_cnn.py · objective   /   query_net.py · train   /   phase.py · loss   /   boundary.py · objective   /   detector.py   /   completion.py</text>
+<text x="1552" y="875" fill="#774897" font-weight="700" font-size="18" text-anchor="end" data-w="0">15   /   16</text>
+</g>
+<rect x="48" y="160" width="1504" height="371" fill="#FCFDFD" rx="13" stroke="#BBCEDA" stroke-width="1.8" stroke-dasharray="10 7"/>
+<text x="68" y="195" fill="#A12C29" font-weight="700" font-size="22" text-anchor="start" data-w="0">(a)</text>
+<text x="111" y="195" fill="#14212C" font-weight="700" font-size="22" text-anchor="start" data-w="0">主路各模块的独立监督</text>
+<text x="1528" y="195" fill="#344351" font-weight="400" font-size="18" text-anchor="end" data-w="0">虚线箭头表示训练损失。BCE 为二元交叉熵，Dice 均指损失项。</text>
+<rect x="74" y="219" width="348" height="53" fill="#DDF1FA" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="248.0" y="252.98" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="340">ScaleNet</text>
+<text x="248" y="308" fill="#14212C" font-weight="400" font-size="19" text-anchor="middle" data-w="0">中心、框、质量、前景</text>
+<polyline points="248,320 248,349" stroke="#774897" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="6 4"/>
+<path d="M248 356 l5.5 -11 l-11 6.73556e-16 Z" fill="#774897"/>
+<g id="g21" inkscape:label="中心损失 + 定位损失">
+<rect x="74" y="356" width="348" height="141" fill="#FFFFFF" rx="2" stroke="#529ACA" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="248.0" y="407.5" fill="#14212C" font-weight="700" font-size="20" text-anchor="middle" data-w="334">中心损失 + 定位损失</text>
+<text x="248.0" y="433.5" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="334">+ 0.5 × 质量 BCE</text>
+<text x="248.0" y="459.5" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="334">+ 0.5 × (Dice + 5 BCE)</text>
+</g>
+<rect x="441" y="219" width="348" height="53" fill="#EDE4F4" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="615.0" y="252.98" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="340">CandidateQuery</text>
+<text x="615" y="308" fill="#14212C" font-weight="400" font-size="19" text-anchor="middle" data-w="0">候选框与真值框的最大 IoU</text>
+<polyline points="615,320 615,349" stroke="#774897" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="6 4"/>
+<path d="M615 356 l5.5 -11 l-11 6.73556e-16 Z" fill="#774897"/>
+<g id="g32" inkscape:label="BCE 软目标">
+<rect x="441" y="356" width="348" height="141" fill="#FFFFFF" rx="2" stroke="#986FB3" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="615.0" y="407.5" fill="#14212C" font-weight="700" font-size="20" text-anchor="middle" data-w="334">BCE 软目标</text>
+<text x="615.0" y="433.5" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="334">clip((IoU − 0.40) / 0.50, 0, 1)</text>
+<text x="615.0" y="459.5" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="334">仅训练读取真值框</text>
+</g>
+<rect x="807" y="219" width="348" height="53" fill="#DCF4E5" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="981.0" y="252.98" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="340">Support · iso</text>
+<text x="981" y="308" fill="#14212C" font-weight="400" font-size="19" text-anchor="middle" data-w="0">面积格、顶点格与质量</text>
+<polyline points="981,320 981,349" stroke="#774897" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="6 4"/>
+<path d="M981 356 l5.5 -11 l-11 6.73556e-16 Z" fill="#774897"/>
+<g id="g43" inkscape:label="0.58 L面积 + 0.42 L顶点">
+<rect x="807" y="356" width="348" height="141" fill="#FFFFFF" rx="2" stroke="#53A784" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="981.0" y="407.5" fill="#14212C" font-weight="700" font-size="20" text-anchor="middle" data-w="334">0.58 L面积 + 0.42 L顶点</text>
+<text x="981.0" y="433.5" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="334">+ 0.12 × 质量 BCE</text>
+<text x="981.0" y="459.5" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="334">+ 0.12 × 存在性 BCE</text>
+</g>
+<rect x="1173" y="219" width="348" height="53" fill="#DCF4E5" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="1347.0" y="252.98" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="340">Boundary</text>
+<text x="1347" y="308" fill="#14212C" font-weight="400" font-size="19" text-anchor="middle" data-w="0">两张原图网格</text>
+<polyline points="1347,320 1347,349" stroke="#774897" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="6 4"/>
+<path d="M1347 356 l5.5 -11 l-11 6.73556e-16 Z" fill="#774897"/>
+<g id="g54" inkscape:label="Dice + 5 BCE">
+<rect x="1173" y="356" width="348" height="141" fill="#FFFFFF" rx="2" stroke="#53A784" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="1347.0" y="407.5" fill="#14212C" font-weight="700" font-size="20" text-anchor="middle" data-w="334">Dice + 5 BCE</text>
+<text x="1347.0" y="433.5" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="334">+ 0.60 × 边带 BCE</text>
+<text x="1347.0" y="459.5" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="334">+ 0.32 × 边缘距离</text>
+</g>
+<text x="48" y="582" fill="#A12C29" font-weight="700" font-size="22" text-anchor="start" data-w="0">(b)</text>
+<text x="91" y="582" fill="#14212C" font-weight="700" font-size="22" text-anchor="start" data-w="0">HRSID 大船分支的训练起点与新增监督</text>
+<text x="1552" y="582" fill="#344351" font-weight="400" font-size="18" text-anchor="end" data-w="0">步数按实际训练记录填写。两组模型各自保存指数移动平均权重。</text>
+<polygon points="76.5,624.5 85.5,615.5 310.5,615.5 301.5,624.5" stroke="#529ACA" stroke-width="2" fill="#FFFFFF" stroke-linejoin="round"/>
+<polygon points="301.5,624.5 310.5,615.5 310.5,668.5 301.5,677.5" stroke="#529ACA" stroke-width="2" fill="#529ACA" stroke-linejoin="round"/>
+<rect x="76.5" y="624.5" width="225" height="53" fill="#DDF1FA" rx="0" stroke="#529ACA" stroke-width="2" stroke-dasharray="none"/>
+<text x="189" y="658.0" fill="#14212C" font-weight="700" font-size="20" text-anchor="middle" data-w="221">d_base_8201</text>
+<polyline points="312,651 360,651" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M367 651 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<rect x="367" y="623" width="407" height="56" fill="#FFE3C8" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="570.5" y="658.14" fill="#14212C" font-weight="700" font-size="21" text-anchor="middle" data-w="399">wide   /   1,600 步，批量 8</text>
+<polyline points="774,651 829,651" stroke="#774897" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="6 4"/>
+<path d="M836 651 l-11 -5.5 l-0 11 Z" fill="#774897"/>
+<g id="g73" inkscape:label="检测采样比例">
+<rect x="836" y="606" width="716" height="90" fill="#FFE3C8" rx="2" stroke="#D88A48" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="1194.0" y="644.5" fill="#14212C" font-weight="700" font-size="20" text-anchor="middle" data-w="702">检测采样比例</text>
+<text x="1194.0" y="671.5" fill="#14212C" font-weight="400" font-size="19" text-anchor="middle" data-w="702">大目标 23% + 长框 17% + 整图 20% + 常规 40%</text>
+</g>
+<polygon points="76.5,735.5 85.5,726.5 310.5,726.5 301.5,735.5" stroke="#53A784" stroke-width="2" fill="#FFFFFF" stroke-linejoin="round"/>
+<polygon points="301.5,735.5 310.5,726.5 310.5,779.5 301.5,788.5" stroke="#53A784" stroke-width="2" fill="#53A784" stroke-linejoin="round"/>
+<rect x="76.5" y="735.5" width="225" height="53" fill="#DCF4E5" rx="0" stroke="#53A784" stroke-width="2" stroke-dasharray="none"/>
+<text x="189" y="769.0" fill="#14212C" font-weight="700" font-size="20" text-anchor="middle" data-w="221">m_iso_8113</text>
+<polyline points="312,762 360,762" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M367 762 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<rect x="367" y="734" width="407" height="56" fill="#FFE3C8" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="570.5" y="769.14" fill="#14212C" font-weight="700" font-size="21" text-anchor="middle" data-w="399">longmask   /   1,000 步，批量 16</text>
+<polyline points="774,762 829,762" stroke="#774897" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="6 4"/>
+<path d="M836 762 l-11 -5.5 l-0 11 Z" fill="#774897"/>
+<g id="g88" inkscape:label="重复采样长框正例，附加正例监督">
+<rect x="836" y="717" width="716" height="90" fill="#FFE3C8" rx="2" stroke="#D88A48" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="1194.0" y="755.5" fill="#14212C" font-weight="700" font-size="20" text-anchor="middle" data-w="702">重复采样长框正例，附加正例监督</text>
+<text x="1194.0" y="782.5" fill="#14212C" font-weight="400" font-size="19" text-anchor="middle" data-w="702">0.64 × 非对称 Tversky 损失 + 0.075 × 双轴投影损失</text>
+</g>
+</svg>

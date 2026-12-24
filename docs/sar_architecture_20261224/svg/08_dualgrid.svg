@@ -1,0 +1,186 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>DualGrid    /    框提示编码与五级跳连</title><desc>在原灰度图上按候选框中心截取方窗，边长为 0.93 × max(80, 1.75L + 8)。双线性采样至 160²，L 为原图框长边。</desc>
+<rect x="0" y="0" width="1600" height="900" fill="#FFFFFF" rx="0" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<g id="g2" inkscape:label="图题与图注">
+<text x="48" y="72" fill="#14212C" font-weight="700" font-size="37" text-anchor="start" data-w="1150">DualGrid    /    框提示编码与五级跳连</text>
+<text x="1552" y="67" fill="#13644F" font-weight="700" font-size="20" text-anchor="end" data-w="310">实例掩膜    /    编解码</text>
+<text x="50" y="116" fill="#344351" font-weight="400" font-size="22" text-anchor="start" data-w="1500">在原灰度图上按候选框中心截取方窗，边长为 0.93 × max(80, 1.75L + 8)。双线性采样至 160²，L 为原图框长边。</text>
+<polyline points="48,142 1552,142" stroke="#CDDCE5" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="48,842 1552,842" stroke="#CDDCE5" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="48" y="875" fill="#14212C" font-weight="700" font-size="17" text-anchor="start" data-w="0">SAR   /   舰船实例分割</text>
+<text x="278" y="875" fill="#344351" font-weight="400" font-size="17" text-anchor="start" data-w="1110">crops.py · width, rect   /   fields.py · examples   /   phase.py · features, DualGrid, Merge, Axial   /   fast_masks.py · _rotated_batch</text>
+<text x="1552" y="875" fill="#13644F" font-weight="700" font-size="18" text-anchor="end" data-w="0">08   /   16</text>
+</g>
+<rect x="48" y="159" width="1504" height="400" fill="#FCFDFD" rx="13" stroke="#BBCEDA" stroke-width="1.8" stroke-dasharray="10 7"/>
+<text x="68" y="191" fill="#A12C29" font-weight="700" font-size="22" text-anchor="start" data-w="0">(a)</text>
+<text x="111" y="191" fill="#14212C" font-weight="700" font-size="22" text-anchor="start" data-w="0">独立 ResNet-50 编码器与提示纹理分支</text>
+<text x="1534" y="191" fill="#344351" font-weight="400" font-size="19" text-anchor="end" data-w="0">上排向右编码，下排向左解码。竖线表示同尺寸跳连。</text>
+<polygon points="77.5,248 86.5,239 233.5,239 224.5,248" stroke="#53A784" stroke-width="2" fill="#FFFFFF" stroke-linejoin="round"/>
+<polygon points="224.5,248 233.5,239 233.5,313 224.5,322" stroke="#53A784" stroke-width="2" fill="#53A784" stroke-linejoin="round"/>
+<rect x="77.5" y="248.0" width="147" height="74" fill="#DCF4E5" rx="0" stroke="#53A784" stroke-width="2" stroke-dasharray="none"/>
+<text x="151" y="292.35" fill="#14212C" font-weight="700" font-size="21" text-anchor="middle" data-w="143">5 × 160²</text>
+<polyline points="234,285 279,285" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M286 285 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<rect x="286" y="250" width="147" height="70" fill="#DCF4E5" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="359.5" y="291.12" fill="#14212C" font-weight="700" font-size="18" text-anchor="middle" data-w="139">raw  24 × 160²</text>
+<polyline points="151,248 151,219 572,219 572,250" stroke="#145E89" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M572 257 l5.5 -11 l-11 6.73556e-16 Z" fill="#145E89"/>
+<text x="370" y="214" fill="#145E89" font-weight="400" font-size="17" text-anchor="middle" data-w="0">灰度 g → 标准化 → 7×7 / 2</text>
+<polyline points="433,285 544,285" stroke="#13644F" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M551 285 l-11 -5.5 l-0 11 Z" fill="#13644F"/>
+<text x="493" y="270" fill="#13644F" font-weight="700" font-size="17" text-anchor="middle" data-w="0">context</text>
+<circle cx="572" cy="285" r="19" fill="white" stroke="#14212C" stroke-width="2.5"/>
+<text x="572" y="292" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="0">+</text>
+<text x="572" y="339" fill="#14212C" font-weight="700" font-size="19" text-anchor="middle" data-w="0">64 × 80²</text>
+<polygon points="714.97,301.68 837.97,301.68 837.97,308.68 714.97,308.68" stroke="#529ACA" stroke-width="2" fill="#FFFFFF" stroke-linejoin="round"/>
+<polygon points="837.97,301.68 865.03,262.32 865.03,269.32 837.97,308.68" stroke="#529ACA" stroke-width="2" fill="#529ACA" stroke-linejoin="round"/>
+<polygon points="714.97,301.68 742.03,262.32 865.03,262.32 837.97,301.68" stroke="#529ACA" stroke-width="2" fill="#DDF1FA" stroke-linejoin="round"/>
+<text x="790" y="289.0" fill="#14212C" font-weight="700" font-size="20" text-anchor="middle" data-w="0">C₂</text>
+<text x="790" y="339" fill="#14212C" font-weight="700" font-size="19" text-anchor="middle" data-w="0">256 × 40²</text>
+<polyline points="592,285 701,285" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M708 285 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<polygon points="936.12,299.28 1044.12,299.28 1044.12,306.28 936.12,306.28" stroke="#529ACA" stroke-width="2" fill="#FFFFFF" stroke-linejoin="round"/>
+<polygon points="1044.12,299.28 1067.88,264.72 1067.88,271.72 1044.12,306.28" stroke="#529ACA" stroke-width="2" fill="#529ACA" stroke-linejoin="round"/>
+<polygon points="936.12,299.28 959.88,264.72 1067.88,264.72 1044.12,299.28" stroke="#529ACA" stroke-width="2" fill="#DDF1FA" stroke-linejoin="round"/>
+<text x="1002" y="289.0" fill="#14212C" font-weight="700" font-size="20" text-anchor="middle" data-w="0">C₃</text>
+<text x="1002" y="339" fill="#14212C" font-weight="700" font-size="19" text-anchor="middle" data-w="0">512 × 20²</text>
+<polyline points="873,285 922,285" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M929 285 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<polygon points="1157.27,296.88 1250.27,296.88 1250.27,303.88 1157.27,303.88" stroke="#529ACA" stroke-width="2" fill="#FFFFFF" stroke-linejoin="round"/>
+<polygon points="1250.27,296.88 1270.73,267.12 1270.73,274.12 1250.27,303.88" stroke="#529ACA" stroke-width="2" fill="#529ACA" stroke-linejoin="round"/>
+<polygon points="1157.27,296.88 1177.73,267.12 1270.73,267.12 1250.27,296.88" stroke="#529ACA" stroke-width="2" fill="#DDF1FA" stroke-linejoin="round"/>
+<text x="1214" y="289.0" fill="#14212C" font-weight="700" font-size="20" text-anchor="middle" data-w="0">C₄</text>
+<text x="1214" y="339" fill="#14212C" font-weight="700" font-size="19" text-anchor="middle" data-w="0">1024 × 10²</text>
+<polyline points="1085,285 1143,285" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1150 285 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<polygon points="1378.42,294.48 1456.42,294.48 1456.42,301.48 1378.42,301.48" stroke="#529ACA" stroke-width="2" fill="#FFFFFF" stroke-linejoin="round"/>
+<polygon points="1456.42,294.48 1473.58,269.52 1473.58,276.52 1456.42,301.48" stroke="#529ACA" stroke-width="2" fill="#529ACA" stroke-linejoin="round"/>
+<polygon points="1378.42,294.48 1395.58,269.52 1473.58,269.52 1456.42,294.48" stroke="#529ACA" stroke-width="2" fill="#DDF1FA" stroke-linejoin="round"/>
+<text x="1426" y="289.0" fill="#14212C" font-weight="700" font-size="20" text-anchor="middle" data-w="0">C₅</text>
+<text x="1426" y="339" fill="#14212C" font-weight="700" font-size="19" text-anchor="middle" data-w="0">2048 × 5²</text>
+<polyline points="1297,285 1364,285" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1371 285 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<text x="649" y="270" fill="#344351" font-weight="400" font-size="17" text-anchor="middle" data-w="0">池化</text>
+<polygon points="287.5,440 295.5,432 440.5,432 432.5,440" stroke="#53A784" stroke-width="2" fill="#FFFFFF" stroke-linejoin="round"/>
+<polygon points="432.5,440 440.5,432 440.5,492 432.5,500" stroke="#53A784" stroke-width="2" fill="#53A784" stroke-linejoin="round"/>
+<rect x="287.5" y="440.0" width="145" height="60" fill="#DCF4E5" rx="0" stroke="#53A784" stroke-width="2" stroke-dasharray="none"/>
+<text x="360" y="477.35" fill="#14212C" font-weight="700" font-size="21" text-anchor="middle" data-w="141">U₅ · Y</text>
+<text x="360" y="536" fill="#14212C" font-weight="700" font-size="19" text-anchor="middle" data-w="0">32 × 160²</text>
+<polyline points="360,320 360,423" stroke="#145E89" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M360 430 l5.5 -11 l-11 6.73556e-16 Z" fill="#145E89"/>
+<polyline points="498,470 448,470" stroke="#13644F" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M441 470 l11 5.5 l-1.34711e-15 -11 Z" fill="#13644F"/>
+<polygon points="499.5,440 507.5,432 652.5,432 644.5,440" stroke="#53A784" stroke-width="2" fill="#FFFFFF" stroke-linejoin="round"/>
+<polygon points="644.5,440 652.5,432 652.5,492 644.5,500" stroke="#53A784" stroke-width="2" fill="#53A784" stroke-linejoin="round"/>
+<rect x="499.5" y="440.0" width="145" height="60" fill="#DCF4E5" rx="0" stroke="#53A784" stroke-width="2" stroke-dasharray="none"/>
+<text x="572" y="477.35" fill="#14212C" font-weight="700" font-size="21" text-anchor="middle" data-w="141">U₄</text>
+<text x="572" y="536" fill="#14212C" font-weight="700" font-size="19" text-anchor="middle" data-w="0">48 × 80²</text>
+<polyline points="572,350 572,423" stroke="#145E89" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M572 430 l5.5 -11 l-11 6.73556e-16 Z" fill="#145E89"/>
+<rect x="528" y="373" width="88" height="32" fill="#ECEFEB" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="572.0" y="395.12" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="80">1×1</text>
+<polyline points="716,470 660,470" stroke="#13644F" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M653 470 l11 5.5 l-1.34711e-15 -11 Z" fill="#13644F"/>
+<polygon points="717.5,440 725.5,432 870.5,432 862.5,440" stroke="#986FB3" stroke-width="2" fill="#FFFFFF" stroke-linejoin="round"/>
+<polygon points="862.5,440 870.5,432 870.5,492 862.5,500" stroke="#986FB3" stroke-width="2" fill="#986FB3" stroke-linejoin="round"/>
+<rect x="717.5" y="440.0" width="145" height="60" fill="#EDE4F4" rx="0" stroke="#986FB3" stroke-width="2" stroke-dasharray="none"/>
+<text x="790" y="477.35" fill="#14212C" font-weight="700" font-size="21" text-anchor="middle" data-w="141">U₃ · mid</text>
+<text x="790" y="536" fill="#14212C" font-weight="700" font-size="19" text-anchor="middle" data-w="0">80 × 40²</text>
+<polyline points="790,350 790,423" stroke="#145E89" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M790 430 l5.5 -11 l-11 6.73556e-16 Z" fill="#145E89"/>
+<polyline points="928,470 878,470" stroke="#13644F" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M871 470 l11 5.5 l-1.34711e-15 -11 Z" fill="#13644F"/>
+<polygon points="929.5,440 937.5,432 1082.5,432 1074.5,440" stroke="#986FB3" stroke-width="2" fill="#FFFFFF" stroke-linejoin="round"/>
+<polygon points="1074.5,440 1082.5,432 1082.5,492 1074.5,500" stroke="#986FB3" stroke-width="2" fill="#986FB3" stroke-linejoin="round"/>
+<rect x="929.5" y="440.0" width="145" height="60" fill="#EDE4F4" rx="0" stroke="#986FB3" stroke-width="2" stroke-dasharray="none"/>
+<text x="1002" y="477.35" fill="#14212C" font-weight="700" font-size="21" text-anchor="middle" data-w="141">U₂</text>
+<text x="1002" y="536" fill="#14212C" font-weight="700" font-size="19" text-anchor="middle" data-w="0">112 × 20²</text>
+<polyline points="1002,350 1002,423" stroke="#145E89" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1002 430 l5.5 -11 l-11 6.73556e-16 Z" fill="#145E89"/>
+<polyline points="1140,470 1090,470" stroke="#13644F" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1083 470 l11 5.5 l-1.34711e-15 -11 Z" fill="#13644F"/>
+<polygon points="1141.5,440 1149.5,432 1294.5,432 1286.5,440" stroke="#53A784" stroke-width="2" fill="#FFFFFF" stroke-linejoin="round"/>
+<polygon points="1286.5,440 1294.5,432 1294.5,492 1286.5,500" stroke="#53A784" stroke-width="2" fill="#53A784" stroke-linejoin="round"/>
+<rect x="1141.5" y="440.0" width="145" height="60" fill="#DCF4E5" rx="0" stroke="#53A784" stroke-width="2" stroke-dasharray="none"/>
+<text x="1214" y="477.35" fill="#14212C" font-weight="700" font-size="21" text-anchor="middle" data-w="141">U₁</text>
+<text x="1214" y="536" fill="#14212C" font-weight="700" font-size="19" text-anchor="middle" data-w="0">160 × 10²</text>
+<polyline points="1214,350 1214,423" stroke="#145E89" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1214 430 l5.5 -11 l-11 6.73556e-16 Z" fill="#145E89"/>
+<polyline points="1352,470 1302,470" stroke="#13644F" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1295 470 l11 5.5 l-1.34711e-15 -11 Z" fill="#13644F"/>
+<polygon points="1353.5,440 1361.5,432 1506.5,432 1498.5,440" stroke="#53A784" stroke-width="2" fill="#FFFFFF" stroke-linejoin="round"/>
+<polygon points="1498.5,440 1506.5,432 1506.5,492 1498.5,500" stroke="#53A784" stroke-width="2" fill="#53A784" stroke-linejoin="round"/>
+<rect x="1353.5" y="440.0" width="145" height="60" fill="#DCF4E5" rx="0" stroke="#53A784" stroke-width="2" stroke-dasharray="none"/>
+<text x="1426" y="477.35" fill="#14212C" font-weight="700" font-size="21" text-anchor="middle" data-w="141">seed</text>
+<text x="1426" y="536" fill="#14212C" font-weight="700" font-size="19" text-anchor="middle" data-w="0">256 × 5²</text>
+<polyline points="1426,350 1426,423" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1426 430 l5.5 -11 l-11 6.73556e-16 Z" fill="#14212C"/>
+<rect x="1382" y="373" width="88" height="32" fill="#ECEFEB" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="1426.0" y="395.12" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="80">1×1</text>
+<polyline points="286,470 233,470" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M226 470 l11 5.5 l-1.34711e-15 -11 Z" fill="#14212C"/>
+<rect x="71" y="438" width="155" height="64" fill="#DCF4E5" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="148.5" y="476.8" fill="#14212C" font-weight="700" font-size="20" text-anchor="middle" data-w="147">双网格读出</text>
+<text x="149" y="535" fill="#344351" font-weight="400" font-size="17" text-anchor="middle" data-w="0">见图 09</text>
+<polyline points="926,502 750,583" stroke="#774897" stroke-width="1.8" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
+<polyline points="1085,502 1286,583" stroke="#774897" stroke-width="1.8" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
+<rect x="48" y="583" width="651" height="236" fill="#EFF8F3" rx="13" stroke="#53A784" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="67" y="617" fill="#A12C29" font-weight="700" font-size="20" text-anchor="start" data-w="0">(b)</text>
+<text x="110" y="617" fill="#14212C" font-weight="700" font-size="20" text-anchor="start" data-w="0">Merge    /    主输入与跳连各做 1×1 投影</text>
+<rect x="69" y="648" width="145" height="42" fill="#DCF4E5" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="141.5" y="675.12" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="137">主输入</text>
+<rect x="69" y="716" width="145" height="42" fill="#DDF1FA" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="141.5" y="743.12" fill="#14212C" font-weight="400" font-size="18" text-anchor="middle" data-w="137">跳连</text>
+<polyline points="214,669 229,669" stroke="#344351" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M236 669 l-11 -5.5 l-0 11 Z" fill="#344351"/>
+<rect x="236" y="648" width="133" height="42" fill="#ECEFEB" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="302.5" y="674.78" fill="#14212C" font-weight="400" font-size="17" text-anchor="middle" data-w="125">双线性上采样</text>
+<polyline points="369,669 390,669 390,704 403,704" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M410 704 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<polyline points="214,737 390,737 390,704 403,704" stroke="#145E89" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M410 704 l-11 -5.5 l-0 11 Z" fill="#145E89"/>
+<circle cx="430" cy="704" r="19" fill="white" stroke="#14212C" stroke-width="2.5"/>
+<text x="430" y="711" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="0">C</text>
+<polyline points="450,704 467,704" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M474 704 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<rect x="474" y="681" width="203" height="46" fill="#DCF4E5" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="575.5" y="710.12" fill="#14212C" font-weight="700" font-size="18" text-anchor="middle" data-w="195">3×3 → [Axial] → 3×3</text>
+<text x="69" y="796" fill="#14212C" font-weight="400" font-size="18" text-anchor="start" data-w="0">C 为通道拼接。仅 U₂、U₃ 启用 Axial，其余为恒等映射。</text>
+<rect x="716" y="583" width="836" height="236" fill="#F5F1FA" rx="13" stroke="#986FB3" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="737" y="617" fill="#A12C29" font-weight="700" font-size="20" text-anchor="start" data-w="0">(c)</text>
+<text x="780" y="617" fill="#14212C" font-weight="700" font-size="20" text-anchor="start" data-w="0">Axial    /    两种方向响应按像素插值</text>
+<rect x="741" y="680" width="119" height="53" fill="#EDE4F4" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="800.5" y="712.62" fill="#14212C" font-weight="700" font-size="18" text-anchor="middle" data-w="111">1×1 减半</text>
+<polyline points="860,706 887,706 887,662 911,662" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M918 662 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<rect x="918" y="645" width="130" height="34" fill="#EDE4F4" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="983.0" y="667.78" fill="#14212C" font-weight="400" font-size="17" text-anchor="middle" data-w="122">1×7，组 2</text>
+<polyline points="1048,662 1071,662 1071,706 1089,706" stroke="#774897" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1096 706 l-11 -5.5 l-0 11 Z" fill="#774897"/>
+<polyline points="860,706 887,706 887,707 911,707" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M918 707 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<rect x="918" y="690" width="130" height="34" fill="#EDE4F4" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="983.0" y="712.78" fill="#14212C" font-weight="400" font-size="17" text-anchor="middle" data-w="122">1×1 → σ</text>
+<polyline points="1048,707 1071,707 1071,706 1089,706" stroke="#774897" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1096 706 l-11 -5.5 l-0 11 Z" fill="#774897"/>
+<polyline points="860,706 887,706 887,752 911,752" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M918 752 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<rect x="918" y="735" width="130" height="34" fill="#EDE4F4" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="983.0" y="757.78" fill="#14212C" font-weight="400" font-size="17" text-anchor="middle" data-w="122">7×1，组 2</text>
+<polyline points="1048,752 1071,752 1071,706 1089,706" stroke="#774897" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1096 706 l-11 -5.5 l-0 11 Z" fill="#774897"/>
+<rect x="1096" y="680" width="97" height="53" fill="#EDE4F4" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="1144.5" y="712.96" fill="#14212C" font-weight="700" font-size="19" text-anchor="middle" data-w="89">lerp</text>
+<polyline points="1193,706 1206,706" stroke="#344351" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1213 706 l-11 -5.5 l-0 11 Z" fill="#344351"/>
+<rect x="1213" y="680" width="218" height="53" fill="#ECEFEB" rx="1" stroke="#14212C" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="1322.0" y="712.28" fill="#14212C" font-weight="400" font-size="17" text-anchor="middle" data-w="210">BN → SiLU → 1×1 → 洗牌</text>
+<polyline points="1431,706 1464,706" stroke="#344351" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1471 706 l-11 -5.5 l-0 11 Z" fill="#344351"/>
+<circle cx="1491" cy="706" r="19" fill="white" stroke="#14212C" stroke-width="2.5"/>
+<text x="1491" y="713" fill="#14212C" font-weight="700" font-size="22" text-anchor="middle" data-w="0">+</text>
+<polyline points="727,706 727,635 1491,635 1491,679" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1491 686 l5.5 -11 l-11 6.73556e-16 Z" fill="#14212C"/>
+<polyline points="727,706 734,706" stroke="#14212C" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M741 706 l-11 -5.5 l-0 11 Z" fill="#14212C"/>
+<text x="739" y="796" fill="#14212C" font-weight="400" font-size="18" text-anchor="start" data-w="792">输入 5 通道为 g、软框、横纵边距和中心高斯。raw 另拼入对数、高通与软框乘 g。</text>
+</svg>
