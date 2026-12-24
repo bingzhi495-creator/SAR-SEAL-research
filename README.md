@@ -3,6 +3,10 @@
 
 [16 页矢量图册](docs/sar_architecture_20261224/SAR-architecture.pdf) · [分图与可编辑源](docs/sar_architecture_20261224/README.md) · [图注与代码索引](docs/sar_architecture_20261224/CODE_MAP.md)。按推理入口核对 50.83 M 主路、101.47 M speed 与 171.11 M extra，另列 balance 和 PSeg-SSDD 的使用范围。已用 CPU 零输入检查张量与参数量，未新增精度或测速结果。
 
+## HRSID 轻量卷积与推理加速（2026-12-24）
+
+[实验与适用范围](docs/sar_light_20261224/README.md) · [192 图在线复测](docs/sar_light_20261224/results/stream.json) · [推理与复核](docs/sar_light_20261224/REPLAY.md)。同轮 dual2 从 4.72 提升到 5.34 FPS，三组历史测试汇总指标保持一致。保留独立大船掩膜头，双旋转加筛选为 5.96 FPS、64.818 AP，按纹理切换为 6.31 FPS、64.742 AP。三种短预算轻量学生未达到预设验证精度要求。
+
 ## HRSID 精度与效率的取舍（2026-12-24）
 
 [实测和适用范围](docs/sar_priority_20261224/balance/README.md) · [四档延迟](docs/sar_priority_20261224/balance/results/time.json)。固定大船分支与融合，同图测速。按验证容差选择的单路全视角为 65.115 AP、3.25 FPS，单路半视角为 64.993 AP、4.65 FPS，后者近岸漏警较双路增加。复用三组已训练权重。
