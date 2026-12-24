@@ -1,5 +1,9 @@
 # SEAL：公共 SAR 船舶实例分割研究
 
+## HRSID 精度与效率的取舍（2026-12-24）
+
+[实测和适用范围](docs/sar_priority_20261224/balance/README.md) · [四档延迟](docs/sar_priority_20261224/balance/results/time.json)。固定大船分支与融合，同图测速。按验证容差选择的单路全视角为 65.115 AP、3.25 FPS，单路半视角为 64.993 AP、4.65 FPS，后者近岸漏警较双路增加。复用三组已训练权重。
+
 ## HRSID 大船尺度、等检出虚警与速度档（2026-12-24）
 
 [实验计划](docs/sar_priority_20261224/refine-logs/EXPERIMENT_PLAN.md) · [分阶段结果](docs/sar_priority_20261224/README.md) · [推理入口](docs/sar_priority_20261224/REPRODUCE.md)。沿用三组权重。质量重排在测试失利。追加整图尺度探索得到大目标 AP 45.286、整体 AP 65.318。单路速度档为 101.47 M、3.16 FPS、65.071 AP。近岸虚警在相同检出量下仍高于原方案，轮廓补全轻微减少缺失但提高外溢。
