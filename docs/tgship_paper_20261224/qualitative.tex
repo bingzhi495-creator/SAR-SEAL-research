@@ -1,0 +1,50 @@
+\subsection{HRSID 的实例分离与轮廓缺失}
+定量结果中，TG-ShipNet 在较高交并比阈值下的 AP 较高，但在固定分数阈值下仍出现漏警。为分析这两类现象，图~\ref{fig:qualgeneral} 至图~\ref{fig:qualrsdd} 按实例计数与像素覆盖差异选取案例。图中绿色、红色、黄色分别表示正确覆盖、分割缺失和预测外溢。图下给出的检出、虚警和漏警均在完整切片上一对一匹配后统计。可视化使用首组模型，案例仅用于说明误差类型。
+
+图~\ref{fig:qualgeneral} 中，编号 1818 有 6 艘船。Mask R-CNN 和 CAT 各漏检 1 艘，并产生 2 次虚警。TG-ShipNet 匹配全部 6 艘，外溢率为 $10.22\%$。编号 1874 中，三者的虚警次数分别为 5、3 和 0。编号 118 则说明，实例匹配成功仍可能伴随明显的轮廓缺失。三个模型均检出该船，但分别遗漏了 $26.71\%$、$30.82\%$ 和 $24.66\%$ 的前景。在编号 881 中，TG-ShipNet 仅覆盖 $26.55\%$ 的标注前景，CAT 的掩膜交并比达到 $91.78\%$。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.91\linewidth]{figures/qual_general.png}
+\caption{HRSID 上的单船与多船分割。SOLO 使用历史预测，CAT 采用增强版公开权重。每行按标注及四种预测前景的共同范围裁取正方形窗口。每图取分数前 100 项中不低于 0.30 的结果，匹配阈值为 0.50。}
+\label{fig:qualgeneral}
+\end{figure}
+
+\clearpage
+\subsection{前景重叠与实例匹配的差异}
+图~\ref{fig:qualspecial} 中，编号 1816 的 UNet++ 预测与真值的前景交并比达到 $84.57\%$，经连通域划分后却只匹配到 2 艘船中的 1 艘，同时产生 2 次虚警。前景并集忽略像素归属，即使区域重叠率较高，也不能保证每艘船都获得唯一且完整的掩膜。
+
+在编号 1875 中，基于局部灰度统计的 DFSS-A0 产生 10 次虚警并漏掉两艘船。级联网络 GCBANet 和 TG-ShipNet 均检出两艘船，前者另有 2 次虚警。两者在不同船体上的表现也有差异。编号 1865 中，GCBANet 和 TG-ShipNet 的分割缺失率分别为 $72.56\%$ 和 $26.42\%$。对于图~\ref{fig:qualgeneral} 中同一艘编号 881 的舰船，GCBANet 的前景交并比为 $81.72\%$，TG-ShipNet 仅为 $26.41\%$。后者在这一实例上同时产生一次虚警和一次漏警。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{figures/qual_special.png}
+\caption{HRSID 上前景聚合、恒虚警率检测与级联网络的比较。UNet++ 以四连通域生成实例，DFSS-A0 对应表~\ref{tab:ex-local} 的 OS-CFAR 基线，GCBANet 使用作者预测存档。裁窗和色标同图~\ref{fig:qualgeneral}。}
+\label{fig:qualspecial}
+\end{figure}
+
+\clearpage
+\subsection{LSB 与通用 DGS 的定性消融}
+图~\ref{fig:qualablate} 对比移除 LSB、两路共享 DGS、轻量化通用 DGS 和完整模型。编号 1876 中，TG-ShipNet-G 没有达到阈值的预测。增加 LSB 并共享 DGS 后，前景交并比达到 $71.24\%$，采用独立 DGS 后为 $70.75\%$。这一例的改善主要发生在增加检测路径和配套解码之后。编号 1865 的情况不同，共享 DGS 仍未检出，只有保留 LSB 专用 DGS 的两种配置检出该船。
+
+额外的检测路径也可能带来虚警。编号 1783 中，TG-ShipNet-G 和完整模型均检出 1 艘船，但完整模型的虚警由 1 次增至 2 次，外溢率从 $6.03\%$ 升至 $40.18\%$。编号 968 则反映通用 DGS 的影响。替换成逐通道卷积学生网络后，多漏检 1 艘，整图分割缺失率由 $3.85\%$ 增至 $25.55\%$。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{figures/qual_ablate.png}
+\caption{HRSID 首组模型的同图消融。共享 DGS 配置保留 LSB 的专用检测器。逐通道学生只替换通用 DGS，保留独立 LSB。各列按相同分数和重叠阈值统计，色标同图~\ref{fig:qualgeneral}。}
+\label{fig:qualablate}
+\end{figure}
+
+\clearpage
+\subsection{PSeg-SSDD 的近岸虚警与弱目标漏警}
+图~\ref{fig:qualssdd} 将两种 SAR 专用网络与 TG-ShipNet-G 的两种训练采样方案放在相同窗口中比较。编号 21 中，四种方法均检出目标，但 DACF-Net 和 LFG-Net 各增加 1 次虚警。编号 129 中，两种 TG-ShipNet-G 配置均检出 2 艘船，加入杂波采样后虚警从 3 次降为 1 次。编号 98 显示相反的代价，弱对比采样模型保留了该目标，同时加入杂波采样的模型则漏检。
+
+编号 92 中，两种 TG-ShipNet-G 配置均漏检，DACF-Net 正确检出且没有虚警，LFG-Net 检出的同时产生 4 次虚警。该例与表~\ref{tab:ex-ssdd} 中 DACF-Net 单视图漏警较少的结果相符。由此可见，虚警较少的模型在弱响应区域仍可能遗漏整艘船。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{figures/qual_ssdd.png}
+\caption{PSeg-SSDD 的专用网络与训练采样对比。DACF-Net 和 LFG-Net 为单视图结果。后两列为 TG-ShipNet-G 在原尺度下的四旋转预测，依次使用弱对比与杂波联合采样、仅弱对比采样。两者的掩膜监督相同。每行共用裁窗，图像外部补黑。}
+\label{fig:qualssdd}
+\end{figure}

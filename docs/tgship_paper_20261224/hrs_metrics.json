@@ -1,0 +1,920 @@
+{
+  "dataset": "HRSID",
+  "notes": [
+    "G 为 TG-ShipNet-G，T 为 TG-ShipNet，E 为 TG-ShipNet-E。val 和 test0 使用首组大船权重（G 不含大船），mean 仅更换三组大船权重后取均值。",
+    "AP 类均为实例掩膜指标，百分制。FP、FN 分数阈值 0.30，掩膜 IoU 阈值 0.50。语义模型的 foreground_Dice 使用未截断前景并集。",
+    "published 表示文献 HRSID 参照，无本地验证或测试的同版权重结论。L、D 分别对应 reported.json 内 LFG-Net 仓库和 DACF-Net 原文。",
+    "FPS 仅作本机参照，同一权重的 val 和 test0 记录引用该配置同一次测量。TG-ShipNet 计时样本为测试集分层抽取 192 张，其余本地计时样本为验证集 64 张。",
+    "validation_replay 从已校验的 val/half_trim.jsonl 读出融合前的通用分支输出，以 assess_runs 中的 ev.get、ev.document、ev.quality、summarize 计分，未重新选参。"
+  ],
+  "historical_test": {
+    "images": 1962,
+    "annotations": 5922,
+    "labels": "ca2ec30f30e377aa1667892d0fd69ccb912c09446484478d938525393ea1de7e"
+  },
+  "validation_replay": {
+    "split": "val",
+    "images": 552,
+    "annotations": 1912,
+    "labels": "912223e473ad8a6ba76b809d5707e3b8046358218cd23b04dd4c29621ffba685",
+    "prediction": "c9751eec3af6d3982704a1bc6e69fc610738b7c838c850eb44dff3624d83dca0",
+    "selector": "d73079b4329c6d623abe8355a29a5c440d2c41f8ac4af671f291a09905eb2a6d",
+    "source": "f8ca006c4cb6bade7edf5972fc6fc29cffa27112b8aaaff213e625fb9bb165b6",
+    "scorer": "ca0641d94617c30b2f1512cbdb24803162aaf1ceb6dc919f3b3c84fcbe8690c7",
+    "pycocotools": "2.0.7",
+    "metrics": {
+      "AP": 63.23169835066231,
+      "AP50": 88.07665722207508,
+      "AP75": 76.65135953734922,
+      "APs": 65.37846812754069,
+      "APm": 53.99295684258956,
+      "APl": 18.066618200281567,
+      "omission": 40.985767091700666,
+      "spill": 12.877626495109329,
+      "fgIoU": 54.279467451969055,
+      "FP": 134,
+      "FN": 358,
+      "fp_background": 101,
+      "fp_localization": 32,
+      "fp_duplicate": 1,
+      "tp_omission": 8.43206187966383,
+      "tp_spill": 8.410541440648704,
+      "large": 2,
+      "recoverable": 7,
+      "lost": 5,
+      "large_miss": 94.02787163704772,
+      "weak": 267,
+      "pd10": 75.83682008368201
+    }
+  },
+  "sources": {
+    "ltest0": {
+      "file": "docs/sar_light_20261224/results/test0.json",
+      "sha256": "75aaa5208c60680c2a71ef0d8a29dd9bb216cf1aa7c07159454bb55d3bb5ed5d"
+    },
+    "lval_pred": {
+      "file": "docs/sar_light_20261224/results/val_pred.json",
+      "sha256": "d73079b4329c6d623abe8355a29a5c440d2c41f8ac4af671f291a09905eb2a6d"
+    },
+    "rerrors": {
+      "file": "docs/sar_rebuild_20261223/results/errors.json",
+      "sha256": "86258c14685911e449340b22f085acbf8c7206821a9a5a8fa49f391da5de8d1c"
+    },
+    "rerrors_sar": {
+      "file": "docs/sar_rebuild_20261223/results/errors_sar.json",
+      "sha256": "40bf24d7e06ce17eb6ed9e210bd3dc868bdc6ce712c49c18d386ae9b8d58008f"
+    },
+    "rerrors_dfss": {
+      "file": "docs/sar_rebuild_20261223/results/errors_dfss.json",
+      "sha256": "91c6d1324ce6538d4bb1b7874b97169d9a2611e62cdc11742ee465f3f0d085be"
+    },
+    "rerrors_remote": {
+      "file": "docs/sar_rebuild_20261223/results/errors_remote.json",
+      "sha256": "7fea302aaed7c94e1a752f6c89205322ecc61abf5b5adf942cc2a578b31e673f"
+    },
+    "creplay": {
+      "file": "docs/sar_compare_20261223/results/replay.json",
+      "sha256": "c7e48b52566468c62b47ef5f3d22ff8b38cf0fd7089308a48d2f34542b5764c2"
+    },
+    "carchive": {
+      "file": "docs/sar_compare_20261223/results/archive.json",
+      "sha256": "b36ecbd40bb3d0447c797a07270d3413af917bcda89033a6933503f6be3318e4"
+    },
+    "ccat": {
+      "file": "docs/sar_compare_20261223/results/cat.json",
+      "sha256": "4d3ad99d8c2131f5c4e0c97387da132bcf363e853eaa6f554b703fdb83ad7c49"
+    },
+    "rgcba": {
+      "file": "docs/sar_rebuild_20261223/results/gcba.json",
+      "sha256": "74f2b7084471305bdc3ec6dbe48247d021dcbe9d752715d12230cf049b114d66"
+    },
+    "rdfss": {
+      "file": "docs/sar_rebuild_20261223/results/dfss.json",
+      "sha256": "4f7fb1516cb23a6667fb57c6b6d51cabe7bf5b95bd642d03bb577bb3a3ab2e8b"
+    },
+    "rlocal_sar": {
+      "file": "docs/sar_rebuild_20261223/results/local_sar.json",
+      "sha256": "9fe3a90820151f07dc64f32d33290ecf06ae470b2b526673942949e1c221b077"
+    },
+    "cmatched_speed": {
+      "file": "docs/sar_compare_20261223/results/matched_speed.json",
+      "sha256": "e9b72e182cedfe09c0cbfd38d95ec139037698cece5f8b7317e074edf74a4b08"
+    },
+    "creported": {
+      "file": "docs/sar_compare_20261223/results/reported.json",
+      "sha256": "d7a53ad3df34c5bdee3fb2a8f683e7bafe2fc16874ec4ee0384af978f32dda22"
+    },
+    "single_branch": {
+      "file": "docs/sar_paper_20261224/single_branch.json",
+      "sha256": "a86cebffef725f964686bae11972e1256ec551997ced6f4697d3b99137d32d1c"
+    },
+    "lstream": {
+      "file": "docs/sar_light_20261224/results/stream.json",
+      "sha256": "96ac2f0d1d161566225ce232e1a2377d040d2f7f15df1f2ff64ea29786abd77e"
+    },
+    "lval": {
+      "file": "docs/sar_light_20261224/results/val.json",
+      "sha256": "ecf85a40bd2e56a714a4cfaa72aeb10a77cb2479af56eb27f29996799f7ebacb"
+    },
+    "ltest1": {
+      "file": "docs/sar_light_20261224/results/test1.json",
+      "sha256": "7998e3dc4cf1d71cc0635f61140f84111165c219bcd298dd65805512a5eb81c7"
+    },
+    "ltest2": {
+      "file": "docs/sar_light_20261224/results/test2.json",
+      "sha256": "6d92725f5d50445cccfa137548f8e89a3ad029568828c5198f86ed2e3275a838"
+    },
+    "lsummary": {
+      "file": "docs/sar_light_20261224/results/summary.json",
+      "sha256": "8b4d2c92f89f906655b7222c2e280893ab388a6beeed36fa354c56595a3fc41f"
+    },
+    "ptime": {
+      "file": "docs/sar_priority_20261224/balance/results/time.json",
+      "sha256": "0213456fbc700127abaaea44438aaf1d8e06ac34b6ef76602d98d7c7dc2ee31c"
+    },
+    "pval": {
+      "file": "docs/sar_priority_20261224/balance/results/val.json",
+      "sha256": "3ae6737786a00cb82f8743428bbca5a88f94ee9441d7068325b57d723410eb0a"
+    },
+    "ptest0": {
+      "file": "docs/sar_priority_20261224/balance/results/test0.json",
+      "sha256": "c6559ca55c90bf5d296cfcfe5aed1bf006ff88452092a2cc3c28fffaba51578d"
+    },
+    "ptest1": {
+      "file": "docs/sar_priority_20261224/balance/results/test1.json",
+      "sha256": "2b5dbea67296ef28638bc9dca567f01f66fad7af617a04a6d4ee77a04256e648"
+    },
+    "ptest2": {
+      "file": "docs/sar_priority_20261224/balance/results/test2.json",
+      "sha256": "d34fc52979f704003a1fc2be4d1cb9ec4f826facfa4f37b9882ded83d0f3e2d0"
+    },
+    "psummary": {
+      "file": "docs/sar_priority_20261224/balance/results/summary.json",
+      "sha256": "3563cbc6e064e21967ed04df25e7e9f62db8fc6ad928a8ee862ef57f92efaa04"
+    }
+  },
+  "rows": {
+    "maskrcnn": {
+      "source": [
+        "creplay",
+        "rerrors",
+        "cmatched_speed"
+      ],
+      "split": "test",
+      "parameters_M": 44.396336,
+      "fps": 29.74013350160041,
+      "AP": 53.35040917720673,
+      "AP50": 80.53513667690815,
+      "AP75": 64.65862333110157,
+      "APs": 52.91487117373832,
+      "APm": 61.4531785787209,
+      "APl": 17.84464226836835,
+      "AP_sd": null,
+      "FP": 1433,
+      "FN": 1161,
+      "foreground_Dice": null,
+      "omission": 17.924487625106522,
+      "spill": 30.274358637657922
+    },
+    "point_rend": {
+      "source": [
+        "creplay",
+        "rerrors",
+        "cmatched_speed"
+      ],
+      "split": "test",
+      "parameters_M": 60.214912,
+      "fps": 31.73106179916798,
+      "AP": 43.190477282663785,
+      "AP50": 69.856203738997,
+      "AP75": 50.90628421159889,
+      "APs": 41.304921548625586,
+      "APm": 60.30319336084309,
+      "APl": 23.586139031773577,
+      "AP_sd": null,
+      "FP": 1380,
+      "FN": 1871,
+      "foreground_Dice": null,
+      "omission": 18.493291382013947,
+      "spill": 33.10335191847133
+    },
+    "dcn": {
+      "source": [
+        "creplay",
+        "rerrors",
+        "cmatched_speed"
+      ],
+      "split": "test",
+      "parameters_M": 44.977178,
+      "fps": 28.318166816391646,
+      "AP": 53.31129611152846,
+      "AP50": 80.55731602277298,
+      "AP75": 65.08324731297971,
+      "APs": 52.777433602551746,
+      "APm": 62.14411085762941,
+      "APl": 19.524795496088764,
+      "AP_sd": null,
+      "FP": 1324,
+      "FN": 1169,
+      "foreground_Dice": null,
+      "omission": 18.571146739450985,
+      "spill": 29.15230009383949
+    },
+    "instaboost": {
+      "source": [
+        "creplay",
+        "rerrors",
+        "cmatched_speed"
+      ],
+      "split": "test",
+      "parameters_M": 44.396336,
+      "fps": 31.243034389891477,
+      "AP": 53.93788469426997,
+      "AP50": 79.99268735523577,
+      "AP75": 66.12643801936925,
+      "APs": 52.75726899864597,
+      "APm": 64.14904983554715,
+      "APl": 26.861854147141063,
+      "AP_sd": null,
+      "FP": 1037,
+      "FN": 1211,
+      "foreground_Dice": null,
+      "omission": 19.23421893463445,
+      "spill": 24.68657336331128
+    },
+    "solo": {
+      "source": [
+        "carchive",
+        "rerrors"
+      ],
+      "split": "test",
+      "parameters_M": null,
+      "fps": null,
+      "AP": 11.016707133581107,
+      "AP50": 26.45324779502003,
+      "AP75": 7.745015076333576,
+      "APs": 11.135251465942456,
+      "APm": 11.0869734065052,
+      "APl": 0.6684327106756204,
+      "AP_sd": null,
+      "FP": 1120,
+      "FN": 4286,
+      "foreground_Dice": null,
+      "omission": 58.202777817324645,
+      "spill": 24.834615965598804
+    },
+    "yolact": {
+      "source": [
+        "carchive",
+        "rerrors"
+      ],
+      "split": "test",
+      "parameters_M": null,
+      "fps": null,
+      "AP": 31.88102347337628,
+      "AP50": 65.46743221817725,
+      "AP75": 26.814254798905917,
+      "APs": 30.163328571083515,
+      "APm": 50.23464094116489,
+      "APl": 12.755859529622954,
+      "AP_sd": null,
+      "FP": 827,
+      "FN": 2187,
+      "foreground_Dice": null,
+      "omission": 22.36563951017021,
+      "spill": 35.1873041530796
+    },
+    "cat": {
+      "source": [
+        "ccat",
+        "rerrors"
+      ],
+      "split": "test",
+      "parameters_M": 54.61413,
+      "fps": 6.27560052790351,
+      "AP": 59.32588740011895,
+      "AP50": 89.42973451696585,
+      "AP75": 71.69018980094636,
+      "APs": 58.45911714581074,
+      "APm": 67.96721580663169,
+      "APl": 42.04331793833642,
+      "AP_sd": null,
+      "FP": 942,
+      "FN": 630,
+      "foreground_Dice": null,
+      "omission": 15.090902434708683,
+      "spill": 17.23270058706863
+    },
+    "cat_base": {
+      "source": [
+        "ccat",
+        "rerrors"
+      ],
+      "split": "test",
+      "parameters_M": 54.61413,
+      "fps": 6.790888715542154,
+      "AP": 55.92795127319704,
+      "AP50": 86.64564000437966,
+      "AP75": 67.13908401462348,
+      "APs": 54.87310999742143,
+      "APm": 65.68968715468729,
+      "APl": 39.12159138768753,
+      "AP_sd": null,
+      "FP": 674,
+      "FN": 797,
+      "foreground_Dice": null,
+      "omission": 15.044978349783701,
+      "spill": 20.73901301112385
+    },
+    "gcba": {
+      "source": [
+        "rgcba",
+        "rerrors_remote"
+      ],
+      "split": "test",
+      "parameters_M": null,
+      "fps": null,
+      "AP": 57.3340912978145,
+      "AP50": 88.56566278653636,
+      "AP75": 68.84926265318983,
+      "APs": 56.97003014100627,
+      "APm": 64.34265923062925,
+      "APl": 25.92579478777038,
+      "AP_sd": null,
+      "FP": 1177,
+      "FN": 722,
+      "foreground_Dice": null,
+      "omission": 22.634960472338772,
+      "spill": 22.481825812695366
+    },
+    "dfss": {
+      "source": [
+        "rdfss",
+        "rerrors_dfss"
+      ],
+      "split": "test",
+      "parameters_M": null,
+      "fps": null,
+      "AP": 29.707062744691598,
+      "AP50": 65.45704150965483,
+      "AP75": 20.229824691195656,
+      "APs": 30.534357814419437,
+      "APm": 26.999930688099795,
+      "APl": 0.99009900990099,
+      "AP_sd": null,
+      "FP": 11578,
+      "FN": 1678,
+      "foreground_Dice": null,
+      "omission": 47.28167246649759,
+      "spill": 69.2002736739492
+    },
+    "cfar": {
+      "source": [
+        "rdfss",
+        "rerrors_remote"
+      ],
+      "split": "test",
+      "parameters_M": null,
+      "fps": null,
+      "AP": 10.437901273589663,
+      "AP50": 29.858657390205572,
+      "AP75": 2.8301013953808596,
+      "APs": 10.899500487816288,
+      "APm": 11.623017501523023,
+      "APl": 0.0,
+      "AP_sd": null,
+      "FP": 12772,
+      "FN": 2018,
+      "foreground_Dice": null,
+      "omission": 60.8382467494168,
+      "spill": 52.78424523927401
+    },
+    "sbrf": {
+      "source": [
+        "rlocal_sar",
+        "rerrors_sar"
+      ],
+      "split": "test",
+      "parameters_M": 9.159888,
+      "fps": null,
+      "AP": 30.204780122036794,
+      "AP50": 71.21605994552759,
+      "AP75": 18.631319557498532,
+      "APs": 29.23723022985981,
+      "APm": 43.51501108056187,
+      "APl": 13.997894019246734,
+      "AP_sd": null,
+      "FP": 3144,
+      "FN": 1440,
+      "foreground_Dice": 72.83743636032125,
+      "omission": 21.27664074877817,
+      "spill": 32.22767652035545
+    },
+    "freq_edge": {
+      "source": [
+        "rlocal_sar",
+        "rerrors_sar"
+      ],
+      "split": "test",
+      "parameters_M": 9.178501,
+      "fps": null,
+      "AP": 30.532379261375198,
+      "AP50": 71.5260186240774,
+      "AP75": 18.301912148927954,
+      "APs": 29.625144440571567,
+      "APm": 42.52940683000916,
+      "APl": 10.625884399072731,
+      "AP_sd": null,
+      "FP": 2717,
+      "FN": 1453,
+      "foreground_Dice": 74.45027675693511,
+      "omission": 17.212196525796198,
+      "spill": 32.36156326893602
+    },
+    "unet_clean": {
+      "source": [
+        "rlocal_sar",
+        "rerrors_sar"
+      ],
+      "split": "test",
+      "parameters_M": 9.15978,
+      "fps": null,
+      "AP": 32.03068583637591,
+      "AP50": 72.37218842673178,
+      "AP75": 20.567170111125957,
+      "APs": 31.15861594142832,
+      "APm": 44.95725144761351,
+      "APl": 12.685679772103697,
+      "AP_sd": null,
+      "FP": 2909,
+      "FN": 1425,
+      "foreground_Dice": 72.43854401084816,
+      "omission": 12.712693799435,
+      "spill": 38.09280444326739
+    },
+    "freq": {
+      "source": [
+        "rlocal_sar",
+        "rerrors_sar"
+      ],
+      "split": "test",
+      "parameters_M": 9.159908,
+      "fps": null,
+      "AP": 29.785396434432908,
+      "AP50": 69.86758674799852,
+      "AP75": 18.486807783191352,
+      "APs": 28.80333841213853,
+      "APm": 42.94920628157578,
+      "APl": 9.323787428003886,
+      "AP_sd": null,
+      "FP": 2280,
+      "FN": 1589,
+      "foreground_Dice": 72.12180314191228,
+      "omission": 25.0171961088592,
+      "spill": 30.528896342497504
+    },
+    "unet_edge": {
+      "source": [
+        "rlocal_sar",
+        "rerrors_sar"
+      ],
+      "split": "test",
+      "parameters_M": 9.178373,
+      "fps": null,
+      "AP": 30.779029786049062,
+      "AP50": 71.14963549893572,
+      "AP75": 19.76198559904521,
+      "APs": 29.85831561416778,
+      "APm": 44.33157677054961,
+      "APl": 9.090211868615189,
+      "AP_sd": null,
+      "FP": 2902,
+      "FN": 1465,
+      "foreground_Dice": 73.93003313949215,
+      "omission": 20.421452120378863,
+      "spill": 30.969306095027324
+    },
+    "sbrf_control": {
+      "source": [
+        "rlocal_sar",
+        "rerrors_sar"
+      ],
+      "split": "test",
+      "parameters_M": 9.159879,
+      "fps": null,
+      "AP": 30.964711590011806,
+      "AP50": 71.98154520836212,
+      "AP75": 19.5947850105367,
+      "APs": 30.09570310038435,
+      "APm": 43.02025090713531,
+      "APl": 10.543903166056381,
+      "AP_sd": null,
+      "FP": 3450,
+      "FN": 1443,
+      "foreground_Dice": 73.40008159490019,
+      "omission": 21.660141433165,
+      "spill": 30.953162856964624
+    },
+    "paper_LFG-Net*": {
+      "source": [
+        "creported",
+        "L"
+      ],
+      "split": "published",
+      "parameters_M": 174.28,
+      "fps": null,
+      "AP": 63.9,
+      "AP50": 90.1,
+      "AP75": 76.8,
+      "APs": 63.6,
+      "APm": 69.5,
+      "APl": 42.5,
+      "AP_sd": null,
+      "FP": null,
+      "FN": null,
+      "foreground_Dice": null,
+      "omission": null,
+      "spill": null
+    },
+    "paper_DACF-Net‡": {
+      "source": [
+        "creported",
+        "D"
+      ],
+      "split": "published",
+      "parameters_M": null,
+      "fps": null,
+      "AP": 63.3,
+      "AP50": null,
+      "AP75": 76.3,
+      "APs": 62.7,
+      "APm": 68.9,
+      "APl": 40.9,
+      "AP_sd": null,
+      "FP": null,
+      "FN": null,
+      "foreground_Dice": null,
+      "omission": null,
+      "spill": null
+    },
+    "paper_LFG-Net": {
+      "source": [
+        "creported",
+        "L"
+      ],
+      "split": "published",
+      "parameters_M": 116.78,
+      "fps": null,
+      "AP": 59.7,
+      "AP50": 88.5,
+      "AP75": 72.3,
+      "APs": 59.7,
+      "APm": 64.2,
+      "APl": 11.8,
+      "AP_sd": null,
+      "FP": null,
+      "FN": null,
+      "foreground_Dice": null,
+      "omission": null,
+      "spill": null
+    },
+    "paper_SCNet": {
+      "source": [
+        "creported",
+        "L"
+      ],
+      "split": "published",
+      "parameters_M": 94.29,
+      "fps": null,
+      "AP": 54.4,
+      "AP50": 82.4,
+      "AP75": 65.9,
+      "APs": 54.1,
+      "APm": 62.1,
+      "APl": 13.2,
+      "AP_sd": null,
+      "FP": null,
+      "FN": null,
+      "foreground_Dice": null,
+      "omission": null,
+      "spill": null
+    },
+    "paper_PointRend": {
+      "source": [
+        "creported",
+        "L"
+      ],
+      "split": "published",
+      "parameters_M": 55.53,
+      "fps": null,
+      "AP": 53.8,
+      "AP50": 81.8,
+      "AP75": 65.3,
+      "APs": 53.1,
+      "APm": 63.3,
+      "APl": 15.5,
+      "AP_sd": null,
+      "FP": null,
+      "FN": null,
+      "foreground_Dice": null,
+      "omission": null,
+      "spill": null
+    },
+    "paper_Hybrid Task Cascade": {
+      "source": [
+        "creported",
+        "L"
+      ],
+      "split": "published",
+      "parameters_M": 79.73,
+      "fps": null,
+      "AP": 53.6,
+      "AP50": 82.3,
+      "AP75": 64.7,
+      "APs": 52.8,
+      "APm": 63.2,
+      "APl": 18.6,
+      "AP_sd": null,
+      "FP": null,
+      "FN": null,
+      "foreground_Dice": null,
+      "omission": null,
+      "spill": null
+    },
+    "paper_Cascade Mask R-CNN": {
+      "source": [
+        "creported",
+        "L"
+      ],
+      "split": "published",
+      "parameters_M": 76.08,
+      "fps": null,
+      "AP": 53.3,
+      "AP50": 82,
+      "AP75": 64,
+      "APs": 52.7,
+      "APm": 61.9,
+      "APl": 18.3,
+      "AP_sd": null,
+      "FP": null,
+      "FN": null,
+      "foreground_Dice": null,
+      "omission": null,
+      "spill": null
+    },
+    "paper_Mask Scoring R-CNN": {
+      "source": [
+        "creported",
+        "L"
+      ],
+      "split": "published",
+      "parameters_M": 60.01,
+      "fps": null,
+      "AP": 53,
+      "AP50": 80.8,
+      "AP75": 63.8,
+      "APs": 52.6,
+      "APm": 61,
+      "APl": 11.8,
+      "AP_sd": null,
+      "FP": null,
+      "FN": null,
+      "foreground_Dice": null,
+      "omission": null,
+      "spill": null
+    },
+    "paper_Mask R-CNN": {
+      "source": [
+        "creported",
+        "L"
+      ],
+      "split": "published",
+      "parameters_M": 43.75,
+      "fps": null,
+      "AP": 52.2,
+      "AP50": 80.6,
+      "AP75": 63.7,
+      "APs": 51.8,
+      "APm": 61.3,
+      "APl": 9.9,
+      "AP_sd": null,
+      "FP": null,
+      "FN": null,
+      "foreground_Dice": null,
+      "omission": null,
+      "spill": null
+    },
+    "paper_YOLACT": {
+      "source": [
+        "creported",
+        "L"
+      ],
+      "split": "published",
+      "parameters_M": 34.73,
+      "fps": null,
+      "AP": 35.3,
+      "AP50": 67.2,
+      "AP75": 35.2,
+      "APs": 34.1,
+      "APm": 50,
+      "APl": 6.2,
+      "AP_sd": null,
+      "FP": null,
+      "FN": null,
+      "foreground_Dice": null,
+      "omission": null,
+      "spill": null
+    },
+    "paper_SOLO": {
+      "source": [
+        "creported",
+        "L"
+      ],
+      "split": "published",
+      "parameters_M": 54.92,
+      "fps": null,
+      "AP": 13.8,
+      "AP50": 27.8,
+      "AP75": 13.8,
+      "APs": 14.2,
+      "APm": 13.6,
+      "APl": 3.8,
+      "AP_sd": null,
+      "FP": null,
+      "FN": null,
+      "foreground_Dice": null,
+      "omission": null,
+      "spill": null
+    },
+    "G_val": {
+      "source": [
+        "validation_replay"
+      ],
+      "split": "val",
+      "parameters_M": 50.830736,
+      "fps": null,
+      "AP": 63.23169835066231,
+      "AP50": 88.07665722207508,
+      "AP75": 76.65135953734922,
+      "APs": 65.37846812754069,
+      "APm": 53.99295684258956,
+      "APl": 18.066618200281567,
+      "AP_sd": null,
+      "FP": 134,
+      "FN": 358,
+      "foreground_Dice": null,
+      "omission": 40.985767091700666,
+      "spill": 12.877626495109329
+    },
+    "G_test": {
+      "source": [
+        "single_branch"
+      ],
+      "split": "test",
+      "parameters_M": 50.830736,
+      "fps": null,
+      "AP": 64.42437046418932,
+      "AP50": 90.29649945394902,
+      "AP75": 78.73700016553924,
+      "APs": 65.16047704590365,
+      "APm": 64.60300429630243,
+      "APl": 13.210082421294288,
+      "AP_sd": null,
+      "FP": 516,
+      "FN": 886,
+      "foreground_Dice": null,
+      "omission": 45.96632776129238,
+      "spill": 12.672560519034171
+    },
+    "T_val": {
+      "source": [
+        "lval",
+        "lstream"
+      ],
+      "split": "val",
+      "parameters_M": 101.474121,
+      "fps": 5.959174311842981,
+      "AP": 63.55993327474545,
+      "AP50": 88.42875807400347,
+      "AP75": 77.1114283249965,
+      "APs": 65.37855433526457,
+      "APm": 54.104484562942886,
+      "APl": 54.749879923403235,
+      "AP_sd": null,
+      "FP": 139,
+      "FN": 347,
+      "foreground_Dice": null,
+      "omission": 25.765002390254132,
+      "spill": 13.377071360472225
+    },
+    "T_test0": {
+      "source": [
+        "ltest0",
+        "lstream"
+      ],
+      "split": "test",
+      "parameters_M": 101.474121,
+      "fps": 5.959174311842981,
+      "AP": 64.82855238363285,
+      "AP50": 90.87922951969125,
+      "AP75": 79.13609101235511,
+      "APs": 65.16060771402326,
+      "APm": 64.98790735778472,
+      "APl": 45.382173244714494,
+      "AP_sd": null,
+      "FP": 548,
+      "FN": 835,
+      "foreground_Dice": null,
+      "omission": 24.309908253522106,
+      "spill": 17.220183610720184
+    },
+    "T_mean": {
+      "source": [
+        "lsummary",
+        "ltest0",
+        "ltest1",
+        "ltest2"
+      ],
+      "split": "test",
+      "parameters_M": 101.474121,
+      "fps": null,
+      "AP": 64.81786383259428,
+      "AP50": 90.82998737367207,
+      "AP75": 79.13860887726061,
+      "APs": 65.16063810906734,
+      "APm": 64.9832829064001,
+      "APl": 45.42952920270069,
+      "AP_sd": 0.03073654244975009,
+      "FP": 547.3333333333334,
+      "FN": 834,
+      "foreground_Dice": null,
+      "omission": 24.34718852263968,
+      "spill": 17.28483304856289
+    },
+    "E_val": {
+      "source": [
+        "pval",
+        "ptime"
+      ],
+      "split": "val",
+      "parameters_M": 171.109634,
+      "fps": 1.7180800650127166,
+      "AP": 64.20710906471304,
+      "AP50": 89.18547508979688,
+      "AP75": 77.47411239598436,
+      "APs": 65.95029997746322,
+      "APm": 55.67039200860337,
+      "APl": 54.139308782290726,
+      "AP_sd": null,
+      "FP": 135,
+      "FN": 346,
+      "foreground_Dice": null,
+      "omission": 25.788178515662562,
+      "spill": 13.249766484571811
+    },
+    "E_test0": {
+      "source": [
+        "ptest0",
+        "ptime"
+      ],
+      "split": "test",
+      "parameters_M": 171.109634,
+      "fps": 1.7180800650127166,
+      "AP": 65.31277316924617,
+      "AP50": 91.51887270408548,
+      "AP75": 79.83732433847099,
+      "APs": 65.51884164490791,
+      "APm": 65.81554175888787,
+      "APl": 45.21693560625747,
+      "AP_sd": null,
+      "FP": 548,
+      "FN": 821,
+      "foreground_Dice": null,
+      "omission": 24.087568972565542,
+      "spill": 17.43336824792531
+    },
+    "E_mean": {
+      "source": [
+        "psummary",
+        "ptest0",
+        "ptest1",
+        "ptest2"
+      ],
+      "split": "test",
+      "parameters_M": 171.109634,
+      "fps": null,
+      "AP": 65.31847763224644,
+      "AP50": 91.5171671911625,
+      "AP75": 79.84060656429558,
+      "APs": 65.52005243454917,
+      "APm": 65.84743651833415,
+      "APl": 45.28552612584081,
+      "AP_sd": 0.01268036233183983,
+      "FP": 547.3333333333334,
+      "FN": 819.3333333333334,
+      "foreground_Dice": null,
+      "omission": 24.085480897845013,
+      "spill": 17.495715109330337
+    }
+  }
+}

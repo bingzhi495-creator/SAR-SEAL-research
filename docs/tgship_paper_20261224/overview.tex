@@ -1,0 +1,31 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  x=1cm,y=1cm,every node/.style={font=\small},
+  arr/.style={-{Stealth[length=1.8mm]},line width=.55pt},
+  cell/.style={draw,rounded corners=1.2pt,inner xsep=3pt,align=center,
+               minimum height=1.05cm,line width=.48pt}
+]
+\node[cell,minimum width=1.84cm] (in) at (0,0) {SAR 灰度图\\$800\times800$};
+\node[cell,minimum width=2.63cm] (det) at (2.67,1.32) {TGD\\四尺度、两视图};
+\node[cell,minimum width=2.89cm] (q) at (5.94,1.32) {三组 NCR\\概率均值、预筛选};
+\node[cell,minimum width=3.56cm] (m) at (9.72,1.32) {DGS（含 ILS）两视图\\NBR、解码与校准};
+\node[cell,minimum width=2.63cm] (w) at (2.67,-1.32) {专用 TGD\\两组尺度、四视图};
+\node[cell,minimum width=2.89cm] (b) at (5.94,-1.32) {按长边和面积筛选\\每组至多 16 框};
+\node[cell,minimum width=3.56cm] (h) at (9.72,-1.32) {专用 DGS（含 ILS）\\四视图分割、面积格解码};
+\node[cell,minimum width=2.25cm] (out) at (12.30,0) {跨分支融合\\至多 100 项};
+\draw[arr] (in.north) |- (det.west);
+\draw[arr] (in.south) |- (w.west);
+\draw[arr] (det)--(q);
+\draw[arr] (q)--(m);
+\draw[arr] (m.east)-|(out.north);
+\draw[arr] (w)--(b);
+\draw[arr] (b)--(h);
+\draw[arr] (h.east)-|(out.south);
+\node[font=\small\heiti] at (3.48,.24) {TG-ShipNet-G（50.83 M）};
+\node[font=\small\heiti] at (3.48,-.24) {LSB（50.64 M）};
+\node[align=center,font=\small] at (8.50,0) {两路均从原图截取分割窗口\\两路检测和分割权重分别存储};
+\end{tikzpicture}
+\caption{TG-ShipNet 主配置的推理流程。上、下两路分别为通用主路和大船分支。检测视图数按每个尺度计，分割视图数按每个候选计，均含原方向。各旋转视图共用同一组权重。主路 NBR 对两视图分割概率的均值执行一次校正。}
+\label{fig:overall}
+\end{figure}

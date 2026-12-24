@@ -1,0 +1,49 @@
+\documentclass[UTF8,zihao=-4,a4paper,fontset=windows,scheme=chinese]{ctexart}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=14pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,bm,graphicx,booktabs,tabularx,float,caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\hypersetup{pdftitle={TG-ShipNet：面向 SAR 舰船实例分割的纹理引导检测与双栅格轮廓恢复},pdfsubject={合成孔径雷达影像分析}}
+\ctexset{section={format=\raggedright\heiti\zihao{4},beforeskip=1.05em,afterskip=.55em},subsection={format=\raggedright\heiti\zihao{-4},beforeskip=.85em,afterskip=.35em},subsubsection={format=\raggedright\heiti\zihao{5},beforeskip=.6em,afterskip=.3em}}
+\pagestyle{plain}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\linespread{1.16}
+\renewcommand{\arraystretch}{1.18}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,skip=5pt}
+\captionsetup[table]{position=top}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\raggedbottom
+\allowdisplaybreaks[2]
+\widowpenalty=9000\clubpenalty=9000
+\newcommand{\sectable}{\centering\small\setlength{\tabcolsep}{3pt}}
+\begin{document}
+\thispagestyle{plain}
+\input{front}
+\input{methods}
+\input{protocol}
+\input{external}
+\input{domains}
+\input{ablation}
+\clearpage
+\section{定性比较与失效分析}
+\input{qualitative}
+\clearpage
+\input{rsdd_qual}
+\clearpage
+\input{conclusion}
+\clearpage
+\begingroup\fontsize{10.3pt}{14pt}\selectfont\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{.31em}\setlength{\parskip}{0pt}
+\input{references}
+\end{thebibliography}
+\endgroup
+\end{document}
