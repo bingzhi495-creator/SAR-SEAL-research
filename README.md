@@ -1,5 +1,9 @@
 # SEAL：公共 SAR 船舶实例分割研究
 
+## HRSID 大船尺度、等检出虚警与速度档（2026-12-24）
+
+[实验计划](docs/sar_priority_20261224/refine-logs/EXPERIMENT_PLAN.md) · [分阶段结果](docs/sar_priority_20261224/README.md) · [推理入口](docs/sar_priority_20261224/REPRODUCE.md)。沿用三组权重。质量重排在测试失利。追加整图尺度探索得到大目标 AP 45.286、整体 AP 65.318。单路速度档为 101.47 M、3.16 FPS、65.071 AP。近岸虚警在相同检出量下仍高于原方案，轮廓补全轻微减少缺失但提高外溢。
+
 ## 大船分支、三种子消融与 SAR 专项复训（2026-12-24）
 
 [结果与限制](docs/sar_hull_20261224/README.md) · [大船复测](docs/sar_hull_20261224/HRSID.md) · [第一组消融](docs/sar_hull_20261224/INITIAL.md) · [DACF-Net](docs/sar_hull_20261224/DACF_RESULT.md) · [LFG-Net](docs/sar_hull_20261224/LFG_RESULT.md) · [复现说明](docs/sar_hull_20261224/REPRODUCE.md)。HRSID 固定双路并重复训练新增分支后，大目标 AP 从 18.755 升到 40.984 ± 0.343，整体 AP 增加 0.314，近岸虚警和外溢增加。SSDD 验证选定的弱对比模型为 66.143 ± 0.084，三项组合消融为 66.385 ± 0.140。两套开源模型在 SSDD 跑完 12 轮，预训练与训练成本不同。
