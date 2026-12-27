@@ -1,4 +1,8 @@
 # SEAL：公共 SAR 船舶实例分割研究
+## DGX Spark 青创赛工程预研（2026-12-27）
+
+[八题手册与代码导航](docs/spark_youth_20261227/README.md) · [19 页 PDF](docs/spark_youth_20261227/DGX-Spark-Youth.pdf) · [赛事规则与获奖案例](docs/spark_youth_20261227/evidence.md)。四方向侧光检测台已有图纸，合成回放中学习选灯未胜固定双灯。机器人触发后诊断在 UCI 公开数据上完成 CPU 对照、ONNX 和主机 C 一致性检查。尚无 DGX Spark、端板和实物验证。仅供导师预研和学生自主选题参考。
+
 ## SAR 舰船结构图 V3（2026-12-24）
 
 [论文版](sar_figures_v3_20261224_122620/out/atlas_paper.pdf) · [组会版](sar_figures_v3_20261224_122620/out/atlas_deck.pdf) · [矢量图源与构建说明](sar_figures_v3_20261224_122620/README.md) · [逐图检查](sar_figures_v3_20261224_122620/out/checks/report.md)。16 张结构示意图覆盖 speed、extra、七档配置和分模块数据流。图 11 的 plain 阈值按实际分派复核为 0.50。未新增实验或性能结论。
