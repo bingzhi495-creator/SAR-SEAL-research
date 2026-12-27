@@ -3,6 +3,8 @@
 
 [论文版](sar_figures_v3_20261224_122620/out/atlas_paper.pdf) · [组会版](sar_figures_v3_20261224_122620/out/atlas_deck.pdf) · [矢量图源与构建说明](sar_figures_v3_20261224_122620/README.md) · [逐图检查](sar_figures_v3_20261224_122620/out/checks/report.md)。16 张结构示意图覆盖 speed、extra、七档配置和分模块数据流。图 11 的 plain 阈值按实际分派复核为 0.50。未新增实验或性能结论。
 
+[MiniMax 双参考绘图提示词与核验说明](docs/sar_figure_prompts_20261227/README.md)（2026-12-27）覆盖全部 16 张图。每张附中文分区画法、英文提示词与源码行号。已逐组核验生成帧，含 HRSID 影像的素材与图件仅保留在本地。
+
 
 ## TG-ShipNet 中文论文修订稿（2026-12-24）
 
