@@ -1,0 +1,86 @@
+{
+  "export_cpu_check": {
+    "specimens": 6,
+    "pixels": 6144,
+    "changed_lamps": 0,
+    "changed_mask_pixels": 0
+  },
+  "synthetic": true,
+  "seed": 47,
+  "device": "cpu",
+  "torch": "2.2.2+cpu",
+  "epochs": 14,
+  "folds": 3,
+  "batch": 8,
+  "min_pixels": 1,
+  "hw": [
+    32,
+    32
+  ],
+  "split_counts_positive_clean": {
+    "train": [
+      6,
+      6
+    ],
+    "val": [
+      3,
+      3
+    ],
+    "test": [
+      3,
+      3
+    ]
+  },
+  "val_order": [
+    "NE",
+    "NS",
+    "NW"
+  ],
+  "val": {
+    "positive_dice": [
+      0.8287890752156576,
+      0.8332636555035909,
+      0.8464583158493042
+    ],
+    "clean_false_alarm_rate": [
+      0.0,
+      0.33333333333333337,
+      0.0
+    ],
+    "balanced_utility": [
+      0.9143945376078289,
+      0.7499651610851288,
+      0.9232291579246521
+    ]
+  },
+  "fixed_pair": "NW",
+  "test": {
+    "N": {
+      "positive_dice": 0.8401761054992676,
+      "clean_false_alarm_rate": 0.0,
+      "balanced_utility": 0.9200880527496338
+    },
+    "fixed": {
+      "positive_dice": 0.8484046856562296,
+      "clean_false_alarm_rate": 0.0,
+      "balanced_utility": 0.9242023428281148
+    },
+    "random_expected": {
+      "positive_dice": 0.828819731871287,
+      "clean_false_alarm_rate": 0.22222222222222232,
+      "balanced_utility": 0.8032987548245323
+    },
+    "learned": {
+      "positive_dice": 0.8345565398534139,
+      "clean_false_alarm_rate": 0.0,
+      "balanced_utility": 0.917278269926707
+    },
+    "oracle": {
+      "positive_dice": 0.8574956059455872,
+      "clean_false_alarm_rate": 0.0,
+      "balanced_utility": 0.9287478029727936
+    }
+  },
+  "note": "Synthetic pipeline smoke test only. No physical measurements or board benchmarks.",
+  "reproduce": "python -B run.py --smoke --device cpu --export NEW_EMPTY_DIR"
+}
