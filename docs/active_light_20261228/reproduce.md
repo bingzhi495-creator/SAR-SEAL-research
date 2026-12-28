@@ -48,9 +48,18 @@ foreach ($k in "washer","screw") {
     if ($LASTEXITCODE) { throw "exploratory scheduling" }
 }
 python -B tables.py
+python -B stability.py private
+python -B robust.py private
 ~~~
 
 - evaluate.py 用折外结果拟合方向决策，离线把所有候选先算好是为了同件配对。策略接口 decide 只接受首图、同首图推理结果、已拟合策略。审计可检查打乱、删除候选和更改标签后首帧动作是否一致。所有时间均为离线计算，不能当作拍照到判定时延。
 - recheck.py 独立从预测图和标签重算每种子的逐件 Dice 与报警，验证选择与固定灯、上限、差值区间及部分 AP。它不再次训练。审核范围限代码和本次保存的数组，没有复核原始人工标注的准确性。
 - tables.py 只需要随包的十个汇总 JSON，可在没有 GPU 和图像的环境运行。多次运行会重新生成 tables.md。完整定义和限制见 [methods.md](methods.md)。
+- stability.py 从私有目录的逐件分数核查重复训练后方向是否一致，写入 [stability.json](stability.json)。robust.py 用各次训练的折外预测重新拟合四组控制器，读取已保存的测试预测和逐件分数，写入 [robust.json](robust.json)。二者为看过主结果后设计的探索，见[追加方案](robust_protocol.md)和[结果](robust_notes.md)。
 - 若在 Spark 环境复跑，可使用 NVIDIA 的 [PyTorch 容器示例](https://build.nvidia.com/spark/unsloth/instructions)建立 ARM64 GPU 环境，再核对四个 Python 库是否兼容，记录镜像版本、架构和训练日志。硬件采购、制造、刷固件和实物部署均未进入本轮。
+
+## 4　私有逐件查看器
+
+运行 `python -B casebook.py private ../my_private_review`。第二个路径应指向发布目录以外尚未建立的私有目录。程序校验四帧像素、分割图、报警和 Dice，随后生成 index.html 和 cases.js。同目录保存，在浏览器打开 index.html，无需服务器。只在本地使用。生成物中包含 CSEM-MISD 原图和标注信息，不能加入公开版本。提供的 [casebook.html](casebook.html) 是界面模板，需要配合生成的数据文件。
+
+选择工件、种子和事件类型，可按主动新增漏检、误报或定位变化筛选。序号从 1 开始，按对应类别归档中排序后的 Test 目录计。上排各列均为独立点亮的灰度原图，下排第一列是 501 单帧结果，其他列是 501 与该列灯的双帧结果。绿色为真正例，橙色为假阴性，紫色为假阳性。误差图始终显示门控以前的二值预测，报警由面积另行触发。筛选依据为单个种子，其计数和跨种子平均后的提升件数不同。展示全部候选只用于事后复核。

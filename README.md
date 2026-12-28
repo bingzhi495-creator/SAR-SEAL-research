@@ -1,4 +1,8 @@
 # SEAL：公共 SAR 船舶实例分割研究
+## 主动光照缺陷分割实测（2026-12-28）
+
+[10 页研究报告](docs/active_light_20261228/Active-Light-Study.pdf) · [源码、调研与结果](docs/active_light_20261228/README.md)。在 CSEM-MISD 实拍垫圈和螺钉上完成 36 次分割器训练。固定双灯比首帧定位更准，逐件选灯的配对区间跨零，螺钉报警召回下降。追加的保守选灯也未通过预设要求。实跑设备为 RTX 3090 Ti。保留固定灯作基准，暂缓硬件制作和部署。
+
 ## DGX Spark 青创赛工程预研（2026-12-27）
 
 [八题手册与代码导航](docs/spark_youth_20261227/README.md) · [19 页 PDF](docs/spark_youth_20261227/DGX-Spark-Youth.pdf) · [赛事规则与获奖案例](docs/spark_youth_20261227/evidence.md)。四方向侧光检测台已有图纸，合成回放中学习选灯未胜固定双灯。机器人触发后诊断在 UCI 公开数据上完成 CPU 对照、ONNX 和主机 C 一致性检查。尚无 DGX Spark、端板和实物验证。仅供导师预研和学生自主选题参考。

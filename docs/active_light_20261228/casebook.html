@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; img-src data:; style-src 'unsafe-inline'; connect-src 'none'">
+<title>主动光照 · 逐件复核</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:28px clamp(14px,3.5vw,60px);max-width:1620px;color:#173347;background:#f3f6f7;font:15px/1.65 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header,.row,hgroup,footer,.legend{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+h1{font-size:26px;letter-spacing:.5px;margin:3px 0}h2{font-size:17px;margin:0}
+header{border-bottom:1px solid #b0c8cf;padding-bottom:16px}small,footer,.sub{color:#45606f;font-size:13px}
+.tag{color:#0e7066;font-weight:bold;font-size:13px;letter-spacing:1px}
+.row{margin:18px 0;justify-content:flex-start}select,button{font:inherit;border:1px solid #b2c6cd;background:white;color:#153c4c;border-radius:6px;padding:6px 10px;cursor:pointer}
+button:hover,button:focus-visible,select:focus{border-color:#067266;background:#e5f4f0}select{margin-left:5px}
+#counter{color:#087567;font-weight:bold}#prev{margin-left:auto}#summary{background:#143b4c;color:#fff;padding:12px 16px;border-radius:7px;min-height:50px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}article{background:white;border:1px solid #cad9dc;border-radius:8px;padding:10px}article.hot{border:2px solid #09816f;padding:9px}
+hgroup{margin:0 0 9px;gap:4px}.mark{background:#ddf2ed;font-size:13px;color:#056455;padding:2px 6px;border-radius:4px}
+img{display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:3px;cursor:zoom-in}
+.score{display:flex;align-items:center;justify-content:space-between;padding:8px 0 2px;gap:4px;font-weight:600}
+.legend{justify-content:flex-start;padding:14px 2px}.legend b:before{content:'';display:inline-block;width:11px;height:11px;background:var(--c);border-radius:2px;margin-right:6px}
+.alert{color:#b34620}.normal{color:#086655}.caption{font-size:13px;padding:0 0 7px;color:#476373}
+footer{margin-top:16px;padding:11px 0;border-top:1px solid #b0c8cf}a{color:#14675f}
+dialog{border:0;border-radius:10px;padding:12px;max-width:min(92vw,92vh,850px);width:850px}dialog::backdrop{background:#0c202ee0}dialog img{cursor:zoom-out;image-rendering:pixelated}
+@media(max-width:1040px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}#prev{margin-left:0}}@media(max-width:580px){.grid{grid-template-columns:1fr}.row{gap:7px}h1{font-size:22px}}
+</style>
+<header><div><div class="tag">CSEM-MISD　 /　私有研究副本</div><h1>主动光照缺陷检测 · 逐件复核</h1></div><small>上排为单灯原图，下排为预测与标注的逐像素对照<br>首图 501 固定。点击任一图像放大，按 Esc 关闭。</small></header>
+<div class="row">
+<label>工件<select id="kind"><option value="washer">垫圈</option><option value="screw">螺钉</option></select></label>
+<label>训练种子<select id="seed"><option>17</option><option>29</option><option>43</option></select></label>
+<label>筛选<select id="filter"><option value="all">全部工件</option><option value="gain">定位改善</option><option value="loss">定位退步</option><option value="miss">主动新增漏检</option><option value="fp">主动新增误报</option><option value="fix">主动消除误报</option><option value="clean">全部正常件</option></select></label>
+<label>序号<select id="pick"></select></label><span id="counter"></span>
+<button id="prev">上一件</button><button id="next">下一件</button></div>
+<div id="summary" aria-live="polite">正在读取本地实拍数据。如果未加载，请检查同目录 cases.js。</div>
+<div class="legend"><b style="--c:#2cdab1">正确定位</b><b style="--c:#ff8546">漏掉的像素</b><b style="--c:#a780ff">多报的像素</b><small>颜色按分割阈值绘制，报警另按预测面积判断。正常件不计算 Dice。</small></div>
+<div class="grid" id="grid"></div>
+<footer><span>仅限本地非商业研究，含受许可约束的实拍数据，请勿转发目录。<a href="https://zenodo.org/records/7410513" target="_blank" rel="noreferrer">Honzátko 等 · CSEM-MISD v0.2.0</a> · CC BY-NC-ND 4.0</span><span>56 件实物 · 3 个训练种子 · 离线回放</span></footer>
+<dialog id="zoom"><hgroup><h2 id="title"></h2><button id="close">关闭</button></hgroup><img id="big" alt="放大图像"></dialog>
+<script src="cases.js"></script>
+<script>
+const el=x=>document.getElementById(x), lights=[501,504,507,510], trial=c=>c.trials[el('seed').selectedIndex]
+let pool=[]
+function reset(){
+ const last=el('pick').value
+ pool=cases.filter(c=>{
+  if(c.product!==el('kind').value)return false
+  const a=trial(c), f=a.views[a.fixed], t=a.views[a.local]
+  return {all:true,gain:c.positive&&t.score>f.score,loss:c.positive&&t.score<f.score,miss:c.positive&&f.alarm&&!t.alarm,
+   fp:!c.positive&&!f.alarm&&t.alarm,fix:!c.positive&&f.alarm&&!t.alarm,clean:!c.positive}[el('filter').value]
+ })
+ el('pick').replaceChildren(...pool.map(c=>new Option(String(c.n).padStart(2,'0')+' · '+(c.positive?'缺陷':'正常'),String(c.n))))
+ if(pool.some(c=>String(c.n)===last))el('pick').value=last
+ render()
+}
+function render(){
+ const idx=el('pick').selectedIndex,c=pool[idx],grid=el('grid')
+ grid.replaceChildren()
+ el('counter').textContent=(idx+1)+' / '+pool.length
+ el('next').disabled=el('prev').disabled=pool.length<2
+ if(!c){el('summary').textContent='这个工件类别和种子下没有符合条件的记录。';return}
+ const a=trial(c), f=a.views[a.fixed], t=a.views[a.local], delta=t.score-f.score
+ const change=c.positive?'Dice 变化 '+(delta>0?'+':'')+delta.toFixed(4):'正常件'
+ el('summary').textContent='固定补灯 '+lights[a.fixed]+'　 /　主动补灯 '+lights[a.local]+'　 /　'+change+'　 /　真值 '+c.area+' 像素　 /　分割阈值 '+a.t+' 　/　报警面积 ≥ '+a.limit
+ lights.forEach((lamp,j)=>{
+  const v=a.views[j], box=document.createElement('article'), chosen=j===a.local, fixed=j===a.fixed
+  if(chosen)box.className='hot'
+  const labels=[fixed?'固定':'',chosen?'主动':''].filter(Boolean).join(' + ')
+  const status=c.positive?(v.alarm?'报警':'漏检'):(v.alarm?'误报':'放行')
+  const pair=j?'501 + '+lamp:'仅 501'
+  box.innerHTML='<hgroup><h2>单灯 '+lamp+'</h2>'+(labels?'<span class="mark">'+labels+'</span>':'')+'</hgroup><img alt="原图 '+lamp+'"><div class="score"><span>'+pair+'</span><span class="'+(c.positive===v.alarm?'normal':'alert')+'">'+status+'</span></div><div class="caption">'+(c.positive?'Dice '+v.score.toFixed(4):'正常件')+'　·　预测 '+v.predicted+' 像素</div><img alt="误差图 '+pair+'">'
+  box.querySelectorAll('img').forEach((im,k)=>{
+   im.src=k?v.img:c.images[j];im.tabIndex=0
+   im.onclick=()=>{el('title').textContent=im.alt;el('big').src=im.src;el('zoom').showModal()}
+   im.onkeydown=e=>{if(e.key==='Enter')im.click()}
+  })
+  grid.append(box)
+ })
+}
+for(const id of ['kind','seed','filter'])el(id).onchange=reset
+el('pick').onchange=render
+for(const [id,move] of [['prev',-1],['next',1]])el(id).onclick=()=>{
+ if(pool.length){el('pick').selectedIndex=(el('pick').selectedIndex+move+pool.length)%pool.length;render()}
+}
+el('close').onclick=el('big').onclick=()=>el('zoom').close()
+reset()
+</script>
+</html>

@@ -1,4 +1,4 @@
-"""After-test diagnostics only. No results enter training, calibration or model choice."""
+"""Post-test diagnostics. They motivated robust.py, but never enter its fit or calibration."""
 import argparse
 import json
 from pathlib import Path
