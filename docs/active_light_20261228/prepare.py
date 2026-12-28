@@ -34,7 +34,9 @@ def run(path, out, stage):
             assert im.shape==(512,512)
             record[key]=im
     ids=sorted(samples)
-    assert len(ids)=={'Train':32,'Test':38}[stage]
+    # v0.2.0 archives can differ from the counts on the landing page.
+    # Retain the complete released split, never fill missing IDs with unlabeled data.
+    assert len(ids) in ([32] if stage=='Train' else [18,38]),(name,stage,len(ids))
     x=np.array([[samples[i][k] for k in LIGHTS] for i in ids])
     # The annotation is *_mask.png, not the automatic object outline *_segmentation.png.
     y=np.array([samples[i]['mask']>=128 if 'mask' in samples[i] else np.zeros((512,512),bool) for i in ids])
