@@ -15,7 +15,8 @@ def build():
     h=[collect(k,'train') for k in keys]
     def interval(row,key='ci95'):
         l,u=row[key]
-        return f"{row['delta']:+.4f} [{l:+.4f}, {u:+.4f}]"
+        effect=row['delta'] if 'delta' in row else row['delta_macro_ap']
+        return f"{effect:+.4f} [{l:+.4f}, {u:+.4f}]"
     def show(row):return f"{row['positive_dice']:.4f} ± {row['sd']:.4f}"
     def fp(row):
         return ' / '.join(f'{x:g}' if x%1==0 else f'{x:.1f}' for x in row['clean_false_alarms'])
@@ -36,8 +37,8 @@ def build():
     main=[('first','首灯 501'),('free_single','折外最佳单灯'),('fixed','同首灯最佳固定双灯'),('free_pair','不限首灯的最佳固定双灯'),
           ('random','随机方向期望'),('orientation','方向分箱查表'),('ridge','首图亮度岭回归'),('whole','整件收益回归'),
           ('local','局部收益选灯'),('shuffle','选灯频数保留，打乱匹配'),('oracle','事后选灯上限')]
-    table(['策略','垫圈 Dice','螺钉 Dice','螺钉误报 / 19 件'],
-          [[v,show(a[0][k]),show(a[1][k]),fp(a[1][k])] for k,v in main])
+    table(['策略','垫圈 Dice','螺钉 Dice','螺钉召回','螺钉误报 / 19'],
+          [[v,show(a[0][k]),show(a[1][k]),f"{a[1][k]['alarm_recall']:.2%}",fp(a[1][k])] for k,v in main])
     add('误报列按种子 17、29、43 顺序列出，每个数的分母均为 19。随机与打乱行是期望误报件数，允许小数。垫圈没有正常件。事后上限可读取真值，只作诊断。')
     add('\n### 配对检验')
     table(['同件差值与 95% 区间','垫圈 · 18 件','螺钉 · 19 件阳性'],
